@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thumbnail Studio Pro - Công Cụ Thiết Kế Tự Do (16:9 • 1:1 • 9:16)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Bộ 14 Phông chữ Google Fonts hỗ trợ đầy đủ Tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,700;0,900;1,700&family=Be+Vietnam+Pro:ital,wght@0,500;0,700;0,900;1,700&family=Bungee&family=Chakra+Petch:wght@700&family=Inter:wght@400;500;600;700&family=Lobster&family=Merriweather:ital,wght@0,700;0,900;1,700&family=Montserrat:ital,wght@0,700;0,900;1,700&family=Oswald:wght@600;700&family=Pacifico&family=Paytone+One&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Roboto:ital,wght@0,700;0,900;1,700&family=Saira+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Tinh chỉnh thanh cuộn và hiệu ứng studio */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f1f5f9;
+            overscroll-behavior: none;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        input[type="range"] {
+            accent-color: #f59e0b;
+        }
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            padding: 0;
+            background: transparent;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+        input[type="color"]::-webkit-color-swatch {
+            border: 1px solid #475569;
+            border-radius: 6px;
+        }
+        .canvas-checkerboard {
+            background-image: 
+                linear-gradient(45deg, #161e2e 25%, transparent 25%), 
+                linear-gradient(-45deg, #161e2e 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #161e2e 75%), 
+                linear-gradient(-45deg, transparent 75%, #161e2e 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden select-none">
+
+    <!-- ========================================================= -->
+    <!-- THANH CÔNG CỤ TRÊN CÙNG (HEADER)                           -->
+    <!-- ========================================================= -->
+    <header class="bg-slate-900 border-b border-slate-800 px-3 py-2 flex flex-wrap items-center justify-between gap-2 z-30 shrink-0">
+        <!-- Thương hiệu -->
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-red-600 flex items-center justify-center font-black text-slate-950 text-lg shadow-lg shadow-amber-500/20">
+                M
+            </div>
+            <div>
+                <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-amber-400 leading-none">
+                    THUMBNAIL STUDIO PRO
+                </h1>
+                <p class="text-[11px] text-slate-400 mt-0.5 hidden sm:block">Mở khóa toàn diện • Chữ • Khung nền rời • 12 Con Giáp</p>
+            </div>
+        </div>
+
+        <!-- Bộ chọn tỷ lệ khung hình 16:9 | 1:1 | 9:16 -->
+        <div class="flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800 gap-1">
+            <button onclick="setFormat('16:9')" id="fmt-16-9" class="fmt-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 bg-amber-500 text-slate-950 shadow">
+                <span>📺</span><span>16:9</span><span class="hidden md:inline text-[10px] opacity-75">YouTube</span>
+            </button>
+            <button onclick="setFormat('1:1')" id="fmt-1-1" class="fmt-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800">
+                <span>🟦</span><span>1:1</span><span class="hidden md:inline text-[10px] opacity-75">Vuông</span>
+            </button>
+            <button onclick="setFormat('9:16')" id="fmt-9-16" class="fmt-btn px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 text-slate-300 hover:bg-slate-800">
+                <span>📱</span><span>9:16</span><span class="hidden md:inline text-[10px] opacity-75">TikTok</span>
+            </button>
+        </div>
+
+        <!-- Hành động nhanh -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Undo / Redo -->
+            <div class="hidden sm:flex items-center bg-slate-800/80 rounded-lg border border-slate-700 p-0.5">
+                <button onclick="undo()" title="Hoàn tác (Ctrl+Z)" class="p-1.5 hover:bg-slate-700 rounded-md text-slate-300 text-xs transition">↩️</button>
+                <button onclick="redo()" title="Làm lại (Ctrl+Y)" class="p-1.5 hover:bg-slate-700 rounded-md text-slate-300 text-xs transition">↪️</button>
+            </div>
+
+            <!-- Tải ảnh nền cố định -->
+            <label class="cursor-pointer bg-blue-600 hover:bg-blue-500 text-white px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-blue-900/30">
+                <span>🖼️</span>
+                <span class="hidden sm:inline">Chọn Ảnh Nền</span>
+                <span class="sm:hidden">Nền</span>
+                <input type="file" id="bgFileInput" accept="image/*" class="hidden" onchange="handleBgUpload(event)">
+            </label>
+
+            <!-- Lưu / Mở mẫu thiết kế -->
+            <div class="hidden lg:flex items-center gap-1">
+                <button onclick="saveProjectJSON()" title="Lưu mẫu thiết kế về máy (.json)" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+                    💾 Lưu Mẫu
+                </button>
+                <label title="Mở mẫu đã lưu (.json)" class="cursor-pointer bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-2.5 py-2 rounded-xl text-xs font-semibold transition">
+                    📂 Mở Mẫu
+                    <input type="file" accept=".json" class="hidden" onchange="loadProjectJSON(event)">
+                </label>
+            </div>
+
+            <!-- Xuất ảnh -->
+            <button onclick="openExportModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 shadow-lg shadow-emerald-900/40">
+                <span>⬇️</span><span>TẢI ẢNH</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- KHU VỰC LÀM VIỆC CHÍNH                                    -->
+    <!-- ========================================================= -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+
+        <!-- ===================================================== -->
+        <!-- BẢNG ĐIỀU KHIỂN BÊN TRÁI (3 TAB CHỨC NĂNG)            -->
+        <!-- ===================================================== -->
+        <aside class="w-full lg:w-[370px] xl:w-[400px] bg-slate-900 border-t lg:border-t-0 lg:border-r border-slate-800 flex flex-col shrink-0 order-2 lg:order-1 h-[46vh] lg:h-full z-20">
+            
+            <!-- Thanh chuyển Tab -->
+            <div class="grid grid-cols-3 bg-slate-950 p-1.5 gap-1 border-b border-slate-800 shrink-0">
+                <button onclick="switchTab('add')" id="tab-btn-add" class="tab-btn py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 bg-slate-800 text-amber-400">
+                    <span>➕</span><span>Thêm Mới</span>
+                </button>
+                <button onclick="switchTab('edit')" id="tab-btn-edit" class="tab-btn py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 text-slate-400 hover:text-white">
+                    <span>🎨</span><span>Chỉnh Sửa</span>
+                </button>
+                <button onclick="switchTab('layers')" id="tab-btn-layers" class="tab-btn py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 text-slate-400 hover:text-white">
+                    <span>📚</span><span>Lớp (<span id="layerCountBadge">0</span>)</span>
+                </button>
+            </div>
+
+            <!-- Nội dung các Tab -->
+            <div class="flex-1 overflow-y-auto p-3.5 space-y-4">
+
+                <!-- --------------------------------------------- -->
+                <!-- TAB 1: THÊM CHỮ, KHUNG NỀN RỜI, 12 CON GIÁP   -->
+                <!-- --------------------------------------------- -->
+                <div id="tab-add" class="space-y-4">
+                    
+                    <!-- Nhóm 1: Thêm Chữ -->
+                    <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">✍️ 1. Thêm Chữ Tiêu Đề</h3>
+                            <span class="text-[10px] text-slate-400">Tự do đổi font & màu</span>
+                        </div>
+                        <button onclick="addTextLayer()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs rounded-xl transition shadow-md">
+                            + Thêm Dòng Chữ Mới
+                        </button>
+                        <div class="grid grid-cols-2 gap-1.5 pt-1">
+                            <button onclick="addPresetText('warning')" class="py-1.5 px-2 bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 rounded-lg text-[11px] font-bold transition">
+                                🔴 Chữ Trắng Nổi
+                            </button>
+                            <button onclick="addPresetText('gold')" class="py-1.5 px-2 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 rounded-lg text-[11px] font-bold transition">
+                                🟡 Vàng Viền Đỏ
+                            </button>
+                            <button onclick="addPresetText('blue')" class="py-1.5 px-2 bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/40 text-blue-300 rounded-lg text-[11px] font-bold transition">
+                                🔵 Xanh Viền Trắng
+                            </button>
+                            <button onclick="addPresetText('green')" class="py-1.5 px-2 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 rounded-lg text-[11px] font-bold transition">
+                                🟢 Xanh Lá Đậm
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 2: Khung Nền Độc Lập (Không bị khóa vào chữ) -->
+                    <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400">🟥 2. Khung Nền Tách Rời</h3>
+                            <span class="text-[10px] text-slate-400">Tự kéo, phóng, đặt dưới chữ</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="addShapeLayer('pill', '#dc2626', '#ffffff')" class="p-2 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-xl flex items-center gap-2 text-xs font-semibold transition">
+                                <span class="w-6 h-3.5 rounded-full bg-red-600 border border-white inline-block shrink-0"></span>
+                                <span>Khung Bo Tròn</span>
+                            </button>
+                            <button onclick="addShapeLayer('rect', '#eab308', '#000000')" class="p-2 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-xl flex items-center gap-2 text-xs font-semibold transition">
+                                <span class="w-6 h-3.5 rounded bg-yellow-500 border border-slate-900 inline-block shrink-0"></span>
+                                <span>Khung Chữ Nhật</span>
+                            </button>
+                            <button onclick="addShapeLayer('ribbon', '#b91c1c', '#fde047')" class="p-2 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-xl flex items-center gap-2 text-xs font-semibold transition">
+                                <span class="w-6 h-3.5 bg-red-700 border-y border-yellow-300 inline-block shrink-0"></span>
+                                <span>Dải Băng Nghiêng</span>
+                            </button>
+                            <button onclick="addShapeLayer('circle', '#f59e0b', '#ffffff')" class="p-2 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-xl flex items-center gap-2 text-xs font-semibold transition">
+                                <span class="w-4 h-4 rounded-full bg-amber-500 border border-white inline-block shrink-0"></span>
+                                <span>Hình Tròn / Nhãn</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 3: Tải Ảnh Con Vật / Logo PNG Tách Nền từ Máy Tính -->
+                    <div class="bg-gradient-to-br from-indigo-950/80 to-slate-900 border border-indigo-500/40 rounded-2xl p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300">📥 3. Ghép Ảnh / Con Vật Từ Máy</h3>
+                        </div>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
+                            Tải ảnh con vật (PNG tách nền), logo, biểu đồ hoặc ảnh bất kỳ từ máy tính để ghép đè lên thumbnail.
+                        </p>
+                        <label class="cursor-pointer w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-md">
+                            <span>📁 Chọn Ảnh PNG / JPG Để Ghép</span>
+                            <input type="file" accept="image/*" multiple class="hidden" onchange="handleOverlayImageUpload(event)">
+                        </label>
+                    </div>
+
+                    <!-- Nhóm 4: Thư viện 12 Con Giáp & Con Vật -->
+                    <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400">🐉 4. Thư Viện 12 Con Giáp & Con Vật</h3>
+                        </div>
+                        <!-- Kiểu hiển thị khi bấm thêm con vật -->
+                        <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-lg border border-slate-700 text-[11px]">
+                            <button onclick="setAnimalBadgeStyle('none')" id="astyle-none" class="flex-1 py-1 rounded-md font-semibold bg-amber-500 text-slate-950 transition">Tự do</button>
+                            <button onclick="setAnimalBadgeStyle('gold-circle')" id="astyle-gold-circle" class="flex-1 py-1 rounded-md font-semibold text-slate-300 hover:bg-slate-800 transition">Khung Vàng</button>
+                            <button onclick="setAnimalBadgeStyle('red-seal')" id="astyle-red-seal" class="flex-1 py-1 rounded-md font-semibold text-slate-300 hover:bg-slate-800 transition">Ấn Đỏ</button>
+                        </div>
+                        <div id="zodiacGrid" class="grid grid-cols-4 gap-1.5">
+                            <!-- Render bằng JS -->
+                        </div>
+                    </div>
+
+                    <!-- Nhóm 5: Biểu tượng Tài Chính & YouTube (Vector Sắc Nét) -->
+                    <div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3 space-y-2.5">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400">📈 5. Biểu Tượng Tài Chính & Nhấn Mạnh</h3>
+                        <div id="vectorIconsGrid" class="grid grid-cols-4 gap-1.5">
+                            <!-- Render bằng JS -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- --------------------------------------------- -->
+                <!-- TAB 2: CHỈNH SỬA ĐỐI TƯỢNG ĐANG CHỌN          -->
+                <!-- --------------------------------------------- -->
+                <div id="tab-edit" class="hidden space-y-3.5">
+                    <div id="inspectorContent">
+                        <!-- Render động tùy theo loại đối tượng đang chọn (Text / Shape / Sticker / Image / Background) -->
+                    </div>
+                </div>
+
+                <!-- --------------------------------------------- -->
+                <!-- TAB 3: QUẢN LÝ DANH SÁCH LỚP (LAYERS)         -->
+                <!-- --------------------------------------------- -->
+                <div id="tab-layers" class="hidden space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-400 uppercase">Thứ tự lớp (Trên cùng hiển thị đè lên)</span>
+                        <button onclick="selectBackgroundInspector()" class="text-[11px] font-bold text-amber-400 hover:underline">⚙️ Chỉnh Ảnh Nền</button>
+                    </div>
+                    <div id="layersList" class="space-y-1.5">
+                        <!-- Render bằng JS -->
+                    </div>
+                    <div class="pt-2 border-t border-slate-800">
+                        <div onclick="selectBackgroundInspector()" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 cursor-pointer flex items-center justify-between transition">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-lg">🖼️</span>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-200">Lớp Ảnh Nền Cố Định</div>
+                                    <div class="text-[10px] text-slate-400">Bấm để chỉnh phóng to, dịch chuyển nền</div>
+                                </div>
+                            </div>
+                            <span class="text-xs text-amber-400 font-semibold">Sửa →</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- ===================================================== -->
+        <!-- KHU VỰC HIỂN THỊ & KÉO THẢ TRỰC TIẾP (CANVAS)         -->
+        <!-- ===================================================== -->
+        <main id="workspaceArea" class="flex-1 bg-slate-950 relative flex flex-col overflow-hidden order-1 lg:order-2">
+            
+            <!-- Thanh thông tin nhanh phía trên Canvas -->
+            <div class="bg-slate-900/70 border-b border-slate-800/80 px-3 py-1.5 flex items-center justify-between text-[11px] text-slate-400 shrink-0">
+                <div class="flex items-center gap-3">
+                    <span id="canvasResolutionBadge" class="font-mono font-bold text-amber-400">16:9 • 1920 × 1080 px</span>
+                    <span class="hidden sm:inline text-slate-500">|</span>
+                    <span class="hidden sm:inline">💡 Kéo thả, kéo góc để phóng to/thu nhỏ, kéo chấm tròn trên cùng để xoay</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label class="flex items-center gap-1 cursor-pointer hover:text-white">
+                        <input type="checkbox" id="toggleGuides" checked onchange="draw()" class="rounded accent-amber-500">
+                        <span>Lưới căn giữa</span>
+                    </label>
+                    <button onclick="selectBackgroundInspector()" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">
+                        ⚙️ Chỉnh Nền
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vùng chứa Canvas (hỗ trợ kéo thả file ảnh trực tiếp vào đây) -->
+            <div id="canvasWrapper" class="flex-1 flex items-center justify-center p-3 sm:p-6 overflow-hidden relative">
+                <div id="canvasContainer" class="relative shadow-2xl shadow-black/80 ring-1 ring-slate-700/80 canvas-checkerboard rounded-sm overflow-hidden">
+                    <canvas id="studioCanvas" class="block touch-none cursor-default"></canvas>
+                </div>
+
+                <!-- Lớp phủ khi kéo thả file ảnh từ máy tính vào -->
+                <div id="dropZoneOverlay" class="hidden absolute inset-4 bg-amber-500/20 border-2 border-dashed border-amber-400 rounded-2xl flex items-center justify-center z-40 pointer-events-none backdrop-blur-sm">
+                    <div class="bg-slate-900/95 px-6 py-4 rounded-2xl text-center shadow-2xl border border-amber-400/50">
+                        <div class="text-3xl mb-1">📥</div>
+                        <div class="text-sm font-bold text-amber-400">Thả ảnh vào đây để ghép thêm lớp mới!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh công cụ nhanh nổi phía dưới khi đang chọn 1 đối tượng -->
+            <div id="quickFloatingBar" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 bg-slate-900/95 backdrop-blur border border-slate-700 rounded-2xl px-2.5 py-1.5 shadow-2xl flex items-center gap-1.5 z-30">
+                <button onclick="moveLayerOrder(selectedId, 1)" title="Đưa lên trên 1 lớp" class="px-2 py-1 hover:bg-slate-800 rounded-lg text-xs font-semibold text-slate-200 transition">⬆️ Lên</button>
+                <button onclick="moveLayerOrder(selectedId, -1)" title="Đưa xuống dưới 1 lớp" class="px-2 py-1 hover:bg-slate-800 rounded-lg text-xs font-semibold text-slate-200 transition">⬇️ Xuống</button>
+                <div class="w-px h-4 bg-slate-700"></div>
+                <button onclick="centerSelected('h')" title="Căn giữa ngang" class="px-2 py-1 hover:bg-slate-800 rounded-lg text-xs font-semibold text-slate-200 transition">↔️ Giữa ngang</button>
+                <button onclick="duplicateLayer(selectedId)" title="Nhân bản đối tượng" class="px-2 py-1 hover:bg-slate-800 rounded-lg text-xs font-semibold text-sky-300 transition">📋 Nhân bản</button>
+                <button onclick="deleteLayer(selectedId)" title="Xóa đối tượng (Delete)" class="px-2 py-1 hover:bg-red-900/60 rounded-lg text-xs font-semibold text-red-400 transition">🗑️ Xóa</button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL XUẤT ẢNH (KHÔNG DÙNG ALERT)                         -->
+    <!-- ========================================================= -->
+    <div id="exportModal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="text-base font-extrabold text-amber-400">⬇️ Xuất Ảnh Thumbnail Chất Lượng Cao</h2>
+                <button onclick="closeExportModal()" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-slate-400 mb-1 font-semibold">Tên file ảnh tải về</label>
+                    <input type="text" id="exportFileName" value="thumbnail_matmacuocdoi" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-slate-400 mb-1 font-semibold">Định dạng</label>
+                        <select id="exportType" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+                            <option value="image/png">PNG (Sắc nét nhất)</option>
+                            <option value="image/jpeg">JPG (Nhẹ, đăng nhanh)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1 font-semibold">Kích thước xuất</label>
+                        <div id="exportResInfo" class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-amber-400 font-mono font-bold">
+                            1920 × 1080 px
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeExportModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">Hủy</button>
+                <button onclick="executeExport()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg">Tải Ảnh Về Máy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- THÔNG BÁO TOAST (THAY THẾ HOÀN TOÀN ALERT) -->
+    <div id="toastContainer" class="fixed top-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ========================================================= -->
+    <!-- MÃ JAVASCRIPT XỬ LÝ TOÀN BỘ STUDIO                        -->
+    <!-- ========================================================= -->
+    <script>
+        // ==========================================================
+        // 1. CẤU HÌNH PHÔNG CHỮ TIẾNG VIỆT, 12 CON GIÁP & ICON VECTOR
+        // ==========================================================
+        const VIETNAMESE_FONTS = [
+            { name: 'Anton', label: 'Anton (Siêu dày - Chuẩn YouTube)' },
+            { name: 'Oswald', label: 'Oswald (Cao gọn - Chuyên nghiệp)' },
+            { name: 'Be Vietnam Pro', label: 'Be Vietnam Pro (Chuẩn Tiếng Việt)' },
+            { name: 'Montserrat', label: 'Montserrat (Hiện đại, mạnh mẽ)' },
+            { name: 'Barlow Condensed', label: 'Barlow Condensed (Cao, sắc nét)' },
+            { name: 'Saira Condensed', label: 'Saira Condensed (Tài chính, cứng cáp)' },
+            { name: 'Paytone One', label: 'Paytone One (Tròn béo, bắt mắt)' },
+            { name: 'Bungee', label: 'Bungee (Poster, giật tít)' },
+            { name: 'Roboto', label: 'Roboto (Rõ ràng, dễ đọc)' },
+            { name: 'Chakra Petch', label: 'Chakra Petch (Công nghệ, góc cạnh)' },
+            { name: 'Merriweather', label: 'Merriweather (Có chân, uy tín)' },
+            { name: 'Playfair Display', label: 'Playfair Display (Sang trọng)' },
+            { name: 'Lobster', label: 'Lobster (Mềm mại, nổi bật)' },
+            { name: 'Pacifico', label: 'Pacifico (Viết tay nghệ thuật)' }
+        ];
+
+        // 12 Con Giáp + Các con vật phổ biến
+        const ZODIAC_ANIMALS = [
+            { emoji: '🐭', name: 'Tý (Chuột)' },
+            { emoji: '🐮', name: 'Sửu (Trâu)' },
+            { emoji: '🐯', name: 'Dần (Hổ)' },
+            { emoji: '🐱', name: 'Mão (Mèo)' },
+            { emoji: '🐉', name: 'Thìn (Rồng)' },
+            { emoji: '🐍', name: 'Tỵ (Rắn)' },
+            { emoji: '🐴', name: 'Ngọ (Ngựa)' },
+            { emoji: '🐐', name: 'Mùi (Dê)' },
+            { emoji: '🐒', name: 'Thân (Khỉ)' },
+            { emoji: '🐓', name: 'Dậu (Gà)' },
+            { emoji: '🐕', name: 'Tuất (Chó)' },
+            { emoji: '🐖', name: 'Hợi (Lợn)' },
+            { emoji: '🦁', name: 'Sư Tử' },
+            { emoji: '🦅', name: 'Đại Bàng' },
+            { emoji: '🐢', name: 'Rùa Vàng' },
+            { emoji: '🐟', name: 'Cá Chép' }
+        ];
+
+        // Biểu tượng Vector SVG nội tuyến (100% không lỗi CORS khi xuất PNG/JPG)
+        const VECTOR_ICONS = [
+            {
+                id: 'arrow-up', name: 'Mũi tên tăng',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g1" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fef08a"/></linearGradient></defs><path d="M12 96 L48 60 L66 76 L100 32 L82 32 L108 16 L108 46 L96 36 L68 88 L48 70 L20 104 Z" fill="url(#g1)" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/></svg>`
+            },
+            {
+                id: 'arrow-down', name: 'Mũi tên giảm',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M12 24 L48 60 L66 44 L100 88 L82 88 L108 104 L108 74 L96 84 L68 32 L48 50 L20 16 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/></svg>`
+            },
+            {
+                id: 'gold-bar', name: 'Thỏi Vàng',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient></defs><polygon points="22,82 38,44 82,44 98,82" fill="url(#gb)" stroke="#713f12" stroke-width="3"/><polygon points="38,44 82,44 74,56 46,56" fill="#fef9c3"/><text x="60" y="75" font-family="Arial Black" font-size="18" fill="#713f12" text-anchor="middle">9999</text></svg>`
+            },
+            {
+                id: 'coin', name: 'Đồng Xu $',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><radialGradient id="cg" cx="35%" cy="35%" r="70%"><stop offset="0%" stop-color="#fef08a"/><stop offset="65%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs><circle cx="60" cy="60" r="50" fill="url(#cg)" stroke="#fef9c3" stroke-width="4"/><circle cx="60" cy="60" r="41" fill="none" stroke="#92400e" stroke-width="2" stroke-dasharray="6 4"/><text x="60" y="78" font-family="Arial Black" font-size="54" fill="#78350f" text-anchor="middle">$</text></svg>`
+            },
+            {
+                id: 'warning', name: 'Cảnh Báo',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,12 110,102 10,102" fill="#facc15" stroke="#dc2626" stroke-width="7" stroke-linejoin="round"/><rect x="54" y="42" width="12" height="32" rx="6" fill="#111827"/><circle cx="60" cy="87" r="7" fill="#111827"/></svg>`
+            },
+            {
+                id: 'star-burst', name: 'Nhãn Hot',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><polygon points="60,6 73,26 96,18 93,42 114,54 98,72 106,95 82,94 70,114 53,97 30,106 31,82 10,70 27,52 18,29 42,31" fill="#dc2626" stroke="#fde047" stroke-width="4"/><text x="60" y="68" font-family="Arial Black" font-size="26" fill="#fef08a" text-anchor="middle">HOT</text></svg>`
+            },
+            {
+                id: 'chart', name: 'Biểu Đồ',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect x="14" y="68" width="18" height="38" rx="4" fill="#22c55e" stroke="#14532d" stroke-width="2"/><rect x="40" y="50" width="18" height="56" rx="4" fill="#facc15" stroke="#713f12" stroke-width="2"/><rect x="66" y="34" width="18" height="72" rx="4" fill="#f97316" stroke="#7c2d12" stroke-width="2"/><rect x="92" y="16" width="18" height="90" rx="4" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/></svg>`
+            },
+            {
+                id: 'crown', name: 'Vương Miện',
+                svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M14 88 L22 36 L46 60 L60 24 L74 60 L98 36 L106 88 Z" fill="#facc15" stroke="#92400e" stroke-width="4" stroke-linejoin="round"/><rect x="14" y="88" width="92" height="14" rx="5" fill="#eab308" stroke="#92400e" stroke-width="3"/><circle cx="60" cy="22" r="6" fill="#ef4444"/><circle cx="22" cy="34" r="5" fill="#ef4444"/><circle cx="98" cy="34" r="5" fill="#ef4444"/></svg>`
+            }
+        ];
+
+        // ==========================================================
+        // 2. TRẠNG THÁI ỨNG DỤNG (STATE)
+        // ==========================================================
+        const canvas = document.getElementById('studioCanvas');
+        const ctx = canvas.getContext('2d');
+        const canvasContainer = document.getElementById('canvasContainer');
+        const canvasWrapper = document.getElementById('canvasWrapper');
+
+        const FORMATS = {
+            '16:9': { w: 1920, h: 1080, label: '16:9 • 1920 × 1080 px' },
+            '1:1':  { w: 1080, h: 1080, label: '1:1 • 1080 × 1080 px' },
+            '9:16': { w: 1080, h: 1920, label: '9:16 • 1080 × 1920 px' }
+        };
+
+        let currentFormat = '16:9';
+        let canvasW = 1920;
+        let canvasH = 1080;
+        let displayScale = 0.5;
+        let animalBadgeStyle = 'none'; // 'none' | 'gold-circle' | 'red-seal'
+
+        // Cấu hình Ảnh Nền Cố Định
+        let bgConfig = {
+            image: null,
+            src: null,
+            zoom: 100,       // %
+            offsetX: 0,      // px
+            offsetY: 0,      // px
+            brightness: 100, // %
+            contrast: 100,   // %
+            darken: 0        // 0 - 80%
+        };
+
+        // Kho lưu ảnh đã load (Map layerId -> HTMLImageElement)
+        const loadedImages = new Map();
+
+        // Danh sách tất cả các lớp (Layer dưới cùng nằm đầu mảng, lớp trên cùng nằm cuối mảng)
+        let layers = [];
+        let selectedId = null; // null hoặc 'BACKGROUND' hoặc id của layer
+        let nextId = 1;
+
+        // Lịch sử Undo / Redo
+        let historyStack = [];
+        let historyIndex = -1;
+
+        // Biến tương tác kéo/phóng to/xoay trực tiếp trên Canvas
+        let interaction = {
+            mode: null, // 'drag' | 'resize' | 'rotate'
+            handle: null, // 'tl' | 'tr' | 'bl' | 'br'
+            startMouse: { x: 0, y: 0 },
+            origLayer: null,
+            snapH: false,
+            snapV: false
+        };
+
+        // ==========================================================
+        // 3. KHỞI TẠO MẪU BAN ĐẦU (MỞ KHÓA HOÀN TOÀN)
+        // ==========================================================
+        function initDefaultLayers() {
+            layers = [
+                // 1. Khung nền đỏ TÁCH RỜI HOÀN TOÀN (bạn có thể kéo đi, xóa, nhân bản hoặc sửa thoải mái!)
+                {
+                    id: nextId++,
+                    type: 'shape',
+                    name: 'Khung Nền Đỏ (Tách rời)',
+                    shapeType: 'pill',
+                    visible: true,
+                    locked: false,
+                    x: 1300,
+                    y: 345,
+                    width: 1060,
+                    height: 220,
+                    rotation: 0,
+                    opacity: 1,
+                    fillColor: '#dc2626',
+                    useGradient: true,
+                    fillColor2: '#991b1b',
+                    strokeColor: '#ffffff',
+                    strokeWidth: 10,
+                    cornerRadius: 110,
+                    hasShadow: true
+                },
+                // 2. Dòng chữ 1
+                {
+                    id: nextId++,
+                    type: 'text',
+                    name: 'CẢNH BÁO VÀNG',
+                    visible: true,
+                    locked: false,
+                    text: 'CẢNH BÁO VÀNG',
+                    fontFamily: 'Anton',
+                    fontSize: 135,
+                    fontWeight: '700',
+                    italic: false,
+                    uppercase: true,
+                    align: 'center',
+                    letterSpacing: 3,
+                    lineHeight: 1.15,
+                    textColor: '#ffffff',
+                    useGradient: false,
+                    textColor2: '#fde047',
+                    hasStroke: false,
+                    strokeColor: '#000000',
+                    strokeWidth: 10,
+                    hasShadow: true,
+                    shadowColor: 'rgba(0,0,0,0.75)',
+                    shadowBlur: 18,
+                    hasBadge: false,
+                    badgeColor: '#dc2626',
+                    badgeBorderColor: '#ffffff',
+                    badgeBorderWidth: 6,
+                    badgePaddingX: 48,
+                    badgePaddingY: 22,
+                    badgeRadius: 90,
+                    x: 1300,
+                    y: 350,
+                    rotation: 0,
+                    opacity: 1
+                },
+                // 3. Dòng chữ 2
+                {
+                    id: nextId++,
+                    type: 'text',
+                    name: 'CÓ THỂ TĂNG RẤT MẠNH',
+                    visible: true,
+                    locked: false,
+                    text: 'CÓ THỂ TĂNG RẤT MẠNH',
+                    fontFamily: 'Oswald',
+                    fontSize: 115,
+                    fontWeight: '700',
+                    italic: false,
+                    uppercase: true,
+                    align: 'center',
+                    letterSpacing: 2,
+                    lineHeight: 1.15,
+                    textColor: '#ff1e1e',
+                    useGradient: false,
+                    textColor2: '#facc15',
+                    hasStroke: true,
+                    strokeColor: '#fef08a',
+                    strokeWidth: 14,
+                    hasShadow: true,
+                    shadowColor: 'rgba(0,0,0,0.85)',
+                    shadowBlur: 20,
+                    hasBadge: false,
+                    badgeColor: '#000000',
+                    badgeBorderColor: '#facc15',
+                    badgeBorderWidth: 4,
+                    badgePaddingX: 36,
+                    badgePaddingY: 16,
+                    badgeRadius: 20,
+                    x: 1300,
+                    y: 590,
+                    rotation: 0,
+                    opacity: 1
+                },
+                // 4. Dòng chữ 3
+                {
+                    id: nextId++,
+                    type: 'text',
+                    name: 'ĐẦU TƯ 30%!',
+                    visible: true,
+                    locked: false,
+                    text: 'ĐẦU TƯ 30%!',
+                    fontFamily: 'Anton',
+                    fontSize: 130,
+                    fontWeight: '700',
+                    italic: false,
+                    uppercase: true,
+                    align: 'center',
+                    letterSpacing: 4,
+                    lineHeight: 1.15,
+                    textColor: '#facc15',
+                    useGradient: true,
+                    textColor2: '#f97316',
+                    hasStroke: true,
+                    strokeColor: '#1e3a8a',
+                    strokeWidth: 18,
+                    hasShadow: true,
+                    shadowColor: 'rgba(0,0,0,0.85)',
+                    shadowBlur: 22,
+                    hasBadge: false,
+                    badgeColor: '#1d4ed8',
+                    badgeBorderColor: '#ffffff',
+                    badgeBorderWidth: 4,
+                    badgePaddingX: 36,
+                    badgePaddingY: 16,
+                    badgeRadius: 20,
+                    x: 1300,
+                    y: 800,
+                    rotation: 0,
+                    opacity: 1
+                }
+            ];
+
+            selectedId = layers[1].id; // Chọn sẵn dòng chữ 1
+            saveHistory();
+        }
+
+        // ==========================================================
+        // 4. THÔNG BÁO TOAST & LỊCH SỬ UNDO/REDO
+        // ==========================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const colors = {
+                info: 'bg-slate-800 border-slate-600 text-slate-100',
+                success: 'bg-emerald-900/95 border-emerald-500 text-emerald-100',
+                warn: 'bg-amber-900/95 border-amber-500 text-amber-100'
+            };
+            const el = document.createElement('div');
+            el.className = `px-4 py-2.5 rounded-xl border text-xs font-bold shadow-2xl transition-all duration-300 transform translate-x-0 ${colors[type] || colors.info}`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(20px)';
+                setTimeout(() => el.remove(), 300);
+            }, 2600);
+        }
+
+        function saveHistory() {
+            try {
+                const snapshot = JSON.stringify({
+                    layers,
+                    currentFormat,
+                    bgOffset: {
+                        zoom: bgConfig.zoom,
+                        offsetX: bgConfig.offsetX,
+                        offsetY: bgConfig.offsetY,
+                        brightness: bgConfig.brightness,
+                        contrast: bgConfig.contrast,
+                        darken: bgConfig.darken
+                    }
+                });
+                historyStack = historyStack.slice(0, historyIndex + 1);
+                historyStack.push(snapshot);
+                if (historyStack.length > 35) historyStack.shift();
+                historyIndex = historyStack.length - 1;
+            } catch (err) {
+                console.warn('History error:', err);
+            }
+        }
+
+        function undo() {
+            if (historyIndex <= 0) {
+                showToast('Không còn thao tác để hoàn tác', 'warn');
+                return;
+            }
+            historyIndex--;
+            restoreSnapshot(historyStack[historyIndex]);
+            showToast('Đã hoàn tác thao tác trước', 'info');
+        }
+
+        function redo() {
+            if (historyIndex >= historyStack.length - 1) {
+                showToast('Không còn thao tác để làm lại', 'warn');
+                return;
+            }
+            historyIndex++;
+            restoreSnapshot(historyStack[historyIndex]);
+            showToast('Đã làm lại thao tác', 'info');
+        }
+
+        function restoreSnapshot(jsonStr) {
+            try {
+                const data = JSON.parse(jsonStr);
+                layers = data.layers;
+                if (data.bgOffset) Object.assign(bgConfig, data.bgOffset);
+                if (data.currentFormat && data.currentFormat !== currentFormat) {
+                    applyFormatInternal(data.currentFormat, false);
+                }
+                ensureLayerImagesLoaded();
+                renderLayersList();
+                renderInspector();
+                draw();
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        // ==========================================================
+        // 5. CHUYỂN TỶ LỆ 16:9 / 1:1 / 9:16 & CO GIÃN CANVAS
+        // ==========================================================
+        function setFormat(fmt) {
+            if (fmt === currentFormat) return;
+            const oldW = canvasW;
+            const oldH = canvasH;
+            applyFormatInternal(fmt, true, oldW, oldH);
+            saveHistory();
+            showToast(`Đã chuyển sang khung hình ${fmt} (${canvasW}×${canvasH})`, 'success');
+        }
+
+        function applyFormatInternal(fmt, remapLayers = true, oldW = canvasW, oldH = canvasH) {
+            currentFormat = fmt;
+            canvasW = FORMATS[fmt].w;
+            canvasH = FORMATS[fmt].h;
+
+            // Cập nhật nút giao diện
+            document.querySelectorAll('.fmt-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'shadow');
+                btn.classList.add('text-slate-300', 'hover:bg-slate-800');
+            });
+            const activeBtn = document.getElementById('fmt-' + fmt.replace(':', '-'));
+            if (activeBtn) {
+                activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'shadow');
+                activeBtn.classList.remove('text-slate-300', 'hover:bg-slate-800');
+            }
+
+            document.getElementById('canvasResolutionBadge').textContent = FORMATS[fmt].label;
+            document.getElementById('exportResInfo').textContent = `${canvasW} × ${canvasH} px`;
+
+            // Tự động điều chỉnh tọa độ đối tượng cho vừa khung hình mới để không bị bay ra ngoài
+            if (remapLayers && oldW && oldH) {
+                const scaleFactor = Math.min(canvasW / oldW, canvasH / oldH);
+                layers.forEach(l => {
+                    l.x = Math.round((l.x / oldW) * canvasW);
+                    l.y = Math.round((l.y / oldH) * canvasH);
+                    // Nếu thu nhỏ từ ngang sang vuông/dọc thì co nhẹ cỡ chữ/kích thước cho đỡ tràn lề
+                    if (scaleFactor < 0.95) {
+                        if (l.type === 'text') l.fontSize = Math.max(28, Math.round(l.fontSize * 0.78));
+                        if (l.width) l.width = Math.max(60, Math.round(l.width * 0.78));
+                        if (l.height) l.height = Math.max(40, Math.round(l.height * 0.78));
+                    } else if (oldW < canvasW && oldH >= canvasH) {
+                        if (l.type === 'text') l.fontSize = Math.min(240, Math.round(l.fontSize * 1.25));
+                        if (l.width) l.width = Math.round(l.width * 1.25);
+                        if (l.height) l.height = Math.round(l.height * 1.25);
+                    }
+                });
+            }
+
+            resizeCanvasDisplay();
+            renderInspector();
+            draw();
+        }
+
+        function resizeCanvasDisplay() {
+            canvas.width = canvasW;
+            canvas.height = canvasH;
+
+            const rect = canvasWrapper.getBoundingClientRect();
+            const availW = Math.max(240, rect.width - 36);
+            const availH = Math.max(180, rect.height - 36);
+
+            displayScale = Math.min(availW / canvasW, availH / canvasH);
+            canvasContainer.style.width = Math.floor(canvasW * displayScale) + 'px';
+            canvasContainer.style.height = Math.floor(canvasH * displayScale) + 'px';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvasDisplay();
+            draw();
+        });
+
+        // ==========================================================
+        // 6. TẢI ẢNH NỀN & TẢI ẢNH GHÉP TỪ MÁY TÍNH
+        // ==========================================================
+        function handleBgUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                loadBackgroundFromSrc(ev.target.result);
+                showToast('Đã cập nhật Ảnh Nền Cố Định!', 'success');
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
+        function loadBackgroundFromSrc(src) {
+            const img = new Image();
+            img.onload = () => {
+                bgConfig.image = img;
+                bgConfig.src = src;
+                bgConfig.zoom = 100;
+                bgConfig.offsetX = 0;
+                bgConfig.offsetY = 0;
+                draw();
+                if (selectedId === 'BACKGROUND') renderInspector();
+            };
+            img.src = src;
+        }
+
+        function handleOverlayImageUpload(e) {
+            const files = Array.from(e.target.files);
+            if (!files.length) return;
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    addImageLayerFromSrc(ev.target.result, file.name.replace(/\.[^/.]+$/, ''));
+                };
+                reader.readAsDataURL(file);
+            });
+            e.target.value = '';
+        }
+
+        function addImageLayerFromSrc(src, label = 'Ảnh ghép') {
+            const img = new Image();
+            img.onload = () => {
+                const maxDim = Math.min(canvasW, canvasH) * 0.42;
+                const ratio = img.width / img.height;
+                let w = maxDim;
+                let h = maxDim / ratio;
+                if (h > maxDim) {
+                    h = maxDim;
+                    w = maxDim * ratio;
+                }
+                const newLayer = {
+                    id: nextId++,
+                    type: 'image',
+                    name: label,
+                    visible: true,
+                    locked: false,
+                    src: src,
+                    x: Math.round(canvasW * 0.65),
+                    y: Math.round(canvasH * 0.55),
+                    width: Math.round(w),
+                    height: Math.round(h),
+                    aspectRatio: ratio,
+                    rotation: 0,
+                    opacity: 1,
+                    flipH: false,
+                    flipV: false,
+                    hasShadow: true,
+                    shadowColor: '#facc15',
+                    shadowBlur: 18
+                };
+                loadedImages.set(newLayer.id, img);
+                layers.push(newLayer);
+                selectLayer(newLayer.id, true);
+                saveHistory();
+                showToast(`Đã thêm ảnh "${label}"`, 'success');
+            };
+            img.src = src;
+        }
+
+        function ensureLayerImagesLoaded() {
+            layers.forEach(l => {
+                if ((l.type === 'image' || l.type === 'vector') && l.src && !loadedImages.has(l.id)) {
+                    const img = new Image();
+                    img.onload = () => draw();
+                    img.src = l.src;
+                    loadedImages.set(l.id, img);
+                }
+            });
+        }
+
+        // Hỗ trợ kéo thả file ảnh trực tiếp vào khung Canvas
+        canvasWrapper.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            document.getElementById('dropZoneOverlay').classList.remove('hidden');
+        });
+        canvasWrapper.addEventListener('dragleave', () => {
+            document.getElementById('dropZoneOverlay').classList.add('hidden');
+        });
+        canvasWrapper.addEventListener('drop', (e) => {
+            e.preventDefault();
+            document.getElementById('dropZoneOverlay').classList.add('hidden');
+            const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+            files.forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (ev) => addImageLayerFromSrc(ev.target.result, file.name.replace(/\.[^/.]+$/, ''));
+                reader.readAsDataURL(file);
+            });
+        });
+
+        // ==========================================================
+        // 7. THÊM ĐỐI TƯỢNG: CHỮ, KHUNG NỀN RỜI, 12 CON GIÁP, ICON
+        // ==========================================================
+        function addTextLayer(customProps = {}) {
+            const newLayer = Object.assign({
+                id: nextId++,
+                type: 'text',
+                name: customProps.text || 'DÒNG CHỮ MỚI',
+                visible: true,
+                locked: false,
+                text: 'NHẬP TIÊU ĐỀ TẠI ĐÂY',
+                fontFamily: 'Anton',
+                fontSize: Math.round(Math.min(canvasW, canvasH) * 0.1),
+                fontWeight: '700',
+                italic: false,
+                uppercase: true,
+                align: 'center',
+                letterSpacing: 2,
+                lineHeight: 1.15,
+                textColor: '#ffffff',
+                useGradient: false,
+                textColor2: '#facc15',
+                hasStroke: true,
+                strokeColor: '#000000',
+                strokeWidth: 10,
+                hasShadow: true,
+                shadowColor: 'rgba(0,0,0,0.85)',
+                shadowBlur: 18,
+                hasBadge: false,
+                badgeColor: '#dc2626',
+                badgeBorderColor: '#ffffff',
+                badgeBorderWidth: 6,
+                badgePaddingX: 40,
+                badgePaddingY: 18,
+                badgeRadius: 60,
+                x: Math.round(canvasW * 0.55),
+                y: Math.round(canvasH * 0.5),
+                rotation: 0,
+                opacity: 1
+            }, customProps);
+
+            layers.push(newLayer);
+            selectLayer(newLayer.id, true);
+            saveHistory();
+            showToast('Đã thêm dòng chữ mới!', 'success');
+        }
+
+        function addPresetText(preset) {
+            if (preset === 'warning') {
+                addTextLayer({ text: 'TIN NÓNG MỚI NHẤT', fontFamily: 'Anton', textColor: '#ffffff', hasStroke: false, hasBadge: true, badgeColor: '#dc2626', badgeBorderColor: '#ffffff', badgeBorderWidth: 8, badgeRadius: 90 });
+            } else if (preset === 'gold') {
+                addTextLayer({ text: 'BÍ MẬT TÀI CHÍNH', fontFamily: 'Oswald', textColor: '#fef08a', useGradient: true, textColor2: '#f59e0b', hasStroke: true, strokeColor: '#991b1b', strokeWidth: 14 });
+            } else if (preset === 'blue') {
+                addTextLayer({ text: 'XU HƯỚNG 2026', fontFamily: 'Be Vietnam Pro', textColor: '#1d4ed8', hasStroke: true, strokeColor: '#ffffff', strokeWidth: 16 });
+            } else if (preset === 'green') {
+                addTextLayer({ text: 'TĂNG TRƯỞNG +30%', fontFamily: 'Montserrat', textColor: '#4ade80', hasStroke: true, strokeColor: '#064e3b', strokeWidth: 14 });
+            }
+        }
+
+        function addShapeLayer(shapeType, fillColor, strokeColor) {
+            const names = {
+                pill: 'Khung Bo Tròn',
+                rect: 'Khung Chữ Nhật',
+                ribbon: 'Dải Băng Nghiêng',
+                circle: 'Hình Tròn Nhãn'
+            };
+            const isCircle = shapeType === 'circle';
+            const newLayer = {
+                id: nextId++,
+                type: 'shape',
+                name: names[shapeType] || 'Khung Nền',
+                shapeType: shapeType,
+                visible: true,
+                locked: false,
+                x: Math.round(canvasW * 0.55),
+                y: Math.round(canvasH * 0.5),
+                width: isCircle ? 260 : Math.round(canvasW * 0.45),
+                height: isCircle ? 260 : 180,
+                rotation: 0,
+                opacity: 1,
+                fillColor: fillColor,
+                useGradient: true,
+                fillColor2: shadeColor(fillColor, -30),
+                strokeColor: strokeColor,
+                strokeWidth: 8,
+                cornerRadius: shapeType === 'pill' ? 100 : (shapeType === 'rect' ? 24 : 0),
+                hasShadow: true
+            };
+            layers.push(newLayer);
+            selectLayer(newLayer.id, true);
+            saveHistory();
+            showToast(`Đã thêm ${newLayer.name} (Bạn có thể kéo & đưa xuống dưới chữ)`, 'success');
+        }
+
+        function setAnimalBadgeStyle(style) {
+            animalBadgeStyle = style;
+            ['none', 'gold-circle', 'red-seal'].forEach(s => {
+                const btn = document.getElementById('astyle-' + s);
+                if (s === style) {
+                    btn.className = 'flex-1 py-1 rounded-md font-semibold bg-amber-500 text-slate-950 transition';
+                } else {
+                    btn.className = 'flex-1 py-1 rounded-md font-semibold text-slate-300 hover:bg-slate-800 transition';
+                }
+            });
+        }
+
+        function addAnimalLayer(animal) {
+            const size = Math.round(Math.min(canvasW, canvasH) * 0.24);
+            const newLayer = {
+                id: nextId++,
+                type: 'sticker',
+                name: `Con vật: ${animal.name}`,
+                emoji: animal.emoji,
+                badgeStyle: animalBadgeStyle, // 'none' | 'gold-circle' | 'red-seal'
+                visible: true,
+                locked: false,
+                x: Math.round(canvasW * 0.78),
+                y: Math.round(canvasH * 0.72),
+                width: size,
+                height: size,
+                rotation: 0,
+                opacity: 1,
+                flipH: false,
+                hasShadow: true,
+                shadowColor: '#facc15',
+                shadowBlur: 24
+            };
+            layers.push(newLayer);
+            selectLayer(newLayer.id, true);
+            saveHistory();
+            showToast(`Đã thêm ${animal.name}!`, 'success');
+        }
+
+        function addVectorIconLayer(iconObj) {
+            const svgDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconObj.svg);
+            const img = new Image();
+            img.onload = () => {
+                const size = Math.round(Math.min(canvasW, canvasH) * 0.22);
+                const newLayer = {
+                    id: nextId++,
+                    type: 'vector',
+                    name: `Biểu tượng: ${iconObj.name}`,
+                    src: svgDataUrl,
+                    visible: true,
+                    locked: false,
+                    x: Math.round(canvasW * 0.78),
+                    y: Math.round(canvasH * 0.25),
+                    width: size,
+                    height: size,
+                    aspectRatio: 1,
+                    rotation: 0,
+                    opacity: 1,
+                    flipH: false,
+                    flipV: false,
+                    hasShadow: true,
+                    shadowColor: 'rgba(0,0,0,0.6)',
+                    shadowBlur: 16
+                };
+                loadedImages.set(newLayer.id, img);
+                layers.push(newLayer);
+                selectLayer(newLayer.id, true);
+                saveHistory();
+                showToast(`Đã thêm biểu tượng ${iconObj.name}`, 'success');
+            };
+            img.src = svgDataUrl;
+        }
+
+        // ==========================================================
+        // 8. RENDER GIAO DIỆN THƯ VIỆN, DANH SÁCH LỚP & BẢNG CHỈNH SỬA
+        // ==========================================================
+        function renderAddLibraries() {
+            const zodiacGrid = document.getElementById('zodiacGrid');
+            zodiacGrid.innerHTML = ZODIAC_ANIMALS.map((a, idx) => `
+                <button onclick="addAnimalLayer(ZODIAC_ANIMALS[${idx}])" class="p-2 bg-slate-900 hover:bg-slate-700 border border-slate-700/80 hover:border-amber-400/60 rounded-xl flex flex-col items-center justify-center gap-0.5 transition group">
+                    <span class="text-2xl group-hover:scale-110 transition-transform">${a.emoji}</span>
+                    <span class="text-[10px] text-slate-300 font-medium truncate w-full text-center">${a.name.split(' ')[0]}</span>
+                </button>
+            `).join('');
+
+            const vectorGrid = document.getElementById('vectorIconsGrid');
+            vectorGrid.innerHTML = VECTOR_ICONS.map((v, idx) => {
+                const dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(v.svg);
+                return `
+                    <button onclick="addVectorIconLayer(VECTOR_ICONS[${idx}])" class="p-2 bg-slate-900 hover:bg-slate-700 border border-slate-700/80 hover:border-emerald-400/60 rounded-xl flex flex-col items-center justify-center gap-1 transition group">
+                        <img src="${dataUrl}" alt="${v.name}" class="w-8 h-8 object-contain group-hover:scale-110 transition-transform">
+                        <span class="text-[10px] text-slate-300 font-medium truncate w-full text-center">${v.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function switchTab(tabName) {
+            ['add', 'edit', 'layers'].forEach(t => {
+                document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById('tab-btn-' + t);
+                if (t === tabName) {
+                    btn.className = 'tab-btn py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 bg-slate-800 text-amber-400';
+                } else {
+                    btn.className = 'tab-btn py-2 px-2 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 text-slate-400 hover:text-white';
+                }
+            });
+            if (tabName === 'edit') renderInspector();
+            if (tabName === 'layers') renderLayersList();
+        }
+
+        function selectLayer(id, openEditTab = false) {
+            selectedId = id;
+            const floatingBar = document.getElementById('quickFloatingBar');
+            if (id && id !== 'BACKGROUND') {
+                floatingBar.classList.remove('hidden');
+            } else {
+                floatingBar.classList.add('hidden');
+            }
+            if (openEditTab) switchTab('edit');
+            else renderInspector();
+            renderLayersList();
+            draw();
+        }
+
+        function selectBackgroundInspector() {
+            selectedId = 'BACKGROUND';
+            document.getElementById('quickFloatingBar').classList.add('hidden');
+            switchTab('edit');
+            renderLayersList();
+            draw();
+        }
+
+        function renderLayersList() {
+            document.getElementById('layerCountBadge').textContent = layers.length;
+            const list = document.getElementById('layersList');
+            if (!layers.length) {
+                list.innerHTML = `<div class="text-center py-6 text-xs text-slate-500">Chưa có lớp đối tượng nào.<br>Hãy sang tab "Thêm Mới" để thêm chữ, khung nền hoặc con vật!</div>`;
+                return;
+            }
+            // Hiển thị lớp trên cùng trước (đảo ngược mảng)
+            const reversed = [...layers].reverse();
+            list.innerHTML = reversed.map((l) => {
+                const isSelected = l.id === selectedId;
+                const icon = l.type === 'text' ? '🔤' : (l.type === 'shape' ? '🟥' : (l.type === 'sticker' ? l.emoji : '🖼️'));
+                const displayTitle = l.type === 'text' ? (l.text.split('\n')[0] || 'Chữ trống') : l.name;
+                return `
+                    <div onclick="selectLayer(${l.id}, false)" class="p-2 rounded-xl border cursor-pointer flex items-center justify-between gap-2 transition ${isSelected ? 'bg-amber-500/15 border-amber-400' : 'bg-slate-800/60 border-slate-700/70 hover:bg-slate-800'}">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-base shrink-0">${icon}</span>
+                            <span class="text-xs font-semibold truncate ${l.visible ? 'text-slate-100' : 'text-slate-500 line-through'}">${escapeHtml(displayTitle)}</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+                            <button onclick="moveLayerOrder(${l.id}, 1)" title="Đưa lên trên" class="p-1 hover:bg-slate-700 rounded text-[11px]">⬆️</button>
+                            <button onclick="moveLayerOrder(${l.id}, -1)" title="Đưa xuống dưới" class="p-1 hover:bg-slate-700 rounded text-[11px]">⬇️</button>
+                            <button onclick="toggleLayerProp(${l.id}, 'visible')" title="${l.visible ? 'Ẩn' : 'Hiện'}" class="p-1 hover:bg-slate-700 rounded text-[11px]">${l.visible ? '👁️' : '🚫'}</button>
+                            <button onclick="toggleLayerProp(${l.id}, 'locked')" title="${l.locked ? 'Mở khóa' : 'Khóa vị trí'}" class="p-1 hover:bg-slate-700 rounded text-[11px]">${l.locked ? '🔒' : '🔓'}</button>
+                            <button onclick="deleteLayer(${l.id})" title="Xóa" class="p-1 hover:bg-red-900/60 rounded text-[11px] text-red-400">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderInspector() {
+            const box = document.getElementById('inspectorContent');
+
+            // 1. Chỉnh sửa ẢNH NỀN CỐ ĐỊNH
+            if (selectedId === 'BACKGROUND') {
+                box.innerHTML = `
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3.5 space-y-3.5">
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+                            <h3 class="text-xs font-extrabold text-amber-400 uppercase">🖼️ Chỉnh Ảnh Nền Cố Định</h3>
+                            <label class="cursor-pointer px-2.5 py-1 bg-blue-600 hover:bg-blue-500 rounded-lg text-[11px] font-bold text-white">
+                                Đổi ảnh khác
+                                <input type="file" accept="image/*" class="hidden" onchange="handleBgUpload(event)">
+                            </label>
+                        </div>
+                        <p class="text-[11px] text-slate-400">Dùng các thanh trượt dưới đây để căn lại vị trí nhân vật khi chuyển sang khung hình 1:1 hoặc 9:16.</p>
+                        
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300">Phóng to / Thu nhỏ nền</span><span class="text-amber-400 font-bold" id="val-bg-zoom">${bgConfig.zoom}%</span></div>
+                            <input type="range" min="50" max="260" value="${bgConfig.zoom}" oninput="updateBg('zoom', +this.value, 'val-bg-zoom', '%')" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300">Dịch chuyển Ngang (Trái / Phải)</span><span class="text-amber-400 font-bold" id="val-bg-x">${bgConfig.offsetX}px</span></div>
+                            <input type="range" min="-900" max="900" value="${bgConfig.offsetX}" oninput="updateBg('offsetX', +this.value, 'val-bg-x', 'px')" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300">Dịch chuyển Dọc (Lên / Xuống)</span><span class="text-amber-400 font-bold" id="val-bg-y">${bgConfig.offsetY}px</span></div>
+                            <input type="range" min="-900" max="900" value="${bgConfig.offsetY}" oninput="updateBg('offsetY', +this.value, 'val-bg-y', 'px')" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300">Độ sáng nền</span><span class="text-amber-400 font-bold" id="val-bg-br">${bgConfig.brightness}%</span></div>
+                            <input type="range" min="40" max="160" value="${bgConfig.brightness}" oninput="updateBg('brightness', +this.value, 'val-bg-br', '%')" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-300">Phủ tối (Giúp chữ nổi bật hơn)</span><span class="text-amber-400 font-bold" id="val-bg-dk">${bgConfig.darken}%</span></div>
+                            <input type="range" min="0" max="75" value="${bgConfig.darken}" oninput="updateBg('darken', +this.value, 'val-bg-dk', '%')" class="w-full">
+                        </div>
+                        <button onclick="resetBgAdjustments()" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-300">↺ Đặt lại vị trí nền mặc định</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const layer = layers.find(l => l.id === selectedId);
+            if (!layer) {
+                box.innerHTML = `
+                    <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-5 text-center space-y-3">
+                        <div class="text-3xl">👆</div>
+                        <div class="text-xs font-bold text-slate-200">Hãy bấm chọn 1 dòng chữ, khung nền hoặc con vật trên ảnh để chỉnh sửa!</div>
+                        <button onclick="switchTab('add')" class="px-4 py-2 bg-amber-500 text-slate-950 font-bold text-xs rounded-xl">➕ Sang mục Thêm Mới</button>
+                    </div>
+                `;
+                return;
+            }
+
+            // 2. Chỉnh sửa LỚP CHỮ (TEXT)
+            if (layer.type === 'text') {
+                const fontOptions = VIETNAMESE_FONTS.map(f => 
+                    `<option value="${f.name}" ${layer.fontFamily === f.name ? 'selected' : ''} style="font-family: '${f.name}', sans-serif;">${f.label}</option>`
+                ).join('');
+
+                box.innerHTML = `
+                    <!-- Nội dung chữ -->
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-amber-400 uppercase">✍️ Nội Dung & Phông Chữ</span>
+                            <button onclick="duplicateLayer(${layer.id})" class="text-[11px] font-bold text-sky-400 hover:underline">📋 Nhân bản</button>
+                        </div>
+                        <textarea id="textInputField" rows="2" oninput="updateSelected('text', this.value)" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-xl p-2.5 text-sm font-bold text-white focus:outline-none" placeholder="Nhập nội dung chữ (Enter để xuống dòng)...">${escapeHtml(layer.text)}</textarea>
+                        
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1 font-semibold">Chọn Phông Chữ Tiếng Việt (14 mẫu đẹp)</label>
+                            <select onchange="changeFont(${layer.id}, this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                                ${fontOptions}
+                            </select>
+                        </div>
+
+                        <!-- Kiểu chữ & Căn lề -->
+                        <div class="grid grid-cols-5 gap-1">
+                            <button onclick="toggleSelected('uppercase')" class="py-1.5 rounded-lg text-xs font-bold border ${layer.uppercase ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}" title="Viết HOA toàn bộ">AA</button>
+                            <button onclick="toggleSelected('italic')" class="py-1.5 rounded-lg text-xs italic font-bold border ${layer.italic ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}" title="In nghiêng">I</button>
+                            <button onclick="updateSelected('align', 'left', true)" class="py-1.5 rounded-lg text-xs font-bold border ${layer.align === 'left' ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}" title="Căn trái">⬅️</button>
+                            <button onclick="updateSelected('align', 'center', true)" class="py-1.5 rounded-lg text-xs font-bold border ${layer.align === 'center' ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}" title="Căn giữa">↔️</button>
+                            <button onclick="updateSelected('align', 'right', true)" class="py-1.5 rounded-lg text-xs font-bold border ${layer.align === 'right' ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}" title="Căn phải">➡️</button>
+                        </div>
+
+                        <!-- Cỡ chữ & Giãn chữ -->
+                        <div class="grid grid-cols-2 gap-2.5 pt-1">
+                            <div>
+                                <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-400">Cỡ chữ</span><span class="text-amber-400 font-bold" id="lbl-fs">${layer.fontSize}px</span></div>
+                                <input type="range" min="20" max="280" value="${layer.fontSize}" oninput="updateSelectedRange('fontSize', +this.value, 'lbl-fs', 'px')" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-400">Giãn chữ</span><span class="text-amber-400 font-bold" id="lbl-ls">${layer.letterSpacing}px</span></div>
+                                <input type="range" min="-6" max="30" value="${layer.letterSpacing}" oninput="updateSelectedRange('letterSpacing', +this.value, 'lbl-ls', 'px')" class="w-full">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Màu chữ, Gradient & Viền -->
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3 space-y-2.5">
+                        <span class="text-xs font-extrabold text-amber-400 uppercase block">🎨 Màu Sắc, Viền & Đổ Bóng</span>
+                        
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <input type="color" value="${layer.textColor}" oninput="updateSelected('textColor', this.value)" class="w-9 h-8 cursor-pointer">
+                                <span class="text-xs text-slate-300 font-semibold">Màu chữ</span>
+                            </div>
+                            <label class="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+                                <input type="checkbox" ${layer.useGradient ? 'checked' : ''} onchange="updateSelected('useGradient', this.checked, true)" class="accent-amber-500">
+                                <span>Chuyển màu</span>
+                            </label>
+                            ${layer.useGradient ? `<input type="color" value="${layer.textColor2}" oninput="updateSelected('textColor2', this.value)" class="w-9 h-8 cursor-pointer">` : ''}
+                        </div>
+
+                        <!-- Bảng màu nhanh chuẩn YouTube -->
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            ${['#ffffff','#facc15','#ef4444','#22c55e','#3b82f6','#f97316','#000000','#ec4899'].map(c => `
+                                <button onclick="updateSelected('textColor', '${c}', true)" style="background:${c}" class="w-6 h-6 rounded-full border border-slate-500 hover:scale-110 transition"></button>
+                            `).join('')}
+                        </div>
+
+                        <!-- Viền chữ -->
+                        <div class="pt-2 border-t border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
+                                    <input type="checkbox" ${layer.hasStroke ? 'checked' : ''} onchange="updateSelected('hasStroke', this.checked, true)" class="accent-amber-500">
+                                    <span>Viền chữ (Outline)</span>
+                                </label>
+                                <input type="color" value="${layer.strokeColor}" ${!layer.hasStroke ? 'disabled' : ''} oninput="updateSelected('strokeColor', this.value)" class="w-8 h-7 cursor-pointer">
+                            </div>
+                            ${layer.hasStroke ? `
+                                <div>
+                                    <div class="flex justify-between text-[11px] mb-0.5"><span class="text-slate-400">Độ dày viền</span><span class="text-amber-400 font-bold" id="lbl-sw">${layer.strokeWidth}px</span></div>
+                                    <input type="range" min="1" max="36" value="${layer.strokeWidth}" oninput="updateSelectedRange('strokeWidth', +this.value, 'lbl-sw', 'px')" class="w-full">
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Bóng đổ -->
+                        <div class="pt-2 border-t border-slate-700/80 flex items-center justify-between">
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
+                                <input type="checkbox" ${layer.hasShadow ? 'checked' : ''} onchange="updateSelected('hasShadow', this.checked, true)" class="accent-amber-500">
+                                <span>Bóng đổ nổi 3D</span>
+                            </label>
+                            ${layer.hasShadow ? `<input type="range" min="0" max="45" value="${layer.shadowBlur}" oninput="updateSelected('shadowBlur', +this.value)" class="w-28">` : ''}
+                        </div>
+                    </div>
+
+                    <!-- Khung nền gắn kèm tùy chọn (Mở khóa cho MỌI dòng chữ) -->
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-2 text-xs font-extrabold text-sky-400 uppercase cursor-pointer">
+                                <input type="checkbox" ${layer.hasBadge ? 'checked' : ''} onchange="updateSelected('hasBadge', this.checked, true)" class="accent-amber-500">
+                                <span>🟥 Khung Nền Gắn Kèm Chữ</span>
+                            </label>
+                        </div>
+                        ${layer.hasBadge ? `
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-lg">
+                                    <input type="color" value="${layer.badgeColor}" oninput="updateSelected('badgeColor', this.value)" class="w-7 h-7">
+                                    <span class="text-[11px] text-slate-300">Màu nền</span>
+                                </div>
+                                <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-lg">
+                                    <input type="color" value="${layer.badgeBorderColor}" oninput="updateSelected('badgeBorderColor', this.value)" class="w-7 h-7">
+                                    <span class="text-[11px] text-slate-300">Màu viền</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <div class="flex justify-between text-[10px]"><span class="text-slate-400">Bo góc</span><span id="lbl-br">${layer.badgeRadius}px</span></div>
+                                    <input type="range" min="0" max="140" value="${layer.badgeRadius}" oninput="updateSelectedRange('badgeRadius', +this.value, 'lbl-br', 'px')" class="w-full">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px]"><span class="text-slate-400">Độ dày viền</span><span id="lbl-bbw">${layer.badgeBorderWidth}px</span></div>
+                                    <input type="range" min="0" max="20" value="${layer.badgeBorderWidth}" oninput="updateSelectedRange('badgeBorderWidth', +this.value, 'lbl-bbw', 'px')" class="w-full">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px]"><span class="text-slate-400">Đệm Ngang</span><span id="lbl-px">${layer.badgePaddingX}px</span></div>
+                                    <input type="range" min="10" max="120" value="${layer.badgePaddingX}" oninput="updateSelectedRange('badgePaddingX', +this.value, 'lbl-px', 'px')" class="w-full">
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-[10px]"><span class="text-slate-400">Đệm Dọc</span><span id="lbl-py">${layer.badgePaddingY}px</span></div>
+                                    <input type="range" min="4" max="80" value="${layer.badgePaddingY}" oninput="updateSelectedRange('badgePaddingY', +this.value, 'lbl-py', 'px')" class="w-full">
+                                </div>
+                            </div>
+                        ` : `<p class="text-[11px] text-slate-400">Bật tùy chọn trên nếu muốn chữ có khung nền dính liền, hoặc thêm Khung Nền Tách Rời ở tab "Thêm Mới".</p>`}
+                    </div>
+
+                    ${renderCommonTransformControls(layer)}
+                `;
+                return;
+            }
+
+            // 3. Chỉnh sửa KHUNG NỀN ĐỘC LẬP (SHAPE)
+            if (layer.type === 'shape') {
+                box.innerHTML = `
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-sky-400 uppercase">🟥 Chỉnh Khung Nền Độc Lập</span>
+                            <button onclick="duplicateLayer(${layer.id})" class="text-[11px] font-bold text-amber-400 hover:underline">📋 Nhân bản</button>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] text-slate-400 mb-1">Kiểu hình khối</label>
+                            <select onchange="updateSelected('shapeType', this.value, true)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+                                <option value="pill" ${layer.shapeType === 'pill' ? 'selected' : ''}>Khung Bo Tròn (Pill Box)</option>
+                                <option value="rect" ${layer.shapeType === 'rect' ? 'selected' : ''}>Khung Chữ Nhật Bo Góc</option>
+                                <option value="ribbon" ${layer.shapeType === 'ribbon' ? 'selected' : ''}>Dải Băng Nghiêng (Ribbon)</option>
+                                <option value="circle" ${layer.shapeType === 'circle' ? 'selected' : ''}>Hình Tròn / Elip</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-lg">
+                                <input type="color" value="${layer.fillColor}" oninput="updateSelected('fillColor', this.value)" class="w-8 h-7">
+                                <span class="text-[11px] text-slate-300">Màu chính</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-lg">
+                                <input type="checkbox" ${layer.useGradient ? 'checked' : ''} onchange="updateSelected('useGradient', this.checked, true)" class="accent-amber-500">
+                                <input type="color" value="${layer.fillColor2}" ${!layer.useGradient ? 'disabled' : ''} oninput="updateSelected('fillColor2', this.value)" class="w-7 h-7">
+                                <span class="text-[11px] text-slate-300">Màu 2</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="flex items-center gap-2 bg-slate-900 p-1.5 rounded-lg">
+                                <input type="color" value="${layer.strokeColor}" oninput="updateSelected('strokeColor', this.value)" class="w-8 h-7">
+                                <span class="text-[11px] text-slate-300">Màu viền</span>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10px]"><span class="text-slate-400">Độ dày viền</span><span id="lbl-sh-sw">${layer.strokeWidth}px</span></div>
+                                <input type="range" min="0" max="28" value="${layer.strokeWidth}" oninput="updateSelectedRange('strokeWidth', +this.value, 'lbl-sh-sw', 'px')" class="w-full">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <div class="flex justify-between text-[10px]"><span class="text-slate-400">Chiều Rộng</span><span id="lbl-sh-w">${Math.round(layer.width)}px</span></div>
+                                <input type="range" min="40" max="1850" value="${Math.round(layer.width)}" oninput="updateSelectedRange('width', +this.value, 'lbl-sh-w', 'px')" class="w-full">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-[10px]"><span class="text-slate-400">Chiều Cao</span><span id="lbl-sh-h">${Math.round(layer.height)}px</span></div>
+                                <input type="range" min="30" max="1000" value="${Math.round(layer.height)}" oninput="updateSelectedRange('height', +this.value, 'lbl-sh-h', 'px')" class="w-full">
+                            </div>
+                        </div>
+
+                        ${layer.shapeType === 'rect' ? `
+                            <div>
+                                <div class="flex justify-between text-[10px]"><span class="text-slate-400">Độ bo góc</span><span id="lbl-sh-r">${layer.cornerRadius}px</span></div>
+                                <input type="range" min="0" max="160" value="${layer.cornerRadius}" oninput="updateSelectedRange('cornerRadius', +this.value, 'lbl-sh-r', 'px')" class="w-full">
+                            </div>
+                        ` : ''}
+
+                        <div class="flex items-center gap-2 pt-1">
+                            <button onclick="moveLayerOrder(${layer.id}, -1)" class="flex-1 py-1.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-lg text-[11px] font-bold">⬇️ Đưa xuống dưới chữ</button>
+                            <button onclick="moveLayerOrder(${layer.id}, 1)" class="flex-1 py-1.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-lg text-[11px] font-bold">⬆️ Đưa lên trên</button>
+                        </div>
+                    </div>
+                    ${renderCommonTransformControls(layer)}
+                `;
+                return;
+            }
+
+            // 4. Chỉnh sửa CON VẬT / STICKER / ẢNH GHÉP / ICON VECTOR
+            if (layer.type === 'sticker' || layer.type === 'image' || layer.type === 'vector') {
+                box.innerHTML = `
+                    <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold text-amber-400 uppercase">${layer.type === 'sticker' ? '🐉 Chỉnh Con Vật / Biểu Tượng' : '🖼️ Chỉnh Ảnh Ghép'}</span>
+                            <button onclick="duplicateLayer(${layer.id})" class="text-[11px] font-bold text-sky-400 hover:underline">📋 Nhân bản</button>
+                        </div>
+
+                        ${layer.type === 'sticker' ? `
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Khung viền phong thủy</label>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <button onclick="updateSelected('badgeStyle', 'none', true)" class="py-1.5 rounded-lg text-[11px] font-bold border ${layer.badgeStyle === 'none' ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">Không khung</button>
+                                    <button onclick="updateSelected('badgeStyle', 'gold-circle', true)" class="py-1.5 rounded-lg text-[11px] font-bold border ${layer.badgeStyle === 'gold-circle' ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">Khung Vàng</button>
+                                    <button onclick="updateSelected('badgeStyle', 'red-seal', true)" class="py-1.5 rounded-lg text-[11px] font-bold border ${layer.badgeStyle === 'red-seal' ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">Ấn Đỏ</button>
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-1"><span class="text-slate-400">Kích thước</span><span class="text-amber-400 font-bold" id="lbl-img-sz">${Math.round(layer.width)}px</span></div>
+                            <input type="range" min="50" max="1400" value="${Math.round(layer.width)}" oninput="resizeImageProportionally(+this.value)" class="w-full">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="toggleSelected('flipH')" class="py-2 rounded-xl text-xs font-bold border ${layer.flipH ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">↔️ Lật Ngang</button>
+                            ${layer.type !== 'sticker' ? `<button onclick="toggleSelected('flipV')" class="py-2 rounded-xl text-xs font-bold border ${layer.flipV ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">↕️ Lật Dọc</button>` : `<button onclick="updateSelected('rotation', 0, true)" class="py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-300 border border-slate-700">↺ Hết xoay</button>`}
+                        </div>
+
+                        <!-- Phát sáng / Đổ bóng -->
+                        <div class="pt-2 border-t border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label class="flex items-center gap-2 text-xs font-bold text-slate-200 cursor-pointer">
+                                    <input type="checkbox" ${layer.hasShadow ? 'checked' : ''} onchange="updateSelected('hasShadow', this.checked, true)" class="accent-amber-500">
+                                    <span>Hào quang / Bóng đổ</span>
+                                </label>
+                                <input type="color" value="${layer.shadowColor.startsWith('#') ? layer.shadowColor : '#facc15'}" ${!layer.hasShadow ? 'disabled' : ''} oninput="updateSelected('shadowColor', this.value)" class="w-8 h-7">
+                            </div>
+                            ${layer.hasShadow ? `<input type="range" min="0" max="60" value="${layer.shadowBlur}" oninput="updateSelected('shadowBlur', +this.value)" class="w-full">` : ''}
+                        </div>
+                    </div>
+                    ${renderCommonTransformControls(layer)}
+                `;
+            }
+        }
+
+        function renderCommonTransformControls(layer) {
+            return `
+                <div class="bg-slate-800/70 border border-slate-700 rounded-2xl p-3 space-y-2.5">
+                    <span class="text-xs font-extrabold text-slate-300 uppercase block">📐 Xoay, Độ Mờ & Vị Trí</span>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <div class="flex justify-between text-[10px] mb-1"><span class="text-slate-400">Góc xoay</span><span class="text-amber-400 font-bold" id="lbl-rot">${Math.round(layer.rotation)}°</span></div>
+                            <input type="range" min="-180" max="180" value="${Math.round(layer.rotation)}" oninput="updateSelectedRange('rotation', +this.value, 'lbl-rot', '°')" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[10px] mb-1"><span class="text-slate-400">Độ rõ nét</span><span class="text-amber-400 font-bold" id="lbl-op">${Math.round(layer.opacity * 100)}%</span></div>
+                            <input type="range" min="10" max="100" value="${Math.round(layer.opacity * 100)}" oninput="updateSelectedRange('opacity', this.value/100, 'lbl-op', '%', true)" class="w-full">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5 pt-1">
+                        <button onclick="centerSelected('h')" class="py-1.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-lg text-[11px] font-semibold">↔️ Giữa ngang</button>
+                        <button onclick="centerSelected('v')" class="py-1.5 bg-slate-900 hover:bg-slate-700 border border-slate-700 rounded-lg text-[11px] font-semibold">↕️ Giữa dọc</button>
+                        <button onclick="deleteLayer(${layer.id})" class="py-1.5 bg-red-950/70 hover:bg-red-900 border border-red-800/70 text-red-300 rounded-lg text-[11px] font-bold">🗑️ Xóa lớp</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==========================================================
+        // 9. CÁC HÀM CẬP NHẬT THUỘC TÍNH ĐỐI TƯỢNG
+        // ==========================================================
+        function updateSelected(key, value, reRenderUI = false) {
+            const l = layers.find(x => x.id === selectedId);
+            if (!l) return;
+            l[key] = value;
+            if (key === 'text') renderLayersList();
+            if (reRenderUI) renderInspector();
+            draw();
+            debounceSaveHistory();
+        }
+
+        function updateSelectedRange(key, value, labelId, suffix, isPercent = false) {
+            const l = layers.find(x => x.id === selectedId);
+            if (!l) return;
+            l[key] = value;
+            const el = document.getElementById(labelId);
+            if (el) el.textContent = (isPercent ? Math.round(value * 100) : Math.round(value)) + suffix;
+            draw();
+            debounceSaveHistory();
+        }
+
+        function resizeImageProportionally(newW) {
+            const l = layers.find(x => x.id === selectedId);
+            if (!l) return;
+            const ratio = l.aspectRatio || (l.width / l.height) || 1;
+            l.width = newW;
+            l.height = newW / ratio;
+            const el = document.getElementById('lbl-img-sz');
+            if (el) el.textContent = Math.round(newW) + 'px';
+            draw();
+            debounceSaveHistory();
+        }
+
+        function toggleSelected(key) {
+            const l = layers.find(x => x.id === selectedId);
+            if (!l) return;
+            l[key] = !l[key];
+            renderInspector();
+            draw();
+            saveHistory();
+        }
+
+        function changeFont(id, fontName) {
+            const l = layers.find(x => x.id === id);
+            if (!l) return;
+            l.fontFamily = fontName;
+            draw();
+            // Đảm bảo trình duyệt nạp xong font rồi vẽ lại ngay
+            if (document.fonts && document.fonts.load) {
+                document.fonts.load(`700 48px "${fontName}"`).then(() => draw());
+            }
+            saveHistory();
+        }
+
+        function updateBg(key, value, labelId, suffix) {
+            bgConfig[key] = value;
+            const el = document.getElementById(labelId);
+            if (el) el.textContent = value + suffix;
+            draw();
+            debounceSaveHistory();
+        }
+
+        function resetBgAdjustments() {
+            bgConfig.zoom = 100;
+            bgConfig.offsetX = 0;
+            bgConfig.offsetY = 0;
+            bgConfig.brightness = 100;
+            bgConfig.contrast = 100;
+            bgConfig.darken = 0;
+            renderInspector();
+            draw();
+            saveHistory();
+            showToast('Đã đặt lại ảnh nền về mặc định', 'info');
+        }
+
+        function moveLayerOrder(id, dir) {
+            const idx = layers.findIndex(l => l.id === id);
+            if (idx === -1) return;
+            const target = idx + dir;
+            if (target < 0 || target >= layers.length) return;
+            const [item] = layers.splice(idx, 1);
+            layers.splice(target, 0, item);
+            renderLayersList();
+            draw();
+            saveHistory();
+        }
+
+        function toggleLayerProp(id, prop) {
+            const l = layers.find(x => x.id === id);
+            if (!l) return;
+            l[prop] = !l[prop];
+            renderLayersList();
+            draw();
+            saveHistory();
+        }
+
+        function duplicateLayer(id) {
+            const l = layers.find(x => x.id === id);
+            if (!l) return;
+            const copy = JSON.parse(JSON.stringify(l));
+            copy.id = nextId++;
+            copy.x += 40;
+            copy.y += 40;
+            copy.name = (copy.name || 'Bản sao') + ' (Bản sao)';
+            if (loadedImages.has(l.id)) {
+                loadedImages.set(copy.id, loadedImages.get(l.id));
+            }
+            layers.push(copy);
+            selectLayer(copy.id, false);
+            saveHistory();
+            showToast('Đã nhân bản đối tượng!', 'success');
+        }
+
+        function deleteLayer(id) {
+            const idx = layers.findIndex(l => l.id === id);
+            if (idx === -1) return;
+            layers.splice(idx, 1);
+            loadedImages.delete(id);
+            if (selectedId === id) selectedId = null;
+            document.getElementById('quickFloatingBar').classList.add('hidden');
+            renderLayersList();
+            renderInspector();
+            draw();
+            saveHistory();
+            showToast('Đã xóa lớp đối tượng', 'info');
+        }
+
+        function centerSelected(axis) {
+            const l = layers.find(x => x.id === selectedId);
+            if (!l) return;
+            if (axis === 'h') l.x = Math.round(canvasW / 2);
+            if (axis === 'v') l.y = Math.round(canvasH / 2);
+            draw();
+            saveHistory();
+        }
+
+        let historyTimer = null;
+        function debounceSaveHistory() {
+            clearTimeout(historyTimer);
+            historyTimer = setTimeout(saveHistory, 400);
+        }
+
+        // ==========================================================
+        // 10. ĐỘNG CƠ VẼ CANVAS (CHUẨN FULL HD KHÔNG VỠ NÉT)
+        // ==========================================================
+        function getLayerBounds(l) {
+            if (l.type === 'text') {
+                ctx.save();
+                const style = `${l.italic ? 'italic ' : ''}${l.fontWeight || '700'} ${l.fontSize}px "${l.fontFamily}", sans-serif`;
+                ctx.font = style;
+                const displayTxt = l.uppercase ? l.text.toUpperCase() : l.text;
+                const lines = displayTxt.split('\n');
+                let maxW = 60;
+                lines.forEach(line => {
+                    const m = measureTextWithSpacing(ctx, line, l.letterSpacing || 0);
+                    if (m > maxW) maxW = m;
+                });
+                ctx.restore();
+                const textH = Math.max(l.fontSize, lines.length * l.fontSize * (l.lineHeight || 1.15));
+                const padX = l.hasBadge ? (l.badgePaddingX || 30) * 2 : 20;
+                const padY = l.hasBadge ? (l.badgePaddingY || 15) * 2 : 16;
+                return { w: maxW + padX, h: textH + padY, textW: maxW, textH: textH, lines };
+            }
+            return { w: l.width || 200, h: l.height || 200 };
+        }
+
+        function measureTextWithSpacing(context, text, spacing) {
+            if (!spacing) return context.measureText(text).width;
+            let total = 0;
+            for (let i = 0; i < text.length; i++) {
+                total += context.measureText(text[i]).width;
+                if (i < text.length - 1) total += spacing;
+            }
+            return total;
+        }
+
+        function drawTextWithSpacing(context, text, x, y, spacing, align, mode) {
+            if (!spacing) {
+                if (mode === 'stroke') context.strokeText(text, x, y);
+                else context.fillText(text, x, y);
+                return;
+            }
+            const totalW = measureTextWithSpacing(context, text, spacing);
+            let curX = x;
+            if (align === 'center') curX = x - totalW / 2;
+            else if (align === 'right') curX = x - totalW;
+
+            const prevAlign = context.textAlign;
+            context.textAlign = 'left';
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (mode === 'stroke') context.strokeText(ch, curX, y);
+                else context.fillText(ch, curX, y);
+                curX += context.measureText(ch).width + spacing;
+            }
+            context.textAlign = prevAlign;
+        }
+
+        function draw(isExporting = false) {
+            ctx.clearRect(0, 0, canvasW, canvasH);
+
+            // 1. VẼ ẢNH NỀN CỐ ĐỊNH (HOẶC NỀN MẪU SANG TRỌNG NẾU CHƯA TẢI ẢNH)
+            ctx.save();
+            if (bgConfig.image) {
+                ctx.filter = `brightness(${bgConfig.brightness}%) contrast(${bgConfig.contrast}%)`;
+                const img = bgConfig.image;
+                const imgAspect = img.width / img.height;
+                const canvasAspect = canvasW / canvasH;
+                let baseW, baseH;
+                if (imgAspect > canvasAspect) {
+                    baseH = canvasH;
+                    baseW = canvasH * imgAspect;
+                } else {
+                    baseW = canvasW;
+                    baseH = canvasW / imgAspect;
+                }
+                const z = bgConfig.zoom / 100;
+                const drawW = baseW * z;
+                const drawH = baseH * z;
+                const dx = (canvasW - drawW) / 2 + bgConfig.offsetX;
+                const dy = (canvasH - drawH) / 2 + bgConfig.offsetY;
+                ctx.drawImage(img, dx, dy, drawW, drawH);
+                ctx.filter = 'none';
+            } else {
+                // Nền mẫu chuyên nghiệp khi người dùng chưa bấm chọn ảnh nền cố định
+                const grad = ctx.createLinearGradient(0, 0, canvasW, canvasH);
+                grad.addColorStop(0, '#1e293b');
+                grad.addColorStop(0.5, '#334155');
+                grad.addColorStop(1, '#0f172a');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvasW, canvasH);
+
+                // Vẽ hướng dẫn nhẹ bên trái (nơi ảnh nhân vật cố định của bạn sẽ đứng)
+                ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+                ctx.lineWidth = 4;
+                ctx.setLineDash([16, 12]);
+                const guideW = Math.min(canvasW * 0.36, 620);
+                const guideH = Math.min(canvasH * 0.72, 760);
+                ctx.strokeRect(canvasW * 0.05, canvasH - guideH - 40, guideW, guideH);
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = 'rgba(251, 191, 36, 0.85)';
+                ctx.font = '700 32px "Be Vietnam Pro", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('VỊ TRÍ ẢNH NỀN CỐ ĐỊNH', canvasW * 0.05 + guideW / 2, canvasH - guideH / 2 - 20);
+                ctx.fillStyle = 'rgba(203, 213, 225, 0.75)';
+                ctx.font = '500 22px "Be Vietnam Pro", sans-serif';
+                ctx.fillText('Bấm nút "🖼️ Chọn Ảnh Nền" ở góc trên', canvasW * 0.05 + guideW / 2, canvasH - guideH / 2 + 24);
+                ctx.fillText('để nạp bức ảnh của bạn vào đây!', canvasW * 0.05 + guideW / 2, canvasH - guideH / 2 + 56);
+            }
+
+            // Lớp phủ tối tùy chỉnh
+            if (bgConfig.darken > 0) {
+                ctx.fillStyle = `rgba(0, 0, 0, ${bgConfig.darken / 100})`;
+                ctx.fillRect(0, 0, canvasW, canvasH);
+            }
+            ctx.restore();
+
+            // 2. VẼ TẤT CẢ CÁC LỚP THEO THỨ TỰ TỪ DƯỚI LÊN TRÊN
+            layers.forEach(l => {
+                if (!l.visible) return;
+                ctx.save();
+                ctx.globalAlpha = l.opacity ?? 1;
+                ctx.translate(l.x, l.y);
+                ctx.rotate(((l.rotation || 0) * Math.PI) / 180);
+
+                if (l.type === 'shape') {
+                    drawShapeLayer(l);
+                } else if (l.type === 'text') {
+                    drawTextLayer(l);
+                } else if (l.type === 'sticker') {
+                    drawStickerLayer(l);
+                } else if (l.type === 'image' || l.type === 'vector') {
+                    drawImageLayer(l);
+                }
+                ctx.restore();
+            });
+
+            // 3. VẼ LƯỚI CĂN GIỮA & KHUNG CHỌN ĐIỀU KHIỂN (CHỈ KHI ĐANG CHỈNH SỬA, KHÔNG XUẤT RA ẢNH)
+            if (!isExporting) {
+                drawGuidesAndSelection();
+            }
+        }
+
+        function drawShapeLayer(l) {
+            const w = l.width;
+            const h = l.height;
+            const x = -w / 2;
+            const y = -h / 2;
+
+            if (l.hasShadow) {
+                ctx.shadowColor = 'rgba(0,0,0,0.55)';
+                ctx.shadowBlur = 24;
+                ctx.shadowOffsetY = 10;
+            }
+
+            if (l.useGradient) {
+                const g = ctx.createLinearGradient(0, y, 0, y + h);
+                g.addColorStop(0, l.fillColor);
+                g.addColorStop(1, l.fillColor2 || l.fillColor);
+                ctx.fillStyle = g;
+            } else {
+                ctx.fillStyle = l.fillColor;
+            }
+
+            ctx.beginPath();
+            if (l.shapeType === 'circle') {
+                ctx.ellipse(0, 0, w / 2, h / 2, 0, 0, Math.PI * 2);
+            } else if (l.shapeType === 'ribbon') {
+                const skew = Math.min(45, w * 0.08);
+                ctx.moveTo(x + skew, y);
+                ctx.lineTo(x + w, y);
+                ctx.lineTo(x + w - skew, y + h);
+                ctx.lineTo(x, y + h);
+                ctx.closePath();
+            } else {
+                const r = l.shapeType === 'pill' ? Math.min(w, h) / 2 : Math.min(l.cornerRadius || 0, Math.min(w, h) / 2);
+                ctx.roundRect(x, y, w, h, r);
+            }
+            ctx.fill();
+
+            // Tắt bóng trước khi vẽ viền cho sắc nét
+            ctx.shadowColor = 'transparent';
+            if (l.strokeWidth > 0) {
+                ctx.strokeStyle = l.strokeColor || '#ffffff';
+                ctx.lineWidth = l.strokeWidth;
+                ctx.stroke();
+            }
+        }
+
+        function drawTextLayer(l) {
+            const bounds = getLayerBounds(l);
+            const { lines, textW, textH } = bounds;
+
+            // Vẽ khung nền gắn kèm nếu người dùng bật
+            if (l.hasBadge) {
+                const bw = textW + (l.badgePaddingX || 30) * 2;
+                const bh = textH + (l.badgePaddingY || 15) * 2;
+                const r = Math.min(l.badgeRadius || 0, bh / 2);
+                ctx.save();
+                if (l.hasShadow) {
+                    ctx.shadowColor = 'rgba(0,0,0,0.5)';
+                    ctx.shadowBlur = 20;
+                    ctx.shadowOffsetY = 8;
+                }
+                ctx.fillStyle = l.badgeColor || '#dc2626';
+                ctx.beginPath();
+                ctx.roundRect(-bw / 2, -bh / 2, bw, bh, r);
+                ctx.fill();
+                ctx.shadowColor = 'transparent';
+                if ((l.badgeBorderWidth || 0) > 0) {
+                    ctx.strokeStyle = l.badgeBorderColor || '#ffffff';
+                    ctx.lineWidth = l.badgeBorderWidth;
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            ctx.font = `${l.italic ? 'italic ' : ''}${l.fontWeight || '700'} ${l.fontSize}px "${l.fontFamily}", sans-serif`;
+            ctx.textAlign = l.align || 'center';
+            ctx.textBaseline = 'middle';
+
+            const lineStep = l.fontSize * (l.lineHeight || 1.15);
+            const startY = -((lines.length - 1) * lineStep) / 2;
+            const anchorX = l.align === 'left' ? -textW / 2 : (l.align === 'right' ? textW / 2 : 0);
+
+            // Gradient hoặc màu đơn cho chữ
+            let fillStyle = l.textColor;
+            if (l.useGradient) {
+                const g = ctx.createLinearGradient(0, -textH / 2, 0, textH / 2);
+                g.addColorStop(0, l.textColor);
+                g.addColorStop(1, l.textColor2 || '#f59e0b');
+                fillStyle = g;
+            }
+
+            lines.forEach((line, idx) => {
+                const ly = startY + idx * lineStep;
+
+                // Bóng đổ
+                if (l.hasShadow) {
+                    ctx.shadowColor = l.shadowColor || 'rgba(0,0,0,0.8)';
+                    ctx.shadowBlur = l.shadowBlur ?? 16;
+                    ctx.shadowOffsetX = 0;
+                    ctx.shadowOffsetY = 6;
+                } else {
+                    ctx.shadowColor = 'transparent';
+                }
+
+                // Viền chữ (vẽ trước chữ để không ăn lẹm vào thân chữ)
+                if (l.hasStroke && l.strokeWidth > 0) {
+                    ctx.strokeStyle = l.strokeColor || '#000000';
+                    ctx.lineWidth = l.strokeWidth * 2;
+                    ctx.lineJoin = 'round';
+                    ctx.miterLimit = 2;
+                    drawTextWithSpacing(ctx, line, anchorX, ly, l.letterSpacing || 0, l.align || 'center', 'stroke');
+                    ctx.shadowColor = 'transparent';
+                }
+
+                // Thân chữ
+                ctx.fillStyle = fillStyle;
+                drawTextWithSpacing(ctx, line, anchorX, ly, l.letterSpacing || 0, l.align || 'center', 'fill');
+            });
+        }
+
+        function drawStickerLayer(l) {
+            const size = Math.min(l.width, l.height);
+            ctx.save();
+            if (l.flipH) ctx.scale(-1, 1);
+
+            if (l.hasShadow) {
+                ctx.shadowColor = l.shadowColor || '#facc15';
+                ctx.shadowBlur = l.shadowBlur ?? 20;
+                ctx.shadowOffsetY = 4;
+            }
+
+            if (l.badgeStyle === 'gold-circle') {
+                const r = size / 2;
+                const g = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.1, 0, 0, r);
+                g.addColorStop(0, '#fef9c3');
+                g.addColorStop(0.65, '#f59e0b');
+                g.addColorStop(1, '#92400e');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(0, 0, r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowColor = 'transparent';
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = Math.max(4, size * 0.045);
+                ctx.stroke();
+            } else if (l.badgeStyle === 'red-seal') {
+                const r = size / 2;
+                ctx.fillStyle = '#b91c1c';
+                ctx.beginPath();
+                ctx.roundRect(-r, -r, size, size, size * 0.22);
+                ctx.fill();
+                ctx.shadowColor = 'transparent';
+                ctx.strokeStyle = '#fde047';
+                ctx.lineWidth = Math.max(4, size * 0.045);
+                ctx.stroke();
+            }
+
+            const emojiSize = l.badgeStyle === 'none' ? size * 0.85 : size * 0.64;
+            ctx.font = `${emojiSize}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(l.emoji, 0, emojiSize * 0.06);
+            ctx.restore();
+        }
+
+        function drawImageLayer(l) {
+            const img = loadedImages.get(l.id);
+            if (!img) return;
+            ctx.save();
+            ctx.scale(l.flipH ? -1 : 1, l.flipV ? -1 : 1);
+            if (l.hasShadow) {
+                ctx.shadowColor = l.shadowColor || 'rgba(0,0,0,0.6)';
+                ctx.shadowBlur = l.shadowBlur ?? 18;
+                ctx.shadowOffsetY = 6;
+            }
+            ctx.drawImage(img, -l.width / 2, -l.height / 2, l.width, l.height);
+            ctx.restore();
+        }
+
+        function drawGuidesAndSelection() {
+            // Đường căn giữa khi đang kéo thả hoặc bật lưới
+            const showGrid = document.getElementById('toggleGuides').checked;
+            if (showGrid && (interaction.mode === 'drag' || interaction.snapH || interaction.snapV)) {
+                ctx.save();
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = Math.max(2, 2 / displayScale);
+                ctx.setLineDash([12, 8]);
+                if (interaction.snapH) {
+                    ctx.beginPath();
+                    ctx.moveTo(canvasW / 2, 0);
+                    ctx.lineTo(canvasW / 2, canvasH);
+                    ctx.stroke();
+                }
+                if (interaction.snapV) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, canvasH / 2);
+                    ctx.lineTo(canvasW, canvasH / 2);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            // Vẽ khung chọn & tay nắm phóng to / xoay cho đối tượng đang chọn
+            const l = layers.find(x => x.id === selectedId);
+            if (!l || !l.visible) return;
+            const { w, h } = getLayerBounds(l);
+
+            ctx.save();
+            ctx.translate(l.x, l.y);
+            ctx.rotate(((l.rotation || 0) * Math.PI) / 180);
+
+            const inv = 1 / Math.max(0.2, displayScale);
+            ctx.strokeStyle = l.locked ? '#ef4444' : '#38bdf8';
+            ctx.lineWidth = 2.2 * inv;
+            ctx.setLineDash([8 * inv, 6 * inv]);
+            ctx.strokeRect(-w / 2, -h / 2, w, h);
+            ctx.setLineDash([]);
+
+            if (!l.locked) {
+                const hs = 8 * inv; // kích thước tay nắm góc
+                const corners = [
+                    [-w / 2, -h / 2], [w / 2, -h / 2],
+                    [-w / 2, h / 2],  [w / 2, h / 2]
+                ];
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#0284c7';
+                ctx.lineWidth = 2.5 * inv;
+                corners.forEach(([cx, cy]) => {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, hs, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.stroke();
+                });
+
+                // Tay nắm xoay phía trên cùng
+                const rotOffset = 34 * inv;
+                ctx.beginPath();
+                ctx.moveTo(0, -h / 2);
+                ctx.lineTo(0, -h / 2 - rotOffset);
+                ctx.strokeStyle = '#38bdf8';
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(0, -h / 2 - rotOffset, hs * 1.1, 0, Math.PI * 2);
+                ctx.fillStyle = '#f59e0b';
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        // ==========================================================
+        // 11. TƯƠNG TÁC TRỰC TIẾP BẰNG CHUỘT & CẢM ỨNG (KÉO / PHÓNG / XOAY)
+        // ==========================================================
+        function getCanvasCoords(evt) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+            const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+            return {
+                x: ((clientX - rect.left) / rect.width) * canvasW,
+                y: ((clientY - rect.top) / rect.height) * canvasH
+            };
+        }
+
+        function toLocalCoords(pt, layer) {
+            const dx = pt.x - layer.x;
+            const dy = pt.y - layer.y;
+            const rad = -((layer.rotation || 0) * Math.PI) / 180;
+            return {
+                x: dx * Math.cos(rad) - dy * Math.sin(rad),
+                y: dx * Math.sin(rad) + dy * Math.cos(rad)
+            };
+        }
+
+        function handlePointerDown(e) {
+            const pt = getCanvasCoords(e);
+            const inv = 1 / Math.max(0.2, displayScale);
+            const hitR = 18 * inv;
+
+            // 1. Kiểm tra tay nắm phóng to & xoay của lớp ĐANG CHỌN trước
+            const sel = layers.find(l => l.id === selectedId);
+            if (sel && sel.visible && !sel.locked) {
+                const { w, h } = getLayerBounds(sel);
+                const lp = toLocalCoords(pt, sel);
+
+                // Tay nắm xoay
+                const rotY = -h / 2 - 34 * inv;
+                if (Math.hypot(lp.x, lp.y - rotY) <= hitR * 1.2) {
+                    interaction = { mode: 'rotate', startMouse: pt, origLayer: JSON.parse(JSON.stringify(sel)) };
+                    return;
+                }
+
+                // 4 tay nắm góc để phóng to/thu nhỏ
+                const corners = [
+                    { name: 'tl', x: -w / 2, y: -h / 2 },
+                    { name: 'tr', x: w / 2,  y: -h / 2 },
+                    { name: 'bl', x: -w / 2, y: h / 2 },
+                    { name: 'br', x: w / 2,  y: h / 2 }
+                ];
+                for (const c of corners) {
+                    if (Math.hypot(lp.x - c.x, lp.y - c.y) <= hitR) {
+                        interaction = {
+                            mode: 'resize',
+                            handle: c.name,
+                            startMouse: pt,
+                            origBounds: { w, h },
+                            origLayer: JSON.parse(JSON.stringify(sel))
+                        };
+                        return;
+                    }
+                }
+            }
+
+            // 2. Tìm đối tượng nằm dưới con trỏ chuột (duyệt từ lớp trên cùng xuống)
+            let hitLayer = null;
+            for (let i = layers.length - 1; i >= 0; i--) {
+                const l = layers[i];
+                if (!l.visible) continue;
+                const { w, h } = getLayerBounds(l);
+                const lp = toLocalCoords(pt, l);
+                if (Math.abs(lp.x) <= w / 2 + 10 && Math.abs(lp.y) <= h / 2 + 10) {
+                    hitLayer = l;
+                    break;
+                }
+            }
+
+            if (hitLayer) {
+                selectLayer(hitLayer.id, false);
+                if (!hitLayer.locked) {
+                    interaction = {
+                        mode: 'drag',
+                        startMouse: pt,
+                        origLayer: JSON.parse(JSON.stringify(hitLayer)),
+                        snapH: false,
+                        snapV: false
+                    };
+                }
+            } else {
+                selectLayer(null, false);
+            }
+        }
+
+        function handlePointerMove(e) {
+            if (!interaction.mode) return;
+            if (e.cancelable) e.preventDefault();
+            const pt = getCanvasCoords(e);
+            const l = layers.find(x => x.id === selectedId);
+            if (!l) return;
+
+            if (interaction.mode === 'drag') {
+                let nx = interaction.origLayer.x + (pt.x - interaction.startMouse.x);
+                let ny = interaction.origLayer.y + (pt.y - interaction.startMouse.y);
+
+                // Hút căn giữa thông minh (Snap to center)
+                const snapThreshold = 16;
+                interaction.snapH = false;
+                interaction.snapV = false;
+                if (document.getElementById('toggleGuides').checked) {
+                    if (Math.abs(nx - canvasW / 2) < snapThreshold) {
+                        nx = canvasW / 2;
+                        interaction.snapH = true;
+                    }
+                    if (Math.abs(ny - canvasH / 2) < snapThreshold) {
+                        ny = canvasH / 2;
+                        interaction.snapV = true;
+                    }
+                }
+                l.x = Math.round(nx);
+                l.y = Math.round(ny);
+                draw();
+            } else if (interaction.mode === 'rotate') {
+                const angle = Math.atan2(pt.y - l.y, pt.x - l.x) * (180 / Math.PI) + 90;
+                // Hút góc chuẩn 0, 90, -90, 180
+                let finalAngle = Math.round(angle);
+                for (const snap of [0, 90, -90, 180, -180, 45, -45]) {
+                    if (Math.abs(finalAngle - snap) < 4) finalAngle = snap;
+                }
+                l.rotation = finalAngle;
+                const rotLbl = document.getElementById('lbl-rot');
+                if (rotLbl) rotLbl.textContent = finalAngle + '°';
+                draw();
+            } else if (interaction.mode === 'resize') {
+                const orig = interaction.origLayer;
+                const dStart = Math.max(20, Math.hypot(interaction.startMouse.x - orig.x, interaction.startMouse.y - orig.y));
+                const dNow = Math.max(20, Math.hypot(pt.x - orig.x, pt.y - orig.y));
+                const scale = dNow / dStart;
+
+                if (l.type === 'text') {
+                    l.fontSize = Math.max(18, Math.min(340, Math.round(orig.fontSize * scale)));
+                    const el = document.getElementById('lbl-fs');
+                    if (el) el.textContent = l.fontSize + 'px';
+                } else if (l.type === 'shape') {
+                    // Cho phép kéo giãn chiều rộng/cao độc lập trên khung nền
+                    const lp = toLocalCoords(pt, orig);
+                    l.width = Math.max(40, Math.round(Math.abs(lp.x) * 2));
+                    l.height = Math.max(30, Math.round(Math.abs(lp.y) * 2));
+                } else {
+                    const ratio = orig.aspectRatio || (orig.width / orig.height) || 1;
+                    l.width = Math.max(40, Math.round(orig.width * scale));
+                    l.height = Math.round(l.width / ratio);
+                }
+                draw();
+            }
+        }
+
+        function handlePointerUp() {
+            if (interaction.mode) {
+                interaction = { mode: null, snapH: false, snapV: false };
+                renderInspector();
+                draw();
+                saveHistory();
+            }
+        }
+
+        // Nhấp đúp chuột vào chữ để mở thẳng ô nhập chữ
+        canvas.addEventListener('dblclick', (e) => {
+            const l = layers.find(x => x.id === selectedId);
+            if (l && l.type === 'text') {
+                switchTab('edit');
+                setTimeout(() => {
+                    const ta = document.getElementById('textInputField');
+                    if (ta) { ta.focus(); ta.select(); }
+                }, 40);
+            }
+        });
+
+        // Gắn sự kiện Chuột & Cảm ứng
+        canvas.addEventListener('mousedown', handlePointerDown);
+        window.addEventListener('mousemove', handlePointerMove);
+        window.addEventListener('mouseup', handlePointerUp);
+
+        canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+        window.addEventListener('touchmove', handlePointerMove, { passive: false });
+        window.addEventListener('touchend', handlePointerUp);
+
+        // Phím tắt bàn phím (Mũi tên di chuyển từng pixel, Delete để xóa, Ctrl+Z/Y)
+        window.addEventListener('keydown', (e) => {
+            const tag = document.activeElement.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+                e.preventDefault(); undo(); return;
+            }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+                e.preventDefault(); redo(); return;
+            }
+            const l = layers.find(x => x.id === selectedId);
+            if (!l || l.locked) return;
+
+            const step = e.shiftKey ? 15 : 2;
+            if (e.key === 'ArrowLeft')  { e.preventDefault(); l.x -= step; draw(); debounceSaveHistory(); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); l.x += step; draw(); debounceSaveHistory(); }
+            if (e.key === 'ArrowUp')    { e.preventDefault(); l.y -= step; draw(); debounceSaveHistory(); }
+            if (e.key === 'ArrowDown')  { e.preventDefault(); l.y += step; draw(); debounceSaveHistory(); }
+            if (e.key === 'Delete' || e.key === 'Backspace') {
+                e.preventDefault(); deleteLayer(l.id);
+            }
+        });
+
+        // ==========================================================
+        // 12. LƯU / MỞ MẪU THIẾT KẾ (.JSON) & XUẤT ẢNH PNG/JPG
+        // ==========================================================
+        function saveProjectJSON() {
+            try {
+                const payload = {
+                    version: 3,
+                    format: currentFormat,
+                    bgConfig: {
+                        src: bgConfig.src,
+                        zoom: bgConfig.zoom,
+                        offsetX: bgConfig.offsetX,
+                        offsetY: bgConfig.offsetY,
+                        brightness: bgConfig.brightness,
+                        contrast: bgConfig.contrast,
+                        darken: bgConfig.darken
+                    },
+                    layers: layers
+                };
+                const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `mau_thumbnail_${currentFormat.replace(':','x')}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('Đã lưu file mẫu thiết kế về máy!', 'success');
+            } catch (err) {
+                showToast('Lỗi khi lưu mẫu thiết kế', 'warn');
+            }
+        }
+
+        function loadProjectJSON(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                try {
+                    const data = JSON.parse(ev.target.result);
+                    if (!Array.isArray(data.layers)) throw new Error('Invalid');
+                    layers = data.layers;
+                    nextId = Math.max(1, ...layers.map(l => l.id || 0)) + 1;
+                    if (data.format && FORMATS[data.format]) {
+                        applyFormatInternal(data.format, false);
+                    }
+                    if (data.bgConfig) {
+                        Object.assign(bgConfig, {
+                            zoom: data.bgConfig.zoom ?? 100,
+                            offsetX: data.bgConfig.offsetX ?? 0,
+                            offsetY: data.bgConfig.offsetY ?? 0,
+                            brightness: data.bgConfig.brightness ?? 100,
+                            contrast: data.bgConfig.contrast ?? 100,
+                            darken: data.bgConfig.darken ?? 0
+                        });
+                        if (data.bgConfig.src) loadBackgroundFromSrc(data.bgConfig.src);
+                    }
+                    loadedImages.clear();
+                    ensureLayerImagesLoaded();
+                    selectedId = layers.length ? layers[layers.length - 1].id : null;
+                    renderLayersList();
+                    renderInspector();
+                    draw();
+                    saveHistory();
+                    showToast('Đã mở lại mẫu thiết kế thành công!', 'success');
+                } catch (err) {
+                    showToast('File mẫu không hợp lệ!', 'warn');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        }
+
+        function openExportModal() {
+            document.getElementById('exportFileName').value = `thumbnail_${currentFormat.replace(':','x')}_matmacuocdoi`;
+            document.getElementById('exportResInfo').textContent = `${canvasW} × ${canvasH} px`;
+            document.getElementById('exportModal').classList.remove('hidden');
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').classList.add('hidden');
+        }
+
+        function executeExport() {
+            try {
+                const name = (document.getElementById('exportFileName').value || 'thumbnail').trim();
+                const mime = document.getElementById('exportType').value;
+                const ext = mime === 'image/jpeg' ? 'jpg' : 'png';
+
+                // Vẽ sạch không có khung chọn
+                draw(true);
+                const dataUrl = canvas.toDataURL(mime, 0.96);
+                const link = document.createElement('a');
+                link.download = `${name}.${ext}`;
+                link.href = dataUrl;
+                link.click();
+
+                // Vẽ lại khung chọn cho giao diện biên tập
+                draw(false);
+                closeExportModal();
+                showToast(`Đã tải xuống ${name}.${ext} (${canvasW}×${canvasH})!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Có lỗi khi xuất ảnh. Vui lòng thử lại!', 'warn');
+            }
+        }
+
+        // ==========================================================
+        // 13. TIỆN ÍCH PHỤ TRỢ & KHỞI CHẠY
+        // ==========================================================
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function shadeColor(hex, percent) {
+            try {
+                let num = parseInt(hex.replace('#', ''), 16);
+                let amt = Math.round(2.55 * percent);
+                let R = Math.min(255, Math.max(0, (num >> 16) + amt));
+                let G = Math.min(255, Math.max(0, ((num >> 8) & 0x00FF) + amt));
+                let B = Math.min(255, Math.max(0, (num & 0x0000FF) + amt));
+                return '#' + (0x1000000 + R * 0x10000 + G * 0x100 + B).toString(16).slice(1);
+            } catch { return hex; }
+        }
+
+        window.onload = function() {
+            renderAddLibraries();
+            initDefaultLayers();
+            resizeCanvasDisplay();
+            renderLayersList();
+            renderInspector();
+            draw();
+
+            // Tự động vẽ lại ngay khi Google Fonts tải xong để hiển thị đúng phông tiếng Việt đẹp
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => draw());
+            }
+        };
+    </script>
+</body>
+</html>
