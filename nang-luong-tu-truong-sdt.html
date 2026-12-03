@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Năng Lượng Từ Trường &amp; Mật Mã Cải Vận SĐT</title>
+  <style>
+    /* =========================================================
+       BIẾN GIAO DIỆN (DESIGN TOKENS) - HỖ TRỢ SÁNG & TỐI
+       ========================================================= */
+    :root {
+      --bg-page: #f6f7f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-toolbar: rgba(255, 255, 255, 0.92);
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --cat-bg: #ecfdf5;
+      --cat-border: #a7f3d0;
+      --cat-text: #065f46;
+      --cat-badge-bg: #d1fae5;
+
+      --hung-bg: #fff1f2;
+      --hung-border: #fecdd3;
+      --hung-text: #9f1239;
+      --hung-badge-bg: #ffe4e6;
+
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-text: #92400e;
+
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-toolbar: rgba(17, 24, 39, 0.92);
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1f2937;
+      --border-strong: #334155;
+
+      --cat-bg: rgba(6, 95, 70, 0.22);
+      --cat-border: rgba(52, 211, 153, 0.35);
+      --cat-text: #6ee7b7;
+      --cat-badge-bg: rgba(16, 185, 129, 0.2);
+
+      --hung-bg: rgba(159, 18, 57, 0.22);
+      --hung-border: rgba(251, 113, 133, 0.35);
+      --hung-text: #fda4af;
+      --hung-badge-bg: rgba(244, 63, 94, 0.2);
+
+      --warn-bg: rgba(146, 64, 14, 0.22);
+      --warn-border: rgba(251, 191, 36, 0.35);
+      --warn-text: #fcd34d;
+
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --accent-border: rgba(96, 165, 250, 0.35);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* =========================================================
+       CÀI ĐẶT CƠ BẢN
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* =========================================================
+       THANH CÔNG CỤ TRÊN CÙNG (TẢI HTML / SAO CHÉP / IN / THEME)
+       ========================================================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-toolbar);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      letter-spacing: 0.01em;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+
+    /* =========================================================
+       BỐ CỤC CHÍNH (MỤC LỤC + NỘI DUNG)
+       ========================================================= */
+    .layout {
+      max-width: 1120px;
+      margin: 24px auto 64px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* Mục lục bên trái */
+    .toc {
+      position: sticky;
+      top: 72px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .toc-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 10px 0;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc a {
+      display: block;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+      padding: 6px 10px;
+      border-radius: 7px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: var(--bg-subtle);
+      color: var(--accent);
+    }
+
+    .toc .toc-major {
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 6px;
+    }
+
+    /* Khu vực nội dung chính */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 76px;
+    }
+
+    .part-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      scroll-margin-top: 76px;
+    }
+
+    .part-banner h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+    }
+
+    h2 {
+      margin: 0 0 16px 0;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-main);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    h3 {
+      margin: 18px 0 10px 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    h3:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      color: var(--text-secondary);
+    }
+
+    ul {
+      margin: 8px 0 12px 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* =========================================================
+       THẺ HIỂN THỊ BỘ SỐ & CẶP SỐ
+       ========================================================= */
+    .star-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .star-box {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+    }
+
+    .star-box.cat {
+      background: var(--cat-bg);
+      border-color: var(--cat-border);
+    }
+
+    .star-box.hung {
+      background: var(--hung-bg);
+      border-color: var(--hung-border);
+    }
+
+    .star-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .star-box.cat .star-title {
+      color: var(--cat-text);
+    }
+
+    .star-box.hung .star-title {
+      color: var(--hung-text);
+    }
+
+    .element-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+    }
+
+    .num-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .num {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .num.cat {
+      background: var(--cat-badge-bg);
+      border-color: var(--cat-border);
+      color: var(--cat-text);
+    }
+
+    .num.hung {
+      background: var(--hung-badge-bg);
+      border-color: var(--hung-border);
+      color: var(--hung-text);
+    }
+
+    .num.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .sub-group {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .sub-group:first-of-type {
+      margin-top: 6px;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .sub-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .callout {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-weight: 700;
+      margin-top: 14px;
+    }
+
+    .example-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin: 12px 0;
+    }
+
+    .combo-block {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: var(--bg-subtle);
+    }
+
+    .combo-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .combo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .combo-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .combo-name {
+      font-weight: 700;
+      color: var(--text-main);
+      min-width: 140px;
+    }
+
+    /* Thông báo Toast không dùng alert() */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       RESPONSIVE CHO ĐIỆN THOẠI & MÁY TÍNH BẢNG
+       ========================================================= */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+        max-height: none;
+      }
+
+      .section-card {
+        padding: 20px 18px;
+      }
+    }
+
+    /* =========================================================
+       TỐI ƯU KHI IN HOẶC XUẤT PDF
+       ========================================================= */
+    @media print {
+      .toolbar,
+      .toc,
+      .toast {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .layout {
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .section-card,
+      .part-banner,
+      .star-box,
+      .combo-block {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- THANH CÔNG CỤ TIỆN ÍCH -->
+  <header class="toolbar" aria-label="Thanh công cụ">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">Năng Lượng Từ Trường &amp; Mật Mã Cải Vận SĐT</div>
+      <div class="toolbar-actions">
+        <button type="button" class="btn btn-primary" id="btnDownload" title="Tải tệp HTML về máy để tải lên Web hoặc GitHub">
+          Tải file .html
+        </button>
+        <button type="button" class="btn" id="btnCopy" title="Sao chép toàn bộ mã nguồn HTML">
+          Sao chép mã HTML
+        </button>
+        <button type="button" class="btn" id="btnPrint" title="In hoặc lưu thành tệp PDF">
+          In / Lưu PDF
+        </button>
+        <button type="button" class="btn" id="btnTheme" title="Chuyển chế độ Sáng / Tối">Chế độ Sáng</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- MỤC LỤC ĐIỀU HƯỚNG NHANH -->
+    <nav class="toc" aria-label="Mục lục">
+      <p class="toc-title">Mục lục</p>
+      <ul>
+        <li><a class="toc-major" href="#phan-1">NĂNG LƯỢNG TỪ TRƯỜNG</a></li>
+        <li><a href="#cat-tinh">I. Cát tinh gồm các cặp số</a></li>
+        <li><a href="#hung-tinh">II. Hung tinh gồm các cặp số</a></li>
+        <li><a href="#cach-tinh">III. Cách tính các cặp số trên dãy SĐT</a></li>
+
+        <li><a class="toc-major" href="#phan-2">MẬT MÃ CẢI VẬN SĐT</a></li>
+        <li><a href="#nguyen-tac-chung">Nguyên tắc chung</a></li>
+        <li><a href="#to-hop-luu-y">Các tổ hợp số cần lưu ý</a></li>
+        <li><a href="#nganh-nghe-1">Liên quan đến ngành nghề</a></li>
+        <li><a href="#ket-hop-so-0">Các tổ hợp kết hợp với số 0</a></li>
+        <li><a href="#so-duoi-hung">Số đuôi hung nên bỏ</a></li>
+        <li><a href="#so-5-muc-6">6. Từ trường số 5</a></li>
+        <li><a href="#nang-luong-so">A. Năng lượng số</a></li>
+        <li><a href="#di-sau-tu-truong">C. Đi sâu vào từ trường</a></li>
+        <li><a href="#so-5-muc-2">2. Từ trường số 5</a></li>
+        <li><a href="#nganh-nghe-2">4. Liên quan đến ngành nghề</a></li>
+        <li><a href="#tro-suc-khoe">5. Trợ sức khỏe</a></li>
+        <li><a href="#giu-tien">6. Giữ tiền</a></li>
+        <li><a href="#thang-tien">7. Thăng tiến</a></li>
+      </ul>
+    </nav>
+
+    <!-- NỘI DUNG CHÍNH (NGUYÊN BẢN 100%) -->
+    <main class="content">
+      <!-- ==================== PHẦN 1 ==================== -->
+      <div class="part-banner" id="phan-1">
+        <h1>NĂNG LƯỢNG TỪ TRƯỜNG</h1>
+      </div>
+
+      <!-- I. Cát tinh -->
+      <section class="section-card" id="cat-tinh">
+        <h2>I. Cát tinh gồm các cặp số</h2>
+        <div class="star-grid">
+          <div class="star-box cat">
+            <div class="star-title">
+              <span>1. Thiên Y</span>
+              <span class="element-tag">Thổ</span>
+            </div>
+            <div class="num-list">
+              <span class="num cat">13</span>
+              <span class="num cat">31</span>
+              <span class="num cat">68</span>
+              <span class="num cat">86</span>
+              <span class="num cat">49</span>
+              <span class="num cat">94</span>
+              <span class="num cat">27</span>
+              <span class="num cat">72</span>
+            </div>
+          </div>
+
+          <div class="star-box cat">
+            <div class="star-title">
+              <span>2. Sinh Khí</span>
+              <span class="element-tag">Mộc</span>
+            </div>
+            <div class="num-list">
+              <span class="num cat">14</span>
+              <span class="num cat">41</span>
+              <span class="num cat">67</span>
+              <span class="num cat">76</span>
+              <span class="num cat">39</span>
+              <span class="num cat">93</span>
+              <span class="num cat">28</span>
+              <span class="num cat">82</span>
+            </div>
+          </div>
+
+          <div class="star-box cat">
+            <div class="star-title">
+              <span>3. Diên Niên</span>
+              <span class="element-tag">Kim</span>
+            </div>
+            <div class="sub-group">
+              <span class="sub-label">Dành cho nam:</span>
+              <div class="num-list">
+                <span class="num cat">19</span>
+                <span class="num cat">91</span>
+                <span class="num cat">78</span>
+                <span class="num cat">87</span>
+              </div>
+            </div>
+            <div class="sub-group">
+              <span class="sub-label">Dành cho nữ:</span>
+              <div class="num-list">
+                <span class="num cat">34</span>
+                <span class="num cat">43</span>
+                <span class="num cat">26</span>
+                <span class="num cat">62</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- II. Hung tinh -->
+      <section class="section-card" id="hung-tinh">
+        <h2>II. Hung tinh gồm các cặp số</h2>
+        <div class="star-grid">
+          <div class="star-box hung">
+            <div class="star-title">
+              <span>4. Tuyệt Mệnh</span>
+              <span class="element-tag">Kim</span>
+            </div>
+            <div class="num-list">
+              <span class="num hung">12</span>
+              <span class="num hung">21</span>
+              <span class="num hung">69</span>
+              <span class="num hung">96</span>
+              <span class="num hung">48</span>
+              <span class="num hung">84</span>
+              <span class="num hung">37</span>
+              <span class="num hung">73</span>
+            </div>
+          </div>
+
+          <div class="star-box hung">
+            <div class="star-title">
+              <span>5. Họa Hại</span>
+              <span class="element-tag">Thổ</span>
+            </div>
+            <div class="num-list">
+              <span class="num hung">17</span>
+              <span class="num hung">71</span>
+              <span class="num hung">89</span>
+              <span class="num hung">98</span>
+              <span class="num hung">46</span>
+              <span class="num hung">64</span>
+              <span class="num hung">23</span>
+              <span class="num hung">32</span>
+            </div>
+          </div>
+
+          <div class="star-box hung">
+            <div class="star-title">
+              <span>6. Lục Sát</span>
+              <span class="element-tag">Thủy</span>
+            </div>
+            <div class="num-list">
+              <span class="num hung">16</span>
+              <span class="num hung">61</span>
+              <span class="num hung">47</span>
+              <span class="num hung">74</span>
+              <span class="num hung">38</span>
+              <span class="num hung">83</span>
+              <span class="num hung">29</span>
+              <span class="num hung">92</span>
+            </div>
+          </div>
+
+          <div class="star-box hung">
+            <div class="star-title">
+              <span>7. Ngũ Quỷ</span>
+              <span class="element-tag">Hỏa</span>
+            </div>
+            <div class="num-list">
+              <span class="num hung">18</span>
+              <span class="num hung">81</span>
+              <span class="num hung">79</span>
+              <span class="num hung">97</span>
+              <span class="num hung">36</span>
+              <span class="num hung">63</span>
+              <span class="num hung">24</span>
+              <span class="num hung">42</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- III. Cách tính -->
+      <section class="section-card" id="cach-tinh">
+        <h2>III. Cách tính các cặp số trên dãy số điện thoại</h2>
+        <p><strong>VD:</strong> <span class="num">0912345678</span></p>
+        <p>Con đầu số là <span class="num">0</span> ta bỏ, tiếp con thứ 2, ta bắt từng cặp, ta được các cặp số:</p>
+
+        <div class="example-box">
+          <p><strong>Dãy:</strong> <span class="num">0 9 1 2 3 4 5 6 7 8</span></p>
+          <p><span class="num">91</span> (lấy con sau là <span class="num">1</span> và bắt tiếp con kế <span class="num">1</span> là <span class="num">2</span> ta được cặp <span class="num">12</span>)</p>
+          <div class="num-list">
+            <span class="num">91</span>
+            <span class="num">12</span>
+            <span class="num">23</span>
+            <span class="num">34</span>
+            <span class="num">45</span>
+            <span class="num">56</span>
+            <span class="num">67</span>
+            <span class="num">78</span>
+          </div>
+        </div>
+
+        <div class="example-box">
+          <p><strong>Dãy:</strong> <span class="num">0 8 3 9 4 3 9 4 8 6</span> — ta được các cặp:</p>
+          <div class="num-list">
+            <span class="num">83</span>
+            <span class="num">39</span>
+            <span class="num">94</span>
+            <span class="num">43</span>
+            <span class="num">39</span>
+            <span class="num">94</span>
+            <span class="num">48</span>
+            <span class="num">86</span>
+          </div>
+        </div>
+
+        <ul>
+          <li>Sau đó tìm xem năng lượng trên gồm những cặp cát hung như thế nào.</li>
+          <li>Năng lượng tốt là đi xen kẽ: <strong>Cát + Hung + Cát + Hung</strong>.</li>
+          <li>2 hung tinh không được đi kề (liên thủ) với nhau.</li>
+          <li>Cặp số cuối phải là <strong>Cát tinh</strong> – nếu là <strong>Hung tinh</strong> ở cuối là xấu.</li>
+        </ul>
+      </section>
+
+      <!-- ==================== PHẦN 2 ==================== -->
+      <div class="part-banner" id="phan-2">
+        <h1>MẬT MÃ CẢI VẬN SĐT</h1>
+      </div>
+
+      <!-- Nguyên tắc chung -->
+      <section class="section-card" id="nguyen-tac-chung">
+        <h2>Nguyên tắc chung</h2>
+        <ul>
+          <li>Trong từ trường SĐT, các từ trường sẽ chạy từ đầu tới cuối dãy số. Thông thường sẽ chạy từ 3–10 năm. Có những dãy số chạy nhanh chỉ 3 năm là hết toàn bộ từ trường, có số chạy chậm thì 7–10 năm, rồi sau đó lại quay lại chạy từ đầu.</li>
+          <li>Trong dãy số phải có cả cát lẫn hung mới tốt (3 hung tinh trở lên thì không đẹp).</li>
+          <li>Nếu chỉ có cát không có hung cũng là nguy hiểm → bệnh tật, chết bất đắc kỳ tử.</li>
+          <li>
+            <strong>Số đuôi siêu quan trọng:</strong>
+            <ul>
+              <li>Tuyệt đối không được là hung tinh.</li>
+              <li>Tuyệt đối không được có số <span class="num">0</span>.</li>
+              <li>Tuyệt đối không thiết kế đuôi <strong>SINH KHÍ</strong> cho người trẻ tuổi đi làm, kinh doanh (vì sẽ đi hết tiền – chỉ thiết kế cho người già về hưu, học sinh).</li>
+              <li><strong>SINH KHÍ</strong> ở đuôi – để có sức khỏe và an lạc may mắn. Để họ dùng số này dài lâu.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Các tổ hợp số cần lưu ý -->
+      <section class="section-card" id="to-hop-luu-y">
+        <h2>Các tổ hợp số cần lưu ý</h2>
+
+        <div class="combo-block">
+          <h3>1. Tổ hợp dễ chia tay</h3>
+          <div class="combo-row">
+            <span class="combo-name">T0Y lớn:</span>
+            <span class="num warn">103</span>
+            <span class="num warn">301</span>
+            <span class="num warn">608</span>
+            <span class="num warn">806</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">LS + LS:</span>
+            <span class="num warn">388</span>
+            <span class="num warn">883</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">LS + NQ:</span>
+            <span class="num warn">618</span>
+            <span class="num warn">816</span>
+            <span class="num warn">183</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">TY lớn + NQ lớn:</span>
+            <span class="num warn">318</span>
+          </div>
+        </div>
+
+        <div class="combo-block">
+          <h3>2. Tổ hợp phá tài</h3>
+          <div class="combo-row">
+            <span class="combo-name">DN + TM2:</span>
+            <span class="num hung">8733</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">TM + S0K:</span>
+            <span class="num hung">1208</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">T0M + LS:</span>
+            <span class="num hung">1029</span>
+            <span class="num hung">6092</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">T0M + NQ:</span>
+            <span class="num hung">4081</span>
+            <span class="num hung">70365</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">T5M + D0N:</span>
+            <span class="num hung">25109</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">SK + TY + TM:</span>
+            <span class="num hung">6721</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">LS + HH + TM:</span>
+            <span class="num hung">8321</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">TY + DN + TM:</span>
+            <span class="num hung">3196</span>
+          </div>
+        </div>
+
+        <div class="combo-block">
+          <h3>3. Tổ hợp đầu tư thất bại</h3>
+          <div class="combo-row">
+            <span class="combo-name">T0M lớn:</span>
+            <span class="num hung">102</span>
+            <span class="num hung">1052</span>
+            <span class="num hung">609</span>
+            <span class="num hung">6059</span>
+            <span class="num hung">906</span>
+            <span class="num hung">9056</span>
+          </div>
+        </div>
+
+        <div class="combo-block">
+          <h3>4. Tổ hợp bị lừa gạt</h3>
+          <div class="combo-row">
+            <span class="combo-name">H0H + TY lớn:</span>
+            <span class="num warn">10722</span>
+            <span class="num warn">4068</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">S0K + NQ:</span>
+            <span class="num warn">2081</span>
+            <span class="num warn">9036</span>
+            <span class="num warn">7063</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">LS + NQ2:</span>
+            <span class="num warn">3811</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">L0S + TY lớn:</span>
+            <span class="num warn">8031</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">N0Q + TM:</span>
+            <span class="num warn">7096</span>
+          </div>
+          <div class="combo-row">
+            <span class="combo-name">N0Q + LS:</span>
+            <span class="num warn">9074</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Liên quan đến ngành nghề -->
+      <section class="section-card" id="nganh-nghe-1">
+        <h2>Liên quan đến ngành nghề</h2>
+        <ul>
+          <li>CV liên quan ăn nói, giao tiếp, nói ra tiền phải có <strong>HỌA HẠI</strong>.</li>
+          <li>CV liên quan phụ nữ, thẩm mỹ, làm đẹp phải có <strong>LỤC SÁT</strong>.</li>
+          <li>CV liên quan đến đầu tư phải có <strong>TUYỆT MỆNH</strong>.</li>
+          <li>CV liên quan đến đầu óc sáng tạo phải có <strong>NGŨ QUỶ</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- Các tổ hợp kết hợp với số 0 -->
+      <section class="section-card" id="ket-hop-so-0">
+        <h2>Các tổ hợp kết hợp với số 0</h2>
+
+        <div class="combo-block">
+          <h3>A. Thiên Y + 0</h3>
+          <div class="num-list" style="margin-bottom: 10px;">
+            <span class="num warn">103</span>
+            <span class="num warn">301</span>
+            <span class="num warn">608</span>
+            <span class="num warn">806</span>
+            <span class="num warn">409</span>
+            <span class="num warn">904</span>
+            <span class="num warn">207</span>
+            <span class="num warn">702</span>
+          </div>
+          <ul>
+            <li>Ngoại tình, người thứ 3.</li>
+            <li>Mắc nợ.</li>
+            <li><strong>Thiên Y lớn:</strong> Mua BĐS mắc nợ (có thể lúc mua cao nhưng bán ra giá bị hạ. Hoặc mua phải đất dự án, đất cắm ngân hàng…).</li>
+            <li><strong>Thiên Y nhỏ:</strong> Cho vay khó đòi, không đòi được nợ, mượn tiền mắc nợ (kiểu đi vay người khác cho người khác mượn mình lãnh trách nhiệm).</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>B. Diên Niên + 0</h3>
+          <ul>
+            <li>Là từ trường có cố gắng vẫn không được mọi người nhìn nhận công sức.</li>
+            <li>Tự mình âm thầm làm, âm thầm chịu, năng lượng bị phá tán.</li>
+            <li>Nỗ lực phấn đấu không có kết quả.</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>C. Sinh Khí + 0</h3>
+          <ul>
+            <li>Là từ trường hay bị gặp tiểu nhân, mất bạn bè, mất MQH.</li>
+            <li>Dễ chia tay vợ chồng, người yêu dù không hề có dãy số TM hay LS – Họa Hại.</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>D. Tuyệt Mệnh + 0</h3>
+          <ul>
+            <li>Đây là từ trường đầu tư thất bại. Đang đầu tư ngon lành đột ngột sập.</li>
+            <li>Đột ngột mất một khoản tiền lớn hay nặng hơn là phá sản.</li>
+            <li>Sức khỏe dễ dẫn đến ung thư, tai nạn, tử vong, tai nạn cấp cứu đột ngột (đang khỏe bị đột quỵ).</li>
+            <li>Hôn nhân cũng không tốt, dễ ly tán.</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>E. Ngũ Quỷ + 0</h3>
+          <ul>
+            <li>Khó ngủ, hay mắc nợ lớn.</li>
+            <li>Có liên quan tới phẫu thuật, huyết áp tăng.</li>
+            <li>Dễ xuất gia đi tu.</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>F. Lục Sát + 0</h3>
+          <ul>
+            <li>Chắc chắn có người thứ 3.</li>
+            <li>Liên quan đến mổ xẻ (sinh nở, bệnh tật, thẩm mỹ).</li>
+            <li>Hay nghĩ đến tự sát, coi thường tính mạng của họ.</li>
+          </ul>
+        </div>
+
+        <div class="callout">Càng nhiều số 0 càng nguy hiểm.</div>
+      </section>
+
+      <!-- Số đuôi hung nên bỏ -->
+      <section class="section-card" id="so-duoi-hung">
+        <h2>Số đuôi hung nên bỏ</h2>
+        <div class="star-box hung" style="margin-bottom: 14px;">
+          <div class="num-list">
+            <span class="num hung">18</span>
+            <span class="num hung">81</span>
+            <span class="num hung">79</span>
+            <span class="num hung">97</span>
+            <span class="num hung">36</span>
+            <span class="num hung">63</span>
+            <span class="num hung">24</span>
+            <span class="num hung">42</span>
+            <span class="num hung">69</span>
+            <span class="num hung">96</span>
+            <span class="num hung">12</span>
+            <span class="num hung">21</span>
+            <span class="num hung">48</span>
+            <span class="num hung">84</span>
+            <span class="num hung">37</span>
+            <span class="num hung">73</span>
+            <span class="num hung">17</span>
+            <span class="num hung">71</span>
+            <span class="num hung">89</span>
+            <span class="num hung">98</span>
+            <span class="num hung">23</span>
+            <span class="num hung">32</span>
+            <span class="num hung">46</span>
+            <span class="num hung">64</span>
+            <span class="num hung">16</span>
+            <span class="num hung">61</span>
+            <span class="num hung">47</span>
+            <span class="num hung">74</span>
+            <span class="num hung">29</span>
+            <span class="num hung">92</span>
+            <span class="num hung">38</span>
+            <span class="num hung">83</span>
+          </div>
+        </div>
+        <ul>
+          <li>Tiền không giữ được.</li>
+          <li>Cố gắng nỗ lực nhưng không có kết quả.</li>
+          <li>Vướng vào sức khỏe bệnh tật không tốt, tiểu nhân phá, công việc không ổn, chuyển việc nhiều.</li>
+          <li>Về hậu vận xấu ngày càng đi xuống. Xuống dốc không phanh.</li>
+        </ul>
+      </section>
+
+      <!-- 6. Từ trường số 5 -->
+      <section class="section-card" id="so-5-muc-6">
+        <h2>6. Từ trường số 5</h2>
+        <ul>
+          <li>Là từ trường theo cát thì cát.</li>
+          <li>Theo hung thì hung.</li>
+          <li>Đứng cạnh, trước hay sau sẽ mạnh hơn – nhưng đứng giữa năng lượng mạnh hơn cả.</li>
+        </ul>
+      </section>
+
+      <!-- A. Năng lượng số -->
+      <section class="section-card" id="nang-luong-so">
+        <h2>A. Năng lượng số</h2>
+        <ul>
+          <li><strong>Phục Vị:</strong> ở giữa 2 từ trường cát tinh và hung tinh.</li>
+          <li>Đối với số điện thoại thì từ trường chính phải là cát tinh.</li>
+          <li><strong>Với Số điện thoại:</strong> 3 số cuối là từ trường chính.</li>
+          <li><strong>Với Số tài khoản:</strong> 4 số cuối là từ trường chính.</li>
+        </ul>
+      </section>
+
+      <!-- C. Đi sâu vào từ trường -->
+      <section class="section-card" id="di-sau-tu-truong">
+        <h2>C. Đi sâu vào từ trường</h2>
+
+        <div class="combo-block">
+          <h3>I. Thiên Y</h3>
+          <ul>
+            <li>Thiên Y gồm các tổ hợp số: <span class="num cat">13/31</span> <span class="num cat">68/86</span> <span class="num cat">49/94</span> <span class="num cat">27/72</span>. Năng lượng Hoa đọc là từ mạnh về nhẹ, năng lượng sẽ giảm dần theo thứ tự các con số.</li>
+            <li><strong>VD:</strong> <span class="num cat">13/68</span> là 2 con số có độ kích phát mạnh nhất rồi giảm dần.</li>
+            <li><span class="num cat">495</span> <span class="num cat">459</span> cũng là tổ hợp số Thiên Y tương đối mạnh.</li>
+            <li><span class="num cat">494</span> <span class="num cat">272</span> <span class="num cat">257</span> <span class="num cat">275</span> cũng là số Thiên Y mạnh.</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>II. Diên Niên</h3>
+          <ul>
+            <li>Diên Niên chủ đạo về sự nghiệp và thăng tiến. Con số Diên Niên đại diện cho sự chuyên nghiệp và năng lực. Con số Diên Niên nói về cường độ và sự tập trung.</li>
+            <li>Và con số Diên Niên đó sẽ gồm những tổ hợp số như sau.</li>
+            <li>Đó chính là: <span class="num cat">19/91</span> – <span class="num cat">78/87</span> – <span class="num cat">34/43</span> và <span class="num cat">26/62</span>.</li>
+            <li>Như thế nào được gọi là quá mạnh. Ví dụ như là: <span class="num cat">191</span> <span class="num cat">919</span> <span class="num cat">195</span> <span class="num cat">159</span>. Hoặc là <span class="num cat">878</span> <span class="num cat">787</span>.</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>III. Từ trường Phục Vị</h3>
+          <div class="num-list" style="margin-bottom: 10px;">
+            <span class="num">11/22</span>
+            <span class="num">88/99</span>
+            <span class="num">66/77</span>
+            <span class="num">33/44</span>
+          </div>
+          <ul>
+            <li>Năng lượng giảm dần từ mạnh đến yếu.</li>
+            <li>Số <span class="num">0</span> và số <span class="num">5</span> cũng được gọi là Phục Vị nhưng nó là 2 trường hợp đặc biệt của Phục Vị.</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>Từ trường Lục Sát</h3>
+          <ul>
+            <li>Từ trường Lục Sát gồm các tổ hợp số: <span class="num hung">16/61</span> <span class="num hung">47/74</span> <span class="num hung">38/83</span> <span class="num hung">29/92</span>. Năng lượng giảm dần từ mạnh đến yếu.</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>V. Từ trường Tuyệt Mệnh</h3>
+          <ul>
+            <li>Từ trường Tuyệt Mệnh gồm các tổ hợp số: <span class="num hung">12/21</span> – <span class="num hung">69/96</span> – <span class="num hung">48/84</span> – <span class="num hung">37/73</span>.</li>
+          </ul>
+        </div>
+
+        <div class="combo-block">
+          <h3>Từ trường Ngũ Quỷ</h3>
+          <ul>
+            <li>Ngũ Quỷ đại diện cho trí tuệ tài hoa, thông minh, ý tưởng, tài năng, buôn bán, tâm linh.</li>
+            <li>Ngũ Quỷ sẽ gồm những con số là: <span class="num hung">18/81</span> – <span class="num hung">79/97</span> – <span class="num hung">36/63</span> và <span class="num hung">24/42</span>.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. Từ trường số 5 -->
+      <section class="section-card" id="so-5-muc-2">
+        <h2>2. Từ trường số 5</h2>
+        <ul>
+          <li>Là từ trường theo cát thì cát.</li>
+          <li>Theo hung thì hung.</li>
+          <li>Đứng cạnh, trước hay sau sẽ mạnh hơn – nhưng đứng giữa năng lượng mạnh hơn cả.</li>
+          <li>
+            <strong>Ví dụ:</strong>
+            <ul>
+              <li><span class="num cat">135</span> – Thiên Y tốt hơn</li>
+              <li><span class="num cat">685</span> – Thiên Y tốt hơn</li>
+              <li><span class="num cat">658</span> – Thiên Y mạnh hơn</li>
+              <li><span class="num hung">759</span> – Ngũ Quỷ mạnh hơn</li>
+              <li><span class="num hung">795</span> – Ngũ Quỷ mạnh hơn nhưng không bằng <span class="num hung">759</span></li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Liên quan đến ngành nghề -->
+      <section class="section-card" id="nganh-nghe-2">
+        <h2>4. Liên quan đến ngành nghề</h2>
+        <ul>
+          <li>CV liên quan ăn nói, giao tiếp, nói ra tiền phải có <strong>HỌA HẠI</strong>.</li>
+          <li>CV liên quan phụ nữ, thẩm mỹ, làm đẹp phải có <strong>LỤC SÁT</strong>.</li>
+          <li>CV liên quan đến đầu tư phải có <strong>TUYỆT MỆNH</strong>.</li>
+          <li>CV liên quan đến đầu óc sáng tạo phải có <strong>NGŨ QUỶ</strong>.</li>
+          <li>Nếu người bị mất ngủ thì không cho <strong>NGŨ QUỶ</strong> mà cho <strong>SINH KHÍ</strong> nhiều lên.</li>
+        </ul>
+      </section>
+
+      <!-- 5. Trợ sức khỏe -->
+      <section class="section-card" id="tro-suc-khoe">
+        <h2>5. Trợ sức khỏe</h2>
+        <ul>
+          <li>Nhiều <strong>SINH KHÍ</strong>.</li>
+        </ul>
+      </section>
+
+      <!-- 6. Giữ tiền -->
+      <section class="section-card" id="giu-tien">
+        <h2>6. Giữ tiền</h2>
+        <ul>
+          <li>
+            Phải có <strong>DIÊN NIÊN</strong>:
+            <div class="sub-group">
+              <span class="sub-label">Nam:</span>
+              <div class="num-list">
+                <span class="num cat">19</span>
+                <span class="num cat">91</span>
+                <span class="num cat">78</span>
+                <span class="num cat">87</span>
+              </div>
+            </div>
+            <div class="sub-group">
+              <span class="sub-label">Nữ:</span>
+              <div class="num-list">
+                <span class="num cat">34</span>
+                <span class="num cat">43</span>
+                <span class="num cat">26</span>
+                <span class="num cat">62</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. Thăng tiến -->
+      <section class="section-card" id="thang-tien">
+        <h2>7. Thăng tiến</h2>
+        <ul>
+          <li>
+            <strong>Nữ</strong> có thể dùng:
+            <span class="num cat">78</span> – <span class="num cat">87</span>,
+            <span class="num cat">34</span> – <span class="num cat">43</span>,
+            <span class="num cat">334</span>
+            (tuyệt đối không dùng <span class="num hung">19</span> – <span class="num hung">91</span> – <span class="num hung">26</span> – <span class="num hung">62</span>).
+          </li>
+          <li><strong>Nam</strong> nên có Diên Niên mạnh.</li>
+          <li><strong>Sinh Khí</strong> = Quý nhân, <strong>Diên Niên</strong> = công việc.</li>
+          <li><strong>b. Thiên Y + Diên Niên:</strong> có ý tự mình làm chủ, giỏi về đầu tư lập nghiệp.</li>
+          <li><strong>c. Lục Sát + Diên Niên:</strong> Công việc liên quan ăn nói, thẩm mỹ, có nhiều MQH trong công việc. Công tác hành chính hoặc phục vụ, xử lý MQH với nữ nhân và quan hệ xã hội.</li>
+          <li><strong>d. Họa Hại + Diên Niên:</strong> Công việc liên quan đến ăn nói, hành nghề công việc khẩu tài. Có năng lực, ăn nói cực kì tốt, ăn nói ra tiền, công việc liên quan đến ăn nói, lấy ăn nói làm nghiệp (nghề nghiệp). Người nghe mình nói cảm giác hứng thú, cuốn hút,...</li>
+          <li><strong>e. Ngũ Quỷ + Diên Niên:</strong> Làm công việc liên quan đến trí óc, suy nghĩ sáng tạo (IT, bác sĩ, nghiên cứu khoa học).</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- THÔNG BÁO NỔI (TOAST) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const btnDownload = document.getElementById('btnDownload');
+      const btnCopy = document.getElementById('btnCopy');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnTheme = document.getElementById('btnTheme');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      /**
+       * Hiển thị thông báo ngắn góc dưới bên phải
+       */
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      /**
+       * Lấy mã nguồn HTML sạch của toàn bộ trang hiện tại
+       */
+      function getCleanHtmlSource() {
+        const clonedDoc = document.documentElement.cloneNode(true);
+        const clonedToast = clonedDoc.querySelector('#toast');
+        if (clonedToast) {
+          clonedToast.classList.remove('show');
+          clonedToast.textContent = '';
+        }
+        return '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      }
+
+      /**
+       * Tải xuống file .html độc lập (sẵn sàng đưa lên Web hoặc GitHub)
+       */
+      btnDownload.addEventListener('click', function () {
+        try {
+          const htmlContent = getCleanHtmlSource();
+          const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'nang-luong-tu-truong-sdt.html';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+          showToast('Đã tải xuống tệp nang-luong-tu-truong-sdt.html');
+        } catch (err) {
+          showToast('Không thể tải xuống tự động. Bạn có thể dùng nút Sao chép mã HTML.');
+        }
+      });
+
+      /**
+       * Sao chép toàn bộ mã nguồn HTML vào bộ nhớ tạm
+       */
+      btnCopy.addEventListener('click', async function () {
+        try {
+          const htmlContent = getCleanHtmlSource();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(htmlContent);
+          } else {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = htmlContent;
+            tempArea.style.position = 'fixed';
+            tempArea.style.opacity = '0';
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+          }
+          showToast('Đã sao chép toàn bộ mã HTML!');
+        } catch (err) {
+          showToast('Sao chép không thành công. Hãy thử lại.');
+        }
+      });
+
+      /**
+       * In hoặc lưu PDF
+       */
+      btnPrint.addEventListener('click', function () {
+        window.print();
+      });
+
+      /**
+       * Chuyển đổi giao diện Sáng / Tối
+       */
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          btnTheme.textContent = 'Chế độ Sáng';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          btnTheme.textContent = 'Chế độ Tối';
+        }
+      }
+
+      // Khởi tạo giao diện theo cài đặt hệ thống
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(prefersDark ? 'dark' : 'light');
+
+      btnTheme.addEventListener('click', function () {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        applyTheme(isDark ? 'light' : 'dark');
+      });
+    })();
+  </script>
+
+</body></html>
