@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mật Mã Cuộc Đời — Trường Quay Biểu Đồ Sống TradingView V8 (Vàng XAUUSD • Đủ Chụp Ảnh &amp; 3 Chế Độ PLAY)</title>
+
+  <!-- Tải Tailwind CSS, html2canvas và Font tiếng Việt sắc nét -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      /* Giữ nguyên kích thước 2 cột bên khớp chuẩn khung Canva 16:9 của anh */
+      --side-col-width: 248px;
+      --bottom-lift: 48px;
+      --top-offset: 0px;
+
+      /* Màu 2 dải chữ chạy chuẩn Đài Truyền Hình Tài Chính */
+      --ticker-bg: #7f0c11;
+      --ticker-text: #fde047;
+      --ticker-border: #eab308;
+      --ticker-tag-bg: #dc2626;
+      --ticker-tag-text: #ffffff;
+      --ticker-font-size: 14px;
+
+      --stage-bg: #0f131a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #180808;
+      color: #ffffff;
+    }
+
+    .brand-bar {
+      background: linear-gradient(90deg, #68080c 0%, #920f15 50%, #68080c 100%);
+      border-color: #d4a353;
+    }
+
+    .side-col {
+      width: var(--side-col-width);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1023px) {
+      .side-col {
+        width: 100%;
+      }
+    }
+
+    .stage-bg {
+      background-color: var(--stage-bg);
+    }
+
+    /* Thanh chữ chạy chuẩn Đài Truyền Hình */
+    .tv-ticker-bar {
+      background-color: var(--ticker-bg);
+      color: var(--ticker-text);
+      border-color: var(--ticker-border);
+      font-size: var(--ticker-font-size);
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 10px rgba(0, 0, 0, 0.25);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tv-ticker-tag {
+      background: linear-gradient(135deg, var(--ticker-tag-bg) 0%, #991b1b 100%);
+      color: var(--ticker-tag-text);
+      box-shadow: 3px 0 10px rgba(0, 0, 0, 0.35);
+      letter-spacing: 0.06em;
+    }
+
+    .tv-ticker-viewport {
+      overflow: hidden;
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 44px;
+      padding-left: 100%;
+      animation: tickerRun 44s linear infinite;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      will-change: transform;
+    }
+
+    .tv-ticker-bar.paused .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerRun {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    #bottomLiftSpacer {
+      height: var(--bottom-lift);
+      background-color: var(--stage-bg);
+      transition: height 0.12s ease;
+    }
+
+    #topOffsetSpacer {
+      height: var(--top-offset);
+      background-color: var(--stage-bg);
+      transition: height 0.12s ease;
+    }
+
+    /* Tem TRỰC TIẾP chuẩn sóng truyền hình */
+    .live-badge-tv {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%);
+      border: 2px solid rgba(254, 240, 138, 0.92);
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      animation: liveGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes liveGlow {
+      0%, 100% { box-shadow: 0 4px 16px rgba(220, 38, 38, 0.5), 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50%      { box-shadow: 0 6px 24px rgba(220, 38, 38, 0.78), 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+
+    .live-ping-dot {
+      animation: livePing 1.3s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes livePing {
+      0%   { transform: scale(1); opacity: 1; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .eq-bar {
+      width: 3px;
+      background-color: #fde047;
+      border-radius: 2px;
+      animation: eqBounce 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      height: 4px !important;
+    }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50%      { height: 14px; }
+    }
+
+    /* Lớp Canvas Bút Vẽ đè lên biểu đồ TradingView (xuyên thấu khi chọn "Chạm biểu đồ") */
+    #drawCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    #drawCanvas.drawing-active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .slim-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .slim-scroll::-webkit-scrollbar-thumb {
+      background: rgba(245, 158, 11, 0.45);
+      border-radius: 999px;
+    }
+
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 2px solid #94a3b8;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .color-swatch:hover { transform: scale(1.12); }
+    .color-swatch.active {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px #ef4444, 0 0 0 4px #fef08a;
+    }
+
+    .pill-active {
+      background-color: #9b1c1c !important;
+      color: #ffffff !important;
+      border-color: #f59e0b !important;
+      box-shadow: 0 3px 10px rgba(155, 28, 28, 0.4);
+    }
+
+    .live-dot {
+      animation: livePulse 1.6s infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.84); }
+    }
+
+    .chroma-green {
+      background-color: #00b140 !important;
+      border-color: #00b140 !important;
+    }
+  </style>
+</head>
+
+<body class="h-screen w-screen overflow-hidden flex flex-col">
+
+  <!-- Trình phát nhạc Guitar riêng từ máy của anh -->
+  <audio id="bgMusicPlayer" preload="auto"></audio>
+
+  <!-- Lớp soi thử khuôn 16:9 mờ 40% -->
+  <div id="maskPreviewLayer" class="hidden fixed inset-0 z-[95] pointer-events-none">
+    <img id="maskPreviewImg" src="" alt="Khuôn 16:9 soi thử" class="w-full h-full object-fill opacity-40" />
+  </div>
+
+  <!-- ============================================================
+       1. THANH TRÊN CÙNG — CĂN CHÍNH GIỮA TUYỆT ĐỐI THẲNG HÀNG THANH ĐÁY
+       ============================================================ -->
+  <header id="topBrandBar" class="brand-bar shrink-0 h-11 px-3 sm:px-5 border-b-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 z-30 shadow-md">
+    <div class="flex items-center gap-2 min-w-0 justify-start">
+      <div id="brandLogoWrap" class="w-8 h-8 rounded-full bg-amber-500/20 border-2 border-[#fde047] flex items-center justify-center overflow-hidden shrink-0 shadow">
+        <img id="brandLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+        <span id="brandLogoFallback" class="text-base leading-none">☯️</span>
+      </div>
+      <span id="topBarLivePill" class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-600 border border-yellow-300 text-white text-[11px] font-black tracking-wider shadow">
+        <span class="w-2 h-2 rounded-full bg-white live-dot"></span>
+        <span>TRỰC TIẾP</span>
+      </span>
+      <span id="topMusicIndicator" class="hidden items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/35 border border-amber-400/40 text-amber-200 text-[10px] font-bold">
+        <span id="topEqBars" class="inline-flex items-end gap-0.5 h-3.5 eq-paused">
+          <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+        </span>
+        <span class="hidden xl:inline truncate max-w-[100px]" id="topMusicName">Nhạc Guitar</span>
+      </span>
+    </div>
+
+    <div class="text-center px-2 min-w-0">
+      <span class="font-black text-xs sm:text-base md:text-xl text-[#fde047] tracking-wide uppercase drop-shadow whitespace-nowrap">
+        MẬT MÃ CUỘC ĐỜI: TỬ VI - PHONG THỦY - NĂNG LƯỢNG SỐ
+      </span>
+    </div>
+
+    <!-- Góc phải: Mã đang chạy sống + Đồng hồ PLAY -->
+    <div class="flex items-center justify-end gap-1.5 sm:gap-2 min-w-0">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/40 border border-emerald-400/50 text-[10px] sm:text-xs font-extrabold text-emerald-300 truncate">
+        <span id="chartLiveDot" class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
+        <span id="activeSymbolBadge">🪙 Vàng XAUUSD (15m)</span>
+      </span>
+      <span id="autoRotateClock" class="hidden sm:inline-block font-mono text-[11px] font-extrabold text-[#fde047] bg-black/35 border border-amber-400/40 px-2 py-0.5 rounded-lg">
+        Sẵn sàng
+      </span>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       2. THÂN CHÍNH 3 CỘT (GIỮ NGUYÊN 4 Ô KHỚP KHUÔN 16:9 CANVA)
+       ============================================================ -->
+  <div id="studioWorkspace" class="flex-1 min-h-0 w-full flex flex-col lg:flex-row overflow-hidden bg-[#2b090b]">
+
+    <!-- ==================== CỘT TRÁI (Ô 1 + Ô 3) ==================== -->
+    <aside id="leftColumn" class="side-col hidden lg:flex flex-col h-full p-2 gap-2 border-r-2 border-[#d4a353]/80 bg-gradient-to-b from-[#5d090e] via-[#730c12] to-[#4e070b] z-30">
+
+      <!-- Ô 1 (TRÊN TRÁI): ẢNH CHỦ ĐỀ -->
+      <div id="box1Slot" class="h-[35%] min-h-[148px] rounded-2xl border-2 border-[#d4a353] bg-white/95 text-[#1f1a17] relative overflow-hidden flex flex-col items-center justify-center p-2.5 text-center shadow-lg transition">
+        <img id="box1Img" src="" alt="Ảnh Ô 1" class="hidden absolute inset-0 w-full h-full object-cover" />
+        <div id="box1Guide" class="relative z-10 flex flex-col items-center gap-1.5">
+          <div class="w-8 h-8 rounded-full bg-[#9b1c1c] text-white font-extrabold text-sm flex items-center justify-center shadow">1</div>
+          <div class="text-xs font-extrabold text-[#9b1c1c] uppercase">🖼️ Ô ẢNH CHỦ ĐỀ</div>
+          <p class="text-[11px] text-[#5c534a] leading-snug">Đặt ảnh Giá Vàng, Thị Trường hoặc bật phông xanh</p>
+          <div class="flex flex-wrap items-center justify-center gap-1 mt-0.5">
+            <label class="cursor-pointer px-2 py-1 rounded-lg bg-[#9b1c1c] hover:bg-[#741212] text-white text-[10px] font-bold transition">
+              Nạp ảnh
+              <input id="inputBox1Img" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="btnBox1Green" type="button" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition">Phông xanh</button>
+            <button id="btnBox1Clean" type="button" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#741212] text-[10px] font-bold transition">Trống</button>
+          </div>
+        </div>
+        <button id="btnBox1Reset" type="button" class="hidden absolute top-1.5 right-1.5 z-20 px-2 py-0.5 rounded-md bg-black/60 hover:bg-red-700 text-white text-[10px] font-bold opacity-55 hover:opacity-100 transition">Đổi</button>
+      </div>
+
+      <!-- Ô 3 (DƯỚI TRÁI): MÃ TRADINGVIEW • 3 CHẾ ĐỘ PLAY • NHẠC GUITAR • MÀU TV • XUẤT HTML -->
+      <div id="box3Panel" class="flex-1 min-h-0 rounded-2xl border-2 border-[#d4a353] bg-[#161820] text-[#f5f2eb] relative overflow-hidden flex flex-col shadow-xl">
+
+        <!-- Tấm che kín Ô 3 -->
+        <div id="coverBox3" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center p-4 text-center cursor-pointer select-none bg-gradient-to-b from-[#7c1111] via-[#9b1c1c] to-[#7c1d12] text-white">
+          <img id="coverBox3Img" src="" alt="Ảnh che Ô 3" class="hidden absolute inset-0 w-full h-full object-cover" />
+          <div id="coverBox3Default" class="relative z-10 space-y-2">
+            <div class="text-3xl">📈</div>
+            <div class="font-serif text-lg font-extrabold text-amber-200">MẬT MÃ CUỘC ĐỜI</div>
+            <div class="text-[11px] text-amber-100/90 leading-relaxed">Trường Quay Biểu Đồ Sống TradingView V8</div>
+            <div class="inline-block mt-1 px-2.5 py-1 rounded-full bg-black/30 border border-white/25 text-[10px] font-bold">🔓 Bấm mở (Phím H)</div>
+          </div>
+        </div>
+
+        <div class="shrink-0 px-2.5 py-1.5 bg-black/30 border-b border-white/10 flex items-center justify-between">
+          <span class="text-[11px] font-extrabold text-amber-300 tracking-wide">📊 Ô 3 • BIỂU ĐỒ &amp; PLAY</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto slim-scroll p-2.5 space-y-2.5">
+
+          <!-- 1. CHỌN MÃ TRADINGVIEW (MẶC ĐỊNH FX_IDC:XAUUSD) -->
+          <div class="rounded-xl bg-amber-500/10 border border-amber-400/50 p-2 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black text-yellow-300">📈 MÃ BIỂU ĐỒ SỐNG</span>
+              <button id="btnToggleTopChartBar" type="button" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[9px] font-bold text-amber-200">Ẩn thanh trên</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" class="sym-btn pill-active py-1.5 px-1.5 rounded-lg border border-white/15 text-[10px] font-extrabold transition" data-sym="FX_IDC:XAUUSD" data-label="🪙 Vàng XAUUSD">🪙 Vàng XAUUSD</button>
+              <button type="button" class="sym-btn py-1.5 px-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] font-bold transition" data-sym="FX_IDC:XAGUSD" data-label="⚪ Bạc XAGUSD">⚪ Bạc XAGUSD</button>
+              <button type="button" class="sym-btn py-1.5 px-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] font-bold transition" data-sym="TVC:USOIL" data-label="🛢️ Dầu WTI">🛢️ Dầu WTI</button>
+              <button type="button" class="sym-btn py-1.5 px-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] font-bold transition" data-sym="TVC:UKOIL" data-label="🛢️ Dầu Brent">🛢️ Dầu Brent</button>
+              <button type="button" class="sym-btn py-1.5 px-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] font-bold transition" data-sym="BINANCE:BTCUSDT" data-label="₿ Bitcoin">₿ Bitcoin</button>
+              <button type="button" class="sym-btn py-1.5 px-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] font-bold transition" data-sym="NASDAQ:NVDA" data-label="💻 Nvidia AI">💻 Nvidia AI</button>
+              <button type="button" class="sym-btn py-1.5 px-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] font-bold transition" data-sym="NASDAQ:NDX" data-label="📊 Nasdaq 100">📊 Nasdaq 100</button>
+              <button type="button" class="sym-btn py-1.5 px-1.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] font-bold transition" data-sym="TVC:DXY" data-label="💵 Chỉ số USD">💵 Chỉ số USD</button>
+            </div>
+
+            <div class="flex gap-1 pt-0.5">
+              <input id="inputCustomSymbol" type="text" value="FX_IDC:XAUUSD" placeholder="Dán link TradingView hoặc mã..." class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-black/50 border border-white/20 text-[10px] font-bold text-white focus:outline-none focus:border-amber-400" />
+              <button id="btnApplySymbol" type="button" class="px-2 py-1 rounded-lg bg-[#9b1c1c] hover:bg-red-700 text-white text-[10px] font-extrabold">Chạy</button>
+            </div>
+
+            <!-- 6 Khung nến -->
+            <div class="grid grid-cols-6 gap-1 pt-0.5">
+              <button type="button" class="tf-btn py-0.5 rounded border border-white/15 bg-white/5 text-[9px] font-bold" data-tf="5">5m</button>
+              <button type="button" class="tf-btn pill-active py-0.5 rounded border border-white/15 text-[9px] font-bold" data-tf="15">15m</button>
+              <button type="button" class="tf-btn py-0.5 rounded border border-white/15 bg-white/5 text-[9px] font-bold" data-tf="60">1H</button>
+              <button type="button" class="tf-btn py-0.5 rounded border border-white/15 bg-white/5 text-[9px] font-bold" data-tf="240">4H</button>
+              <button type="button" class="tf-btn py-0.5 rounded border border-white/15 bg-white/5 text-[9px] font-bold" data-tf="D">1D</button>
+              <button type="button" class="tf-btn py-0.5 rounded border border-white/15 bg-white/5 text-[9px] font-bold" data-tf="W">1W</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1">
+              <button id="btnChartDark" type="button" class="pill-active py-1 rounded-lg border border-white/15 text-[10px] font-bold">🌙 Biểu đồ Tối</button>
+              <button id="btnChartLight" type="button" class="py-1 rounded-lg border border-white/15 bg-white/5 text-[10px] font-bold">☀️ Biểu đồ Sáng</button>
+            </div>
+          </div>
+
+          <!-- 2. CHỌN 3 KIỂU HOẠT ĐỘNG CHO NÚT ▶ PLAY -->
+          <div class="rounded-xl bg-emerald-950/45 border border-emerald-400/50 p-2 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-black text-emerald-300">▶ KIỂU CHẠY NÚT PLAY</span>
+              <span class="font-mono font-bold text-yellow-300"><span id="rotateSecVal">30</span>s</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1">
+              <button type="button" class="play-mode-btn pill-active py-1.5 px-2 rounded-lg border border-white/15 text-[10px] font-extrabold text-left transition" data-pmode="tf">
+                🪙 Xoay khung nến (5m→15m→1H→4H→1D)
+              </button>
+              <button type="button" class="play-mode-btn py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] font-bold text-left transition" data-pmode="symbols">
+                📊 Xoay 8 mã (Vàng→Bạc→Dầu→BTC→NVDA)
+              </button>
+              <button type="button" class="play-mode-btn py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[10px] font-bold text-left transition" data-pmode="tvonly">
+                🎸 Giữ nguyên biểu đồ (Chỉ chạy TV &amp; Nhạc)
+              </button>
+            </div>
+
+            <div id="rotateTimingBox" class="space-y-1 pt-0.5">
+              <div class="grid grid-cols-4 gap-1">
+                <button type="button" class="rot-preset py-1 rounded border border-white/15 bg-white/5 text-[10px] font-bold" data-sec="15">15s</button>
+                <button type="button" class="rot-preset pill-active py-1 rounded border border-white/15 text-[10px] font-bold" data-sec="30">30s</button>
+                <button type="button" class="rot-preset py-1 rounded border border-white/15 bg-white/5 text-[10px] font-bold" data-sec="60">1p</button>
+                <button type="button" class="rot-preset py-1 rounded border border-white/15 bg-white/5 text-[10px] font-bold" data-sec="120">2p</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[10px] pt-0.5 border-t border-white/10">
+              <label class="inline-flex items-center gap-1 cursor-pointer font-semibold text-emerald-200">
+                <input id="chkMusicSync" type="checkbox" checked class="accent-emerald-400" />
+                <span>🎸 Nhạc theo PLAY</span>
+              </label>
+              <a href="https://vn.tradingview.com/chart/VtYHGsmZ/?symbol=FX_IDC%3AXAUUSD" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline font-bold">↗️ Tab gốc</a>
+            </div>
+          </div>
+
+          <!-- 3. CẤY NHẠC GUITAR RIÊNG -->
+          <div class="rounded-xl bg-emerald-950/60 border border-emerald-400/50 p-2 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black text-emerald-300">🎸 NHẠC GUITAR RIÊNG</span>
+              <span id="musicTrackCount" class="text-[10px] font-bold text-amber-200">0 bài</span>
+            </div>
+            <label class="w-full cursor-pointer py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] shadow inline-flex items-center justify-center gap-1 transition">
+              <span>📂</span><span>Chọn file Nhạc từ máy</span>
+              <input id="inputMusicFiles" type="file" accept="audio/*" multiple class="hidden" />
+            </label>
+            <div id="musicTrackName" class="text-[10px] font-bold text-amber-100 truncate bg-black/35 px-2 py-1 rounded-md border border-white/10">
+              Chưa chọn nhạc Guitar
+            </div>
+            <div class="grid grid-cols-4 gap-1">
+              <button id="btnMusicPlay" type="button" class="col-span-2 py-1 rounded-lg bg-white/15 hover:bg-emerald-600 text-white text-[10px] font-extrabold transition">▶ Nhạc (M)</button>
+              <button id="btnMusicNext" type="button" class="py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[10px] font-bold">⏭️</button>
+              <button id="btnMusicDuck" type="button" class="py-1 rounded-lg bg-white/10 hover:bg-amber-600 text-amber-200 hover:text-white text-[10px] font-bold" title="Hạ nhạc êm 15% khi nói (D)">🎙️ Êm</button>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] font-bold">
+              <span>🔊</span>
+              <input id="musicVolSlider" type="range" min="0" max="100" value="35" class="flex-1 accent-emerald-400 cursor-pointer" />
+              <span id="musicVolVal" class="font-mono text-emerald-200 min-w-[26px] text-right">35%</span>
+            </div>
+          </div>
+
+          <!-- 4. NÂNG CHỮ ĐÁY & MÀU CHỮ CHẠY TV -->
+          <div class="rounded-xl bg-white/5 border border-white/15 p-2 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-extrabold text-amber-300">⬆️ Nâng chữ đáy</span>
+              <span class="font-mono font-bold text-white"><span id="bottomLiftVal">48</span>px</span>
+            </div>
+            <input id="bottomLiftSlider" type="range" min="0" max="130" step="2" value="48" class="w-full accent-amber-400 cursor-pointer" />
+
+            <div class="flex items-center justify-between pt-1 border-t border-white/10">
+              <span class="text-[11px] font-extrabold text-amber-300">📺 Chữ Chạy TV</span>
+              <button id="btnEditTickers" type="button" class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-bold">✏️ Sửa chữ</button>
+            </div>
+
+            <div class="grid grid-cols-5 gap-1">
+              <button type="button" class="ticker-preset h-5 rounded border-2 border-yellow-300 font-black text-[9px]" data-bg="#7f0c11" data-fg="#fde047" data-bd="#eab308" data-tag="#dc2626" style="background:#7f0c11;color:#fde047">Vàng</button>
+              <button type="button" class="ticker-preset h-5 rounded border border-white/30 font-black text-[9px]" data-bg="#0b3a78" data-fg="#ffffff" data-bd="#60a5fa" data-tag="#dc2626" style="background:#0b3a78;color:#ffffff">VTV</button>
+              <button type="button" class="ticker-preset h-5 rounded border border-white/30 font-black text-[9px]" data-bg="#facc15" data-fg="#7f1d1d" data-bd="#991b1b" data-tag="#991b1b" style="background:#facc15;color:#7f1d1d">Kim</button>
+              <button type="button" class="ticker-preset h-5 rounded border border-white/30 font-black text-[9px]" data-bg="#0f172a" data-fg="#facc15" data-bd="#f59e0b" data-tag="#b91c1c" style="background:#0f172a;color:#facc15">Đen</button>
+              <button type="button" class="ticker-preset h-5 rounded border border-white/30 font-black text-[9px]" data-bg="#f8fafc" data-fg="#1d4ed8" data-bd="#cbd5e1" data-tag="#9b1c1c" style="background:#f8fafc;color:#1d4ed8">Sáng</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1">
+              <label class="flex items-center justify-between gap-1 bg-black/35 px-1.5 py-0.5 rounded border border-white/10 cursor-pointer text-[10px] font-bold">
+                <span>Nền</span>
+                <input id="pickTickerBg" type="color" value="#7f0c11" class="w-4 h-4 bg-transparent border-0 cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-1 bg-black/35 px-1.5 py-0.5 rounded border border-white/10 cursor-pointer text-[10px] font-bold">
+                <span>Chữ</span>
+                <input id="pickTickerFg" type="color" value="#fde047" class="w-4 h-4 bg-transparent border-0 cursor-pointer" />
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between text-[10px] pt-0.5">
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <input id="chkShowTopTicker" type="checkbox" checked class="accent-amber-500" />
+                <span>Chữ trên</span>
+              </label>
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <input id="chkShowBottomTicker" type="checkbox" checked class="accent-amber-500" />
+                <span>Chữ dưới</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- LOGO • SOI KHUÔN • XUẤT HTML ĐẨY GITHUB -->
+          <div class="grid grid-cols-3 gap-1">
+            <label class="cursor-pointer text-center py-1 px-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-[10px] font-bold">
+              🏅 Logo
+              <input id="inputBrandLogo" type="file" accept="image/*" class="hidden" />
+            </label>
+            <label class="cursor-pointer text-center py-1 px-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-gray-200 text-[10px] font-bold">
+              📐 Khuôn
+              <input id="inputMaskFile" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="btnExportHtml" type="button" class="py-1 px-1 rounded-lg bg-[#9b1c1c] hover:bg-red-700 text-white text-[10px] font-bold" title="Xuất file HTML đẩy lên GitHub matmacuocdoi.vn">🌐 HTML</button>
+          </div>
+          <button id="btnToggleMask" type="button" class="hidden w-full py-1 rounded-lg bg-red-600/80 text-white text-[10px] font-bold">Ẩn lớp soi khuôn</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== CỘT CHÍNH GIỮA: BIỂU ĐỒ SỐNG TRADINGVIEW FX_IDC:XAUUSD + BÚT VẼ ĐÈ TRỰC TIẾP ==================== -->
+    <main id="centerStage" class="flex-1 min-w-0 min-h-0 flex flex-col stage-bg relative overflow-hidden">
+
+      <div id="topOffsetSpacer" class="shrink-0"></div>
+
+      <!-- DÒNG CHỮ CHẠY TRUYỀN HÌNH PHÍA TRÊN -->
+      <div id="topTickerBar" class="tv-ticker-bar shrink-0 h-9 border-b-2 flex items-center font-black tracking-wide z-20">
+        <div class="tv-ticker-tag shrink-0 h-full px-3 flex items-center gap-1.5 text-[11px] font-black uppercase">
+          <span>📊</span><span>BIỂU ĐỒ SỐNG</span>
+        </div>
+        <div class="tv-ticker-viewport">
+          <div id="topTickerTrack" class="ticker-track"></div>
+        </div>
+      </div>
+
+      <!-- Thanh chọn mã siêu gọn ngay trên đầu biểu đồ -->
+      <div id="topChartQuickBar" class="shrink-0 bg-[#131722] border-b border-white/10 px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1.5 z-20 text-[11px]">
+        <div class="flex flex-wrap items-center gap-1">
+          <button type="button" class="quick-sym-pill pill-active px-2 py-0.5 rounded-lg border border-white/15 font-extrabold transition" data-sym="FX_IDC:XAUUSD" data-label="🪙 Vàng XAUUSD">🪙 Vàng XAUUSD</button>
+          <button type="button" class="quick-sym-pill px-2 py-0.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 font-bold transition" data-sym="FX_IDC:XAGUSD" data-label="⚪ Bạc XAGUSD">⚪ Bạc</button>
+          <button type="button" class="quick-sym-pill px-2 py-0.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 font-bold transition" data-sym="TVC:USOIL" data-label="🛢️ Dầu WTI">🛢️ WTI</button>
+          <button type="button" class="quick-sym-pill px-2 py-0.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 font-bold transition" data-sym="TVC:UKOIL" data-label="🛢️ Dầu Brent">🛢️ Brent</button>
+          <button type="button" class="quick-sym-pill px-2 py-0.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 font-bold transition" data-sym="BINANCE:BTCUSDT" data-label="₿ Bitcoin">₿ Bitcoin</button>
+          <button type="button" class="quick-sym-pill px-2 py-0.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 font-bold transition" data-sym="NASDAQ:NVDA" data-label="💻 Nvidia AI">💻 Nvidia</button>
+          <button type="button" class="quick-sym-pill px-2 py-0.5 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 font-bold transition" data-sym="NASDAQ:NDX" data-label="📊 Nasdaq 100">📊 Nasdaq</button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <span class="hidden md:inline text-[10px] font-bold text-emerald-300 bg-emerald-950/70 border border-emerald-500/40 px-2 py-0.5 rounded-full">
+            ✅ Thời gian thực (Tiếng Việt)
+          </span>
+        </div>
+      </div>
+
+      <!-- SÂN KHẤU BIỂU ĐỒ SỐNG TRADINGVIEW + TEM TRỰC TIẾP + LỚP CANVAS BÚT VẼ -->
+      <div id="stageViewport" class="flex-1 min-h-0 relative overflow-hidden bg-[#131722]">
+
+        <!-- TEM "● TRỰC TIẾP" CHUẨN ĐÀI TRUYỀN HÌNH -->
+        <div id="stageLiveBadge" class="hidden absolute top-3 left-14 z-30 pointer-events-none select-none flex items-center gap-2">
+          <div class="live-badge-tv rounded-xl px-3.5 py-1.5 flex items-center gap-2.5 text-white">
+            <span class="relative flex h-3 w-3">
+              <span class="live-ping-dot absolute inline-flex h-full w-full rounded-full bg-white opacity-80"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+            </span>
+            <span class="font-black text-xs sm:text-sm tracking-widest uppercase">TRỰC TIẾP</span>
+            <span id="liveStageClock" class="font-mono text-[11px] sm:text-xs font-bold bg-black/35 px-1.5 py-0.5 rounded-md text-yellow-200">00:00</span>
+          </div>
+          <div id="stageLogoMini" class="hidden w-9 h-9 rounded-full border-2 border-amber-400 bg-black/50 overflow-hidden shadow-lg">
+            <img id="stageLogoMiniImg" src="" alt="Logo kênh" class="w-full h-full object-cover" />
+          </div>
+        </div>
+
+        <!-- Chỉ báo đếm ngược khi đang bật PLAY -->
+        <div id="rotateOverlayPill" class="hidden absolute bottom-3 right-3 z-30 pointer-events-none px-3 py-1 rounded-full bg-black/80 border border-amber-400/70 text-amber-300 text-xs font-extrabold font-mono shadow-lg">
+          <span id="rotateOverlayLabel">▶ Tự chuyển khung nến sau</span> <span id="rotateRemainText">30</span>s
+        </div>
+
+        <!-- LỚP CANVAS BÚT VẼ PHỦ ĐÈ TRỰC TIẾP LÊN BIỂU ĐỒ TRADINGVIEW -->
+        <canvas id="drawCanvas"></canvas>
+
+        <!-- BIỂU ĐỒ SỐNG TRADINGVIEW CHÍNH THỨC -->
+        <iframe
+          id="tvChartIframe"
+          title="Biểu đồ trực tuyến TradingView FX_IDC:XAUUSD"
+          class="w-full h-full border-0 block"
+          allowtransparency="true"
+          allowfullscreen="true"
+          scrolling="no">
+        </iframe>
+      </div>
+
+      <!-- DÒNG CHỮ CHẠY TRUYỀN HÌNH PHÍA DƯỚI -->
+      <div id="bottomTickerBar" class="tv-ticker-bar shrink-0 h-9 border-t-2 border-b-2 flex items-center font-black tracking-wide z-20">
+        <div class="tv-ticker-tag shrink-0 h-full px-3 flex items-center gap-1.5 text-[11px] font-black uppercase">
+          <span>🔔</span><span>THÔNG BÁO</span>
+        </div>
+        <div class="tv-ticker-viewport">
+          <div id="bottomTickerTrack" class="ticker-track"></div>
+        </div>
+      </div>
+
+      <div id="bottomLiftSpacer" class="shrink-0"></div>
+    </main>
+
+    <!-- ==================== CỘT PHẢI (Ô 2 + Ô 4: PLAY • BÚT VẼ • CHỤP ẢNH ĐẦY ĐỦ!) ==================== -->
+    <aside id="rightColumn" class="side-col flex flex-col h-[38vh] lg:h-full p-2 gap-2 border-t-2 lg:border-t-0 lg:border-l-2 border-[#d4a353]/80 bg-gradient-to-b from-[#5d090e] via-[#730c12] to-[#4e070b] z-30">
+
+      <!-- Ô 2 (TRÊN PHẢI): MẶT NGƯỜI / CAMERA -->
+      <div id="box2Slot" class="hidden lg:flex h-[35%] min-h-[148px] rounded-2xl border-2 border-[#d4a353] bg-white/95 text-[#1f1a17] relative overflow-hidden flex-col items-center justify-center p-2.5 text-center shadow-lg transition">
+        <img id="box2Img" src="" alt="Hình Ô 2" class="hidden absolute inset-0 w-full h-full object-cover" />
+        <div id="box2Guide" class="relative z-10 flex flex-col items-center gap-1.5">
+          <div class="w-8 h-8 rounded-full bg-[#1d4ed8] text-white font-extrabold text-sm flex items-center justify-center shadow">2</div>
+          <div class="text-xs font-extrabold text-[#9b1c1c] uppercase">🎥 Ô MẶT NGƯỜI / CAMERA</div>
+          <p class="text-[11px] text-[#5c534a] leading-snug">Đặt khung Camera OBS hoặc ảnh đại diện của anh</p>
+          <div class="flex flex-wrap items-center justify-center gap-1 mt-0.5">
+            <label class="cursor-pointer px-2 py-1 rounded-lg bg-[#9b1c1c] hover:bg-[#741212] text-white text-[10px] font-bold transition">
+              Nạp ảnh
+              <input id="inputBox2Img" type="file" accept="image/*" class="hidden" />
+            </label>
+            <button id="btnBox2Green" type="button" class="px-2 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold transition">Phông xanh</button>
+            <button id="btnBox2Clean" type="button" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-[#741212] text-[10px] font-bold transition">Trống</button>
+          </div>
+        </div>
+        <button id="btnBox2Reset" type="button" class="hidden absolute top-1.5 right-1.5 z-20 px-2 py-0.5 rounded-md bg-black/60 hover:bg-red-700 text-white text-[10px] font-bold opacity-55 hover:opacity-100 transition">Đổi</button>
+      </div>
+
+      <!-- Ô 4 (DƯỚI PHẢI): PLAY • TRỰC TIẾP • BÚT KẺ VẼ • CHỤP ẢNH PNG • ẢNH CHE -->
+      <div id="box4Panel" class="flex-1 min-h-0 rounded-2xl border-2 border-[#d4a353] bg-[#161820] text-[#f5f2eb] relative overflow-hidden flex flex-col shadow-xl">
+
+        <!-- Tấm che kín Ô 4 -->
+        <div id="coverBox4" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center p-4 text-center cursor-pointer select-none bg-gradient-to-b from-[#7c1111] via-[#9b1c1c] to-[#7c1d12] text-white">
+          <img id="coverBox4Img" src="" alt="Ảnh che Ô 4" class="hidden absolute inset-0 w-full h-full object-cover" />
+          <div id="coverBox4Default" class="relative z-10 space-y-2">
+            <div class="text-3xl">🎙️</div>
+            <div class="font-serif text-lg font-extrabold text-amber-200">NGUYỄN TUẤN ANH</div>
+            <div class="text-[11px] text-amber-100/90 leading-relaxed">
+              • <strong>Space</strong>: PLAY / Dừng<br/>
+              • <strong>← / →</strong>: Đổi nhanh<br/>
+              • <strong>P</strong>: Chụp ảnh • <strong>L</strong>: Trực tiếp • <strong>H</strong>: Mở
+            </div>
+            <div class="inline-block mt-1 px-2.5 py-1 rounded-full bg-black/30 border border-white/25 text-[10px] font-bold">🔓 Bấm mở (Phím H)</div>
+          </div>
+        </div>
+
+        <div class="shrink-0 px-2.5 py-1.5 bg-black/30 border-b border-white/10 flex items-center justify-between gap-1">
+          <span class="text-[11px] font-extrabold text-amber-300 tracking-wide">🎛️ Ô 4 • PLAY, VẼ &amp; CHỤP</span>
+          <button id="btnCoverBoth" type="button" class="px-2 py-0.5 rounded-lg bg-[#9b1c1c] hover:bg-red-700 text-white text-[10px] font-extrabold transition" title="Che kín cả Ô 3 &amp; Ô 4 (Phím H)">🙈 Che (H)</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto slim-scroll p-2.5 space-y-2">
+
+          <!-- 1. NÚT PLAY (HOẠT ĐỘNG THEO 1 TRONG 3 CHẾ ĐỘ CHỌN BÊN Ô 3!) -->
+          <div class="space-y-1">
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btnAutoPlay" type="button" class="col-span-2 py-2 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black text-xs shadow-lg inline-flex items-center justify-center gap-1 transition" title="Bấm PLAY để chạy theo chế độ anh đã chọn ở Ô 3 (Phím Space)">
+                <span>▶</span><span id="playBtnText">PLAY (Khung nến)</span>
+              </button>
+              <button id="btnNextStep" type="button" class="py-2 px-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-extrabold text-[11px] inline-flex items-center justify-center gap-1 transition" title="Chuyển sang bước kế tiếp (Phím →)">
+                <span>⏭️</span><span>Kế</span>
+              </button>
+            </div>
+
+            <!-- Thanh tiến độ đếm ngược -->
+            <div class="h-1.5 w-full rounded-full bg-white/15 overflow-hidden border border-white/15">
+              <div id="rotateBarFill" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-amber-400 to-yellow-300 transition-[width] duration-200"></div>
+            </div>
+          </div>
+
+          <!-- 2. BẬT / TẮT TEM TRỰC TIẾP -->
+          <div class="flex items-center gap-1.5">
+            <button id="btnToggleLive" type="button" class="flex-1 py-1.5 px-2 rounded-xl border-2 border-red-500/60 bg-red-950/50 hover:bg-red-700 text-red-100 font-extrabold text-[11px] inline-flex items-center justify-center gap-1.5 shadow transition">
+              <span id="btnLiveDot" class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+              <span id="btnLiveText">Bật TRỰC TIẾP (L)</span>
+            </button>
+            <button id="btnLivePos" type="button" class="px-2 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-[10px] font-bold text-amber-200" title="Đổi vị trí Trái / Phải">⇄</button>
+          </div>
+
+          <!-- 3. BỘ BÚT KẺ VẼ ĐÈ LÊN BIỂU ĐỒ TRADINGVIEW -->
+          <div class="rounded-xl bg-white/5 border border-amber-400/35 p-2 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-amber-300">🖍️ VẼ ĐÈ LÊN BIỂU ĐỒ</span>
+              <button id="btnReloadChart" type="button" class="px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-amber-200" title="Tải lại biểu đồ TradingView">🔄</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1">
+              <button type="button" data-tool="cursor" class="draw-tool-btn pill-active py-1.5 px-2 rounded-lg border border-white/15 text-[11px] font-bold inline-flex items-center justify-center gap-1 transition" title="Tắt bút để chạm & kéo trực tiếp biểu đồ TradingView">
+                <span>👆</span><span>Chạm biểu đồ</span>
+              </button>
+              <button type="button" data-tool="laser" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[11px] font-bold inline-flex items-center justify-center gap-1 transition">
+                <span>🔴</span><span>Laser chỉ</span>
+              </button>
+              <button type="button" data-tool="circle" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[11px] font-bold inline-flex items-center justify-center gap-1 transition">
+                <span>⭕</span><span>Khoanh tròn</span>
+              </button>
+              <button type="button" data-tool="pen" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[11px] font-bold inline-flex items-center justify-center gap-1 transition">
+                <span>🖊️</span><span>Bút vẽ</span>
+              </button>
+              <button type="button" data-tool="arrow" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[11px] font-bold inline-flex items-center justify-center gap-1 transition">
+                <span>➡️</span><span>Mũi tên</span>
+              </button>
+              <button type="button" data-tool="rect" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[11px] font-bold inline-flex items-center justify-center gap-1 transition">
+                <span>⬜</span><span>Vùng giá</span>
+              </button>
+              <button type="button" data-tool="highlighter" class="draw-tool-btn col-span-2 py-1.5 px-2 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 text-[11px] font-bold inline-flex items-center justify-center gap-1 transition">
+                <span>🖍️</span><span>Bút dạ quang tô vùng nến</span>
+              </button>
+            </div>
+
+            <!-- 5 màu mực -->
+            <div class="flex items-center justify-between bg-black/35 px-2 py-1.5 rounded-lg border border-white/10">
+              <span class="text-[10px] font-bold text-gray-300">Màu:</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="color-swatch active" data-color="#ef4444" style="background:#ef4444" title="Màu Đỏ"></button>
+                <button type="button" class="color-swatch" data-color="#facc15" style="background:#facc15" title="Màu Vàng"></button>
+                <button type="button" class="color-swatch" data-color="#ffffff" style="background:#ffffff" title="Màu Trắng"></button>
+                <button type="button" class="color-swatch" data-color="#22c55e" style="background:#22c55e" title="Xanh Lá Tăng"></button>
+                <button type="button" class="color-swatch" data-color="#38bdf8" style="background:#38bdf8" title="Xanh Biển"></button>
+              </div>
+            </div>
+
+            <!-- Cỡ nét + Hoàn tác + Xóa sạch -->
+            <div class="grid grid-cols-4 gap-1">
+              <select id="strokeWidthSelect" class="col-span-2 rounded-lg bg-black/50 border border-white/15 px-1.5 py-1 text-[11px] font-bold text-white cursor-pointer">
+                <option value="3">Nét mảnh</option>
+                <option value="5" selected>Nét vừa</option>
+                <option value="9">Nét đậm</option>
+                <option value="14">Siêu to</option>
+              </select>
+              <button id="btnUndo" type="button" class="py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold" title="Hoàn tác (Ctrl+Z)">↩️</button>
+              <button id="btnClearDraw" type="button" class="py-1 rounded-lg bg-red-600/30 hover:bg-red-600 text-red-200 hover:text-white text-xs font-bold" title="Xóa sạch nét vẽ">🗑️</button>
+            </div>
+
+            <label class="flex items-center gap-1.5 text-[10px] font-semibold text-amber-100 cursor-pointer">
+              <input id="chkPauseOnDraw" type="checkbox" checked class="accent-amber-500" />
+              <span>⏸ Đặt bút vẽ là tự dừng xoay</span>
+            </label>
+          </div>
+
+          <!-- ⭐ 4. NÚT CHỤP ẢNH BIỂU ĐỒ + NÉT VẼ (KHÔNG BAO GIỜ QUÊN!) & NÚT CHỮ TV / ẢNH CHE -->
+          <div class="space-y-1.5">
+            <button id="btnCaptureChart" type="button" class="w-full py-2 px-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-black text-xs shadow-lg inline-flex items-center justify-center gap-1.5 transition" title="Chụp ảnh sắc nét biểu đồ Vàng TradingView + toàn bộ nét vẽ (Phím P)">
+              <span>📸</span><span>Chụp Ảnh Biểu Đồ + Nét Vẽ (P)</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btnToggleTickersRun" type="button" class="py-1.5 px-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-[10px] font-extrabold transition">⏸ Dừng chữ TV</button>
+              <label class="cursor-pointer py-1.5 px-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-amber-200 text-[10px] font-bold inline-flex items-center justify-center gap-1 transition">
+                <span>🖼️</span><span>Ảnh che</span>
+                <input id="inputCoverBothImg" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============================================================
+       3. THANH ĐÁY ĐỒNG BỘ THƯƠNG HIỆU — CĂN CHÍNH GIỮA
+       ============================================================ -->
+  <footer id="bottomBrandBar" class="brand-bar shrink-0 h-10 px-3 sm:px-6 border-t-2 grid grid-cols-[1fr_auto_1fr] items-center gap-2 z-30 shadow-inner">
+    <span class="hidden md:inline-block text-[11px] font-bold text-amber-100/90 tracking-wide truncate">
+      Nguyễn Tuấn Anh • Biểu Đồ Sống TradingView V8
+    </span>
+
+    <div class="flex items-center justify-center gap-4 sm:gap-7 font-black text-xs sm:text-base md:text-lg text-[#fde047] tracking-wide drop-shadow whitespace-nowrap">
+      <span>https://matmacuocdoi.vn</span>
+      <span>KẾT NỐI: @789.414.153</span>
+    </div>
+
+    <span class="hidden md:inline-block text-right text-[11px] font-bold text-amber-100/80 truncate">
+      Space: PLAY • P: Chụp ảnh • M: Nhạc • L: Trực tiếp
+    </span>
+  </footer>
+
+  <!-- HỘP THOẠI XEM TRƯỚC & TẢI ẢNH CHỤP BIỂU ĐỒ + NÉT VẼ -->
+  <div id="captureModal" class="hidden fixed inset-0 z-[120] bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-[#1b1f27] text-white border-2 border-amber-400/70 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-black/30">
+        <h3 id="captureModalTitle" class="font-extrabold text-base sm:text-lg text-amber-300">📸 Ảnh Chụp Biểu Đồ Vàng TradingView + Nét Vẽ</h3>
+        <button id="btnCloseCapture" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-red-600 font-bold">✕</button>
+      </div>
+
+      <!-- Chế độ ảnh đã chụp xong -->
+      <div id="captureSuccessBox" class="p-4 overflow-auto flex-1 bg-black/45 flex flex-col items-center justify-center gap-3">
+        <img id="capturedPreviewImg" src="" alt="Ảnh chụp biểu đồ TradingView" class="max-w-full max-h-[60vh] rounded-xl shadow-xl border border-white/20" />
+        <p id="captureNoteText" class="text-xs text-emerald-200 text-center font-semibold"></p>
+      </div>
+
+      <!-- Khung hướng dẫn dự phòng nếu khung Xem trước Gemini chặn quyền chụp màn hình của iFrame chéo -->
+      <div id="captureFallbackBox" class="hidden p-5 overflow-auto flex-1 space-y-3.5 text-xs sm:text-sm">
+        <div class="rounded-2xl bg-amber-500/15 border border-amber-400/50 p-4 text-amber-100 leading-relaxed">
+          <div class="font-black text-amber-300 text-sm mb-1">ℹ️ Vì sao trong khung Xem trước này trình duyệt hỏi quyền chụp?</div>
+          Biểu đồ nến TradingView là dữ liệu bảo mật trực tiếp từ máy chủ <code>tradingview.com</code>. Khi anh bấm <strong>"🌐 HTML"</strong> xuất file đẩy lên <strong>GitHub (`matmacuocdoi.vn`)</strong> hoặc mở file trực tiếp bằng Chrome, nút <strong>📸 Chụp ảnh</strong> sẽ chụp trọn cả cây nến Vàng lẫn nét khoanh đỏ chỉ bằng 1 cú bấm!
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl bg-white/5 border border-white/15 p-3.5 space-y-1.5">
+            <div class="font-extrabold text-emerald-300">✅ Cách chụp cực nhanh ngay lúc này:</div>
+            <p class="text-gray-200">Nhấn tổ hợp phím <strong>Windows + Shift + S</strong> (hoặc nút <strong>PrtSc</strong>) để cắt gọn khung biểu đồ kèm nét vẽ, hoặc bấm vào biểu tượng <strong>📷 Camera</strong> góc trên phải ngay trong khung TradingView.</p>
+          </div>
+          <div class="rounded-2xl bg-white/5 border border-white/15 p-3.5 space-y-2">
+            <div class="font-extrabold text-sky-300">🎨 Tải riêng lớp Khung TV + Nét Vẽ:</div>
+            <p class="text-gray-200">Hoặc bấm nút bên dưới để xuất nhanh lớp khung viền + chữ chạy TV + nét vẽ anh vừa khoanh.</p>
+            <button id="btnCaptureOverlayOnly" type="button" class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold">⬇️ Xuất lớp Khung + Nét Vẽ (PNG)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-t border-white/10 bg-black/30">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnCaptureRetryTab" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">📸 Chụp trọn Khung 16:9</button>
+          <button id="btnCaptureCenterOnly" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">🎯 Chỉ cắt khung Biểu đồ giữa</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnCloseCapture2" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold">Đóng</button>
+          <a id="btnDownloadImg" href="#" download="mat-ma-cuoc-doi-xauusd.png" class="hidden px-4 py-2 rounded-xl bg-[#9b1c1c] hover:bg-red-700 text-white text-xs sm:text-sm font-extrabold shadow">⬇️ Tải Ảnh PNG Về Máy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HỘP THOẠI SỬA 2 DÒNG CHỮ CHẠY TV -->
+  <div id="tickerModal" class="hidden fixed inset-0 z-[115] bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-[#1b1f27] text-white border-2 border-amber-500/50 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-white/10">
+        <h3 class="font-extrabold text-base text-amber-300">📺 Chỉnh Sửa 2 Dòng Chữ Chạy Truyền Hình</h3>
+        <button id="btnCloseTickerModal" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-red-600 font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs sm:text-sm">
+        <div>
+          <label for="txtTopTicker" class="block font-bold text-amber-200 mb-1">Dòng chữ chạy PHÍA TRÊN (ngăn cách nhiều câu bằng dấu | ):</label>
+          <textarea id="txtTopTicker" rows="3" class="w-full p-3 rounded-xl bg-black/45 border border-white/20 text-white focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+        <div>
+          <label for="txtBottomTicker" class="block font-bold text-amber-200 mb-1">Dòng chữ chạy PHÍA DƯỚI (ngăn cách nhiều câu bằng dấu | ):</label>
+          <textarea id="txtBottomTicker" rows="3" class="w-full p-3 rounded-xl bg-black/45 border border-white/20 text-white focus:outline-none focus:border-amber-400"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 px-5 py-3 border-t border-white/10 bg-black/30">
+        <button id="btnCloseTickerModal2" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Đóng</button>
+        <button id="btnSaveTickers" type="button" class="px-4 py-2 rounded-xl bg-[#9b1c1c] hover:bg-red-700 text-white text-xs font-extrabold">✅ Lưu Chữ Chạy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo nổi (Toast) -->
+  <div id="toast" class="fixed top-12 left-1/2 -translate-x-1/2 -translate-y-4 bg-black/90 border border-amber-400/60 text-amber-100 px-5 py-2 rounded-full text-xs sm:text-sm font-bold opacity-0 pointer-events-none transition-all duration-200 z-[130] shadow-2xl">
+    Thông báo
+  </div>
+
+  <script>
+    /* ============================================================
+       1. CẤU HÌNH BIỂU ĐỒ SỐNG TRADINGVIEW & 3 CHẾ ĐỘ PLAY
+       ============================================================ */
+    const WATCHLIST = [
+      { sym: 'FX_IDC:XAUUSD', label: '🪙 Vàng XAUUSD' },
+      { sym: 'FX_IDC:XAGUSD', label: '⚪ Bạc XAGUSD' },
+      { sym: 'TVC:USOIL',     label: '🛢️ Dầu WTI' },
+      { sym: 'TVC:UKOIL',     label: '🛢️ Dầu Brent' },
+      { sym: 'BINANCE:BTCUSDT', label: '₿ Bitcoin' },
+      { sym: 'NASDAQ:NVDA',   label: '💻 Nvidia AI' },
+      { sym: 'NASDAQ:NDX',    label: '📊 Nasdaq 100' },
+      { sym: 'TVC:DXY',       label: '💵 Chỉ số USD' }
+    ];
+
+    const TIMEFRAMES = [
+      { tf: '5',   label: '5m' },
+      { tf: '15',  label: '15m' },
+      { tf: '60',  label: '1H' },
+      { tf: '240', label: '4H' },
+      { tf: 'D',   label: '1D' },
+      { tf: 'W',   label: '1W' }
+    ];
+
+    const studioState = {
+      symbol: 'FX_IDC:XAUUSD',
+      symbolLabel: '🪙 Vàng XAUUSD',
+      interval: '15',
+      chartTheme: 'dark',
+      playMode: 'tf',        // 'tf' (Xoay khung nến Vàng) | 'symbols' (Xoay 8 mã) | 'tvonly' (Giữ nguyên biểu đồ, chỉ chạy TV & Nhạc)
+      rotateSeconds: 30,
+      bottomLift: 48,
+      tickerBg: '#7f0c11',
+      tickerFg: '#fde047',
+      tickerBd: '#eab308',
+      tickerTag: '#dc2626',
+      topTicker: '🪙 THEO DÕI TRỰC TIẾP BIỂU ĐỒ GIÁ VÀNG THẾ GIỚI (FX_IDC:XAUUSD) • BẠC • DẦU WTI/BRENT • BITCOIN • CHIP AI NVIDIA | 📊 DỮ LIỆU THỜI GIAN THỰC TRADINGVIEW',
+      bottomTicker: '📌 THỊ TRƯỜNG BIẾN ĐỘNG MẠNH — QUÝ VỊ THEO DÕI SÁT VÙNG GIÁ QUAN TRỌNG, TUYỆT ĐỐI KHÔNG DÙNG ĐÒN BẨY QUÁ SỨC | 🌐 https://matmacuocdoi.vn • KẾT NỐI: @789.414.153'
+    };
+
+    const tvChartIframe = document.getElementById('tvChartIframe');
+    const activeSymbolBadge = document.getElementById('activeSymbolBadge');
+    const inputCustomSymbol = document.getElementById('inputCustomSymbol');
+
+    function getTfLabel(tfCode) {
+      const f = TIMEFRAMES.find(x => x.tf === tfCode);
+      return f ? f.label : tfCode;
+    }
+
+    function buildTradingViewEmbedUrl(symbol, interval, theme) {
+      const params = new URLSearchParams({
+        frameElementId: 'tvChartIframe',
+        symbol: symbol,
+        interval: interval,
+        hidesidetoolbar: '0',
+        symboledit: '1',
+        saveimage: '1',
+        toolbarbg: theme === 'dark' ? '131722' : 'f1f3f6',
+        studies: '[]',
+        theme: theme,
+        style: '1',
+        timezone: 'Asia/Ho_Chi_Minh',
+        withdateranges: '1',
+        hideideas: '1',
+        locale: 'vi_VN'
+      });
+      return `https://s.tradingview.com/widgetembed/?${params.toString()}`;
+    }
+
+    function extractSymbolFromInput(raw) {
+      const text = (raw || '').trim();
+      if (!text) return 'FX_IDC:XAUUSD';
+      try {
+        if (/^https?:\/\//i.test(text)) {
+          const u = new URL(text);
+          const s = u.searchParams.get('symbol');
+          if (s) return decodeURIComponent(s).trim().toUpperCase();
+        }
+      } catch (e) {}
+      return text.toUpperCase();
+    }
+
+    function loadTradingViewChart(sym, label = null, clearDrawings = false) {
+      const cleanSym = extractSymbolFromInput(sym);
+      const found = WATCHLIST.find(item => item.sym === cleanSym);
+      studioState.symbol = cleanSym;
+      studioState.symbolLabel = label || (found ? found.label : `📈 ${cleanSym}`);
+
+      inputCustomSymbol.value = cleanSym;
+      activeSymbolBadge.textContent = `${studioState.symbolLabel} (${getTfLabel(studioState.interval)})`;
+
+      document.querySelectorAll('.sym-btn, .quick-sym-pill').forEach(btn => {
+        const act = btn.dataset.sym === cleanSym;
+        btn.classList.toggle('pill-active', act);
+        if (act) btn.classList.remove('bg-white/5');
+        else btn.classList.add('bg-white/5');
+      });
+
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        const act = btn.dataset.tf === studioState.interval;
+        btn.classList.toggle('pill-active', act);
+        if (act) btn.classList.remove('bg-white/5');
+        else btn.classList.add('bg-white/5');
+      });
+
+      if (clearDrawings) {
+        strokes = [];
+        renderCanvas();
+      }
+
+      tvChartIframe.src = buildTradingViewEmbedUrl(studioState.symbol, studioState.interval, studioState.chartTheme);
+    }
+
+    document.querySelectorAll('.sym-btn, .quick-sym-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        loadTradingViewChart(btn.dataset.sym, btn.dataset.label, true);
+        rotateElapsed = 0;
+        showToast(`📈 Đang chạy biểu đồ sống: ${btn.dataset.label}`);
+      });
+    });
+
+    document.getElementById('btnApplySymbol').addEventListener('click', () => {
+      loadTradingViewChart(inputCustomSymbol.value, null, true);
+      showToast('📈 Đang tải mã: ' + studioState.symbol);
+    });
+    inputCustomSymbol.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') loadTradingViewChart(inputCustomSymbol.value, null, true);
+    });
+
+    document.querySelectorAll('.tf-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        studioState.interval = btn.dataset.tf;
+        rotateElapsed = 0;
+        loadTradingViewChart(studioState.symbol, studioState.symbolLabel, false);
+        showToast('⏱️ Đã chuyển khung nến: ' + btn.textContent);
+      });
+    });
+
+    const btnChartDark = document.getElementById('btnChartDark');
+    const btnChartLight = document.getElementById('btnChartLight');
+    function setChartTheme(th) {
+      studioState.chartTheme = th;
+      btnChartDark.classList.toggle('pill-active', th === 'dark');
+      btnChartDark.classList.toggle('bg-white/5', th !== 'dark');
+      btnChartLight.classList.toggle('pill-active', th === 'light');
+      btnChartLight.classList.toggle('bg-white/5', th !== 'light');
+      loadTradingViewChart(studioState.symbol, studioState.symbolLabel, false);
+    }
+    btnChartDark.addEventListener('click', () => setChartTheme('dark'));
+    btnChartLight.addEventListener('click', () => setChartTheme('light'));
+
+    document.getElementById('btnReloadChart').addEventListener('click', () => {
+      loadTradingViewChart(studioState.symbol, studioState.symbolLabel, false);
+      showToast('🔄 Đã làm mới biểu đồ TradingView!');
+    });
+
+    document.getElementById('btnToggleTopChartBar').addEventListener('click', () => {
+      const hidden = document.getElementById('topChartQuickBar').classList.toggle('hidden');
+      document.getElementById('btnToggleTopChartBar').textContent = hidden ? 'Hiện thanh trên' : 'Ẩn thanh trên';
+      setTimeout(resizeDrawCanvas, 50);
+    });
+
+    /* ============================================================
+       2. NÚT ▶ PLAY THÔNG MINH 3 CHẾ ĐỘ (XOAY KHUNG NẾN VÀNG • XOAY 8 MÃ • CHỈ TV & NHẠC)
+       ============================================================ */
+    const btnAutoPlay = document.getElementById('btnAutoPlay');
+    const playBtnText = document.getElementById('playBtnText');
+    const autoRotateClock = document.getElementById('autoRotateClock');
+    const rotateOverlayPill = document.getElementById('rotateOverlayPill');
+    const rotateOverlayLabel = document.getElementById('rotateOverlayLabel');
+    const rotateRemainText = document.getElementById('rotateRemainText');
+    const rotateBarFill = document.getElementById('rotateBarFill');
+    const chkMusicSync = document.getElementById('chkMusicSync');
+    const chkPauseOnDraw = document.getElementById('chkPauseOnDraw');
+
+    let isAutoPlaying = false;
+    let rotateTimer = null;
+    let rotateElapsed = 0;
+
+    function getPlayModeShortTitle() {
+      if (studioState.playMode === 'tf') return 'PLAY (Khung nến)';
+      if (studioState.playMode === 'symbols') return 'PLAY (Xoay 8 mã)';
+      return 'PLAY (TV & Nhạc)';
+    }
+
+    function setPlayMode(mode) {
+      studioState.playMode = mode;
+      document.querySelectorAll('.play-mode-btn').forEach(b => {
+        const act = b.dataset.pmode === mode;
+        b.classList.toggle('pill-active', act);
+        if (act) b.classList.remove('bg-white/5');
+        else b.classList.add('bg-white/5');
+      });
+      document.getElementById('rotateTimingBox').classList.toggle('hidden', mode === 'tvonly');
+      rotateElapsed = 0;
+
+      if (!isAutoPlaying) {
+        playBtnText.textContent = getPlayModeShortTitle();
+      } else {
+        updateRotateUI();
+      }
+
+      const desc = {
+        tf: '🪙 Nút PLAY sẽ giữ nguyên mã hiện tại (như Vàng) và tự xoay khung nến 5m → 15m → 1H → 4H → 1D!',
+        symbols: '📊 Nút PLAY sẽ tự động luân phiên xoay vòng 8 biểu đồ (Vàng → Bạc → Dầu → BTC → Nvidia)!',
+        tvonly: '🎸 Nút PLAY sẽ giữ yên đúng biểu đồ này, chỉ bật/tắt đồng bộ chữ chạy TV và nhạc Guitar!'
+      };
+      showToast(desc[mode]);
+    }
+
+    document.querySelectorAll('.play-mode-btn').forEach(b => {
+      b.addEventListener('click', () => setPlayMode(b.dataset.pmode));
+    });
+
+    function stepNextItem(delta = 1) {
+      rotateElapsed = 0;
+      if (studioState.playMode === 'tf') {
+        // Xoay khung nến 5m -> 15m -> 1H -> 4H -> 1D (bỏ W cho thực chiến trong ngày)
+        const tfCycle = ['5', '15', '60', '240', 'D'];
+        let idx = tfCycle.indexOf(studioState.interval);
+        if (idx < 0) idx = 0;
+        studioState.interval = tfCycle[(idx + delta + tfCycle.length) % tfCycle.length];
+        loadTradingViewChart(studioState.symbol, studioState.symbolLabel, false);
+      } else {
+        let idx = WATCHLIST.findIndex(item => item.sym === studioState.symbol);
+        if (idx < 0) idx = 0;
+        const next = WATCHLIST[(idx + delta + WATCHLIST.length) % WATCHLIST.length];
+        loadTradingViewChart(next.sym, next.label, true);
+      }
+    }
+
+    function updateRotateUI() {
+      if (!isAutoPlaying) {
+        autoRotateClock.textContent = 'Sẵn sàng';
+        rotateOverlayPill.classList.add('hidden');
+        rotateBarFill.style.width = '0%';
+        return;
+      }
+
+      if (studioState.playMode === 'tvonly') {
+        autoRotateClock.textContent = '▶ TV & Nhạc';
+        rotateOverlayPill.classList.add('hidden');
+        rotateBarFill.style.width = '100%';
+        return;
+      }
+
+      const remain = Math.max(0, studioState.rotateSeconds - rotateElapsed);
+      const pct = Math.min(100, (rotateElapsed / studioState.rotateSeconds) * 100);
+      rotateOverlayLabel.textContent = studioState.playMode === 'tf' ? '▶ Tự đổi khung nến sau' : '▶ Tự đổi mã sau';
+      rotateRemainText.textContent = remain;
+      rotateOverlayPill.classList.remove('hidden');
+      rotateBarFill.style.width = `${pct.toFixed(1)}%`;
+      autoRotateClock.textContent = studioState.playMode === 'tf' ? `▶ Nến ${remain}s` : `▶ Mã ${remain}s`;
+    }
+
+    function startAutoPlay() {
+      isAutoPlaying = true;
+      rotateElapsed = 0;
+      btnAutoPlay.innerHTML = '<span>⏸</span><span>Tạm dừng</span>';
+      btnAutoPlay.className = 'col-span-2 py-2 px-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-black text-xs shadow-lg inline-flex items-center justify-center gap-1 transition';
+
+      setTickersRunning(true);
+      if (chkMusicSync.checked && musicPlaylist.length > 0 && bgAudio.paused) {
+        bgAudio.play().then(updateMusicUI).catch(() => {});
+      }
+
+      clearInterval(rotateTimer);
+      updateRotateUI();
+
+      if (studioState.playMode !== 'tvonly') {
+        rotateTimer = setInterval(() => {
+          rotateElapsed++;
+          if (rotateElapsed >= studioState.rotateSeconds) {
+            stepNextItem(1);
+          }
+          updateRotateUI();
+        }, 1000);
+      }
+
+      const startMsg = {
+        tf: `▶ Đang tự động xoay khung nến cho ${studioState.symbolLabel} (mỗi ${studioState.rotateSeconds}s)!`,
+        symbols: `▶ Đang tự động xoay vòng 8 biểu đồ (mỗi ${studioState.rotateSeconds}s)!`,
+        tvonly: '▶ Đang chạy Chữ TV + Nhạc Guitar (giữ cố định biểu đồ)!'
+      };
+      showToast(startMsg[studioState.playMode]);
+    }
+
+    function stopAutoPlay(keepMusic = false) {
+      isAutoPlaying = false;
+      clearInterval(rotateTimer);
+      btnAutoPlay.innerHTML = `<span>▶</span><span id="playBtnText">${getPlayModeShortTitle()}</span>`;
+      btnAutoPlay.className = 'col-span-2 py-2 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black text-xs shadow-lg inline-flex items-center justify-center gap-1 transition';
+      updateRotateUI();
+
+      if (!keepMusic && chkMusicSync.checked && !bgAudio.paused) {
+        bgAudio.pause();
+        updateMusicUI();
+      }
+    }
+
+    btnAutoPlay.addEventListener('click', () => {
+      if (isAutoPlaying) stopAutoPlay(false);
+      else startAutoPlay();
+    });
+
+    document.getElementById('btnNextStep').addEventListener('click', () => {
+      stepNextItem(1);
+      showToast(`⏭️ Đã chuyển sang: ${studioState.symbolLabel} (${getTfLabel(studioState.interval)})`);
+    });
+
+    document.querySelectorAll('.rot-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        studioState.rotateSeconds = parseInt(btn.dataset.sec, 10) || 30;
+        document.getElementById('rotateSecVal').textContent = studioState.rotateSeconds;
+        document.querySelectorAll('.rot-preset').forEach(b => {
+          const act = b === btn;
+          b.classList.toggle('pill-active', act);
+          if (act) b.classList.remove('bg-white/5');
+          else b.classList.add('bg-white/5');
+        });
+        rotateElapsed = 0;
+        updateRotateUI();
+      });
+    });
+
+    /* ============================================================
+       3. HỆ THỐNG CHỤP ẢNH BIỂU ĐỒ SỐNG TRADINGVIEW + NÉT VẼ (PNG SẮC NÉT!)
+       Ưu tiên dùng Screen Frame Capture (lấy trọn cây nến thật của TradingView + nét vẽ)
+       và tự động dự phòng xuất khung TV + nét vẽ nếu sandbox iFrame chặn quyền màn hình.
+       ============================================================ */
+    const captureModal = document.getElementById('captureModal');
+    const captureSuccessBox = document.getElementById('captureSuccessBox');
+    const captureFallbackBox = document.getElementById('captureFallbackBox');
+    const capturedPreviewImg = document.getElementById('capturedPreviewImg');
+    const captureNoteText = document.getElementById('captureNoteText');
+    const btnDownloadImg = document.getElementById('btnDownloadImg');
+
+    function openCaptureModal() {
+      captureModal.classList.remove('hidden');
+      captureModal.classList.add('flex');
+    }
+    function closeCaptureModal() {
+      captureModal.classList.add('hidden');
+      captureModal.classList.remove('flex');
+    }
+
+    async function captureLiveTradingView(cropToCenter = true) {
+      if (isAutoPlaying) stopAutoPlay(true);
+
+      // Cách 1: Chụp pixel thật của Tab đang mở (chụp được 100% cây nến TradingView + Nét khoanh đỏ + Tem TRỰC TIẾP!)
+      if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+        try {
+          showToast('📸 Chọn tab hiện tại rồi bấm Chia sẻ để chụp nét cả cây nến Vàng + nét vẽ!');
+          const stream = await navigator.mediaDevices.getDisplayMedia({
+            video: { displaySurface: 'browser' },
+            audio: false,
+            preferCurrentTab: true
+          });
+
+          const video = document.createElement('video');
+          video.srcObject = stream;
+          video.muted = true;
+          await video.play();
+          await new Promise(r => setTimeout(r, 180));
+
+          const vw = video.videoWidth;
+          const vh = video.videoHeight;
+          const outCanvas = document.createElement('canvas');
+
+          if (cropToCenter && vw > 0 && vh > 0) {
+            // Cắt gọn đúng khung giữa (Biểu đồ TradingView + 2 dải chữ TV + Nét vẽ)
+            const rect = document.getElementById('centerStage').getBoundingClientRect();
+            const scaleX = vw / window.innerWidth;
+            const scaleY = vh / window.innerHeight;
+            const sx = Math.max(0, Math.round(rect.left * scaleX));
+            const sy = Math.max(0, Math.round(rect.top * scaleY));
+            const sw = Math.min(vw - sx, Math.round(rect.width * scaleX));
+            const sh = Math.min(vh - sy, Math.round(rect.height * scaleY));
+            outCanvas.width = sw;
+            outCanvas.height = sh;
+            outCanvas.getContext('2d').drawImage(video, sx, sy, sw, sh, 0, 0, sw, sh);
+          } else {
+            outCanvas.width = vw;
+            outCanvas.height = vh;
+            outCanvas.getContext('2d').drawImage(video, 0, 0, vw, vh);
+          }
+
+          // Ngắt ngay luồng chia sẻ để không chạy nền
+          stream.getTracks().forEach(t => t.stop());
+
+          const dataUrl = outCanvas.toDataURL('image/png');
+          const safeSym = studioState.symbol.replace(/[^a-zA-Z0-9_-]/g, '_');
+          const ts = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+
+          capturedPreviewImg.src = dataUrl;
+          btnDownloadImg.href = dataUrl;
+          btnDownloadImg.download = `mat-ma-cuoc-doi-${safeSym}-${getTfLabel(studioState.interval)}-${ts}.png`;
+          btnDownloadImg.classList.remove('hidden');
+
+          captureNoteText.textContent = `✅ Đã chụp trọn cây nến ${studioState.symbolLabel} (${getTfLabel(studioState.interval)}) cùng toàn bộ nét khoanh vẽ!`;
+          captureSuccessBox.classList.remove('hidden');
+          captureFallbackBox.classList.add('hidden');
+          openCaptureModal();
+          showToast('📸 Chụp thành công! Bấm "Tải Ảnh PNG Về Máy" để lưu.');
+          return;
+        } catch (err) {
+          // Nếu trình duyệt/sandbox iFrame không cấp quyền hoặc người dùng bấm Hủy -> hiện hộp thoại hỗ trợ gọn gàng
+          captureSuccessBox.classList.add('hidden');
+          captureFallbackBox.classList.remove('hidden');
+          btnDownloadImg.classList.add('hidden');
+          openCaptureModal();
+          return;
+        }
+      }
+
+      captureSuccessBox.classList.add('hidden');
+      captureFallbackBox.classList.remove('hidden');
+      btnDownloadImg.classList.add('hidden');
+      openCaptureModal();
+    }
+
+    // Dự phòng: Xuất nhanh lớp Khung TV + Nét vẽ vector bằng html2canvas
+    async function captureOverlayOnlyFallback() {
+      if (typeof html2canvas === 'undefined') {
+        showToast('Không tải được thư viện chụp ảnh!');
+        return;
+      }
+      closeCaptureModal();
+      showToast('🎨 Đang tạo ảnh lớp Khung TV + Nét Vẽ...');
+      const targetEl = document.getElementById('centerStage');
+      drawCanvas.style.display = 'none';
+      try {
+        const shot = await html2canvas(targetEl, { backgroundColor: '#131722', scale: 2, useCORS: true, logging: false });
+        const sctx = shot.getContext('2d');
+        const tr = targetEl.getBoundingClientRect();
+        const vr = stageViewport.getBoundingClientRect();
+        sctx.save();
+        sctx.scale(shot.width / tr.width, shot.height / tr.height);
+        sctx.translate(vr.left - tr.left, vr.top - tr.top);
+        for (const s of strokes) drawStrokeOnCtx(sctx, s);
+        sctx.restore();
+
+        const dataUrl = shot.toDataURL('image/png');
+        capturedPreviewImg.src = dataUrl;
+        btnDownloadImg.href = dataUrl;
+        btnDownloadImg.download = `mat-ma-cuoc-doi-net-ve-${Date.now()}.png`;
+        btnDownloadImg.classList.remove('hidden');
+        captureNoteText.textContent = '🎨 Ảnh lớp Khung TV + toàn bộ nét khoanh vẽ (do TradingView bảo mật iFrame nên nến thật sẽ chụp khi anh mở file từ GitHub/Chrome).';
+        captureSuccessBox.classList.remove('hidden');
+        captureFallbackBox.classList.add('hidden');
+        drawCanvas.style.display = '';
+        openCaptureModal();
+      } catch (e) {
+        drawCanvas.style.display = '';
+        showToast('Không thể tạo ảnh lúc này!');
+      }
+    }
+
+    document.getElementById('btnCaptureChart').addEventListener('click', () => captureLiveTradingView(true));
+    document.getElementById('btnCaptureRetryTab').addEventListener('click', () => { closeCaptureModal(); setTimeout(() => captureLiveTradingView(false), 120); });
+    document.getElementById('btnCaptureCenterOnly').addEventListener('click', () => { closeCaptureModal(); setTimeout(() => captureLiveTradingView(true), 120); });
+    document.getElementById('btnCaptureOverlayOnly').addEventListener('click', captureOverlayOnlyFallback);
+    document.getElementById('btnCloseCapture').addEventListener('click', closeCaptureModal);
+    document.getElementById('btnCloseCapture2').addEventListener('click', closeCaptureModal);
+    captureModal.addEventListener('click', (e) => { if (e.target === captureModal) closeCaptureModal(); });
+
+    /* ============================================================
+       4. NHẠC GUITAR RIÊNG (FILE MÁY TÍNH — KHÔNG BẢN QUYỀN)
+       ============================================================ */
+    const bgAudio = document.getElementById('bgMusicPlayer');
+    const musicTrackCount = document.getElementById('musicTrackCount');
+    const musicTrackName = document.getElementById('musicTrackName');
+    const btnMusicPlay = document.getElementById('btnMusicPlay');
+    const btnMusicDuck = document.getElementById('btnMusicDuck');
+    const musicVolSlider = document.getElementById('musicVolSlider');
+    const musicVolVal = document.getElementById('musicVolVal');
+    const topMusicIndicator = document.getElementById('topMusicIndicator');
+    const topEqBars = document.getElementById('topEqBars');
+    const topMusicName = document.getElementById('topMusicName');
+
+    let musicPlaylist = [], musicIndex = 0, musicNormalVol = 0.35, isMusicDucked = false;
+
+    function applyMusicVolume() {
+      bgAudio.volume = isMusicDucked ? Math.min(0.15, musicNormalVol * 0.35) : musicNormalVol;
+      musicVolVal.textContent = Math.round(bgAudio.volume * 100) + '%';
+    }
+    function updateMusicUI() {
+      const has = musicPlaylist.length > 0, playing = has && !bgAudio.paused;
+      musicTrackCount.textContent = `${musicPlaylist.length} bài`;
+      if (!has) {
+        musicTrackName.textContent = 'Chưa chọn nhạc Guitar';
+        topMusicIndicator.classList.add('hidden'); topMusicIndicator.classList.remove('inline-flex');
+      } else {
+        const cur = musicPlaylist[musicIndex];
+        musicTrackName.textContent = `🎵 [${musicIndex + 1}/${musicPlaylist.length}] ${cur.name}`;
+        topMusicName.textContent = cur.name.replace(/\.[^/.]+$/, '');
+        topMusicIndicator.classList.remove('hidden'); topMusicIndicator.classList.add('inline-flex');
+      }
+      btnMusicPlay.textContent = playing ? '⏸ Dừng (M)' : '▶ Nhạc (M)';
+      btnMusicPlay.classList.toggle('bg-emerald-600', playing);
+      topEqBars.classList.toggle('eq-paused', !playing);
+      btnMusicDuck.classList.toggle('pill-active', isMusicDucked);
+    }
+
+    document.getElementById('inputMusicFiles').addEventListener('change', (e) => {
+      if (!e.target.files || !e.target.files.length) return;
+      musicPlaylist.forEach(x => { try { URL.revokeObjectURL(x.url); } catch (err) {} });
+      musicPlaylist = Array.from(e.target.files).map(f => ({ name: f.name, url: URL.createObjectURL(f) }));
+      musicIndex = 0;
+      bgAudio.src = musicPlaylist[0].url;
+      applyMusicVolume();
+      bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      showToast(`🎸 Đã cấy ${musicPlaylist.length} bài Guitar riêng!`);
+    });
+
+    function toggleMusicPlay() {
+      if (!musicPlaylist.length) { showToast('Anh chọn file Nhạc Guitar trong Ô 3 trước nhé!'); return; }
+      if (bgAudio.paused) bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      else { bgAudio.pause(); updateMusicUI(); }
+    }
+    btnMusicPlay.addEventListener('click', toggleMusicPlay);
+    document.getElementById('btnMusicNext').addEventListener('click', () => {
+      if (!musicPlaylist.length) return;
+      musicIndex = (musicIndex + 1) % musicPlaylist.length;
+      bgAudio.src = musicPlaylist[musicIndex].url;
+      bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+    });
+    function toggleMusicDuck() {
+      isMusicDucked = !isMusicDucked;
+      applyMusicVolume(); updateMusicUI();
+      showToast(isMusicDucked ? '🎙️ Đã hạ nhạc êm 15% để nói chuyện!' : '🔊 Khôi phục âm lượng nhạc');
+    }
+    btnMusicDuck.addEventListener('click', toggleMusicDuck);
+    musicVolSlider.addEventListener('input', () => { musicNormalVol = Number(musicVolSlider.value) / 100; isMusicDucked = false; applyMusicVolume(); updateMusicUI(); });
+    bgAudio.addEventListener('ended', () => {
+      if (!musicPlaylist.length) return;
+      musicIndex = (musicIndex + 1) % musicPlaylist.length;
+      bgAudio.src = musicPlaylist[musicIndex].url;
+      bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+    });
+
+    /* ============================================================
+       5. CHỮ CHẠY TV, TEM TRỰC TIẾP, LOGO, Ô 1, Ô 2, TẤM CHE & XUẤT HTML
+       ============================================================ */
+    function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function renderTickerTrack(id, raw) {
+      const items = (raw || '').split('|').map(x => x.trim()).filter(Boolean);
+      document.getElementById(id).innerHTML = items.map(t => `<span>${escapeHtml(t)}</span>`).join('<span class="opacity-60">✦</span>');
+    }
+
+    let tickersRunning = true;
+    const btnToggleTickersRun = document.getElementById('btnToggleTickersRun');
+    function setTickersRunning(run) {
+      tickersRunning = run;
+      document.getElementById('topTickerBar').classList.toggle('paused', !run);
+      document.getElementById('bottomTickerBar').classList.toggle('paused', !run);
+      btnToggleTickersRun.textContent = run ? '⏸ Dừng chữ TV' : '▶ Chạy chữ TV';
+    }
+    btnToggleTickersRun.addEventListener('click', () => setTickersRunning(!tickersRunning));
+
+    document.getElementById('bottomLiftSlider').addEventListener('input', (e) => {
+      studioState.bottomLift = Number(e.target.value);
+      document.getElementById('bottomLiftVal').textContent = studioState.bottomLift;
+      document.documentElement.style.setProperty('--bottom-lift', studioState.bottomLift + 'px');
+      resizeDrawCanvas();
+    });
+
+    const pickTickerBg = document.getElementById('pickTickerBg');
+    const pickTickerFg = document.getElementById('pickTickerFg');
+    function applyTickerColors(bg, fg, bd = null, tag = null) {
+      studioState.tickerBg = bg; studioState.tickerFg = fg;
+      if (bd) studioState.tickerBd = bd; if (tag) studioState.tickerTag = tag;
+      document.documentElement.style.setProperty('--ticker-bg', studioState.tickerBg);
+      document.documentElement.style.setProperty('--ticker-text', studioState.tickerFg);
+      document.documentElement.style.setProperty('--ticker-border', studioState.tickerBd);
+      document.documentElement.style.setProperty('--ticker-tag-bg', studioState.tickerTag);
+      pickTickerBg.value = studioState.tickerBg; pickTickerFg.value = studioState.tickerFg;
+    }
+    document.querySelectorAll('.ticker-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ticker-preset').forEach(b => { b.classList.remove('border-2', 'border-yellow-300'); b.classList.add('border', 'border-white/30'); });
+        btn.classList.remove('border', 'border-white/30'); btn.classList.add('border-2', 'border-yellow-300');
+        applyTickerColors(btn.dataset.bg, btn.dataset.fg, btn.dataset.bd, btn.dataset.tag);
+      });
+    });
+    pickTickerBg.addEventListener('input', () => applyTickerColors(pickTickerBg.value, studioState.tickerFg));
+    pickTickerFg.addEventListener('input', () => applyTickerColors(studioState.tickerBg, pickTickerFg.value));
+
+    document.getElementById('chkShowTopTicker').addEventListener('change', (e) => {
+      document.getElementById('topTickerBar').classList.toggle('hidden', !e.target.checked);
+      setTimeout(resizeDrawCanvas, 40);
+    });
+    document.getElementById('chkShowBottomTicker').addEventListener('change', (e) => {
+      document.getElementById('bottomTickerBar').classList.toggle('hidden', !e.target.checked);
+      setTimeout(resizeDrawCanvas, 40);
+    });
+
+    const tickerModal = document.getElementById('tickerModal');
+    document.getElementById('btnEditTickers').addEventListener('click', () => {
+      document.getElementById('txtTopTicker').value = studioState.topTicker;
+      document.getElementById('txtBottomTicker').value = studioState.bottomTicker;
+      tickerModal.classList.remove('hidden'); tickerModal.classList.add('flex');
+    });
+    function closeTickerModal() { tickerModal.classList.add('hidden'); tickerModal.classList.remove('flex'); }
+    document.getElementById('btnCloseTickerModal').addEventListener('click', closeTickerModal);
+    document.getElementById('btnCloseTickerModal2').addEventListener('click', closeTickerModal);
+    document.getElementById('btnSaveTickers').addEventListener('click', () => {
+      studioState.topTicker = document.getElementById('txtTopTicker').value.trim() || studioState.topTicker;
+      studioState.bottomTicker = document.getElementById('txtBottomTicker').value.trim() || studioState.bottomTicker;
+      renderTickerTrack('topTickerTrack', studioState.topTicker);
+      renderTickerTrack('bottomTickerTrack', studioState.bottomTicker);
+      closeTickerModal();
+      showToast('✅ Đã lưu 2 dòng chữ chạy TV!');
+    });
+
+    // Tem TRỰC TIẾP
+    const stageLiveBadge = document.getElementById('stageLiveBadge');
+    const topBarLivePill = document.getElementById('topBarLivePill');
+    const btnToggleLive = document.getElementById('btnToggleLive');
+    const btnLiveDot = document.getElementById('btnLiveDot');
+    const btnLiveText = document.getElementById('btnLiveText');
+    const liveStageClock = document.getElementById('liveStageClock');
+    let isLiveOn = false, liveSec = 0, liveTimer = null, liveRight = false;
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function setLiveState(on) {
+      isLiveOn = on;
+      stageLiveBadge.classList.toggle('hidden', !on); stageLiveBadge.classList.toggle('flex', on);
+      topBarLivePill.classList.toggle('hidden', !on); topBarLivePill.classList.toggle('inline-flex', on);
+      if (on) {
+        btnToggleLive.className = 'flex-1 py-1.5 px-2 rounded-xl border-2 border-yellow-300 bg-red-600 hover:bg-red-700 text-white font-black text-[11px] inline-flex items-center justify-center gap-1.5 shadow-lg transition';
+        btnLiveDot.className = 'w-2.5 h-2.5 rounded-full bg-white live-dot';
+        btnLiveText.textContent = 'ĐANG TRỰC TIẾP';
+        liveSec = 0; liveStageClock.textContent = '00:00';
+        clearInterval(liveTimer);
+        liveTimer = setInterval(() => { liveSec++; liveStageClock.textContent = formatMMSS(liveSec); }, 1000);
+        showToast('🔴 Đã bật tem TRỰC TIẾP!');
+      } else {
+        btnToggleLive.className = 'flex-1 py-1.5 px-2 rounded-xl border-2 border-red-500/60 bg-red-950/50 hover:bg-red-700 text-red-100 font-extrabold text-[11px] inline-flex items-center justify-center gap-1.5 shadow transition';
+        btnLiveDot.className = 'w-2.5 h-2.5 rounded-full bg-red-500';
+        btnLiveText.textContent = 'Bật TRỰC TIẾP (L)';
+        clearInterval(liveTimer);
+      }
+    }
+    btnToggleLive.addEventListener('click', () => setLiveState(!isLiveOn));
+    document.getElementById('btnLivePos').addEventListener('click', () => {
+      liveRight = !liveRight;
+      stageLiveBadge.classList.toggle('left-14', !liveRight);
+      stageLiveBadge.classList.toggle('right-14', liveRight);
+      stageLiveBadge.classList.toggle('flex-row-reverse', liveRight);
+    });
+
+    // Logo, Ô 1, Ô 2, Soi khuôn, Che 2 bên & Xuất HTML
+    document.getElementById('inputBrandLogo').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        document.getElementById('brandLogoImg').src = ev.target.result;
+        document.getElementById('brandLogoImg').classList.remove('hidden');
+        document.getElementById('brandLogoFallback').classList.add('hidden');
+        document.getElementById('stageLogoMiniImg').src = ev.target.result;
+        document.getElementById('stageLogoMini').classList.remove('hidden');
+      };
+      r.readAsDataURL(f);
+    });
+
+    function setupMediaSlot(prefix) {
+      const slot = document.getElementById(`${prefix}Slot`), img = document.getElementById(`${prefix}Img`), guide = document.getElementById(`${prefix}Guide`);
+      const input = document.getElementById(`input${prefix.charAt(0).toUpperCase() + prefix.slice(1)}Img`);
+      const btnGreen = document.getElementById(`btn${prefix.charAt(0).toUpperCase() + prefix.slice(1)}Green`);
+      const btnClean = document.getElementById(`btn${prefix.charAt(0).toUpperCase() + prefix.slice(1)}Clean`);
+      const btnReset = document.getElementById(`btn${prefix.charAt(0).toUpperCase() + prefix.slice(1)}Reset`);
+      input.addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { img.src = ev.target.result; img.classList.remove('hidden'); guide.classList.add('hidden'); slot.classList.remove('chroma-green'); btnReset.classList.remove('hidden'); }; r.readAsDataURL(f); });
+      btnGreen.addEventListener('click', () => { img.classList.add('hidden'); guide.classList.add('hidden'); slot.classList.add('chroma-green'); btnReset.classList.remove('hidden'); });
+      btnClean.addEventListener('click', () => { img.classList.add('hidden'); guide.classList.add('hidden'); slot.classList.remove('chroma-green'); btnReset.classList.remove('hidden'); });
+      btnReset.addEventListener('click', () => { img.src = ''; img.classList.add('hidden'); slot.classList.remove('chroma-green'); guide.classList.remove('hidden'); btnReset.classList.add('hidden'); input.value = ''; });
+    }
+    setupMediaSlot('box1'); setupMediaSlot('box2');
+
+    const coverBox3 = document.getElementById('coverBox3'), coverBox4 = document.getElementById('coverBox4');
+    let isCovered = false;
+    function toggleCoverBoth(f = null) { isCovered = f === null ? !isCovered : f; coverBox3.classList.toggle('hidden', !isCovered); coverBox4.classList.toggle('hidden', !isCovered); }
+    document.getElementById('btnCoverBoth').addEventListener('click', () => toggleCoverBoth(true));
+    coverBox3.addEventListener('click', () => toggleCoverBoth(false));
+    coverBox4.addEventListener('click', () => toggleCoverBoth(false));
+
+    document.getElementById('inputCoverBothImg').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        document.getElementById('coverBox3Img').src = ev.target.result; document.getElementById('coverBox4Img').src = ev.target.result;
+        document.getElementById('coverBox3Img').classList.remove('hidden'); document.getElementById('coverBox4Img').classList.remove('hidden');
+        document.getElementById('coverBox3Default').classList.add('hidden'); document.getElementById('coverBox4Default').classList.add('hidden');
+        toggleCoverBoth(true);
+      };
+      r.readAsDataURL(f);
+    });
+
+    const maskPreviewLayer = document.getElementById('maskPreviewLayer'), btnToggleMask = document.getElementById('btnToggleMask');
+    document.getElementById('inputMaskFile').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = (ev) => { document.getElementById('maskPreviewImg').src = ev.target.result; maskPreviewLayer.classList.remove('hidden'); btnToggleMask.classList.remove('hidden'); }; r.readAsDataURL(f);
+    });
+    btnToggleMask.addEventListener('click', () => { const h = maskPreviewLayer.classList.toggle('hidden'); btnToggleMask.textContent = h ? 'Hiện lớp soi khuôn' : 'Ẩn lớp soi khuôn'; });
+
+    document.getElementById('btnExportHtml').addEventListener('click', () => {
+      closeCaptureModal();
+      closeTickerModal();
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bieu-do-vang-xauusd-tradingview-v8.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('🌐 Đã xuất file HTML V8 — đẩy lên GitHub mở bằng Chrome chụp ảnh 1 chạm cực nét!');
+    });
+
+    /* ============================================================
+       6. HỆ THỐNG BÚT KẺ VẼ ĐÈ TRỰC TIẾP LÊN BIỂU ĐỒ TRADINGVIEW
+       ============================================================ */
+    const stageViewport = document.getElementById('stageViewport');
+    const drawCanvas = document.getElementById('drawCanvas');
+    const ctx = drawCanvas.getContext('2d');
+
+    let activeTool = 'cursor', activeColor = '#ef4444', activeWidth = 5;
+    let strokes = [], currentStroke = null, isDrawing = false, laserTrail = [], laserAnimating = false;
+
+    function resizeDrawCanvas() {
+      const r = stageViewport.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      drawCanvas.width = Math.max(1, Math.floor(r.width * dpr));
+      drawCanvas.height = Math.max(1, Math.floor(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      renderCanvas();
+    }
+
+    function drawStrokeOnCtx(tCtx, s) {
+      tCtx.save();
+      tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+      if (s.color.toLowerCase() === '#ffffff') { tCtx.shadowColor = 'rgba(0,0,0,0.85)'; tCtx.shadowBlur = 6; }
+      else if (s.tool !== 'highlighter') { tCtx.shadowColor = 'rgba(0,0,0,0.35)'; tCtx.shadowBlur = 3; }
+
+      if (s.tool === 'highlighter') { tCtx.globalAlpha = 0.34; tCtx.lineWidth = Math.max(18, s.width * 3.4); }
+      else { tCtx.globalAlpha = 1; tCtx.lineWidth = s.width; }
+      tCtx.strokeStyle = s.color; tCtx.fillStyle = s.color;
+
+      if (s.tool === 'pen' || s.tool === 'highlighter') {
+        if (!s.points || !s.points.length) { tCtx.restore(); return; }
+        tCtx.beginPath(); tCtx.moveTo(s.points[0].x, s.points[0].y);
+        for (let i = 1; i < s.points.length; i++) tCtx.lineTo(s.points[i].x, s.points[i].y);
+        tCtx.stroke();
+      } else if (s.tool === 'circle') {
+        const rx = Math.abs(s.endX - s.startX) / 2, ry = Math.abs(s.endY - s.startY) / 2;
+        if (rx > 2 || ry > 2) { tCtx.beginPath(); tCtx.ellipse((s.startX + s.endX) / 2, (s.startY + s.endY) / 2, Math.max(rx, 2), Math.max(ry, 2), 0, 0, Math.PI * 2); tCtx.stroke(); }
+      } else if (s.tool === 'rect') {
+        const w = Math.abs(s.endX - s.startX), h = Math.abs(s.endY - s.startY);
+        if (w > 2 || h > 2) {
+          tCtx.strokeRect(Math.min(s.startX, s.endX), Math.min(s.startY, s.endY), w, h);
+          tCtx.globalAlpha = 0.14;
+          tCtx.fillRect(Math.min(s.startX, s.endX), Math.min(s.startY, s.endY), w, h);
+        }
+      } else if (s.tool === 'arrow') {
+        const dx = s.endX - s.startX, dy = s.endY - s.startY;
+        if (Math.hypot(dx, dy) > 6) {
+          const ang = Math.atan2(dy, dx), hl = Math.max(16, s.width * 3.2);
+          tCtx.beginPath(); tCtx.moveTo(s.startX, s.startY); tCtx.lineTo(s.endX, s.endY); tCtx.stroke();
+          tCtx.beginPath(); tCtx.moveTo(s.endX, s.endY);
+          tCtx.lineTo(s.endX - hl * Math.cos(ang - Math.PI / 6), s.endY - hl * Math.sin(ang - Math.PI / 6));
+          tCtx.lineTo(s.endX - hl * Math.cos(ang + Math.PI / 6), s.endY - hl * Math.sin(ang + Math.PI / 6));
+          tCtx.closePath(); tCtx.fill();
+        }
+      }
+      tCtx.restore();
+    }
+
+    function renderCanvas() {
+      const r = stageViewport.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      for (const s of strokes) drawStrokeOnCtx(ctx, s);
+      if (currentStroke) drawStrokeOnCtx(ctx, currentStroke);
+
+      if (laserTrail.length > 0) {
+        const now = performance.now();
+        laserTrail = laserTrail.filter(pt => now - pt.t < 420);
+        if (laserTrail.length > 0) {
+          ctx.save();
+          for (let i = 1; i < laserTrail.length; i++) {
+            const age = (now - laserTrail[i].t) / 420, alpha = Math.max(0, 1 - age);
+            ctx.beginPath(); ctx.strokeStyle = activeColor; ctx.globalAlpha = alpha * 0.88;
+            ctx.lineWidth = Math.max(2, alpha * 10); ctx.lineCap = 'round';
+            ctx.moveTo(laserTrail[i - 1].x, laserTrail[i - 1].y); ctx.lineTo(laserTrail[i].x, laserTrail[i].y); ctx.stroke();
+          }
+          const h = laserTrail[laserTrail.length - 1];
+          ctx.globalAlpha = 1; ctx.shadowColor = activeColor; ctx.shadowBlur = 18;
+          ctx.fillStyle = activeColor; ctx.beginPath(); ctx.arc(h.x, h.y, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    function animateLaser() {
+      if (!laserTrail.length) { laserAnimating = false; renderCanvas(); return; }
+      renderCanvas();
+      requestAnimationFrame(animateLaser);
+    }
+
+    function setDrawTool(t) {
+      activeTool = t;
+      document.querySelectorAll('.draw-tool-btn').forEach(btn => {
+        const act = btn.dataset.tool === t;
+        btn.classList.toggle('pill-active', act);
+        if (act) btn.classList.remove('bg-white/5');
+        else btn.classList.add('bg-white/5');
+      });
+      drawCanvas.classList.toggle('drawing-active', ['pen', 'circle', 'arrow', 'rect', 'highlighter', 'laser'].includes(t));
+      drawCanvas.style.cursor = t === 'laser' ? 'none' : (t === 'cursor' ? 'default' : 'crosshair');
+    }
+
+    document.querySelectorAll('.draw-tool-btn').forEach(b => b.addEventListener('click', () => setDrawTool(b.dataset.tool)));
+    document.querySelectorAll('.color-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.color-swatch').forEach(x => x.classList.remove('active'));
+        sw.classList.add('active'); activeColor = sw.dataset.color;
+        if (activeTool === 'cursor') setDrawTool('circle');
+      });
+    });
+    document.getElementById('strokeWidthSelect').addEventListener('change', (e) => { activeWidth = Number(e.target.value); });
+
+    function getPt(e) {
+      const r = stageViewport.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    drawCanvas.addEventListener('pointerdown', (e) => {
+      if (!drawCanvas.classList.contains('drawing-active') || activeTool === 'laser') return;
+      e.preventDefault();
+      drawCanvas.setPointerCapture(e.pointerId);
+      if (isAutoPlaying && chkPauseOnDraw.checked) stopAutoPlay(true);
+      isDrawing = true;
+      const pt = getPt(e);
+      if (activeTool === 'pen' || activeTool === 'highlighter') currentStroke = { tool: activeTool, color: activeColor, width: activeWidth, points: [pt] };
+      else currentStroke = { tool: activeTool, color: activeColor, width: activeWidth, startX: pt.x, startY: pt.y, endX: pt.x, endY: pt.y };
+      renderCanvas();
+    });
+    drawCanvas.addEventListener('pointermove', (e) => {
+      if (activeTool === 'laser') {
+        const pt = getPt(e);
+        laserTrail.push({ x: pt.x, y: pt.y, t: performance.now() });
+        if (!laserAnimating) { laserAnimating = true; requestAnimationFrame(animateLaser); }
+        return;
+      }
+      if (!isDrawing || !currentStroke) return;
+      e.preventDefault();
+      const pt = getPt(e);
+      if (currentStroke.tool === 'pen' || currentStroke.tool === 'highlighter') currentStroke.points.push(pt);
+      else { currentStroke.endX = pt.x; currentStroke.endY = pt.y; }
+      renderCanvas();
+    });
+    function finishStroke() {
+      if (!isDrawing || !currentStroke) return;
+      isDrawing = false;
+      strokes.push(currentStroke);
+      currentStroke = null;
+      renderCanvas();
+    }
+    drawCanvas.addEventListener('pointerup', finishStroke);
+    drawCanvas.addEventListener('pointercancel', finishStroke);
+
+    function undoStroke() { strokes.pop(); renderCanvas(); }
+    function clearStrokes() { strokes = []; renderCanvas(); showToast('🗑️ Đã xóa sạch nét vẽ trên biểu đồ!'); }
+    document.getElementById('btnUndo').addEventListener('click', undoStroke);
+    document.getElementById('btnClearDraw').addEventListener('click', clearStrokes);
+
+    // Phím tắt phòng thu đầy đủ (Space: PLAY • P: Chụp ảnh • M: Nhạc • D: Êm • L: Trực tiếp • H: Che)
+    window.addEventListener('keydown', (e) => {
+      const tg = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tg === 'input' || tg === 'textarea' || tg === 'select') return;
+      if (!tickerModal.classList.contains('hidden')) return;
+
+      if (e.code === 'Space') { e.preventDefault(); if (isAutoPlaying) stopAutoPlay(false); else startAutoPlay(); }
+      else if (e.key.toLowerCase() === 'p') { e.preventDefault(); captureLiveTradingView(true); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); stepNextItem(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); stepNextItem(-1); }
+      else if (e.key.toLowerCase() === 'l') { e.preventDefault(); setLiveState(!isLiveOn); }
+      else if (e.key.toLowerCase() === 'm') { e.preventDefault(); toggleMusicPlay(); }
+      else if (e.key.toLowerCase() === 'd') { e.preventDefault(); toggleMusicDuck(); }
+      else if (e.key.toLowerCase() === 'h') { e.preventDefault(); toggleCoverBoth(); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoStroke(); }
+      else if (e.key === 'Escape' && activeTool !== 'cursor') { setDrawTool('cursor'); showToast('👆 Đã về chuột chạm trực tiếp biểu đồ!'); }
+    });
+
+    window.addEventListener('resize', resizeDrawCanvas);
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2700);
+    }
+
+    window.addEventListener('load', () => {
+      renderTickerTrack('topTickerTrack', studioState.topTicker);
+      renderTickerTrack('bottomTickerTrack', studioState.bottomTicker);
+      applyMusicVolume();
+      updateMusicUI();
+      loadTradingViewChart('FX_IDC:XAUUSD', '🪙 Vàng XAUUSD', false);
+      resizeDrawCanvas();
+    });
+  </script>
+</body>
+</html>
