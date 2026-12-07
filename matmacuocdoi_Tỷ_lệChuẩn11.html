@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MẬT MÃ CUỘC ĐỜI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Thư viện html2canvas xuất ảnh sắc nét tỷ lệ 1:1 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #e2e8f0;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+            padding: 12px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Khung chứa chính chuẩn tỷ lệ 1:1 (Hình vuông tuyệt đối) */
+        .square-viewport {
+            width: 100%;
+            max-width: min(95vw, 95vh, 720px);
+            aspect-ratio: 1 / 1;
+            background: #f0f2f5;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 4px solid #ffffff;
+            overflow-y: auto;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px 18px;
+        }
+
+        .square-viewport::-webkit-scrollbar {
+            width: 5px;
+        }
+        .square-viewport::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .square-viewport::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        .card-custom {
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .btn-action:active {
+            transform: scale(0.96);
+        }
+
+        .zalo-icon-svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .desc-italic-bold {
+            color: #000000 !important;
+            font-weight: 900 !important;
+            font-style: italic;
+        }
+
+        .community-card {
+            transition: all 0.2s;
+            border-left-width: 8px;
+            cursor: pointer;
+            margin-bottom: 0;
+        }
+
+        .community-card:active {
+            transform: scale(0.97);
+            background-color: #f9fafb;
+        }
+
+        .value-item {
+            border-left-width: 5px;
+            padding-left: 1rem;
+        }
+
+        .mission-box {
+            background-color: #c82333;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(200, 35, 51, 0.3);
+        }
+
+        .btn-red-submit {
+            background-color: #b91c1c;
+            color: white;
+            transition: all 0.2s;
+        }
+        .btn-red-submit:hover {
+            background-color: #991b1b;
+        }
+
+        /* KHỐI SAO HẠN CHUẨN TỶ LỆ 1:1 - GIỮ NGUYÊN CẤU TRÚC GỐC, CHỮ TO NÉT, CO GIÃN ĐA THIẾT BỊ */
+        .sao-han-square-wrapper {
+            width: min(94vw, 94vh, 620px);
+            aspect-ratio: 1 / 1;
+            background: #ffffff;
+            border-radius: 24px;
+            border-top: 10px solid #b91c1c;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 18px 22px;
+        }
+
+        .sao-han-square-wrapper::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sao-han-square-wrapper::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        /* Khối nội dung bên trong tự động co giãn tỷ lệ để vừa khít 100% khung 1:1 trên mọi màn hình mà không vỡ chữ */
+        .sao-han-inner-content {
+            width: 100%;
+            transform-origin: center center;
+            transition: transform 0.15s ease-out;
+        }
+
+        /* Fix lỗi chữ trong thẻ select bị cắt khi html2canvas chụp ảnh */
+        .select-display-fix {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23111827' stroke-width='2.5'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px;
+            padding-right: 34px !important;
+            line-height: 1.4 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NÚT CHỤP ẢNH ĐỘC LẬP NẰM BÊN NGOÀI (CHỤP ĐƯỢC MỌI MÀN HÌNH Ở TỶ LỆ 1:1) -->
+<button onclick="captureCurrentScreen1x1()" title="Chụp ảnh màn hình đang mở tỷ lệ 1:1"
+    class="fixed bottom-4 right-4 z-[70] bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black px-4 py-3 rounded-full shadow-2xl border-2 border-white flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider transition cursor-pointer">
+    <i class="fa-solid fa-camera text-base sm:text-lg"></i>
+    <span>Chụp Ảnh 1:1</span>
+</button>
+
+<!-- KHUNG CHÍNH TỶ LỆ 1:1 -->
+<div class="square-viewport" id="mainSquareContainer">
+    <div class="w-full space-y-4">
+
+        <!-- GIỚI THIỆU BẰNG ẢNH CHÂN DUNG -->
+        <div class="card-custom p-4 sm:p-5 border-t-[6px] border-red-700">
+            <div style="text-align: center; width: 100%;">
+                <img src="https://i.postimg.cc/PfS2HvDP/0702-(1)(2).jpg" alt="Giới thiệu Mật Mã Cuộc Đời" style="width: 100%; height: auto; display: block; border-radius: 12px;">
+            </div>
+        </div>
+
+        <!-- CỘNG ĐỒNG -->
+        <div class="pt-2 text-center">
+            <h2 class="font-black text-black uppercase text-lg sm:text-xl mb-3">CỘNG ĐỒNG & GIAO LƯU</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- YOUTUBE -->
+                <a href="https://youtube.com/@matmacuocdoi" target="_blank" class="card-custom p-3.5 flex items-center border-l-[8px] border-red-600 community-card">
+                    <div class="w-10 flex justify-center text-red-600 shrink-0">
+                        <i class="fa-brands fa-youtube text-2xl"></i>
+                    </div>
+                    <div class="ml-3 text-left">
+                        <p class="font-black text-[14px] uppercase text-red-700 leading-none mb-1">YOUTUBE</p>
+                        <p class="text-[10px] text-gray-500 font-bold uppercase">Video bài giảng & Tử vi</p>
+                    </div>
+                </a>
+
+                <!-- BĐS O2LAND -->
+                <a href="https://matmacuocdoi.vn" target="_blank" class="card-custom p-3.5 flex items-center border-l-[8px] border-red-600 community-card">
+                    <div class="w-10 flex justify-center text-red-600 shrink-0">
+                        <i class="fa-solid fa-building text-2xl"></i>
+                    </div>
+                    <div class="ml-3 text-left">
+                        <p class="font-black text-[14px] uppercase text-red-700 leading-none mb-1">BĐS O2LAND</p>
+                        <p class="text-[10px] text-gray-500 font-bold uppercase">Cùng Nhau Đổi Vị Thế</p>
+                    </div>
+                </a>
+
+                <!-- TIKTOK 1 -->
+                <a href="https://tiktok.com/@matmacuocdoivn" target="_blank" class="card-custom p-3.5 flex items-center border-l-[8px] border-black community-card">
+                    <div class="w-10 flex justify-center text-black shrink-0">
+                        <i class="fa-brands fa-tiktok text-2xl"></i>
+                    </div>
+                    <div class="ml-3 text-left">
+                        <p class="font-black text-[14px] uppercase text-black leading-none">TIKTOK (KÊNH 1)</p>
+                    </div>
+                </a>
+
+                <!-- TIKTOK 2 -->
+                <a href="https://tiktok.com/@matmacuocdoituvi" target="_blank" class="card-custom p-3.5 flex items-center border-l-[8px] border-gray-800 community-card">
+                    <div class="w-10 flex justify-center text-gray-800 shrink-0">
+                        <i class="fa-brands fa-tiktok text-2xl"></i>
+                    </div>
+                    <div class="ml-3 text-left">
+                        <p class="font-black text-[14px] uppercase text-gray-800 leading-none">TIKTOK (KÊNH 2)</p>
+                    </div>
+                </a>
+
+                <!-- ZALO -->
+                <a href="https://zalo.me/g/iljgbe719" target="_blank" class="card-custom p-3.5 flex items-center border-l-[8px] border-blue-500 community-card">
+                    <div class="w-10 flex justify-center shrink-0">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" class="w-8 h-8" alt="Zalo">
+                    </div>
+                    <div class="ml-3 text-left">
+                        <p class="font-black text-[14px] uppercase text-blue-700 leading-none mb-1">NHÓM ZALO</p>
+                        <p class="text-[10px] text-gray-500 font-bold uppercase">Giao lưu & Luận giải</p>
+                    </div>
+                </a>
+
+                <!-- FACEBOOK -->
+                <a href="https://www.facebook.com/groups/1109080170054834" target="_blank" class="card-custom p-3.5 flex items-center border-l-[8px] border-blue-800 community-card">
+                    <div class="w-10 flex justify-center text-blue-800 shrink-0">
+                        <i class="fa-brands fa-facebook text-2xl"></i>
+                    </div>
+                    <div class="ml-3 text-left">
+                        <p class="font-black text-[14px] uppercase text-blue-800 leading-none mb-1">NHÓM FACEBOOK</p>
+                        <p class="text-[10px] text-gray-500 font-bold uppercase">Cập nhật & Giải đáp</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- NÚT TRA CỨU SAO HẠN -->
+            <div onclick="toggleSaoHanModal()" class="card-custom p-4 mt-3 flex items-center justify-center border-l-[8px] border-red-700 bg-red-50/50 community-card">
+                <div class="w-10 flex justify-center text-red-700 shrink-0">
+                    <i class="fa-solid fa-star text-2xl"></i>
+                </div>
+                <div class="ml-3 text-left">
+                    <p class="font-black text-[15px] uppercase text-red-700 leading-none mb-1">TRA CỨU SAO HẠN</p>
+                    <p class="text-[11px] text-gray-600 font-bold uppercase">Bấm để mở công cụ tra cứu chuẩn</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ĐỘI NGŨ CHUYÊN GIA -->
+        <div class="pt-2">
+            <h2 class="text-center font-black text-black uppercase text-lg sm:text-xl mb-3">ĐỘI NGŨ CHUYÊN GIA</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- NGUYỄN TUẤN ANH -->
+                <div class="card-custom mb-0">
+                    <div class="bg-[#c82333] py-3 text-center">
+                        <h3 class="text-white font-black text-lg tracking-wider uppercase">NGUYỄN TUẤN ANH</h3>
+                        <p class="text-red-100 text-[10px] font-bold uppercase tracking-widest">TỬ VI - PHONG THỦY</p>
+                    </div>
+                    <div class="p-3.5 space-y-2.5">
+                        <a href="https://zalo.me/0789414153" target="_blank" class="btn-action bg-blue-600 text-white shadow-md">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" class="zalo-icon-svg" alt="Zalo">
+                            <span class="font-bold uppercase">ZALO: 0789.414.153</span>
+                        </a>
+                        <a href="https://www.facebook.com/thymozin" target="_blank" class="btn-action bg-[#2d4373] text-white">
+                            <i class="fa-brands fa-facebook text-lg"></i> FACEBOOK CÁ NHÂN
+                        </a>
+                    </div>
+                </div>
+
+                <!-- KIM NGUYÊN BẢO -->
+                <div class="card-custom mb-0">
+                    <div class="bg-[#1e40af] py-3 text-center">
+                        <h3 class="text-white font-black text-lg tracking-wider uppercase">KIM NGUYÊN BẢO</h3>
+                        <p class="text-blue-100 text-[10px] font-bold uppercase tracking-widest">NĂNG LƯỢNG SỐ</p>
+                    </div>
+                    <div class="p-3.5 space-y-2.5">
+                        <a href="https://zalo.me/0849328628" target="_blank" class="btn-action bg-blue-600 text-white shadow-md">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" class="zalo-icon-svg" alt="Zalo">
+                            <span class="font-bold uppercase">ZALO: 0849.328.628</span>
+                        </a>
+                        <a href="https://www.facebook.com/Kimnguyenbao414135" target="_blank" class="btn-action bg-[#17338a] text-white">
+                            <i class="fa-brands fa-facebook text-lg"></i> FACEBOOK CÁ NHÂN
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SỨ MỆNH -->
+        <div class="mission-box">
+            <h2 class="font-black text-base uppercase tracking-widest mb-1.5">SỨ MỆNH CỦA CHÚNG TÔI</h2>
+            <p class="font-black text-lg italic leading-tight">“Vận mệnh có thể dự đoán, nhưng cải vận nằm trong tầm tay.”</p>
+        </div>
+
+        <!-- GIÁ TRỊ CỐT LÕI -->
+        <div class="card-custom p-5">
+            <div class="text-center mb-4">
+                <h2 class="text-xl font-black text-red-800 uppercase">GIÁ TRỊ CỐT LÕI</h2>
+            </div>
+            <div class="space-y-5">
+                <div class="value-item border-red-700">
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="fa-solid fa-star text-red-700"></i>
+                        <h3 class="font-black text-red-800 text-base uppercase">TỬ VI VẬN MỆNH CHUYÊN SÂU</h3>
+                    </div>
+                    <p class="desc-italic-bold text-sm leading-relaxed">
+                        Phân tích 12 con giáp theo năm – tháng – thời vận. Giải mã biến động cuộc đời, định hướng sự nghiệp – tài lộc – tình duyên – gia đạo.
+                    </p>
+                </div>
+                <div class="value-item border-blue-700">
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="fa-solid fa-bolt text-blue-700"></i>
+                        <h3 class="font-black text-blue-900 text-base uppercase">NĂNG LƯỢNG SỐ & GIẢI PHÁP</h3>
+                    </div>
+                    <p class="desc-italic-bold text-sm leading-relaxed">
+                        Luận giải các con số gắn liền với bạn: Số điện thoại, CCCD, tài khoản, biển số xe, số nhà… Giúp bổ trợ bản mệnh – kích hoạt cung tốt – giảm điểm khuyết.
+                    </p>
+                </div>
+                <div class="value-item border-yellow-600">
+                    <div class="flex items-center gap-2 mb-1">
+                        <i class="fa-solid fa-gem text-yellow-600"></i>
+                        <h3 class="font-black text-yellow-700 text-base uppercase">THIẾT KẾ SỐ THEO BẢN MỆNH</h3>
+                    </div>
+                    <p class="desc-italic-bold text-sm leading-relaxed">
+                        Xây dựng bộ số cá nhân hóa giúp gia tăng tài lộc – ổn định năng lượng – phát triển bền vững.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="text-center py-6 bg-[#1a1c2e] rounded-[24px] shadow-xl">
+            <p class="text-lg text-yellow-400 font-black uppercase italic mb-1">THAY TƯ DUY ĐỔI VẬN MỆNH</p>
+            <p class="text-gray-500 text-[9px] font-bold uppercase tracking-[0.4em]">© 2026 MẬT MÃ CUỘC ĐỜI</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL / KHỐI TRA CỨU SAO HẠN ĐÚNG CHUẨN TỶ LỆ 1:1 (GIỮ NGUYÊN CẤU TRÚC GỐC, CHỮ TO ĐẸP, CO GIÃN ĐA THIẾT BỊ) -->
+<div id="saoHanModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-2 flex items-center justify-center">
+    
+    <div id="saoHanSquareBox" class="sao-han-square-wrapper">
+        
+        <!-- Nút đóng (Tự động ẩn khi chụp ảnh) -->
+        <button onclick="toggleSaoHanModal()" class="no-capture absolute top-3 right-3 w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-500 hover:text-gray-800 text-xl font-black z-20">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <!-- NỘI DUNG GIỮ NGUYÊN BỐ CỤC CHUẨN GỐC, TỰ CO GIÃN VỪA KHÍT KHUNG 1:1 -->
+        <div id="saoHanInnerContent" class="sao-han-inner-content">
+            
+            <!-- TIÊU ĐỀ -->
+            <div class="text-center mb-3">
+                <h2 class="font-black text-2xl sm:text-[26px] text-red-800 uppercase tracking-tight leading-none">TRA CỨU HẠN</h2>
+                <p class="text-xs sm:text-[13px] text-gray-500 font-bold italic mt-1">Dữ liệu Sao-Hạn theo bảng chuẩn & Logic Tứ Đại Hạn</p>
+            </div>
+
+            <!-- FORM CHỌN (ĐÚNG BỐ CỤC GỐC: HÀNG 1 NĂM SINH & NĂM XEM, HÀNG 2 GIỚI TÍNH) -->
+            <form id="lookupForm" class="space-y-2.5">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs sm:text-[13px] font-black text-gray-800 mb-1">Năm sinh (Dương lịch):</label>
+                        <select id="birthYear" class="select-display-fix w-full bg-gray-50 border border-gray-300 text-gray-900 text-base sm:text-lg rounded-xl py-2.5 px-3 font-black text-center">
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs sm:text-[13px] font-black text-gray-800 mb-1">Năm xem hạn:</label>
+                        <select id="targetYear" class="select-display-fix w-full bg-gray-50 border border-gray-300 text-gray-900 text-base sm:text-lg rounded-xl py-2.5 px-3 font-black text-center">
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs sm:text-[13px] font-black text-gray-800 mb-1">Giới tính:</label>
+                    <select id="genderSelect" class="select-display-fix w-full bg-gray-50 border border-gray-300 text-gray-900 text-base sm:text-lg rounded-xl py-2.5 px-4 font-black">
+                        <option value="nam">Nam mạng</option>
+                        <option value="nu">Nữ mạng</option>
+                    </select>
+                </div>
+
+                <!-- Thông báo lỗi nội tuyến -->
+                <div id="errorMessage" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-lg p-2 text-center">
+                    Năm xem phải lớn hơn hoặc bằng năm sinh!
+                </div>
+
+                <!-- NÚT XEM KẾT QUẢ CHUẨN (GIỮ NGUYÊN 1 NÚT DUY NHẤT NHƯ GỐC) -->
+                <button type="button" onclick="calculateTuVi()" class="w-full btn-red-submit font-black py-3.5 px-6 rounded-xl text-base uppercase tracking-wider shadow-md">
+                    XEM KẾT QUẢ CHUẨN
+                </button>
+            </form>
+
+            <!-- KẾT QUẢ HIỂN THỊ (CHỮ TO NÉT, CÂN ĐỐI) -->
+            <div id="resultSection" class="hidden mt-3.5 space-y-2.5">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5 sm:p-3">
+                        <span class="text-[11px] font-black text-gray-500 uppercase block mb-0.5">SAO CHIẾU MỆNH</span>
+                        <div id="resSao" class="text-base sm:text-lg font-black text-blue-900 leading-snug">S. --</div>
+                    </div>
+                    <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-2.5 sm:p-3">
+                        <span class="text-[11px] font-black text-gray-500 uppercase block mb-0.5">HẠN NIÊN</span>
+                        <div id="resHan" class="text-base sm:text-lg font-black text-amber-900 leading-snug">H. --</div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 sm:p-3">
+                        <span class="text-[11px] font-black text-gray-500 uppercase block mb-0.5">TAM TAI</span>
+                        <div id="resTamTai" class="text-sm sm:text-base font-black text-gray-800 leading-snug">--</div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 sm:p-3">
+                        <span class="text-[11px] font-black text-gray-500 uppercase block mb-0.5">THÁI TUẾ</span>
+                        <div id="resThaiTue" class="text-sm sm:text-base font-black text-gray-800 leading-snug">--</div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 sm:p-3">
+                        <span class="text-[11px] font-black text-gray-500 uppercase block mb-0.5">KIM LÂU</span>
+                        <div id="resKimLau" class="text-sm sm:text-base font-black text-gray-800 leading-snug">--</div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-2.5 sm:p-3">
+                        <span class="text-[11px] font-black text-gray-500 uppercase block mb-0.5">HOANG ỐC</span>
+                        <div id="resHoangOc" class="text-sm sm:text-base font-black text-gray-800 leading-snug">--</div>
+                    </div>
+                </div>
+
+                <!-- BANNER TUỔI MỤ & CAN CHI -->
+                <div class="bg-[#121827] text-white rounded-xl py-3 px-4 text-center shadow-md">
+                    <div id="resAgeLarge" class="text-2xl sm:text-[26px] font-black text-yellow-400 leading-tight">-- Tuổi Mụ</div>
+                    <div id="resCanChiDetail" class="text-xs sm:text-sm font-black tracking-widest text-gray-200 uppercase mt-0.5">--</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- THÔNG BÁO TRẠNG THÁI CHỤP ẢNH -->
+<div id="toastMessage" class="hidden fixed bottom-16 right-4 z-[80] bg-gray-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 border border-gray-700">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastText">Đang xuất ảnh vuông 1:1...</span>
+</div>
+
+<script>
+    const THIEN_CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+    const DIA_CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+
+    function getCanIndex(year) { return (year + 6) % 10; }
+    function getChiIndex(year) { return (year + 8) % 12; }
+    function getCanChi(year) { return `${THIEN_CAN[getCanIndex(year)]} ${DIA_CHI[getChiIndex(year)]}`; }
+
+    // Tự động co giãn nội dung bên trong khung Sao Hạn 1:1 để vừa khít mọi màn hình (điện thoại & máy tính) mà chữ không bị vỡ
+    function fitSaoHanToSquare() {
+        const wrapper = document.getElementById('saoHanSquareBox');
+        const inner = document.getElementById('saoHanInnerContent');
+        if (!wrapper || !inner || document.getElementById('saoHanModal').classList.contains('hidden')) return;
+
+        inner.style.transform = 'scale(1)';
+        const availableHeight = wrapper.clientHeight - 36; // trừ padding trên dưới
+        const contentHeight = inner.scrollHeight;
+
+        if (contentHeight > availableHeight && availableHeight > 0) {
+            const scaleRatio = Math.max(0.65, availableHeight / contentHeight);
+            inner.style.transform = `scale(${scaleRatio})`;
+        } else {
+            inner.style.transform = 'scale(1)';
+        }
+    }
+
+    window.addEventListener('resize', fitSaoHanToSquare);
+
+    // Toggle Modal
+    function toggleSaoHanModal() {
+        const modal = document.getElementById('saoHanModal');
+        modal.classList.toggle('hidden');
+        if (!modal.classList.contains('hidden')) {
+            setTimeout(fitSaoHanToSquare, 20);
+        }
+    }
+
+    // Hiển thị thông báo nhỏ
+    function showToast(msg, duration = 2500) {
+        const toast = document.getElementById('toastMessage');
+        const toastText = document.getElementById('toastText');
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+            toast.classList.add('hidden');
+        }, duration);
+    }
+
+    // Nạp dữ liệu Năm sinh từ 1942 - 2043
+    window.addEventListener('DOMContentLoaded', () => {
+        const birthSelect = document.getElementById('birthYear');
+        const targetSelect = document.getElementById('targetYear');
+
+        for (let year = 2043; year >= 1942; year--) {
+            const opt = document.createElement('option');
+            opt.value = year;
+            opt.textContent = year;
+            if (year === 1984) opt.selected = true;
+            birthSelect.appendChild(opt);
+        }
+
+        const currentYear = 2026;
+        for (let year = 2045; year >= 1942; year--) {
+            const opt = document.createElement('option');
+            opt.value = year;
+            opt.textContent = year;
+            if (year === currentYear) opt.selected = true;
+            targetSelect.appendChild(opt);
+        }
+    });
+
+    // Thuật toán Sao Cửu Diệu
+    function getSaoChieuMenh(age, isNam) {
+        let rem = age % 9 || 9;
+        return isNam ? 
+            {1:"La Hầu", 2:"Thổ Tú", 3:"Thủy Diệu", 4:"Thái Bạch", 5:"Thái Dương", 6:"Vân Hớn", 7:"Kế Đô", 8:"Thái Âm", 9:"Mộc Đức"}[rem] :
+            {1:"Kế Đô", 2:"Vân Hớn", 3:"Mộc Đức", 4:"Thái Âm", 5:"Thổ Tú", 6:"La Hầu", 7:"Thái Dương", 8:"Thái Bạch", 9:"Thủy Diệu"}[rem];
+    }
+
+    // Thuật toán Bát Hạn chuẩn
+    function getHanNhatNien(age, isNam) {
+        const tens = Math.floor(age / 10), ones = age % 10;
+        const hanNam = ["Huỳnh Tuyền", "Tam Kheo", "Ngũ Mộ", "Thiên Tinh", "Toán Tận", "Thiên La", "Địa Võng", "Diêm Vương"];
+        const hanNu = ["Toán Tận", "Thiên Tinh", "Ngũ Mộ", "Tam Kheo", "Huỳnh Tuyền", "Diêm Vương", "Địa Võng", "Thiên La"];
+        return (isNam ? hanNam : hanNu)[((tens - 1) + ones) % 8];
+    }
+
+    // Tam Tai
+    function getTamTai(birthYear, targetYear) {
+        const bChi = getChiIndex(birthYear), tChi = getChiIndex(targetYear);
+        let tt = [];
+        if ([8, 0, 4].includes(bChi)) tt = [2, 3, 4];
+        else if ([5, 9, 1].includes(bChi)) tt = [11, 0, 1];
+        else if ([2, 6, 10].includes(bChi)) tt = [8, 9, 10];
+        else if ([11, 3, 7].includes(bChi)) tt = [5, 6, 7];
+
+        const idx = tt.indexOf(tChi);
+        if (idx >= 0) return { text: `Phạm Tam Tai (Năm ${idx + 1})`, isBad: true };
+        return { text: "Không phạm", isBad: false };
+    }
+
+    // Thái Tuế
+    function getThaiTue(birthYear, targetYear) {
+        const bChi = getChiIndex(birthYear), tChi = getChiIndex(targetYear);
+        if (bChi === tChi) return { text: "Trực Thái Tuế", isBad: true };
+        if ((bChi + 6) % 12 === tChi) return { text: "Xung Thái Tuế", isBad: true };
+
+        const isP = (arr) => arr.some(([x, y]) => (x === bChi && y === tChi) || (x === tChi && y === bChi));
+        if (isP([[0, 3], [2, 5], [5, 8], [8, 2], [1, 7], [7, 10], [10, 1]])) return { text: "Hình Thái Tuế", isBad: true };
+        if (isP([[0, 7], [1, 6], [2, 5], [3, 4], [8, 11], [9, 10]])) return { text: "Hại Thái Tuế", isBad: true };
+        if (isP([[0, 9], [1, 4], [2, 11], [3, 6], [5, 8], [7, 10]])) return { text: "Phá Thái Tuế", isBad: true };
+
+        return { text: "Không phạm", isBad: false };
+    }
+
+    // Kim Lâu
+    function getKimLau(age) {
+        const rem = age % 9;
+        const m = {1: "Thân", 3: "Thê", 6: "Tử", 8: "Súc"};
+        return m[rem] ? { text: `Phạm Kim Lâu ${m[rem]}`, isBad: true } : { text: "Không phạm", isBad: false };
+    }
+
+    // Hoang Ốc
+    function getHoangOc(age) {
+        const names = ["1. Nhất Cát (Tốt)", "2. Nhị Nghi (Tốt)", "3. Tam Địa Sát (Xấu)", "4. Tứ Tấn Tài (Tốt)", "5. Ngũ Thọ Tử (Xấu)", "6. Lục Hoang Ốc (Xấu)"];
+        let tens = Math.floor(age / 10), ones = age % 10;
+        let start = (tens % 6) || 6;
+        let finalPos = ((start + ones) % 6) || 6;
+        const name = names[finalPos - 1];
+        return { text: name, isBad: name.includes("Xấu") };
+    }
+
+    // Tính toán kết quả
+    function calculateTuVi() {
+        const birthYear = parseInt(document.getElementById('birthYear').value);
+        const targetYear = parseInt(document.getElementById('targetYear').value);
+        const isNam = document.getElementById('genderSelect').value === 'nam';
+        const errorBox = document.getElementById('errorMessage');
+        const resultSection = document.getElementById('resultSection');
+
+        const age = targetYear - birthYear + 1;
+
+        if (age <= 0) {
+            errorBox.classList.remove('hidden');
+            resultSection.classList.add('hidden');
+            fitSaoHanToSquare();
+            return;
+        }
+        errorBox.classList.add('hidden');
+
+        document.getElementById('resSao').textContent = `S. ${getSaoChieuMenh(age, isNam)}`;
+        document.getElementById('resHan').textContent = `H. ${getHanNhatNien(age, isNam)}`;
+
+        const setRes = (id, obj) => {
+            const el = document.getElementById(id);
+            el.textContent = obj.text;
+            if (obj.isBad) {
+                el.className = "text-sm sm:text-base font-black text-red-600 leading-snug";
+            } else if (obj.text.includes("Tốt") || obj.text === "Không phạm") {
+                el.className = "text-sm sm:text-base font-black text-emerald-600 leading-snug";
+            } else {
+                el.className = "text-sm sm:text-base font-black text-gray-800 leading-snug";
+            }
+        };
+
+        setRes('resTamTai', getTamTai(birthYear, targetYear));
+        setRes('resThaiTue', getThaiTue(birthYear, targetYear));
+        setRes('resKimLau', getKimLau(age));
+        setRes('resHoangOc', getHoangOc(age));
+
+        document.getElementById('resAgeLarge').textContent = `${age} Tuổi Mụ`;
+        document.getElementById('resCanChiDetail').textContent = getCanChi(birthYear);
+
+        resultSection.classList.remove('hidden');
+        setTimeout(fitSaoHanToSquare, 20);
+    }
+
+    // HÀM CHỤP ẢNH ĐỘC LẬP BÊN NGOÀI - CHỤP BẤT KỲ MÀN HÌNH NÀO Ở ĐÚNG TỶ LỆ 1:1 SIÊU NÉT
+    async function captureCurrentScreen1x1() {
+        const saoHanModal = document.getElementById('saoHanModal');
+        const isModalOpen = !saoHanModal.classList.contains('hidden');
+
+        // Xác định khung đang mở: nếu bảng Sao Hạn đang mở thì chụp bảng Sao Hạn, ngược lại chụp khung Trang Chính
+        const targetElement = isModalOpen
+            ? document.getElementById('saoHanSquareBox')
+            : document.getElementById('mainSquareContainer');
+
+        const noCaptureEls = targetElement.querySelectorAll('.no-capture');
+        showToast("Đang xuất ảnh vuông 1:1 siêu nét...");
+
+        // Ẩn tạm các nút không cần thiết trong khung chụp (như nút X)
+        noCaptureEls.forEach(el => el.style.visibility = 'hidden');
+
+        try {
+            const canvas = await html2canvas(targetElement, {
+                scale: 3, // Độ phân giải cao 3x giữ chữ sắc nét tuyệt đối
+                backgroundColor: isModalOpen ? "#ffffff" : "#f0f2f5",
+                useCORS: true,
+                logging: false,
+                onclone: (clonedDoc) => {
+                    // Thay thế thẻ <select> bằng thẻ <div> hiển thị chữ chuẩn xác để không bao giờ bị mất chân chữ hay lệch chữ khi chụp ảnh
+                    const clonedTarget = clonedDoc.getElementById(targetElement.id);
+                    if (clonedTarget) {
+                        clonedTarget.style.borderRadius = '24px';
+                        const selects = clonedTarget.querySelectorAll('select');
+                        selects.forEach(sel => {
+                            const selectedText = sel.options[sel.selectedIndex]?.text || sel.value;
+                            const replacement = clonedDoc.createElement('div');
+                            replacement.textContent = selectedText;
+                            replacement.className = sel.className;
+                            replacement.style.display = 'flex';
+                            replacement.style.alignItems = 'center';
+                            replacement.style.justifyContent = sel.id === 'genderSelect' ? 'flex-start' : 'center';
+                            replacement.style.minHeight = sel.offsetHeight + 'px';
+                            sel.parentNode.replaceChild(replacement, sel);
+                        });
+                    }
+                }
+            });
+
+            // Tạo tên file theo màn hình đang chụp
+            let fileName = "Mat-Ma-Cuoc-Doi-1x1.png";
+            if (isModalOpen) {
+                const birthYear = document.getElementById('birthYear').value;
+                const targetYear = document.getElementById('targetYear').value;
+                fileName = `Sao-Han-${birthYear}-Nam-${targetYear}-1x1.png`;
+            }
+
+            const link = document.createElement('a');
+            link.download = fileName;
+            link.href = canvas.toDataURL('image/png');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast("Đã tải xong ảnh vuông 1:1!");
+        } catch (error) {
+            console.error(error);
+            showToast("Có lỗi khi xuất ảnh, vui lòng thử lại!");
+        } finally {
+            noCaptureEls.forEach(el => el.style.visibility = 'visible');
+        }
+    }
+</script>
+
+</body>
+</html>
