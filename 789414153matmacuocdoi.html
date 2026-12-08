@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kho Tra Cứu Tử Vi-Phong Thủy-Năng Lượng Số</title>
+<title>Tử Vi-Phong Thủy-Năng Lượng Số</title>
 <style>
   * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
   body { background: #f3f4f6; margin: 0; padding: 20px; color: #1f2937; }
@@ -91,8 +91,8 @@
 
 <div id="mainApp">
   <div class="header-box">
-    <h1>KHO TRA CỨU TỬ VI - PHONG THỦY</h1>
-    <p>Hệ thống quản lý liên kết riêng tư (Tổng số: <span id="totalCount">0</span> trang)</p>
+    <h1>TRA CỨU TỬ VI - PHONG THỦY</h1>
+    <p>Hệ thống quản lý liên kết MẬT MÃ CUỘC ĐỜI (Tổng số: <span id="totalCount">0</span> trang)</p>
   </div>
   <div class="toolbar">
     <input type="text" id="searchInput" class="search-input" placeholder="Tìm tên trang..." onkeyup="renderCards()">
@@ -109,10 +109,10 @@
 
 <div class="modal" id="addModal">
   <div class="modal-box">
-    <h3 style="margin-top:0; color:#b91c1c;">Thêm đường link mới</h3>
-    <div class="form-group"><label>Tên trang:</label><input type="text" id="inTitle" placeholder="VD: LÝ SỐ TỬ VI"></div>
+    <h3 style="margin-top:0; color:#b91c1c;">https://matmacuocdoi.vn</h3>
+    <div class="form-group"><label>Tên trang:</label><input type="text" id="inTitle" placeholder="VD:TỬ VI NĂNG LƯỢNG SỐ"></div>
     <div class="form-group"><label>Ghi chú ngắn:</label><input type="text" id="inDesc" placeholder="VD: Lập lá số tử vi"></div>
-    <div class="form-group"><label>Đường link (URL):</label><input type="text" id="inUrl" placeholder="https://..."></div>
+    <div class="form-group"><label>Đường link (URL):</label><input type="text" id="inUrl" placeholder="https://matmacuocdoi.vn"></div>
     <div class="form-group"><label>Nhóm:</label><input type="text" id="inCat" value="Tử Vi"></div>
     <div class="form-group"><label>Màu viền:</label>
       <select id="inColor">
@@ -130,8 +130,8 @@
 <script id="appDataScript">
   let EMBEDDED_PASS = "123456";
   let EMBEDDED_LINKS = [
-    { title: "LÝ SỐ", desc: "Công cụ tra cứu lý số", url: "https://lyso.vn", cat: "Tử Vi", color: "red" },
-    { title: "SIM KINH DỊCH", desc: "Luận giải quẻ dịch số điện thoại", url: "https://google.com", cat: "Kinh Dịch", color: "black" }
+    { title: "TỬ VI PHONG THỦY", desc: "Công cụ tra cứu tử vi", url: "https://matmacuocdoi.vn", cat: "TỬ VI", color: "red" },
+    { title: "NĂNG LƯỢNG SỐ", desc: "Luận giải Năng Lượng số điện thoại", url: "https://matmacuocdoi.vn", cat: "MẬT MÃ CUỘC ĐỜI", color: "black" }
   ];
 </script>
 
