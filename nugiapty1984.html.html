@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mật Mã Cuộc Đời — Kịch Bản Tử Vi Nữ Mạng Giáp Tý 1984 Năm 2027</title>
+
+  <!-- Tải Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tải Google Fonts: Inter (nội dung sắc nét) & Noto Serif (tiêu đề chuẩn tiếng Việt) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Cấu hình bảng màu nhận diện thương hiệu Mật Mã Cuộc Đời -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Noto Serif', 'Georgia', 'serif'],
+          },
+          colors: {
+            brand: {
+              crimson: '#8B1E24',
+              crimsonDark: '#681217',
+              navy: '#12263A',
+              gold: '#B4832C',
+              goldLight: '#F8F2E6',
+              ink: '#1E242B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Quy chuẩn trang in A4 chuyên nghiệp cho xuất PDF */
+    @page {
+      size: A4;
+      margin: 15mm 15mm 17mm 15mm;
+    }
+
+    body {
+      background-color: #F2EFE9;
+      color: #1E242B;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Chống ngắt trang giữa chừng các khối nhỏ */
+    .avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      h2, h3 {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Thanh công cụ nổi trên trình duyệt (Tự động ẩn khi in / lưu PDF) -->
+  <div class="no-print sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo & nhận diện -->
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-brand-navy text-amber-300 font-serif font-bold text-lg shadow-sm">
+          M
+        </span>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-crimson">Mật Mã Cuộc Đời</p>
+          <p class="text-xs text-stone-500">Nữ Mạng Giáp Tý 1984 • Bản Chuẩn In PDF</p>
+        </div>
+      </div>
+
+      <!-- Nút chức năng -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Nút đổi cỡ chữ -->
+        <div class="flex items-center bg-stone-100 rounded-xl p-1 border border-stone-200" role="group" aria-label="Điều chỉnh cỡ chữ">
+          <button type="button" onclick="setFontSize('sm')" id="btn-font-sm" class="px-2.5 py-1.5 text-xs font-medium rounded-lg text-stone-600 hover:text-stone-900 transition cursor-pointer">A-</button>
+          <button type="button" onclick="setFontSize('base')" id="btn-font-base" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-brand-crimson shadow-sm transition cursor-pointer">A</button>
+          <button type="button" onclick="setFontSize('lg')" id="btn-font-lg" class="px-2.5 py-1.5 text-xs font-medium rounded-lg text-stone-600 hover:text-stone-900 transition cursor-pointer">A+</button>
+        </div>
+
+        <!-- Nút sao chép toàn bộ kịch bản -->
+        <button type="button" onclick="copyScript()" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-stone-700 bg-stone-100 hover:bg-stone-200 border border-stone-200 rounded-xl transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          <span>Sao chép chữ</span>
+        </button>
+
+        <!-- Nút Lưu PDF / In -->
+        <button type="button" onclick="printPDF()" class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-brand-crimson hover:bg-brand-crimsonDark rounded-xl shadow-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+          <span>Lưu PDF / In ngay</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thông báo Toast (Thay thế alert) -->
+  <div id="toast-box" class="no-print fixed bottom-5 right-5 z-50 hidden transition-all duration-300">
+    <div class="flex items-center gap-2.5 bg-stone-900 text-amber-50 px-4 py-3 rounded-xl shadow-lg border border-stone-700 text-sm font-medium">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span id="toast-message">Đã sao chép toàn bộ kịch bản!</span>
+    </div>
+  </div>
+
+  <!-- Khung Ấn Phẩm Chính (Chuẩn Khổ A4) -->
+  <main class="max-w-4xl mx-auto my-6 sm:my-10 px-3 sm:px-0">
+    <article class="print-container bg-white rounded-2xl shadow-xl border border-stone-200/80 overflow-hidden">
+
+      <!-- Dải màu trang trí đầu trang (Tông Xanh Hải Trung Kim - Vàng Kim - Đỏ Thẩm) -->
+      <div class="h-2.5 w-full bg-gradient-to-r from-brand-navy via-brand-gold to-brand-crimson"></div>
+
+      <!-- Phần Tiêu Đề & Thông Tin Tổng Quan -->
+      <header class="px-6 sm:px-12 pt-8 sm:pt-10 pb-7 bg-gradient-to-b from-brand-goldLight/70 to-white border-b border-stone-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-navy text-amber-200 text-xs font-bold tracking-wider uppercase">
+            KỊCH BẢN VIDEO YOUTUBE: MẬT MÃ CUỘC ĐỜI
+          </span>
+          <span class="text-xs font-semibold text-brand-crimson uppercase tracking-wider">
+            Vận Hạn Năm Đinh Mùi 2027
+          </span>
+        </div>
+
+        <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-brand-navy leading-tight mb-4">
+          Nữ Mạng Giáp Tý 1984 (44 Tuổi Mụ) — Vận Hạn Năm Đinh Mùi 2027
+        </h1>
+
+        <!-- Thông tin chuẩn từ đầu kịch bản gốc (100% nguyên văn) -->
+        <div class="space-y-2 text-sm text-stone-700 bg-white/90 rounded-xl p-4 border border-stone-200/90 mt-4">
+          <p><strong class="text-stone-900">Đối tượng:</strong> Nữ mạng Giáp Tý 1984 (44 tuổi mụ) — Vận hạn năm Đinh Mùi 2027</p>
+          <p><strong class="text-stone-900">Thời lượng chuẩn:</strong> 15 phút (~2.200 chữ | Tốc độ đọc điềm đạm 140 chữ/phút)</p>
+          <p><strong class="text-stone-900">Dữ liệu gốc:</strong> Sao Thái Bạch • Hạn Thiên La • Không phạm Tam Tai • Hại Thái Tuế • Kim Lâu Súc • Hoang Ốc 2. Nhị Nghi (Tốt)</p>
+        </div>
+      </header>
+
+      <!-- Bảng Đối Chiếu Nhanh Dữ Liệu Chuẩn (Hỗ trợ biên tập & thu âm) -->
+      <section class="px-6 sm:px-12 py-5 bg-stone-50/80 border-b border-stone-200 avoid-break">
+        <div class="flex items-center gap-2 mb-3.5">
+          <span class="w-1.5 h-5 rounded-full bg-brand-navy"></span>
+          <h2 class="text-xs font-bold uppercase tracking-widest text-stone-600">
+            Bảng Tra Cứu Chuẩn — Nữ Mạng Giáp Tý 1984 (44 Tuổi Mụ) • Năm 2027
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-white rounded-xl p-3 border border-blue-200/80">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Sao Chiếu Mệnh</p>
+            <p class="font-bold text-blue-900 mt-0.5">S. Thái Bạch</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-amber-200/80">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Hạn Niên</p>
+            <p class="font-bold text-amber-800 mt-0.5">H. Thiên La</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-emerald-200/80">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Tam Tai</p>
+            <p class="font-bold text-emerald-700 mt-0.5">Không phạm</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-red-200/80">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Thái Tuế</p>
+            <p class="font-bold text-red-700 mt-0.5">Hại Thái Tuế</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-red-200/80">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Kim Lâu</p>
+            <p class="font-bold text-red-700 mt-0.5">Phạm Kim Lâu Súc</p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-emerald-200/80">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Hoang Ốc</p>
+            <p class="font-bold text-emerald-700 mt-0.5">2. Nhị Nghi (Tốt)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOÀN BỘ NỘI DUNG KỊCH BẢN (ĐẦY ĐỦ 100% NGUYÊN VĂN KHÔNG CẮT XÉN) -->
+      <div id="script-content" class="px-6 sm:px-12 py-8 sm:py-10 space-y-9 text-base leading-relaxed text-stone-800">
+
+        <!-- MỞ ĐẦU -->
+        <section class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-brand-crimson/25">
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-brand-crimson">
+              [MỞ ĐẦU – CHUỖI HOOK TRỰC DIỆN]
+            </h2>
+            <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-semibold">
+              Khoảng 1 phút 45 giây
+            </span>
+          </div>
+
+          <p>Phụ nữ Giáp Tý 1984 – bước sang tuổi 44 mụ trong năm 2027, có phải càng lớn tuổi, bạn càng thấy mình giống như một người chèo thuyền giữa đêm tối: bên ngoài ai nhìn vào cũng khen bạn khéo léo, vững vàng, nhưng chỉ có mình bạn biết hai bàn tay mình đã mỏi rã rời đến mức nào?</p>
+
+          <p>Và hãy nghe thật kỹ điều này trước khi bước chân qua giao thừa năm Đinh Mùi 2027: <strong>Thái Bạch chiếu mệnh, Thiên La bủa vây, Hại Thái Tuế rình rập.</strong> Ba cái tên này đứng riêng lẻ đã đủ khiến người ta phải dè chừng, vậy mà trong năm 2027, chúng lại cùng lúc hội tụ trên lá số vận hạn của Nữ mạng Giáp Tý 1984.</p>
+
+          <p>Nhưng đừng vội tin những lời hù dọa ngoài kia rằng gặp Thái Bạch là "trắng tay", gặp Thiên La là "ma quỷ quấy phá". Cái bẫy lớn nhất của phụ nữ sinh năm 1984 trong năm 2027 không nằm ở quỷ thần, mà nằm ở một <strong>phản ứng dây chuyền âm thầm</strong>: mất tiền vì cả tin, rồi mất ngủ vì lo âu, để rồi đánh mất luôn sự bình yên trong chính ngôi nhà của mình vì những hiểu lầm không đáng có.</p>
+
+          <p>Tại sao lại có nghịch lý là năm 2027 bạn <strong>không hề phạm Tam Tai</strong>, thậm chí cung <strong>Hoang Ốc lại rơi vào Nhị Nghi rất tốt</strong>, nhưng lòng người lại dễ chao đảo và túi tiền lại dễ rò rỉ đến vậy?</p>
+
+          <p>Và tại sao trong 12 con giáp, cùng mang chữ Tý nhưng chỉ riêng người phụ nữ <strong>Giáp Tý 1984 – mệnh Hải Trung Kim</strong> mới chịu một kiểu áp lực hoàn toàn khác biệt trong năm Đinh Mùi 2027?</p>
+
+          <p>Không vòng vo, không hù dọa mê tín, hôm nay trên <strong>Mật Mã Cuộc Đời</strong>, chúng ta sẽ mổ xẻ đến tận gốc rễ hai tầng Ngũ hành và sáu đại yếu tố vận hạn của Nữ mạng 1984 trong năm 2027. Nhớ kỹ một điều: đây là <strong>bản đồ thời tiết của riêng một năm 2027</strong>, không phải bản án của cả cuộc đời. Biết trước chỗ nào có xoáy nước, người cầm lái giỏi không bao giờ để lật thuyền.</p>
+        </section>
+
+        <!-- PHẦN 1 -->
+        <section class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-brand-navy/25">
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-brand-navy">
+              [PHẦN 1: GIẢI MÃ HAI TẦNG NGŨ HÀNH – TẠI SAO NĂM 2027 PHỤ NỮ GIÁP TÝ DỄ "CẠN NĂNG LƯỢNG" NHẤT?]
+            </h2>
+            <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-semibold">
+              Khoảng 3 phút 15 giây
+            </span>
+          </div>
+
+          <p>Muốn hiểu thấu vận hạn năm 2027 của Nữ mạng Giáp Tý 1984, trước hết phải bỏ ngay thói quen xem tử vi kiểu "đánh đồng tất cả người tuổi Tý là một". Tuổi Bính Tý 1996 khác, tuổi Nhâm Tý 1972 khác, và tuổi Giáp Tý 1984 lại mang một cấu trúc năng lượng hoàn toàn riêng biệt. Chúng ta bắt buộc phải bóc tách song song <strong>hai tầng Ngũ hành</strong>.</p>
+
+          <p><strong>Tầng thứ nhất là Ngũ hành cốt lõi của Địa Chi (Con giáp).</strong><br>
+          Con giáp Tý mang cốt lõi là hành <strong>Thủy</strong>. Cái gốc Thủy này định hình nên bản chất sâu nhất của người tuổi Tý: thông minh, sắc sảo, phản ứng nhanh, có khả năng thích nghi tuyệt vời và trực giác cực kỳ nhạy bén. Người mang cốt Thủy vốn mềm mại, khéo léo trong ứng xử, gặp đá thì vòng qua, gặp vực thì đổ đầy, hiếm khi chịu bó tay trước nghịch cảnh.</p>
+
+          <p>Thế nhưng, năm 2027 là năm Đinh <strong>Mùi</strong>. Con giáp Mùi mang cốt lõi là hành <strong>Thổ</strong>. Theo quy luật sinh khắc tự nhiên, <strong>Thổ khắc Thủy</strong>. Hãy tưởng tượng dòng nước đang chảy linh hoạt bỗng gặp phải một bức tường đất đắp ngang chặn lại. Không dừng ở việc tương khắc, trong Địa Chi, <strong>Tý và Mùi còn rơi vào thế Lục Hại</strong> – đây chính là gốc rễ tạo nên hạn <strong>Hại Thái Tuế</strong> của năm 2027.</p>
+
+          <p>Điều này nói lên điều gì về thực tế đời sống? Nó lý giải vì sao trong năm 2027, nhiều chị em sinh năm 1984 vốn rất nhanh nhẹn, quyết đoán, bỗng nhiên cảm thấy công việc bị chững lại một cách khó hiểu. Bạn tính toán rất kỹ, làm việc rất tận tâm, nhưng cứ đến phút chót lại gặp những rào cản vô hình, những quy định rườm rà, hoặc sự cản trở ngầm từ chính những người xung quanh. Cảm giác "mình muốn tiến nhưng chân bị níu lại bởi đất bùn" chính là biểu hiện rõ nhất của thế <strong>Mùi Thổ khắc Tý Thủy</strong>.</p>
+
+          <p><strong>Bây giờ, chúng ta đi sâu vào tầng thứ hai: Ngũ hành Nạp Âm của năm sinh 1984.</strong><br>
+          Người sinh năm Giáp Tý 1984 mang nạp âm <strong>Hải Trung Kim</strong> – nghĩa là <em>Vàng trong lòng biển lớn</em>. Đây là một nạp âm vô cùng đặc biệt, và nó giải thích trọn vẹn nội tâm của phụ nữ tuổi 1984. Vàng nằm dưới đáy biển thì bên ngoài người đời chỉ thấy sóng nước mênh mông, ít ai nhìn thấu được giá trị và sự cứng cỏi bên trong. Phụ nữ Hải Trung Kim thường có lòng tự trọng rất cao, sống kín đáo, ít khi chịu bộc lộ sự yếu đuối hay than thở với người ngoài. Dù trong lòng có bão tố, ra đường vẫn phải giữ vẻ điềm nhiên, chỉn chu.</p>
+
+          <p>Bước sang năm <strong>Đinh Mùi 2027</strong>, nạp âm của năm là <strong>Thiên Hà Thủy</strong> – tức là <em>Nước mưa trên trời</em>. Xét sự tương tác giữa bản mệnh và lưu niên: <strong>Hải Trung Kim (Kim)</strong> gặp <strong>Thiên Hà Thủy (Thủy)</strong> tạo thành thế <strong>Kim sinh Thủy</strong>. Trong lý học cổ truyền, bản mệnh đi sinh cho năm xem hạn được gọi là <strong>Sinh xuất</strong>.</p>
+
+          <p>Chưa hết, hãy nhìn thêm lên Thiên Can: Can tuổi của bạn là <strong>Giáp (hành Mộc)</strong>, gặp Can năm 2027 là <strong>Đinh (hành Hỏa)</strong>. <strong>Mộc lại sinh Hỏa</strong> – tiếp tục là một thế <strong>Sinh xuất</strong> nữa!</p>
+
+          <p>Quý vị có thấy điểm mấu chốt nằm ở đây không? Cả Thiên Can lẫn Ngũ hành Nạp Âm của Nữ mạng Giáp Tý 1984 trong năm 2027 đều rơi vào thế <strong>Sinh xuất kép</strong>. Sinh xuất không phải là tai họa từ trên trời rơi xuống, mà là trạng thái <strong>bạn phải tự rút cạn sức lực, tâm trí và tiền bạc của chính mình để nuôi dưỡng, gánh vác cho bên ngoài</strong>.</p>
+
+          <p>Ở ngưỡng cửa <strong>44 tuổi mụ</strong> – giai đoạn giao mùa đầy áp lực của người phụ nữ: trên có cha mẹ hai bên đã bắt đầu yếu đi, dưới có con cái bước vào tuổi ẩm ương hoặc giai đoạn học hành tốn kém, giữa là công việc cần giữ vững vị thế và cơm áo gạo tiền – trạng thái "Sinh xuất kép" của năm 2027 dễ biến phụ nữ 1984 thành một ngọn nến cháy cả hai đầu. Bạn càng cố gồng gánh, càng ôm đồm giải quyết mọi thứ một mình theo bản tính kín đáo của Hải Trung Kim, bạn càng nhanh rơi vào trạng thái <strong>kiệt quệ ngầm cả về tài chính lẫn tinh thần</strong>.</p>
+
+          <p>Và chính từ cái nền năng lượng bị rút cạn ấy, ba thử thách lớn nhất của năm 2027 mới có cơ hội lộ diện.</p>
+        </section>
+
+        <!-- PHẦN 2 -->
+        <section class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-brand-crimson/25">
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-brand-crimson">
+              [PHẦN 2: MỔ XẺ VÒNG XOÁY BA THỬ THÁCH – SAO THÁI BẠCH, HẠN THIÊN LA VÀ HẠI THÁI TUẾ]
+            </h2>
+            <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-semibold">
+              Khoảng 5 phút 15 giây
+            </span>
+          </div>
+
+          <p>Nhiều người xem hạn thường tách rời từng sao, từng hạn ra đọc như một tờ danh sách khô khan. Nhưng với kinh nghiệm chiêm nghiệm nhân sinh nhiều thập kỷ, tôi muốn chỉ cho các chị em 1984 thấy điều quan trọng hơn nhiều: trong năm 2027, <strong>Sao Thái Bạch, Hạn Thiên La và Hại Thái Tuế không đứng tách rời nhau, mà chúng tạo thành một vòng xoáy liên hoàn</strong>. Hiểu rõ từng mắt xích, bạn sẽ biết cách cắt đứt vòng xoáy này ngay từ đầu.</p>
+
+          <!-- Mắt xích 1 -->
+          <div class="space-y-3 pt-1">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-brand-navy pl-3 border-l-4 border-blue-700">
+              Mắt xích thứ nhất: Sao Thái Bạch – Bài kiểm tra khắc nghiệt về tiền bạc và sự tỉnh táo
+            </h3>
+
+            <p>Trong hệ thống Cửu Diệu, <strong>Sao Thái Bạch</strong> là hung tinh thuộc hành <strong>Kim</strong>. Dân gian có câu thuộc nằm lòng: <em>"Thái Bạch quét sạch cửa nhà"</em>, đặc biệt lưu ý vào các tháng <strong>Hai, tháng Năm và tháng Tám âm lịch</strong>. Nghe câu này, không ít chị em giật mình lo sợ năm 2027 sẽ làm ăn thất bát, mất trắng cơ nghiệp.</p>
+
+            <p>Hãy bình tĩnh phân tích thật sâu bằng lý trí và Ngũ hành. Bản mệnh của bạn là <strong>Hải Trung Kim</strong>, gặp Sao Thái Bạch cũng thuộc hành <strong>Kim</strong>. Hai hành Kim gặp nhau gọi là <strong>Tỷ hòa</strong> – tức là không có sự tương khắc hủy diệt, nhưng lại tạo ra trạng thái <strong>Kim khí quá vượng</strong>. Trong đời sống, Kim vượng quá mức biểu hiện thành điều gì? Đó là <strong>sự nóng vội muốn chứng tỏ bản thân, sự cứng nhắc trong quyết định, và tâm lý muốn "đánh nhanh thắng nhanh" về tiền bạc</strong>.</p>
+
+            <p>Vì vậy, với Nữ mạng 1984 ở tuổi 44, tiền bạc năm 2027 hiếm khi tự nhiên "bốc hơi" vô cớ, mà thường thất thoát qua ba con đường rất cụ thể:</p>
+
+            <ul class="list-disc pl-6 space-y-2.5 text-stone-800">
+              <li><strong>Thứ nhất</strong>, đầu tư theo tâm lý đám đông hoặc tin vào những lời rủ rê lợi nhuận cao từ người quen, đối tác. Vì năm nay gặp Hại Thái Tuế, tiểu nhân thường xuất hiện dưới vỏ bọc của người thân quen, nói lời mật ngọt.</li>
+              <li><strong>Thứ hai</strong>, cho vay mượn không có giấy tờ ràng buộc rõ ràng, hoặc cả nể đứng ra bảo lãnh tài chính cho người khác, đến lúc cần thu hồi thì rơi vào cảnh "đứng cho vay, quỳ đòi nợ".</li>
+              <li><strong>Thứ ba</strong>, là những khoản chi phát sinh bất ngờ cho gia đình, sửa chữa tài sản, chăm sóc sức khỏe người thân hoặc bản thân – đúng với tính chất "Sinh xuất" chúng ta vừa phân tích.</li>
+            </ul>
+
+            <p>Nhìn ở góc độ tích cực, Sao Thái Bạch giống như một người kiểm toán nghiêm khắc đến gõ cửa nhà bạn vào năm 44 tuổi. Nó buộc bạn phải rà soát lại toàn bộ lỗ hổng trong cách quản lý dòng tiền, chấm dứt việc chi tiêu cảm tính và buộc bạn phải học chữ <strong>"Thủ"</strong> thay vì chữ <strong>"Công"</strong>.</p>
+          </div>
+
+          <!-- Mắt xích 2 -->
+          <div class="space-y-3 pt-2">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-amber-900 pl-3 border-l-4 border-amber-600">
+              Mắt xích thứ hai: Hạn Thiên La – "Tấm lưới vô hình" của tâm lý và hôn nhân
+            </h3>
+
+            <p>Đi song hành với Sao Thái Bạch là <strong>Hạn Thiên La</strong>. Cổ nhân truyền lại hai câu thơ nghe có vẻ huyền bí: <em>"Thiên La bệnh ấy quái kỳ / Quỷ ma quấy phá tâm thì chẳng an"</em>.</p>
+
+            <p>Xin nói thẳng một cách khoa học và nhân văn: <strong>chẳng có ma quỷ nào đi quấy phá phụ nữ sinh năm 1984 cả</strong>. "Thiên La" nghĩa đen là <em>lưới trời</em> – ẩn dụ cho một <strong>mạng lưới rối rắm của tâm trí</strong>, nơi người trong cuộc càng vùng vẫy, càng suy diễn thì sợi dây lo âu càng siết chặt lại.</p>
+
+            <p>Ở tuổi 44 mụ, cơ thể người phụ nữ bắt đầu có những thay đổi nhạy cảm về nội tiết tố và nhịp sinh học. Khi gặp Hạn Thiên La, cái "bệnh quái kỳ" mà cổ nhân nhắc tới thực chất là những chứng bệnh khó gọi tên rõ ràng trên giấy xét nghiệm nhưng lại bào mòn con người ta từng ngày: <strong>mất ngủ kéo dài, ngủ chập chờn hay mơ sảng, đau đầu vùng thái dương, hồi hộp trống ngực, suy nghĩ quẩn quanh và cảm giác tủi thân không rõ lý do</strong>.</p>
+
+            <p>Nguy hiểm hơn, Hạn Thiên La tác động trực diện vào <strong>mối quan hệ vợ chồng</strong>. Khi tâm trí đã đầy áp lực từ công việc và nỗi lo tiền bạc của Thái Bạch, người phụ nữ 1984 vốn sâu sắc và nhạy cảm bỗng trở nên dễ đa nghi, dễ bắt bẻ từng chi tiết nhỏ, hoặc ngược lại là thu mình im lặng, chiến tranh lạnh. Chỉ một câu nói vô tình của bạn đời cũng có thể bị phóng đại thành sự vô tâm. Nếu không nhận diện đây là "cơn gió độc của Hạn Thiên La" để kịp thời hạ nhiệt, rất nhiều cặp vợ chồng dễ rơi vào rạn nứt sâu sắc trong năm 2027 chỉ vì những chuyện vụn vặt.</p>
+          </div>
+
+          <!-- Mắt xích 3 -->
+          <div class="space-y-3 pt-2">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-brand-crimson pl-3 border-l-4 border-brand-crimson">
+              Mắt xích thứ ba: Hại Thái Tuế – Nỗi buồn "làm ơn mắc oán"
+            </h3>
+
+            <p>Mắt xích cuối cùng khép kín vòng xoáy là <strong>Hại Thái Tuế</strong>. Khác với Trực Thái Tuế hay Xung Thái Tuế thường gây biến động lớn và lộ rõ, <strong>Hại Thái Tuế mang tính âm ỉ, lén lút và khó lường</strong>. Nó chủ về <strong>sự tổn hại các mối quan hệ xã giao, hiểu lầm trong công việc, bị tranh công đổ lỗi, hoặc rơi vào cảnh nhiệt tình giúp người rồi lại bị chính người đó trách móc, nói xấu sau lưng</strong>.</p>
+
+            <p>Bạn thấy phản ứng dây chuyền chưa? Nếu đầu năm 2027, bạn mất một khoản tiền hoặc gặp rắc rối công việc do <strong>Thái Bạch</strong> và <strong>Hại Thái Tuế</strong>; nỗi bức xúc đó không được giải tỏa mà bị giữ kín trong lòng kiểu "Vàng dưới đáy biển", nó sẽ kích hoạt <strong>Hạn Thiên La</strong>, khiến bạn mất ngủ, suy nhược, rồi mang sự cáu gắt, đa nghi ấy về nhà trút lên chồng con. Và khi gia đạo bất an, bạn lại mất tỉnh táo để rồi tiếp tục đưa ra những quyết định tài chính sai lầm.</p>
+
+            <p>Nhìn thấu được cơ chế dây chuyền này rồi, bạn đã nắm trong tay hơn nửa phần thắng của năm 2027.</p>
+          </div>
+        </section>
+
+        <!-- PHẦN 3 -->
+        <section class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-emerald-700/25">
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-emerald-900">
+              [PHẦN 3: HAI ĐIỂM SÁNG CỨU GIẢI &amp; BÀI TOÁN TỨ ĐẠI HẠN – TAM TAI, KIM LÂU SÚC, HOANG ỐC NHỊ NGHI]
+            </h2>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-100 text-xs font-semibold">
+              Khoảng 2 phút 30 giây
+            </span>
+          </div>
+
+          <p>Nói hết những góc khuất rồi, bây giờ hãy nhìn vào những <strong>điểm tựa cực kỳ quý giá</strong> trên bảng tra cứu chuẩn của Nữ mạng Giáp Tý 1984 trong năm 2027 để thấy rằng: bức tranh năm Đinh Mùi tuyệt đối không hề u ám.</p>
+
+          <div class="pl-4 border-l-4 border-emerald-600/80 space-y-2 py-1 avoid-break">
+            <p><strong>Điểm sáng thứ nhất: Hoàn toàn KHÔNG PHẠM TAM TAI.</strong></p>
+            <p>Người tuổi Tý nằm trong bộ tam hợp Thân – Tý – Thìn, chỉ gặp Tam Tai vào ba năm Dần – Mão – Thìn. Năm 2027 là năm Mùi, bạn đã đứng hoàn toàn bên ngoài vùng ảnh hưởng của Tam Tai. Ý nghĩa của điều này rất sâu sắc: <strong>nền tảng gốc rễ cuộc đời bạn vẫn vững vàng</strong>. Những xáo trộn của Sao Thái Bạch, Hạn Thiên La hay Hại Thái Tuế chỉ giống như những đợt sóng mạnh vỗ vào mạn thuyền làm bạn chao đảo, hao tốn chút công sức và tiền bạc, chứ <strong>không đủ sức đánh chìm con thuyền sự nghiệp hay gia đình của bạn</strong>, miễn là bạn không tự tay phá vỡ nó vì nóng vội.</p>
+          </div>
+
+          <div class="pl-4 border-l-4 border-emerald-600/80 space-y-2 py-1 avoid-break">
+            <p><strong>Điểm sáng thứ hai: Hoang Ốc rơi vào cung số 2 – Nhị Nghi (Tốt).</strong></p>
+            <p>Cổ nhân luận về cung Nhị Nghi rằng: <em>"Nhị Nghi tấn thất địa sinh tài"</em> – nghĩa là đất đai, điền sản có sinh khí, mang lại sự hưng vượng và tích tụ tài lộc.</p>
+          </div>
+
+          <p>Tuy nhiên, đặt cung <strong>Hoang Ốc Nhị Nghi (Tốt)</strong> bên cạnh hạn <strong>Kim Lâu</strong> của tuổi 44 mụ, chúng ta lại thấy bạn phạm <strong>Kim Lâu Súc</strong>.</p>
+
+          <p>Nhiều người nghe chữ "Súc" nghĩ ngay đến gia súc, vật nuôi, rồi bảo ở thành phố không nuôi trâu bò thì không sao. Hiểu như vậy là chưa thấu hết tinh thần ứng dụng của cổ học vào đời sống hiện đại. Xưa kia, gia súc là tư liệu sản xuất, là nguồn sinh kế của cả gia đình. Thời nay, <strong>Kim Lâu Súc</strong> ứng trực tiếp vào <strong>nguồn thu nhập kinh doanh, các dự án làm ăn và tài sản sinh lời của gia đình</strong>.</p>
+
+          <p>Vì vậy, tổng hòa cả Tứ Đại Hạn (Không Tam Tai – Có Hại Thái Tuế – Phạm Kim Lâu Súc – Được Hoang Ốc Nhị Nghi), lời khuyên chuẩn xác nhất về chuyện <strong>xây nhà, sửa chữa lớn hay mở rộng kinh doanh</strong> cho Nữ mạng 1984 trong năm 2027 là:</p>
+
+          <ul class="list-disc pl-6 space-y-2.5 text-stone-800">
+            <li>Nếu chỉ là <strong>mua bán bất động sản để tích sản an toàn</strong> (trong khả năng tiền mặt sẵn có, không vay nợ căng thẳng) hoặc tu sửa nhỏ, trang hoàng lại nhà cửa cho sáng sủa thì cung <strong>Nhị Nghi</strong> rất ủng hộ, thậm chí việc chuyển tiền mặt sang tài sản cố định bền vững còn là một mẹo hay để hóa giải cái hao của Sao Thái Bạch.</li>
+            <li>Ngược lại, nếu định <strong>tự mình đứng tên động thổ xây nhà mới quy mô lớn</strong>, hoặc <strong>dốc hết vốn liếng lẫn vay ngân hàng để mở rộng mặt bằng kinh doanh</strong>, thì tuyệt đối nên dừng lại hoặc <strong>mượn tuổi người hợp mệnh</strong> (ví dụ chồng hoặc người thân không phạm hạn), bởi gánh cùng lúc Kim Lâu Súc, Thái Bạch và Hại Thái Tuế rất dễ phát sinh đội vốn, trục trặc thợ thuyền và áp lực dòng tiền nặng nề.</li>
+          </ul>
+        </section>
+
+        <!-- PHẦN 4 -->
+        <section class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-brand-gold/40">
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-brand-navy">
+              [PHẦN 4: CHIẾN LƯỢC PHÁ VÒNG VÂY &amp; HÓA GIẢI THIẾT THỰC CHO NỮ GIÁP TÝ 1984 NĂM 2027]
+            </h2>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200/70 text-xs font-semibold">
+              Khoảng 3 phút 30 giây
+            </span>
+          </div>
+
+          <p>Thưa các chị em Giáp Tý 1984, người xưa dạy: <em>"Tâm sinh tướng, cảnh tùy tâm chuyển"</em>. Hóa giải vận hạn trong năm 2027 không nằm ở việc chạy đôn chạy đáo tốn hàng chục triệu đi cúng bái giải sao một cách mê muội. Bạn đang gặp Sao Thái Bạch chủ về hao tài, mà lại tự mang tiền đi tiêu vào những nghi lễ rườm rà thiếu tỉnh táo, thì đó chẳng phải là tự mình ứng nghiệm cái hạn mất tiền sao?</p>
+
+          <p>Thay vào đó, dưới góc nhìn của một người từng trải, tôi xin tặng bạn <strong>bốn chìa khóa hành động cực kỳ thực tế</strong> để đi qua năm Đinh Mùi 2027 không chỉ bình an, mà còn trưởng thành và vững vàng hơn rất nhiều:</p>
+
+          <!-- Chìa khóa 1 -->
+          <div class="bg-brand-goldLight/55 rounded-2xl p-5 border border-amber-200/80 space-y-2.5 avoid-break">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-brand-crimson">
+              Chìa khóa 1: Hóa giải Sao Thái Bạch bằng nguyên tắc "Chủ động hao tài có kiểm soát"
+            </h3>
+            <p>Nghe có vẻ lạ, nhưng đây là trí tuệ cao nhất khi ứng xử với Thái Bạch. Đã là năm tài chính dễ biến động và bản mệnh "Sinh xuất", thay vì để tiền thất thoát vào những vụ đầu tư mạo hiểm, lừa đảo hay rắc rối pháp lý, bạn hãy <strong>chủ động dùng tiền vào những việc tạo ra giá trị thật và phúc đức thật</strong>:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Trích một phần tiền để mua bảo hiểm sức khỏe, đưa cha mẹ và chính mình đi tầm soát sức khỏe toàn diện.</li>
+              <li>Chuyển tiền mặt nhàn rỗi sang những kênh tích sản cực kỳ an toàn, thanh khoản tốt hoặc mua sắm đồ dùng thiết yếu nâng cao chất lượng sống cho gia đình.</li>
+              <li>Thực hiện quy tắc <strong>"Ba Không"</strong> suốt năm 2027, đặc biệt là vào <strong>tháng 2, tháng 5 và tháng 8 âm lịch</strong>: <em>Không góp vốn làm ăn chung với người chưa rõ năng lực – Không cho vay mượn số tiền lớn vượt quá khả năng chịu mất – Không đầu tư lướt sóng theo tin đồn</em>.</li>
+            </ul>
+          </div>
+
+          <!-- Chìa khóa 2 -->
+          <div class="bg-brand-goldLight/55 rounded-2xl p-5 border border-amber-200/80 space-y-2.5 avoid-break">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-brand-crimson">
+              Chìa khóa 2: Phá lưới Hạn Thiên La bằng việc "Dừng gồng gánh và chăm lại giấc ngủ"
+            </h3>
+            <p>Phụ nữ <strong>Hải Trung Kim</strong> hay mắc bệnh tự làm khổ mình vì muốn mọi thứ phải hoàn hảo. Năm 2027, hãy cho phép bản thân được... <strong>yếu đuối một chút và buông bớt một chút</strong>.</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Đừng ôm hết việc nhà, việc cơ quan rồi ấm ức một mình. Hãy học cách nói thẳng nhu cầu của mình với chồng và con bằng giọng nhẹ nhàng, thay vì im lặng chờ người khác tự hiểu.</li>
+              <li>Bảo vệ giấc ngủ như bảo vệ vàng: hạn chế xem điện thoại, tin tức tiêu cực sau 9 giờ tối; duy trì đi bộ, yoga, thiền hoặc ngâm chân nước ấm trước khi ngủ. Khi giấc ngủ sâu trở lại, hệ thần kinh ổn định, "tấm lưới Thiên La" tự khắc tan biến.</li>
+              <li>Khi thấy mình bắt đầu nổi nóng hoặc đa nghi với bạn đời, hãy tự nhắc thầm một câu: <em>"Đây chỉ là năng lượng của Hạn Thiên La đang thử thách mình, đợi ngày mai bình tĩnh rồi hãy nói chuyện."</em> Chỉ một nhịp dừng 24 giờ đó thôi sẽ cứu vãn rất nhiều sóng gió trong gia đạo.</li>
+            </ul>
+          </div>
+
+          <!-- Chìa khóa 3 -->
+          <div class="bg-brand-goldLight/55 rounded-2xl p-5 border border-amber-200/80 space-y-2.5 avoid-break">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-brand-crimson">
+              Chìa khóa 3: Vô hiệu hóa Hại Thái Tuế bằng chữ "Minh Bạch" và "Giữ Khoảng Cách"
+            </h3>
+            <p>Trước sự âm ỉ của Hại Thái Tuế nơi công sở và các mối quan hệ xung quanh:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Mọi thỏa thuận công việc, tiền bạc, hợp đồng trong năm 2027 đều phải <strong>rõ ràng trên giấy trắng mực đen</strong>, tuyệt đối không chỉ nói miệng dựa trên tình cảm.</li>
+              <li>Trong giao tiếp, hãy giữ nguyên tắc <strong>"Nghe nhiều – Nói ít – Không bình phẩm sau lưng ai"</strong>. Chuyện của người khác, nếu không liên quan trực tiếp đến mình thì đừng vội đứng ra phân xử hay làm người hòa giải kẻo rước họa "làm ơn mắc oán".</li>
+              <li>Tránh chia sẻ kế hoạch tài chính hay chuyện nội bộ gia đình cho quá nhiều người biết. Giữ đúng chất kín đáo, thâm trầm quý giá của <strong>Hải Trung Kim</strong>, tiểu nhân sẽ không có kẽ hở nào để chen vào.</li>
+            </ul>
+          </div>
+
+          <!-- Chìa khóa 4 -->
+          <div class="bg-brand-goldLight/55 rounded-2xl p-5 border border-amber-200/80 space-y-2.5 avoid-break">
+            <h3 class="font-serif text-base sm:text-lg font-bold text-brand-crimson">
+              Chìa khóa 4: Gieo hạt phúc lành – Nâng tần số năng lượng bản mệnh
+            </h3>
+            <p>Đầu năm 2027, bạn chỉ cần thành tâm dâng nén hương thơm lên bàn thờ gia tiên, hoặc đến một ngôi chùa thanh tịnh gần nhà cầu cho tâm trí sáng suốt, gia đình bình an. Trong năm, hãy duy trì thói quen làm những việc thiện vừa sức mình như giúp đỡ người yếu thế, đóng góp cho quỹ khuyến học hay đơn giản là gieo một lời nói tử tế mỗi ngày. Về phong thủy ứng dụng nhẹ nhàng, vì năm nay năng lượng hơi hao tổn, bạn có thể giữ không gian sống sạch sẽ, thoáng sáng, ưu tiên các gam màu nhẹ nhàng thuộc hành Thổ hoặc Kim như <strong>vàng nhạt, kem, trắng, ghi sáng</strong> để củng cố lại sự vững chãi cho bản mệnh Hải Trung Kim.</p>
+          </div>
+        </section>
+
+        <!-- LỜI KẾT -->
+        <section class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 border-brand-crimson/25">
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-brand-crimson">
+              [LỜI KẾT]
+            </h2>
+            <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-600 text-xs font-semibold">
+              Khoảng 1 phút
+            </span>
+          </div>
+
+          <p>Thưa các chị em tuổi Giáp Tý 1984 thân mến!</p>
+
+          <p>Nhìn lại toàn bộ hành trình năm Đinh Mùi 2027 ở tuổi 44 mụ, đó không phải là một năm để bạn sợ hãi, mà là một <strong>năm bản lề để bạn học cách yêu thương và bảo vệ chính mình</strong>. Gần nửa đời người đã đi qua, bạn đã dành quá nhiều tâm sức để làm vừa lòng thế gian và lo toan cho người khác. Năm 2027 với Sao Thái Bạch, Hạn Thiên La và Hại Thái Tuế như một tiếng chuông nhắc nhở thật nghiêm khắc rằng: <strong>đã đến lúc dừng lại, vá những lỗ hổng của túi tiền, chữa lành những vết xước trong tâm trí và giữ lại năng lượng cho riêng mình.</strong></p>
+
+          <p>Vàng nằm sâu dưới đáy biển càng qua sóng gió lại càng tinh khiết. Chỉ cần bạn giữ vững ba chữ: <strong>Tiền giữ chặt – Tâm giữ tĩnh – Lời giữ hiền</strong>, thì dù năm 2027 có bao nhiêu thử thách, bạn vẫn sẽ bước qua một cách kiêu hãnh, ung dung, để đón những năm tháng trung niên phía trước thật rực rỡ và an lạc.</p>
+
+          <p>Nếu bài phân tích sâu hôm nay chạm đúng vào những trăn trở trong lòng bạn, hãy nhấn thích video, đăng ký kênh <strong>Mật Mã Cuộc Đời</strong> và chia sẻ cho những người bạn đồng niên Giáp Tý 1984 cùng lắng nghe. Bạn cũng có thể để lại bình luận phía dưới về điều khiến bạn lo lắng nhất trong năm 2027, tôi sẽ đọc và đồng hành cùng bạn trong những số tiếp theo.</p>
+
+          <p class="font-serif italic text-brand-crimson font-semibold text-lg pt-2">
+            Chúc Nữ mạng Giáp Tý 1984 một năm 2027 Trí Sáng – Tâm An – Tài Lộc Vững Bền – Gia Đạo Bình Yên. Xin chào và hẹn gặp lại!
+          </p>
+        </section>
+
+      </div>
+
+      <!-- Chân trang ấn phẩm -->
+      <footer class="px-6 sm:px-12 py-5 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500">
+        <p class="font-semibold text-stone-700">© Kênh YouTube MẬT MÃ CUỘC ĐỜI — Kịch Bản Biên Tập Độc Quyền</p>
+        <p>Nữ Mạng Giáp Tý 1984 (44 Tuổi Mụ) • Năm Đinh Mùi 2027</p>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- Script tương tác: In PDF, Sao chép lời thoại, Đổi cỡ chữ -->
+  <script>
+    /**
+     * Hiển thị hộp thông báo Toast thân thiện (không dùng alert/confirm)
+     * @param {string} msg - Thông điệp cần hiển thị
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      try {
+        const box = document.getElementById('toast-box');
+        const messageEl = document.getElementById('toast-message');
+        if (!box || !messageEl) return;
+
+        messageEl.textContent = msg;
+        box.classList.remove('hidden');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.add('hidden');
+        }, 3000);
+      } catch (err) {
+        console.error('Lỗi hiển thị Toast:', err);
+      }
+    }
+
+    /**
+     * Gọi hộp thoại In / Lưu thành PDF của trình duyệt
+     */
+    function printPDF() {
+      try {
+        window.print();
+      } catch (err) {
+        console.error('Lỗi khi mở hộp thoại in:', err);
+        showToast('Vui lòng nhấn Ctrl + P (hoặc Cmd + P) để lưu thành PDF.');
+      }
+    }
+
+    /**
+     * Sao chép toàn bộ nội dung kịch bản vào bộ nhớ tạm
+     * Sử dụng phương thức fallback tương thích hoàn toàn trong môi trường iFrame
+     */
+    function copyScript() {
+      try {
+        const scriptEl = document.getElementById('script-content');
+        if (!scriptEl) return;
+
+        const textToCopy = scriptEl.innerText.trim();
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = textToCopy;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.left = '-9999px';
+        document.body.appendChild(tempTextarea);
+
+        tempTextarea.select();
+        tempTextarea.setSelectionRange(0, tempTextarea.value.length);
+        const successful = document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+
+        if (successful) {
+          showToast('Đã sao chép đủ 100% lời thoại kịch bản!');
+        } else {
+          showToast('Không thể sao chép tự động, vui lòng chọn trực tiếp văn bản.');
+        }
+      } catch (err) {
+        console.error('Lỗi sao chép văn bản:', err);
+        showToast('Có lỗi xảy ra khi sao chép.');
+      }
+    }
+
+    /**
+     * Điều chỉnh cỡ chữ phần nội dung kịch bản để dễ đọc thu âm hoặc in ấn
+     * @param {'sm' | 'base' | 'lg'} size
+     */
+    function setFontSize(size) {
+      try {
+        const content = document.getElementById('script-content');
+        if (!content) return;
+
+        content.classList.remove('text-sm', 'text-base', 'text-lg', 'leading-relaxed', 'leading-loose');
+
+        const buttons = {
+          sm: document.getElementById('btn-font-sm'),
+          base: document.getElementById('btn-font-base'),
+          lg: document.getElementById('btn-font-lg')
+        };
+
+        Object.keys(buttons).forEach(key => {
+          if (buttons[key]) {
+            buttons[key].className = 'px-2.5 py-1.5 text-xs font-medium rounded-lg text-stone-600 hover:text-stone-900 transition cursor-pointer';
+          }
+        });
+
+        if (size === 'sm') {
+          content.classList.add('text-sm', 'leading-relaxed');
+        } else if (size === 'lg') {
+          content.classList.add('text-lg', 'leading-loose');
+        } else {
+          content.classList.add('text-base', 'leading-relaxed');
+        }
+
+        if (buttons[size]) {
+          buttons[size].className = 'px-2.5 py-1.5 text-xs font-semibold rounded-lg bg-white text-brand-crimson shadow-sm transition cursor-pointer';
+        }
+      } catch (err) {
+        console.error('Lỗi thay đổi cỡ chữ:', err);
+      }
+    }
+  </script>
+</body>
+</html>
