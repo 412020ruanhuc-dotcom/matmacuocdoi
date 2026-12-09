@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mật Mã Cuộc Đời — Bản 1 (V15): Tử Vi • Phong Thủy • Năng Lượng Số</title>
+
+  <!-- Tải Tailwind CSS, PDF.js, Mammoth.js, html2canvas, html2pdf và Font chữ Việt tròn nét -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --reader-font-size: 30px;
+      --reader-line-height: 1.86;
+      --reader-gap: 24px;
+      --content-max-width: 860px;
+      --top-offset: 0px;
+      --bottom-lift: 48px;
+      --side-col-width: 312px;
+
+      /* Màu 2 dải chữ chạy TV */
+      --ticker-bg: #7f0c11;
+      --ticker-text: #fde047;
+      --ticker-border: #eab308;
+      --ticker-tag-bg: #dc2626;
+
+      /* Nền mặc định: Trắng Sạch Tinh Khôi */
+      --stage-bg: #ffffff;
+      --stage-card: #fffaf0;
+      --stage-border: #e5d2b5;
+      --stage-text: #111111;
+      --stage-muted: #52483e;
+      --stage-heading: #991b1b;
+      --stage-accent-bg: #fff5dc;
+      --stage-accent-border: #d97706;
+      --stage-verse-bg: #fcf7eb;
+      --fade-rgb: 255, 255, 255;
+    }
+
+    body.theme-warm {
+      --stage-bg: #fbf3e2;
+      --stage-card: #fffdf8;
+      --stage-border: #dfc69c;
+      --stage-text: #1a130c;
+      --stage-muted: #5b4b3a;
+      --stage-heading: #8c1313;
+      --stage-accent-bg: #ffedc4;
+      --stage-accent-border: #d97706;
+      --stage-verse-bg: #fff8e7;
+      --fade-rgb: 251, 243, 226;
+    }
+
+    body.theme-dark {
+      --stage-bg: #0d1117;
+      --stage-card: #161b24;
+      --stage-border: #2a3446;
+      --stage-text: #ffffff;
+      --stage-muted: #cbd5e1;
+      --stage-heading: #facc15;
+      --stage-accent-bg: rgba(250, 204, 21, 0.14);
+      --stage-accent-border: #f59e0b;
+      --stage-verse-bg: rgba(255, 255, 255, 0.05);
+      --fade-rgb: 13, 17, 23;
+    }
+
+    body.theme-emerald {
+      --stage-bg: #081a17;
+      --stage-card: #0f2924;
+      --stage-border: #214f47;
+      --stage-text: #f4fffc;
+      --stage-muted: #a7d4ca;
+      --stage-heading: #fde047;
+      --stage-accent-bg: rgba(16, 185, 129, 0.17);
+      --stage-accent-border: #10b981;
+      --stage-verse-bg: rgba(16, 185, 129, 0.09);
+      --fade-rgb: 8, 26, 23;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--stage-bg);
+      color: var(--stage-text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage-bg {
+      background-color: var(--stage-bg);
+      color: var(--stage-text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .side-panel {
+      width: var(--side-col-width);
+      flex-shrink: 0;
+      background-color: #161922;
+      color: #f8fafc;
+    }
+
+    @media (max-width: 1180px) { :root { --side-col-width: 272px; } }
+    @media (max-width: 1023px) { .side-panel { width: 100%; height: auto; max-height: 36vh; } }
+
+    .fade-mask-top {
+      background: linear-gradient(to bottom, rgba(var(--fade-rgb), 1) 0%, rgba(var(--fade-rgb), 0.72) 45%, rgba(var(--fade-rgb), 0) 100%);
+    }
+    .fade-mask-bottom {
+      background: linear-gradient(to top, rgba(var(--fade-rgb), 1) 0%, rgba(var(--fade-rgb), 0.72) 45%, rgba(var(--fade-rgb), 0) 100%);
+    }
+
+    #scrollTrack {
+      will-change: transform;
+      backface-visibility: hidden;
+      max-width: var(--content-max-width);
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Định dạng văn bản tự động rõ nét */
+    .auto-doc .doc-main-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: calc(var(--reader-font-size) * 1.38);
+      line-height: 1.34;
+      font-weight: 900;
+      color: var(--stage-heading);
+      text-align: center;
+      margin-bottom: calc(var(--reader-gap) * 1.25);
+      padding-bottom: 18px;
+      border-bottom: 3px solid var(--stage-accent-border);
+      letter-spacing: 0.01em;
+    }
+
+    .auto-doc .doc-section-title {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: calc(var(--reader-font-size) * 1.12);
+      line-height: 1.38;
+      font-weight: 900;
+      letter-spacing: 0.012em;
+      color: var(--stage-heading);
+      margin-top: calc(var(--reader-gap) * 1.65);
+      margin-bottom: calc(var(--reader-gap) * 0.85);
+      padding: 11px 18px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(185, 28, 28, 0.14) 0%, rgba(217, 119, 6, 0.05) 100%);
+      border-left: 6px solid var(--stage-accent-border);
+      border-bottom: 2px solid var(--stage-accent-border);
+    }
+    .auto-doc .doc-section-title:first-child { margin-top: 0; }
+
+    .auto-doc .doc-subheading {
+      font-size: calc(var(--reader-font-size) * 1.05);
+      line-height: 1.46;
+      font-weight: 800;
+      color: var(--stage-heading);
+      margin-top: calc(var(--reader-gap) * 1.15);
+      margin-bottom: calc(var(--reader-gap) * 0.55);
+    }
+
+    .auto-doc .doc-p {
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      margin-bottom: var(--reader-gap);
+      color: var(--stage-text);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .auto-doc .doc-p strong,
+    .auto-doc .doc-bullet strong,
+    .auto-doc .doc-highlight strong {
+      font-weight: 900;
+      color: var(--stage-heading);
+    }
+
+    .auto-doc .doc-highlight {
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      margin-bottom: var(--reader-gap);
+      padding: 17px 22px;
+      border-radius: 16px;
+      background-color: var(--stage-accent-bg);
+      border: 1.5px solid rgba(217, 119, 6, 0.45);
+      border-left: 6px solid var(--stage-accent-border);
+      color: var(--stage-text);
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+    }
+
+    .auto-doc .doc-bullet {
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      margin-bottom: calc(var(--reader-gap) * 0.78);
+      padding-left: 28px;
+      position: relative;
+      color: var(--stage-text);
+      font-weight: 600;
+    }
+    .auto-doc .doc-bullet::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 0.14em;
+      font-size: 0.65em;
+      color: var(--stage-heading);
+    }
+
+    .auto-doc .doc-verse {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: calc(var(--reader-font-size) * 1.08);
+      line-height: 1.92;
+      font-weight: 700;
+      font-style: italic;
+      text-align: center;
+      margin: calc(var(--reader-gap) * 1.15) auto;
+      padding: 18px 24px;
+      border-radius: 18px;
+      background-color: var(--stage-verse-bg);
+      border: 1.5px solid var(--stage-border);
+      color: var(--stage-text);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+    .auto-doc .doc-verse .verse-line { margin-bottom: 5px; }
+    .auto-doc .doc-verse .verse-line:last-child { margin-bottom: 0; }
+
+    /* Dải chữ chạy TV trên & dưới */
+    .tv-ticker-bar {
+      background-color: var(--ticker-bg);
+      color: var(--ticker-text);
+      border-color: var(--ticker-border);
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+    .tv-ticker-tag {
+      background: linear-gradient(135deg, var(--ticker-tag-bg) 0%, #991b1b 100%);
+      color: #ffffff;
+      letter-spacing: 0.06em;
+    }
+    .tv-ticker-viewport {
+      overflow: hidden;
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 48px;
+      padding-left: 100%;
+      animation: tickerRun 44s linear infinite;
+      will-change: transform;
+    }
+    .tv-ticker-bar.paused .ticker-track { animation-play-state: paused; }
+    @keyframes tickerRun {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    #topOffsetSpacer {
+      height: var(--top-offset);
+      background-color: var(--stage-bg);
+      transition: height 0.12s ease, background-color 0.25s ease;
+    }
+
+    #bottomLiftSpacer {
+      height: var(--bottom-lift);
+      background-color: var(--stage-bg);
+      transition: height 0.12s ease, background-color 0.25s ease;
+    }
+
+    /* Tem TRỰC TIẾP gọn nhẹ, có thể kéo thả tự do mọi góc không bao giờ che nút */
+    .live-badge-tv {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%);
+      border: 1.5px solid rgba(254, 240, 138, 0.92);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.5);
+      animation: liveGlow 2s ease-in-out infinite;
+    }
+    @keyframes liveGlow {
+      0%, 100% { box-shadow: 0 4px 14px rgba(220, 38, 38, 0.48), 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50%      { box-shadow: 0 6px 20px rgba(220, 38, 38, 0.72), 0 0 0 5px rgba(239, 68, 68, 0); }
+    }
+    .live-ping-dot { animation: livePing 1.3s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    @keyframes livePing {
+      0% { transform: scale(1); opacity: 1; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    #drawCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 25;
+      pointer-events: none;
+    }
+    #drawCanvas.drawing-active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .slim-scroll::-webkit-scrollbar { width: 6px; }
+    .slim-scroll::-webkit-scrollbar-thumb {
+      background: rgba(245, 158, 11, 0.5);
+      border-radius: 999px;
+    }
+
+    .color-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      border: 2.5px solid #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .color-swatch:hover { transform: scale(1.12); }
+    .color-swatch.active {
+      transform: scale(1.22);
+      box-shadow: 0 0 0 2.5px #ef4444, 0 0 0 5px #fef08a;
+    }
+
+    .pill-active {
+      background-color: #9b1c1c !important;
+      color: #ffffff !important;
+      border-color: #facc15 !important;
+      box-shadow: 0 3px 10px rgba(155, 28, 28, 0.48);
+    }
+
+    .playlist-row-active {
+      background: linear-gradient(90deg, rgba(185, 28, 28, 0.78) 0%, rgba(217, 119, 6, 0.5) 100%) !important;
+      border-color: #facc15 !important;
+      color: #ffffff !important;
+    }
+
+    #btnRestorePanels {
+      opacity: 0.35;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #btnRestorePanels:hover { opacity: 1; transform: scale(1.05); }
+
+    /* ============================================================
+       TRANG TÀI LIỆU A4 LỊCH SỰ (CHỤP ẢNH PNG • TẢI PDF • WORD • IN GIẤY)
+       ============================================================ */
+    #a4PaperSheet {
+      width: 794px;
+      max-width: 100%;
+      background: #ffffff;
+      color: #111111;
+      padding: 44px 52px;
+      font-family: 'Be Vietnam Pro', Georgia, serif;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+      border-radius: 6px;
+    }
+
+    .a4-header {
+      border-bottom: 3px solid #991b1b;
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .a4-brand {
+      font-weight: 900;
+      font-size: 16px;
+      color: #991b1b;
+      letter-spacing: 0.03em;
+    }
+
+    .a4-subbrand {
+      font-size: 12px;
+      color: #555555;
+      margin-top: 2px;
+    }
+
+    .a4-contact {
+      font-size: 12px;
+      color: #333333;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    .a4-body .doc-main-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      line-height: 1.32;
+      font-weight: 900;
+      color: #991b1b;
+      text-align: center;
+      margin: 6px 0 20px 0;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #d97706;
+    }
+
+    .a4-body .doc-section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #991b1b;
+      margin: 22px 0 10px 0;
+      padding: 7px 14px;
+      border-left: 5px solid #d97706;
+      background: #fff8eb;
+    }
+
+    .a4-body .doc-subheading {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #7c1111;
+      margin: 14px 0 6px 0;
+    }
+
+    .a4-body .doc-p,
+    .a4-body .doc-bullet {
+      font-size: 15.5px;
+      line-height: 1.72;
+      margin-bottom: 11px;
+      color: #141414;
+      font-weight: 500;
+    }
+
+    .a4-body .doc-p strong,
+    .a4-body .doc-bullet strong,
+    .a4-body .doc-highlight strong {
+      font-weight: 800;
+      color: #8f1414;
+    }
+
+    .a4-body .doc-bullet {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .a4-body .doc-bullet::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 0.12em;
+      font-size: 10px;
+      color: #991b1b;
+    }
+
+    .a4-body .doc-highlight {
+      font-size: 15.5px;
+      line-height: 1.68;
+      margin: 14px 0;
+      padding: 12px 16px;
+      border: 1.5px solid #d97706;
+      border-left: 5px solid #991b1b;
+      background: #fffaf0;
+      border-radius: 10px;
+      font-weight: 700;
+      color: #1a130c;
+    }
+
+    .a4-body .doc-verse {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16.5px;
+      line-height: 1.8;
+      font-style: italic;
+      text-align: center;
+      margin: 16px auto;
+      padding: 12px 20px;
+      border: 1px solid #e2c89c;
+      background: #fcf8ef;
+      border-radius: 12px;
+    }
+
+    .a4-footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 1.5px solid #d4c4a8;
+      text-align: center;
+      font-size: 12px;
+      color: #555555;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 14mm; }
+      html, body {
+        height: auto !important;
+        width: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        display: block !important;
+      }
+      #studioApp, #dropOverlay, #pasteModal, #reviewModal, #tickerModal, #captureModal, #toast, .a4-modal-toolbar {
+        display: none !important;
+      }
+      #a4DocModal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #a4ModalScrollWrap {
+        overflow: visible !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+      }
+      #a4PaperSheet {
+        width: 100% !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="h-screen w-screen overflow-hidden stage-bg">
+
+  <audio id="bgMusicPlayer" preload="auto"></audio>
+
+  <div id="dropOverlay" class="hidden fixed inset-0 z-[150] bg-black/85 backdrop-blur-sm items-center justify-center p-6 pointer-events-none">
+    <div class="max-w-xl w-full rounded-3xl border-4 border-dashed border-amber-400 bg-[#181b22]/95 text-white p-10 text-center space-y-3 shadow-2xl">
+      <div class="text-6xl">☯️</div>
+      <h2 class="font-serif text-2xl sm:text-3xl font-black text-amber-300">Thả Tài Liệu Tử Vi • Phong Thủy • Năng Lượng Số Vào Đây</h2>
+      <p class="text-base text-amber-100 font-semibold">Máy tự xếp bố cục chữ tròn vành rõ nét — anh bấm Kiểm Duyệt để soát lại câu chữ trước khi phát!</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       KHUNG CHÍNH 3 CỘT CÂN ĐỐI (BẢN 1 V15)
+       ============================================================ -->
+  <div id="studioApp" class="h-full w-full flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- ==================== 1. BẢNG TRÁI ==================== -->
+    <aside id="leftPanel" class="side-panel relative border-b-2 lg:border-b-0 lg:border-r-2 border-amber-500/45 flex flex-col overflow-hidden shadow-2xl z-30">
+
+      <div id="coverLeft" class="hidden absolute inset-0 z-40 cursor-pointer select-none bg-[#11131a] flex flex-col items-center justify-center p-6 text-center gap-3">
+        <div class="text-4xl opacity-45">☯️</div>
+        <div class="text-sm font-black text-amber-300/75 uppercase tracking-wider">Đã Che Bảng Trái</div>
+        <div class="text-xs text-gray-400">Giữ nguyên vị trí khung giữa khớp Canva<br/>Bấm vào đây (hoặc phím <strong>H</strong>) để mở lại</div>
+      </div>
+
+      <!-- Đầu Bảng Trái -->
+      <div class="shrink-0 px-3.5 py-2.5 bg-gradient-to-r from-[#7c1111] to-[#9a3412] border-b border-amber-400/50 flex items-center justify-between gap-2">
+        <div class="text-xs sm:text-sm font-black text-yellow-300 tracking-wide truncate">☯️ BẢN 1 (V15) • TỬ VI &amp; SỐ HỌC</div>
+        <span id="playlistCountBadge" class="shrink-0 px-2 py-0.5 rounded-lg bg-black/45 text-xs font-black text-emerald-300">2 bài</span>
+      </div>
+
+      <!-- Thân Bảng Trái -->
+      <div class="flex-1 overflow-y-auto slim-scroll p-3 space-y-3">
+
+        <!-- MỤC 1: NẠP BÀI & KIỂM DUYỆT NỘI DUNG -->
+        <div class="rounded-2xl bg-gradient-to-br from-amber-500/20 to-red-900/35 border-2 border-amber-400/80 p-3 space-y-2 shadow">
+          <div class="text-xs font-black text-yellow-300 uppercase tracking-wide">1. Nạp &amp; Kiểm Duyệt Bài</div>
+
+          <label class="w-full cursor-pointer py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 text-[#450a0a] font-black text-sm shadow inline-flex items-center justify-center gap-2 transition">
+            <span>📁</span><span>Chọn Cả Thư Mục Ổ D</span>
+            <input id="inputFolder" type="file" webkitdirectory directory multiple class="hidden" />
+          </label>
+
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer py-2 px-2 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-white font-extrabold text-xs shadow inline-flex items-center justify-center gap-1 transition">
+              <span>📄</span><span>Nhiều File</span>
+              <input id="inputMultiFiles" type="file" accept=".pdf,.docx,.txt,.html,.htm" multiple class="hidden" />
+            </label>
+            <button id="btnOpenPasteModal" type="button" class="py-2 px-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-extrabold text-xs inline-flex items-center justify-center gap-1 transition">
+              <span>📋</span><span>Dán Bài</span>
+            </button>
+          </div>
+
+          <!-- NÚT MỚI V15: KIỂM DUYỆT & SỬA TRỰC TIẾP BÀI ĐANG MỞ (XEM ĐẦU VÀO ĐÃ XAY ĐỂ CHỈNH CHUẨN HỒN VĂN!) -->
+          <button id="btnReviewCurrent" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs sm:text-sm shadow-md inline-flex items-center justify-center gap-1.5 transition" title="Mở toàn bộ nội dung bài vừa nạp để anh đọc soát, chỉnh sửa câu chữ cho đúng ý trước khi phát (Phím E)">
+            <span>✏️</span><span>Kiểm Duyệt / Sửa Bài Đang Mở (E)</span>
+          </button>
+
+          <div class="pt-1.5 border-t border-white/15 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-amber-200">Danh sách phát:</span>
+              <div class="flex items-center gap-1.5">
+                <button id="btnShuffleList" type="button" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-amber-600 text-xs font-bold">🔀 Trộn</button>
+                <button id="btnClearList" type="button" class="px-2 py-1 rounded-lg bg-red-600/40 hover:bg-red-600 text-xs font-bold">🗑️ Xóa</button>
+              </div>
+            </div>
+            <div id="playlistContainer" class="max-h-36 overflow-y-auto slim-scroll space-y-1.5 pr-1"></div>
+          </div>
+        </div>
+
+        <!-- MỤC 2: CỠ CHỮ TO NHỎ & NỀN SẠCH ĐẸP -->
+        <div class="rounded-2xl bg-white/5 border border-white/15 p-3 space-y-2.5">
+          <div class="text-xs font-black text-amber-300 uppercase tracking-wide">2. Chữ Rõ Đẹp &amp; Nền</div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-theme="light" class="theme-btn pill-active py-2 rounded-xl border border-white/20 text-xs font-extrabold">☀️ Trắng Sạch</button>
+            <button type="button" data-theme="warm" class="theme-btn py-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold">📜 Giấy Cổ</button>
+            <button type="button" data-theme="dark" class="theme-btn py-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold">🌙 Nền Tối</button>
+            <button type="button" data-theme="emerald" class="theme-btn py-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold">🌿 Xanh Ngọc</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-xs font-bold text-gray-200">Cỡ chữ:</span>
+            <div class="inline-flex items-center gap-2">
+              <button id="btnFontDec" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-black">A−</button>
+              <span id="fontSizeLabel" class="text-sm font-black text-yellow-300 min-w-[44px] text-center">30px</span>
+              <button id="btnFontInc" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-black">A+</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-gray-200">Giãn dòng:</span>
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" class="gap-btn px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold" data-gap="16">Gọn</button>
+              <button type="button" class="gap-btn pill-active px-2.5 py-1 rounded-lg text-xs font-bold" data-gap="24">Vừa</button>
+              <button type="button" class="gap-btn px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold" data-gap="36">Rộng</button>
+            </div>
+          </div>
+
+          <div class="space-y-1 pt-1 border-t border-white/10">
+            <div class="flex justify-between text-xs">
+              <span class="font-bold text-amber-200">↔️ Độ rộng cột chữ:</span>
+              <span class="font-mono font-bold text-white"><span id="colWidthVal">860</span>px</span>
+            </div>
+            <input id="colWidthSlider" type="range" min="480" max="1280" step="20" value="860" class="w-full accent-amber-400 cursor-pointer" />
+          </div>
+
+          <select id="layoutModeSelect" class="w-full rounded-xl bg-black/55 border border-white/25 px-2.5 py-2 text-xs font-bold text-amber-200">
+            <option value="auto" selected>✨ Tự động xếp đẹp (Tử Vi + Số Học + Thơ)</option>
+            <option value="poetry">📜 Căn giữa kiểu Bài Thơ / Ca Dao</option>
+            <option value="raw">📄 Giữ đúng từng dòng gốc</option>
+          </select>
+        </div>
+
+        <!-- MỤC 3: DẢI CHỮ CHẠY TV -->
+        <div class="rounded-2xl bg-white/5 border border-white/15 p-3 space-y-2">
+          <div class="text-xs font-black text-amber-300 uppercase tracking-wide">3. Chữ Chạy TV &amp; Hiển Thị</div>
+
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer text-amber-100">
+              <input id="chkEnableTickers" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
+              <span>📺 Hiện 2 dòng chữ TV</span>
+            </label>
+            <button id="btnEditTickers" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-amber-600 text-xs font-bold">✏️ Sửa</button>
+          </div>
+
+          <div id="tickerLiftBox" class="space-y-2 pt-1.5 border-t border-white/10">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-gray-200 font-semibold">⬇️ Hạ dòng chữ trên (OBS):</span>
+                <span class="font-mono font-bold text-amber-200"><span id="topOffsetVal">0</span>px</span>
+              </div>
+              <input id="topOffsetSlider" type="range" min="0" max="130" step="2" value="0" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="text-gray-200 font-semibold">⬆️ Nâng chữ đáy (Canva):</span>
+                <span class="font-mono font-bold text-amber-200"><span id="bottomLiftVal">48</span>px</span>
+              </div>
+              <input id="bottomLiftSlider" type="range" min="0" max="130" step="2" value="48" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer text-gray-300 pt-1 border-t border-white/10">
+            <input id="chkShowQueueBadge" type="checkbox" class="w-4 h-4 accent-amber-400" />
+            <span>📌 Hiện nhãn "Bài 1/N" góc trên</span>
+          </label>
+        </div>
+
+        <!-- MỤC 4: STUDIO XUẤT TÀI LIỆU A4 & LƯU FILE -->
+        <div class="rounded-2xl bg-gradient-to-br from-sky-950/70 to-red-950/55 border-2 border-sky-400/70 p-3 space-y-2 shadow-lg">
+          <div class="text-xs font-black text-sky-300 uppercase tracking-wide">4. Xuất Tài Liệu &amp; Lưu File</div>
+
+          <button id="btnOpenA4Studio" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-black text-xs sm:text-sm shadow-lg inline-flex items-center justify-center gap-1.5 transition">
+            <span>📄</span><span>Xuất PDF / Word / Ảnh A4</span>
+          </button>
+
+          <button id="btnExportHtml" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#9b1c1c] to-red-700 hover:from-red-700 hover:to-red-600 text-white font-black text-xs sm:text-sm shadow-lg inline-flex items-center justify-center gap-1.5 transition">
+            <span>💾</span><span>Lưu File PDF Sống (HTML)</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== 2. SÂN KHẤU CHÍNH GIỮA ==================== -->
+    <main id="centerStage" class="flex-1 min-w-0 min-h-0 flex flex-col stage-bg relative overflow-hidden">
+
+      <div id="topOffsetSpacer" class="shrink-0"></div>
+
+      <!-- Dải chữ chạy TV phía trên -->
+      <div id="topTickerBar" class="tv-ticker-bar paused shrink-0 h-10 border-b-2 flex items-center text-sm sm:text-base font-black tracking-wide z-20">
+        <div class="tv-ticker-tag shrink-0 h-full px-3.5 flex items-center gap-1.5 text-xs font-black uppercase">
+          <span>☯️</span><span>NGŨ HÀNH &amp; SỐ HỌC</span>
+        </div>
+        <div class="tv-ticker-viewport">
+          <div id="topTickerTrack" class="ticker-track"></div>
+        </div>
+      </div>
+
+      <!-- Khung cuộn mượt chính giữa -->
+      <div id="scrollViewport" class="flex-1 min-h-0 relative overflow-hidden select-text flex flex-col">
+
+        <div id="parseLoadingOverlay" class="hidden absolute inset-0 z-40 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center gap-3 p-6 text-center text-white">
+          <div class="w-12 h-12 rounded-full border-4 border-amber-400 border-t-transparent animate-spin"></div>
+          <div id="parseLoadingText" class="text-base sm:text-lg font-extrabold text-amber-300">Đang tự động đọc và xếp bố cục đẹp...</div>
+        </div>
+
+        <div id="stageQueueBadge" class="hidden absolute top-3 right-3 z-20 pointer-events-none select-none px-3.5 py-1.5 rounded-full bg-black/75 border border-amber-400/70 text-amber-200 text-xs sm:text-sm font-extrabold shadow-lg max-w-[60%] truncate">
+          📚 Bài 1 / 2
+        </div>
+
+        <!-- TEM TRỰC TIẾP GỌN NHẸ — CÓ THỂ DÙNG CHUỘT KÉO THẢ TỚI BẤT KỲ GÓC NÀO KHÔNG CHE NÚT -->
+        <div id="stageLiveBadge" class="hidden absolute top-2.5 left-2.5 z-30 cursor-move select-none flex items-center gap-1.5" title="Kéo thả tem TRỰC TIẾP tới bất kỳ góc nào trên màn hình">
+          <div class="live-badge-tv rounded-lg px-3 py-1 flex items-center gap-2 text-white">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="live-ping-dot absolute inline-flex h-full w-full rounded-full bg-white opacity-80"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
+            </span>
+            <span class="font-black text-xs tracking-widest uppercase">TRỰC TIẾP</span>
+            <span id="liveStageClock" class="font-mono text-[11px] font-bold bg-black/35 px-1.5 py-0.5 rounded text-yellow-200">00:00</span>
+          </div>
+        </div>
+
+        <!-- Bảng Chuyển Cảnh Trang Trọng -->
+        <div id="transitionBanner" class="hidden absolute inset-0 z-30 bg-black/80 backdrop-blur-sm flex items-center justify-center p-5">
+          <div class="max-w-lg w-full rounded-3xl border-2 border-amber-400/80 bg-[#171a22] text-white p-7 text-center shadow-2xl space-y-3">
+            <div class="text-4xl">☯️</div>
+            <div id="transTag" class="inline-block px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-xs font-black uppercase tracking-wider">
+              ĐÃ HẾT BÀI 1 / 2
+            </div>
+            <h3 id="transHeading" class="font-serif text-xl sm:text-2xl font-black text-yellow-300 leading-snug">
+              Chuẩn bị chuyển sang bài tiếp theo
+            </h3>
+            <p id="transNextTitle" class="text-sm sm:text-base text-white font-bold bg-white/10 rounded-xl px-4 py-2.5 border border-white/15">
+              Tên bài kế tiếp...
+            </p>
+            <div class="text-xs text-amber-100/85">Tự động phát bài mới sau:</div>
+            <div id="transCountdownNum" class="text-5xl font-black text-amber-400 font-mono">6</div>
+            <div class="pt-1">
+              <button id="btnSkipTransition" type="button" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-[#450a0a] text-sm font-black transition">
+                ⏭️ Sang bài ngay
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <canvas id="drawCanvas"></canvas>
+
+        <div class="fade-mask-top pointer-events-none absolute top-0 left-0 right-0 h-10 sm:h-14 z-10"></div>
+        <div class="fade-mask-bottom pointer-events-none absolute bottom-0 left-0 right-0 h-10 sm:h-14 z-10"></div>
+
+        <div id="scrollTrack" class="px-5 sm:px-10">
+          <div id="topSpacer" style="height: 54px;"></div>
+          <article id="docBody" class="auto-doc"></article>
+          <div id="scannedPdfPages" class="hidden w-full flex flex-col items-center gap-5"></div>
+          <div id="bottomSpacer" style="height: 220px;"></div>
+        </div>
+      </div>
+
+      <!-- Dải chữ chạy TV phía dưới -->
+      <div id="bottomTickerBar" class="tv-ticker-bar paused shrink-0 h-10 border-t-2 border-b-2 flex items-center text-sm sm:text-base font-black tracking-wide z-20">
+        <div class="tv-ticker-tag shrink-0 h-full px-3.5 flex items-center gap-1.5 text-xs font-black uppercase">
+          <span>🔔</span><span>CỘNG ĐỒNG</span>
+        </div>
+        <div class="tv-ticker-viewport">
+          <div id="bottomTickerTrack" class="ticker-track"></div>
+        </div>
+      </div>
+
+      <div id="bottomLiftSpacer" class="shrink-0"></div>
+
+      <button id="btnRestorePanels" type="button" class="hidden fixed bottom-3 right-3 z-50 px-4 py-2 rounded-full bg-black/85 hover:bg-[#9b1c1c] text-amber-200 hover:text-white text-sm font-extrabold border border-amber-400/70 shadow-xl">
+        🎛️ Mở lại 2 bảng (F)
+      </button>
+    </main>
+
+    <!-- ==================== 3. BẢNG PHẢI ==================== -->
+    <aside id="rightPanel" class="side-panel relative border-t-2 lg:border-t-0 lg:border-l-2 border-amber-500/45 flex flex-col overflow-hidden shadow-2xl z-30">
+
+      <div id="coverRight" class="hidden absolute inset-0 z-40 cursor-pointer select-none bg-[#11131a] flex flex-col items-center justify-center p-6 text-center gap-3">
+        <div class="text-4xl opacity-45">🎙️</div>
+        <div class="text-sm font-black text-amber-300/75 uppercase tracking-wider">Đã Che Bảng Phải</div>
+        <div class="text-xs text-gray-400 leading-relaxed">
+          <strong>Space</strong>: PLAY / Dừng • <strong>M</strong>: Nhạc<br/>
+          <strong>L</strong>: Trực tiếp • <strong>H</strong>: Mở lại 2 bảng
+        </div>
+      </div>
+
+      <div class="shrink-0 px-3 py-2 bg-gradient-to-r from-[#7c1111] to-[#9a3412] border-b border-amber-400/50 flex items-center justify-between gap-1.5">
+        <div class="text-sm font-black text-yellow-300 tracking-wide truncate">🎛️ BẢNG PHẢI</div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button id="btnCoverBoth" type="button" class="px-2.5 py-1 rounded-lg bg-black/45 hover:bg-black/75 border border-yellow-300/70 text-yellow-200 text-xs font-black transition" title="Che kín cả 2 bảng trái-phải (giữ nguyên khung giữa khớp Canva — Phím H)">
+            🙈 Che (H)
+          </button>
+          <button id="btnHideBoth" type="button" class="px-2 py-1 rounded-lg bg-black/35 hover:bg-black/75 border border-white/30 text-white text-xs font-extrabold transition" title="Ẩn hẳn cả 2 bảng để tràn màn hình (Phím F)">
+            ⛶ Ẩn (F)
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto slim-scroll p-3 space-y-3">
+
+        <!-- MỤC 5: NÚT PLAY & CHỈNH NHANH CHẬM TO RÕ -->
+        <div class="rounded-2xl bg-white/5 border-2 border-emerald-400/60 p-3 space-y-2.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-black text-emerald-300 uppercase">5. Phát &amp; Nhanh / Chậm</span>
+            <span class="font-mono font-extrabold text-yellow-300">
+              <span id="elapsedDisplay">00:00</span> / <span id="totalDisplay">05:00</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <button id="btnPlayPause" type="button" class="col-span-2 py-3 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black text-base shadow-lg inline-flex items-center justify-center gap-1.5 transition" title="Chạy / Tạm dừng (Phím Space)">
+              <span>▶</span><span>PLAY</span>
+            </button>
+            <button id="btnPrevItem" type="button" class="py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-extrabold text-sm" title="Về bài trước">⏮️</button>
+            <button id="btnNextItem" type="button" class="py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-extrabold text-sm" title="Sang bài tiếp theo">⏭️</button>
+          </div>
+
+          <div class="space-y-1">
+            <div id="scrubBar" class="h-3 w-full rounded-full bg-white/15 cursor-pointer overflow-hidden border border-white/20" title="Bấm vào thanh này để tua nhanh">
+              <div id="scrubFill" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-amber-400 to-yellow-300"></div>
+            </div>
+            <div class="flex justify-between items-center text-xs text-gray-200 font-semibold">
+              <span id="currentArticleHint" class="truncate max-w-[170px]">Bài 1/2 (<span id="percentDisplay">0%</span>)</span>
+              <button id="btnRestartCurrent" type="button" class="text-amber-300 hover:underline font-extrabold">↺ Về đầu</button>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/15 space-y-2">
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btnSpeedModeWpm" type="button" class="pill-active py-1.5 rounded-xl border border-white/20 text-xs font-black">✍️ Đều chữ/phút</button>
+              <button id="btnSpeedModeFixed" type="button" class="py-1.5 rounded-xl border border-white/20 bg-white/5 text-xs font-extrabold">⏱️ Cố định phút</button>
+            </div>
+
+            <div id="wpmSpeedBox" class="space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-amber-200 font-bold">Tốc độ chạy:</span>
+                <span class="font-extrabold text-white"><span id="wpmVal">65</span> chữ/phút</span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" class="wpm-preset py-1.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold" data-wpm="50">🐢 Rất chậm</button>
+                <button type="button" class="wpm-preset pill-active py-1.5 rounded-xl border border-white/20 text-xs font-extrabold" data-wpm="65">✍️ Chép tay</button>
+                <button type="button" class="wpm-preset py-1.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold" data-wpm="85">📖 Vừa đọc</button>
+                <button type="button" class="wpm-preset py-1.5 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold" data-wpm="115">⚡ Chạy nhanh</button>
+              </div>
+              <input id="wpmSlider" type="range" min="35" max="160" step="5" value="65" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+
+            <div id="fixedMinBox" class="hidden space-y-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-amber-200 font-bold">Mỗi bài chạy đúng:</span>
+                <span class="font-extrabold text-white"><span id="fixedMinVal">10</span> phút</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1">
+                <button type="button" class="min-preset py-1.5 rounded-lg border border-white/20 bg-white/5 text-xs font-bold" data-min="5">5p</button>
+                <button type="button" class="min-preset pill-active py-1.5 rounded-lg border border-white/20 text-xs font-bold" data-min="10">10p</button>
+                <button type="button" class="min-preset py-1.5 rounded-lg border border-white/20 bg-white/5 text-xs font-bold" data-min="15">15p</button>
+                <button type="button" class="min-preset py-1.5 rounded-lg border border-white/20 bg-white/5 text-xs font-bold" data-min="18">18p</button>
+                <button type="button" class="min-preset py-1.5 rounded-lg border border-white/20 bg-white/5 text-xs font-bold" data-min="20">20p</button>
+              </div>
+              <input id="fixedMinSlider" type="range" min="1" max="30" step="1" value="10" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+
+            <div id="paceHint" class="text-xs text-emerald-300 font-semibold leading-snug">
+              ✅ Chậm rãi chuẩn ghi chép
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1.5 border-t border-white/10">
+            <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+              <input id="chkLoopPlaylist" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
+              <span>🔁 Lặp cả kho</span>
+            </label>
+            <select id="transitionDelaySelect" class="rounded-lg bg-black/55 border border-white/20 px-2 py-1 text-xs font-bold text-amber-200">
+              <option value="3">Chuyển 3s</option>
+              <option value="6" selected>Chuyển 6s</option>
+              <option value="10">Chuyển 10s</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- MỤC 6: NHẠC GUITAR RIÊNG -->
+        <div class="rounded-2xl bg-emerald-950/60 border border-emerald-400/60 p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-black text-emerald-300 uppercase">6. Nhạc Guitar Riêng</span>
+            <span id="musicTrackCount" class="font-bold text-amber-200">0 bài</span>
+          </div>
+          <label class="w-full cursor-pointer py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow inline-flex items-center justify-center gap-1.5 transition">
+            <span>📂</span><span>Chọn Nhạc Guitar từ máy</span>
+            <input id="inputMusicFiles" type="file" accept="audio/*" multiple class="hidden" />
+          </label>
+          <div id="musicTrackName" class="text-xs font-bold text-amber-100 truncate bg-black/40 px-2.5 py-1.5 rounded-lg border border-white/15">
+            Chưa chọn nhạc Guitar
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button id="btnMusicPlay" type="button" class="col-span-2 py-1.5 rounded-xl bg-white/15 hover:bg-emerald-600 text-white text-xs font-extrabold transition">▶ Nhạc (M)</button>
+            <button id="btnMusicNext" type="button" class="py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">⏭️</button>
+            <button id="btnMusicDuck" type="button" class="py-1.5 rounded-xl bg-white/10 hover:bg-amber-600 text-amber-200 hover:text-white text-xs font-bold" title="Hạ nhạc êm 15% khi nói (D)">🎙️ Êm</button>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span>🔊</span>
+            <input id="musicVolSlider" type="range" min="0" max="100" value="35" class="flex-1 accent-emerald-400 cursor-pointer" />
+            <span id="musicVolVal" class="font-mono text-emerald-200 min-w-[34px] text-right">35%</span>
+          </div>
+          <div class="flex items-center justify-between text-xs pt-1 border-t border-white/10">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-emerald-100 font-semibold">
+              <input id="chkMusicSync" type="checkbox" checked class="w-4 h-4 accent-emerald-400" />
+              <span>Theo PLAY</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer text-amber-100 font-semibold">
+              <input id="chkMusicLoop" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
+              <span>🔁 Lặp nhạc</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- MỤC 7: BÚT KẺ VẼ BÁM CHẶT DÒNG CHỮ (CÓ ĐỦ 2 NẤC RÕ RÀNG NGAY TRƯỚC MẮT!) -->
+        <div class="rounded-2xl bg-white/5 border border-amber-400/45 p-3 space-y-2">
+          <div class="text-xs font-black text-amber-300 uppercase">7. Bút Kẻ Vẽ Bám Chữ</div>
+
+          <!-- 2 NẤC RÕ RÀNG: NẤC 1 = VỪA CHẠY VỪA VẼ | NẤC 2 = ĐẶT BÚT TỰ DỪNG -->
+          <div class="grid grid-cols-2 gap-1.5 bg-black/45 p-1.5 rounded-xl border border-amber-400/45">
+            <button id="btnDrawModeFlow" type="button" class="pill-active py-2 px-1.5 rounded-lg border border-white/20 text-[11px] font-black text-center leading-tight transition" title="Nấc 1: Chữ vẫn chạy chậm, anh gạch chân khoanh tròn thoải mái (Hợp làm thời sự)">
+              ✍️ Vừa chạy vừa vẽ
+            </button>
+            <button id="btnDrawModeStop" type="button" class="py-2 px-1.5 rounded-lg border border-white/20 bg-white/5 hover:bg-white/15 text-[11px] font-extrabold text-center leading-tight transition" title="Nấc 2: Đặt bút xuống là chữ tự dừng lại ngay để giảng bài">
+              ⏸️ Đặt bút tự dừng
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-tool="cursor" class="draw-tool-btn pill-active py-2 px-2 rounded-xl border border-white/20 text-xs font-extrabold inline-flex items-center justify-center gap-1">
+              <span>👆</span><span>Cuộn / Bấm</span>
+            </button>
+            <button type="button" data-tool="laser" class="draw-tool-btn py-2 px-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold inline-flex items-center justify-center gap-1">
+              <span>🔴</span><span>Laser chỉ</span>
+            </button>
+            <button type="button" data-tool="circle" class="draw-tool-btn py-2 px-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold inline-flex items-center justify-center gap-1">
+              <span>⭕</span><span>Khoanh tròn</span>
+            </button>
+            <button type="button" data-tool="pen" class="draw-tool-btn py-2 px-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold inline-flex items-center justify-center gap-1">
+              <span>🖊️</span><span>Bút vẽ</span>
+            </button>
+            <button type="button" data-tool="arrow" class="draw-tool-btn py-2 px-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold inline-flex items-center justify-center gap-1">
+              <span>➡️</span><span>Mũi tên</span>
+            </button>
+            <button type="button" data-tool="rect" class="draw-tool-btn py-2 px-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold inline-flex items-center justify-center gap-1">
+              <span>⬜</span><span>Đóng khung</span>
+            </button>
+            <button type="button" data-tool="highlighter" class="draw-tool-btn col-span-2 py-2 px-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/15 text-xs font-extrabold inline-flex items-center justify-center gap-1">
+              <span>🖍️</span><span>Bút dạ quang tô sáng chữ</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between bg-black/40 px-2.5 py-2 rounded-xl border border-white/15">
+            <span class="text-xs font-bold text-gray-200">Màu:</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="color-swatch active" data-color="#ef4444" style="background:#ef4444" title="Màu Đỏ"></button>
+              <button type="button" class="color-swatch" data-color="#facc15" style="background:#facc15" title="Màu Vàng"></button>
+              <button type="button" class="color-swatch" data-color="#ffffff" style="background:#ffffff" title="Màu Trắng"></button>
+              <button type="button" class="color-swatch" data-color="#2563eb" style="background:#2563eb" title="Xanh Dương"></button>
+              <button type="button" class="color-swatch" data-color="#16a34a" style="background:#16a34a" title="Xanh Lá"></button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-1.5">
+            <select id="strokeWidthSelect" class="col-span-2 rounded-xl bg-black/55 border border-white/20 px-2 py-1.5 text-xs font-bold text-white cursor-pointer">
+              <option value="3">Nét mảnh</option>
+              <option value="5" selected>Nét vừa</option>
+              <option value="9">Nét đậm</option>
+              <option value="14">Siêu to</option>
+            </select>
+            <button id="btnUndo" type="button" class="py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-bold" title="Hoàn tác (Ctrl+Z)">↩️</button>
+            <button id="btnClearDraw" type="button" class="py-1.5 rounded-xl bg-red-600/35 hover:bg-red-600 text-red-100 text-sm font-bold" title="Xóa sạch nét">🗑️</button>
+          </div>
+        </div>
+
+        <!-- MỤC 8: TRỰC TIẾP & CHỤP ẢNH MÀN HÌNH -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnToggleLive" type="button" class="py-2.5 px-2 rounded-xl border-2 border-red-500/70 bg-red-950/65 hover:bg-red-700 text-red-100 font-black text-xs transition">🔴 TRỰC TIẾP (L)</button>
+          <button id="btnCaptureStage" type="button" class="py-2.5 px-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-black text-xs shadow transition">📸 Chụp Ảnh (P)</button>
+        </div>
+
+        <div class="text-[11px] text-gray-300 text-center leading-relaxed pb-1">
+          <strong>Space</strong>: PLAY • <strong>E</strong>: Kiểm duyệt • <strong>H</strong>: Che • <strong>F</strong>: Ẩn
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============================================================
+       HỘP THOẠI KIỂM DUYỆT & CHỈNH SỬA TRỰC TIẾP BÀI ĐANG MỞ (MỚI Ở V15!)
+       Anh nhìn thấy toàn bộ chữ đã bóc tách từ PDF/Word/HTML để soát lỗi, sửa câu từ giữ trọn hồn bài!
+       ============================================================ -->
+  <div id="reviewModal" class="hidden fixed inset-0 z-[120] bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-[#1b1f27] text-white border-2 border-emerald-400/75 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-gradient-to-r from-emerald-950 to-teal-950">
+        <div>
+          <h3 class="font-black text-base sm:text-lg text-emerald-300">✏️ Kiểm Duyệt &amp; Chỉnh Sửa Toàn Bộ Kho Bài Đã Nạp</h3>
+          <p id="revSummaryInfo" class="text-xs text-emerald-100/90">Soát từng bài đã bóc tách từ PDF / Word / HTML — sửa xong bấm "Lưu Thay Đổi" là cập nhật ngay!</p>
+        </div>
+        <button id="btnCloseReview" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-600 font-bold text-base">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-3 overflow-y-auto slim-scroll flex-1">
+        <!-- Thanh chọn nhanh từng bài trong đống file vừa nạp -->
+        <div class="flex flex-wrap items-center gap-2 bg-black/35 p-2.5 rounded-2xl border border-white/15">
+          <button id="btnRevPrevArticle" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold">⬅️ Bài trước</button>
+          <select id="revArticleSelect" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-[#11151c] border border-emerald-400/50 text-xs sm:text-sm font-bold text-amber-200"></select>
+          <button id="btnRevNextArticle" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold">Bài sau ➡️</button>
+        </div>
+        <div>
+          <label for="revDocTitle" class="block text-xs sm:text-sm font-bold text-amber-200 mb-1">Tiêu đề chính của bài:</label>
+          <input id="revDocTitle" type="text" class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-white/25 text-base font-bold text-white focus:outline-none focus:border-emerald-400" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="revDocBody" class="text-xs sm:text-sm font-bold text-amber-200">Toàn bộ nội dung bài (chỉnh sửa tự do từng câu chữ):</label>
+            <span id="revWordCount" class="text-xs font-bold text-emerald-300">0 chữ</span>
+          </div>
+          <textarea id="revDocBody" rows="13" class="w-full p-4 rounded-2xl bg-black/45 border border-white/25 text-base leading-relaxed text-white focus:outline-none focus:border-emerald-400 slim-scroll"></textarea>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-white/10 bg-black/30">
+        <span class="text-xs text-gray-300">💡 Mẹo: Dòng viết <strong>IN HOA</strong> tự đóng khung tiêu đề mục; dòng có <strong>Lưu ý:</strong> tự đóng khung nhấn mạnh.</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnCancelReview" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold">Đóng</button>
+          <button id="btnSaveReview" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-sm font-black shadow-lg">✅ Lưu Thay Đổi &amp; Áp Dụng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HỘP THOẠI STUDIO XUẤT TÀI LIỆU A4 LỊCH SỰ TẶNG BÀ CON
+       ============================================================ -->
+  <div id="a4DocModal" class="hidden fixed inset-0 z-[125] bg-black/85 backdrop-blur-sm flex-col overflow-hidden">
+    <div class="a4-modal-toolbar shrink-0 px-4 py-3 bg-gradient-to-r from-[#7c1111] to-[#9a3412] border-b-2 border-amber-400/70 flex flex-wrap items-center justify-between gap-2 text-white shadow-xl">
+      <div>
+        <div class="font-black text-sm sm:text-base text-yellow-300">📄 TRANG TÀI LIỆU A4 LỊCH SỰ TẶNG BÀ CON</div>
+        <div class="text-xs text-amber-100">Không cần máy in vẫn chụp ảnh PNG, tải thẳng file PDF hoặc file Word (.DOC) gửi tặng cộng đồng!</div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnCaptureA4Png" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-yellow-300 text-[#450a0a] font-black text-xs sm:text-sm shadow-lg inline-flex items-center gap-1.5 transition">
+          <span>📸</span><span>Chụp Ảnh Trang A4 (PNG)</span>
+        </button>
+
+        <button id="btnDownloadRealPdf" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#052e16] font-black text-xs sm:text-sm shadow-lg inline-flex items-center gap-1.5 transition">
+          <span>📄</span><span>Tải File PDF (Không Cần Máy In)</span>
+        </button>
+
+        <button id="btnDownloadWordDoc" type="button" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-black text-xs sm:text-sm shadow-lg inline-flex items-center gap-1.5 transition">
+          <span>📝</span><span>Tải File Word (.DOC)</span>
+        </button>
+
+        <button id="btnPrintA4Paper" type="button" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 transition">
+          <span>🖨️</span><span>In Giấy</span>
+        </button>
+
+        <button id="btnCloseA4Modal" type="button" class="px-3.5 py-2 rounded-xl bg-black/45 hover:bg-red-600 text-white font-bold text-xs sm:text-sm transition">
+          ✕ Đóng
+        </button>
+      </div>
+    </div>
+
+    <div id="a4ModalScrollWrap" class="flex-1 overflow-y-auto slim-scroll p-4 sm:p-8 bg-[#232732] flex justify-center items-start">
+      <div id="a4PaperSheet">
+        <div class="a4-header">
+          <div>
+            <div class="a4-brand">☯️ MẬT MÃ CUỘC ĐỜI — TỬ VI • PHONG THỦY • NĂNG LƯỢNG SỐ</div>
+            <div class="a4-subbrand">Ứng dụng Ngũ Hành Kim – Mộc – Thủy – Hỏa – Thổ &amp; Năng Lượng Con Số vào đời sống</div>
+          </div>
+          <div class="a4-contact">
+            <div><strong>Website:</strong> https://matmacuocdoi.vn</div>
+            <div><strong>Kết nối:</strong> @789.414.153</div>
+          </div>
+        </div>
+
+        <div id="a4PaperContent" class="a4-body"></div>
+
+        <div class="a4-footer">
+          Tài liệu chia sẻ miễn phí vì cộng đồng bởi <strong>Nguyễn Tuấn Anh — Kênh Mật Mã Cuộc Đời</strong> (https://matmacuocdoi.vn) • Sống tỉnh táo, thực tế, không mê tín dị đoan.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HỘP THOẠI DÁN THÊM BÀI MỚI -->
+  <div id="pasteModal" class="hidden fixed inset-0 z-[115] bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-[#1b1f27] text-white border-2 border-amber-500/60 rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-black/30">
+        <div>
+          <h3 class="font-extrabold text-base sm:text-lg text-amber-300">📋 Dán Bài Tử Vi, Phong Thủy, Năng Lượng Số (SĐT • CCCD • Biển Số) Hoặc Đời Sống</h3>
+          <p class="text-xs sm:text-sm text-gray-300">Dán chữ gốc vào đây — máy tự xếp bố cục tròn vành rõ nét ngay!</p>
+        </div>
+        <button id="btnClosePaste" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-600 font-bold text-base">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-3 overflow-y-auto slim-scroll flex-1">
+        <div>
+          <label for="inDocTitle" class="block text-sm font-bold text-amber-200 mb-1">Tên bài (để trống máy tự lấy dòng đầu tiên):</label>
+          <input id="inDocTitle" type="text" placeholder="Ví dụ: Luận Năng Lượng Số Điện Thoại & Căn Cước Công Dân Theo Ngũ Hành..." class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-white/25 text-base font-bold text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label for="inDocBody" class="block text-sm font-bold text-amber-200 mb-1">Nội dung bài chia sẻ:</label>
+          <textarea id="inDocBody" rows="12" class="w-full p-4 rounded-2xl bg-black/45 border border-white/25 text-base leading-relaxed text-white focus:outline-none focus:border-amber-400 slim-scroll" placeholder="Dán bài giảng tử vi, ngũ hành, luận giải số điện thoại, CCCD, biển số xe, bài thuốc hoặc mẹo sống vào đây..."></textarea>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-white/10 bg-black/30">
+        <button id="btnClearPaste" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-red-600/80 text-sm font-bold">🗑️ Xóa trắng</button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnCancelPaste" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold">Đóng</button>
+          <button id="btnAppendPaste" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black shadow">➕ Thêm Vào Cuối</button>
+          <button id="btnReplacePaste" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-[#9b1c1c] to-amber-600 text-white text-sm font-black shadow-lg">✨ Phát Luôn Bài Này</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HỘP THOẠI SỬA 2 DÒNG CHỮ CHẠY TV -->
+  <div id="tickerModal" class="hidden fixed inset-0 z-[115] bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-[#1b1f27] text-white border-2 border-amber-500/60 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+        <h3 class="font-extrabold text-lg text-amber-300">📺 Sửa 2 Dòng Chữ Chạy TV</h3>
+        <button id="btnCloseTicker" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-600 font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <div>
+          <label for="txtTopTicker" class="block font-bold text-amber-200 mb-1.5">Dòng chữ chạy phía trên (ngăn cách nhiều câu bằng dấu | ):</label>
+          <textarea id="txtTopTicker" rows="2" class="w-full p-3 rounded-xl bg-black/45 border border-white/25 text-white text-base"></textarea>
+        </div>
+        <div>
+          <label for="txtBottomTicker" class="block font-bold text-amber-200 mb-1.5">Dòng chữ chạy phía dưới (ngăn cách nhiều câu bằng dấu | ):</label>
+          <textarea id="txtBottomTicker" rows="2" class="w-full p-3 rounded-xl bg-black/45 border border-white/25 text-white text-base"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 px-5 py-3.5 border-t border-white/10 bg-black/30">
+        <button id="btnCloseTicker2" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold">Đóng</button>
+        <button id="btnSaveTicker" type="button" class="px-5 py-2 rounded-xl bg-[#9b1c1c] hover:bg-red-700 text-white text-sm font-extrabold">✅ Lưu Chữ Chạy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HỘP THOẠI XEM TRƯỚC & TẢI ẢNH CHỤP -->
+  <div id="captureModal" class="hidden fixed inset-0 z-[135] bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-[#1b1f27] text-white border-2 border-amber-500/60 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+        <h3 id="captureModalHeading" class="font-extrabold text-base sm:text-lg text-amber-300">📸 Ảnh Chụp Sắc Nét Sẵn Sàng Tải Về</h3>
+        <button id="btnCloseCapture" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-red-600 font-bold">✕</button>
+      </div>
+      <div class="p-4 overflow-auto flex-1 bg-black/45 flex items-center justify-center">
+        <img id="capturedPreviewImg" src="" alt="Ảnh chụp" class="max-w-full rounded-xl shadow-lg border border-white/20" />
+      </div>
+      <div class="flex justify-end gap-2 px-5 py-3.5 border-t border-white/10 bg-black/30">
+        <button id="btnCloseCapture2" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold">Đóng</button>
+        <a id="btnDownloadImg" href="#" download="mat-ma-cuoc-doi-ban-1-v15.png" class="px-5 py-2 rounded-xl bg-[#9b1c1c] hover:bg-red-700 text-white text-sm font-extrabold shadow">⬇️ Tải Ảnh PNG Về Máy</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 -translate-y-4 bg-black/90 border-2 border-amber-400/70 text-amber-100 px-6 py-2.5 rounded-full text-sm font-extrabold opacity-0 pointer-events-none transition-all duration-200 z-[150] shadow-2xl">
+    Thông báo
+  </div>
+
+  <script id="savedStatePayload" type="application/json"></script>
+
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    /* ============================================================
+       1. DỮ LIỆU MẪU BẢN 1 (V15): TỬ VI • PHONG THỦY • NĂNG LƯỢNG SỐ & ĐỜI SỐNG NGŨ HÀNH
+       (Sạch 100% nội dung chuyên môn — tuyệt đối không chứa chữ hướng dẫn kỹ thuật phần mềm)
+       ============================================================ */
+    const DEFAULT_PLAYLIST = [
+      {
+        id: 'ban1-nang-luong-so',
+        name: 'Ngũ Hành Kim Mộc Thủy Hỏa Thổ & Năng Lượng Con Số Trong Đời Sống',
+        kind: 'text',
+        file: null,
+        parsed: {
+          mode: 'blocks',
+          title: 'TỬ VI • PHONG THỦY • NĂNG LƯỢNG SỐ: VẬN DỤNG NGŨ HÀNH VÀO ĐỜI SỐNG HÀNG NGÀY',
+          rawText: `TỬ VI • PHONG THỦY • NĂNG LƯỢNG SỐ: VẬN DỤNG NGŨ HÀNH VÀO ĐỜI SỐNG HÀNG NGÀY
+
+1. GỐC RỄ CỦA TỬ VI VÀ VẠN VẬT: NGŨ HÀNH KIM – MỘC – THỦY – HỎA – THỔ
+
+Tử vi không phải là chuyện bói toán hay cúng bái mê tín, mà là khoa học nghiên cứu sự vận hành của Ngũ Hành Kim, Mộc, Thủy, Hỏa, Thổ kết hợp với thời điểm ngày tháng năm sinh để hiểu rõ khí chất, ưu điểm và điểm cần tiết chế của mỗi con người.
+
+Vạn vật trong cuộc sống hàng ngày từ ăn uống, sức khỏe, cách làm việc, chọn bạn đồng hành cho đến tính cách từng thành viên trong gia đình đều nằm trọn trong quy luật tương sinh và tương khắc của năm hành này.
+
+- Hành Mộc (Mùa Xuân • Sự sinh trưởng): Đại diện cho lòng nhân hậu, sự vươn lên, gan mật và hệ thần kinh.
+- Hành Hỏa (Mùa Hạ • Sự lan tỏa): Đại diện cho nhiệt huyết, lễ nghĩa, tim mạch và tinh thần quyết đoán.
+- Hành Thổ (Trung tâm • Sự nuôi dưỡng): Đại diện cho chữ tín, sự vững vàng, dạ dày và khả năng gắn kết gia đạo.
+- Hành Kim (Mùa Thu • Sự kỷ luật): Đại diện cho nguyên tắc, sự sắc bén, hệ hô hấp và tư duy quản trị.
+- Hành Thủy (Mùa Đông • Trí tuệ): Đại diện cho sự linh hoạt, chiều sâu nội tâm, thận khí và khả năng thích nghi.
+
+2. NĂNG LƯỢNG CON SỐ GẮN LIỀN VỚI CUỘC ĐỜI MỖI NGƯỜI
+
+Trong đời sống hiện đại ngày nay, mỗi người chúng ta đều tiếp xúc hàng giờ với các dãy số mang từ trường năng lượng riêng:
+
+- Số điện thoại đang dùng hàng ngày: Tác động trực tiếp đến công việc, giao tiếp, tài lộc và tâm trạng của người sử dụng.
+- Số Căn Cước Công Dân (CCCD): Dãy số định danh gắn liền với hồ sơ cuộc đời, phản ánh nhiều dấu mốc vận trình của mỗi cá nhân.
+- Ngày tháng năm sinh, biển số xe, số nhà: Mỗi con số đều mang tần số Ngũ Hành riêng, khi kết hợp với bản mệnh của người sử dụng sẽ tạo ra sự cộng hưởng thuận lợi hoặc những điểm cần lưu ý điều chỉnh.
+
+Lưu ý: Hiểu Tử Vi, Phong Thủy và Năng Lượng Số trên kênh Mật Mã Cuộc Đời là để sống tỉnh táo, thực tế, biết mình biết người và chủ động sắp xếp cuộc sống tốt đẹp hơn — tuyệt đối không mê tín dị đoan, không cúng bái trục lợi.`,
+          scannedPages: [],
+          pdfHeadings: []
+        }
+      }
+    ];
+
+    let playlist = DEFAULT_PLAYLIST.map(item => ({
+      ...item,
+      parsed: { ...item.parsed, pdfHeadings: [...item.parsed.pdfHeadings] }
+    }));
+    let currentIndex = 0;
+
+    let cfg = {
+      theme: 'light',
+      fontSize: 30,
+      gap: 24,
+      colWidth: 860,
+      layoutMode: 'auto',
+      speedMode: 'wpm',
+      targetWpm: 65,
+      fixedMinutes: 10,
+      loopPlaylist: true,
+      transitionDelay: 6,
+      showQueueBadge: false,
+      tickersEnabled: true,
+      topOffset: 0,
+      bottomLift: 48,
+      pauseOnDraw: false, // MẶC ĐỊNH TẮT để anh vừa chạy chữ vừa gạch/khoanh thoải mái không bị dừng!
+      topTicker: '☯️ MẬT MÃ CUỘC ĐỜI • CHIA SẺ KIẾN THỨC TỬ VI – PHONG THỦY – NĂNG LƯỢNG SỐ (SĐT, CCCD, NGÀY SINH) & ĐỜI SỐNG NGŨ HÀNH MIỄN PHÍ CHO CỘNG ĐỒNG',
+      bottomTicker: '📌 HIỂU ĐÚNG QUY LUẬT NGŨ HÀNH KIM – MỘC – THỦY – HỎA – THỔ ĐỂ SỐNG TỈNH TÁO, CHỦ ĐỘNG, KHÔNG MÊ TÍN | 🌐 https://matmacuocdoi.vn • KẾT NỐI: @789.414.153'
+    };
+
+    const viewport = document.getElementById('scrollViewport');
+    const scrollTrack = document.getElementById('scrollTrack');
+    const docBody = document.getElementById('docBody');
+    const scannedPdfPages = document.getElementById('scannedPdfPages');
+    const parseLoadingOverlay = document.getElementById('parseLoadingOverlay');
+    const parseLoadingText = document.getElementById('parseLoadingText');
+
+    const elapsedDisplay = document.getElementById('elapsedDisplay');
+    const totalDisplay = document.getElementById('totalDisplay');
+    const scrubBar = document.getElementById('scrubBar');
+    const scrubFill = document.getElementById('scrubFill');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const stageQueueBadge = document.getElementById('stageQueueBadge');
+
+    const transitionBanner = document.getElementById('transitionBanner');
+    const transTag = document.getElementById('transTag');
+    const transHeading = document.getElementById('transHeading');
+    const transNextTitle = document.getElementById('transNextTitle');
+    const transCountdownNum = document.getElementById('transCountdownNum');
+
+    const chkLoopPlaylist = document.getElementById('chkLoopPlaylist');
+    const transitionDelaySelect = document.getElementById('transitionDelaySelect');
+    const chkMusicSync = document.getElementById('chkMusicSync');
+    const chkMusicLoop = document.getElementById('chkMusicLoop');
+    const btnDrawModeFlow = document.getElementById('btnDrawModeFlow');
+    const btnDrawModeStop = document.getElementById('btnDrawModeStop');
+
+    let isPlaying = false;
+    let virtualScrollY = 0;
+    let maxScrollY = 800;
+    let lastFrameTime = null;
+    let transitionTimer = null;
+    let currentWordCount = 0;
+    let currentScannedPageCount = 0;
+    let currentDurationSec = 300;
+    let activeDocData = null;
+
+    function escapeHtml(s) {
+      return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function syncSavedPayload() {
+      const savableList = playlist
+        .filter(item => item.parsed && item.parsed.mode === 'blocks' && item.parsed.rawText)
+        .slice(0, 25)
+        .map(item => ({
+          id: item.id,
+          name: item.name,
+          kind: 'text',
+          parsed: {
+            mode: 'blocks',
+            title: item.parsed.title || '',
+            rawText: item.parsed.rawText,
+            scannedPages: [],
+            pdfHeadings: item.parsed.pdfHeadings || []
+          }
+        }));
+      document.getElementById('savedStatePayload').textContent = JSON.stringify({
+        playlist: savableList,
+        cfg
+      });
+    }
+
+    /* ============================================================
+       2. BỘ PHÂN TÍCH & TỰ XẾP BỐ CỤC CHỮ ĐẸP TỰ ĐỘNG
+       ============================================================ */
+    function cleanPageArtifacts(lines) {
+      return lines.filter((line) => {
+        const t = line.trim();
+        if (!t) return true;
+        if (/^(?:trang|page)\s*\d+(?:\s*\/\s*\d+)?$/i.test(t)) return false;
+        if (/^[-–—•·\s]*\d{1,4}[-–—•·\s]*$/.test(t)) return false;
+        if (/^\[\s*page\s*\d+\s*\]$/i.test(t)) return false;
+        if (/^[━─═\-_]{5,}$/.test(t)) return false;
+        return true;
+      });
+    }
+
+    function formatInlineText(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      if (!safe.includes('<strong>')) {
+        safe = safe.replace(/^([^:]{2,46}:)(\s+)/, '<strong>$1</strong>$2');
+      }
+      return safe;
+    }
+
+    function isLikelyBullet(line) {
+      return /^(\s*)(?:[-•▪▸➢➤✓✔👉📌🔸🔹❖✦–—]\s+|\*\s+|\+\s+|\d{1,2}\)\s+|[a-zA-Z]\)\s+)/u.test(line);
+    }
+
+    function stripBulletPrefix(line) {
+      return line.replace(/^(\s*)(?:[-•▪▸➢➤✓✔👉📌🔸🔹❖✦–—]\s+|\*\s+|\+\s+)/u, '').trim();
+    }
+
+    function isHighlightStarter(line) {
+      return /^(?:lưu ý|chú ý|kiêng kỵ|chống chỉ định|ghi nhớ|kết luận|tổng kết|lời khuyên|quan trọng|quy luật|điểm nhấn|tóm lại|bài học|cảnh báo|nhắc nhở|công dụng chính|chủ trị|cách dùng|liều dùng|bí quyết)\s*[:\-–—]/iu.test(line);
+    }
+
+    function isMajorHeading(line, isPdfLarge = false) {
+      const t = line.trim();
+      if (!t || t.length > 135) return false;
+      if (/^#{1,4}\s+/.test(t)) return true;
+      if (isPdfLarge && t.length <= 125) return true;
+      if (/^(?:PHẦN|CHƯƠNG|MỤC|BÀI|HỒI|BƯỚC|ĐIỀU|KỲ|MÓN|PHƯƠNG|TOA|CHUYÊN ĐỀ)\s+[\dIVXLCDM]+/iu.test(t) && t.length <= 125) return true;
+      if (/^(?:[IVXLCDM]+\.\s+|\d{1,2}\.\s+)/u.test(t) && t.length <= 115 && !/[.!?]$/.test(t)) return true;
+
+      const letters = t.replace(/[^A-Za-zÀ-ỹĐđ]/gu, '');
+      if (letters.length >= 4 && t === t.toUpperCase() && t.length <= 118 && !isLikelyBullet(t)) return true;
+      return false;
+    }
+
+    function isVerseCandidate(line) {
+      const t = line.trim();
+      if (!t) return false;
+      if (isLikelyBullet(t) || isMajorHeading(t) || isHighlightStarter(t)) return false;
+      const words = t.split(/\s+/).filter(Boolean).length;
+      return words >= 3 && words <= 11 && t.length <= 68 && !t.endsWith(':');
+    }
+
+    function buildAutoFormattedHTML(rawText, customTitle = '', layoutMode = 'auto', pdfHeadingArr = []) {
+      const pdfHeadingSet = new Set(pdfHeadingArr || []);
+      const nonEmptyLines = cleanPageArtifacts((rawText || '').replace(/\r\n/g, '\n').split('\n')).map(l => l.trim());
+
+      if (layoutMode === 'raw') {
+        let html = '';
+        let firstUsed = false;
+        if (customTitle && customTitle.trim()) {
+          html += `<h1 class="doc-main-title">${escapeHtml(customTitle.trim())}</h1>`;
+          firstUsed = true;
+        }
+        for (const l of nonEmptyLines) {
+          if (!l) continue;
+          if (!firstUsed && l.length <= 125) {
+            html += `<h1 class="doc-main-title">${escapeHtml(l.replace(/^#+\s*/, ''))}</h1>`;
+            firstUsed = true;
+          } else {
+            html += `<p class="doc-p">${formatInlineText(l)}</p>`;
+          }
+        }
+        return html;
+      }
+
+      if (layoutMode === 'poetry') {
+        let html = '';
+        let started = false;
+        if (customTitle && customTitle.trim()) {
+          html += `<h1 class="doc-main-title">${escapeHtml(customTitle.trim())}</h1>`;
+          started = true;
+        }
+        let stanza = [];
+        const flushStanza = () => {
+          if (!stanza.length) return;
+          html += `<div class="doc-verse">${stanza.map(vl => `<div class="verse-line">${formatInlineText(vl)}</div>`).join('')}</div>`;
+          stanza = [];
+        };
+        for (const l of nonEmptyLines) {
+          if (!l) { flushStanza(); continue; }
+          if (!started && l.length <= 115) {
+            html += `<h1 class="doc-main-title">${escapeHtml(l.replace(/^#+\s*/, ''))}</h1>`;
+            started = true;
+            continue;
+          }
+          if (isMajorHeading(l, pdfHeadingSet.has(l))) {
+            flushStanza();
+            html += `<h2 class="doc-section-title text-center">${escapeHtml(l.replace(/^#+\s*/, ''))}</h2>`;
+            continue;
+          }
+          stanza.push(l);
+        }
+        flushStanza();
+        return html;
+      }
+
+      let html = '';
+      let mainTitleSet = false;
+      const trimmedCustom = (customTitle || '').trim();
+      if (trimmedCustom) {
+        html += `<h1 class="doc-main-title">${escapeHtml(trimmedCustom)}</h1>`;
+        mainTitleSet = true;
+      }
+
+      const blocks = [];
+      let curBlock = [];
+      for (const l of nonEmptyLines) {
+        if (!l) {
+          if (curBlock.length) { blocks.push(curBlock); curBlock = []; }
+        } else {
+          curBlock.push(l);
+        }
+      }
+      if (curBlock.length) blocks.push(curBlock);
+
+      for (let bIdx = 0; bIdx < blocks.length; bIdx++) {
+        const lines = blocks[bIdx];
+
+        if (lines.length >= 2 && lines.every(isVerseCandidate)) {
+          if (!mainTitleSet && bIdx === 0 && lines.length === 2 && lines[0].length < 80 && lines[1].length > 50) {
+            html += `<h1 class="doc-main-title">${escapeHtml(lines[0].replace(/^#+\s*/, ''))}</h1>`;
+            mainTitleSet = true;
+            html += `<p class="doc-p">${formatInlineText(lines[1])}</p>`;
+            continue;
+          }
+          html += `<div class="doc-verse">${lines.map(vl => `<div class="verse-line">${formatInlineText(vl)}</div>`).join('')}</div>`;
+          continue;
+        }
+
+        let i = 0;
+        while (i < lines.length) {
+          const line = lines[i];
+          const cleanHash = line.replace(/^#+\s*/, '').trim();
+
+          if (mainTitleSet && bIdx === 0 && i === 0 && trimmedCustom && cleanHash.toLowerCase() === trimmedCustom.toLowerCase()) {
+            i++; continue;
+          }
+          if (!mainTitleSet && bIdx === 0 && i === 0 && cleanHash.length <= 135 && !isLikelyBullet(line)) {
+            html += `<h1 class="doc-main-title">${escapeHtml(cleanHash)}</h1>`;
+            mainTitleSet = true;
+            i++; continue;
+          }
+          if (isMajorHeading(line, pdfHeadingSet.has(line))) {
+            html += `<h2 class="doc-section-title">${escapeHtml(cleanHash)}</h2>`;
+            i++; continue;
+          }
+          if (line.startsWith('* ') && line.length > 22 && !isLikelyBullet(lines[i + 1] || '')) {
+            html += `<div class="doc-highlight">${formatInlineText(line.slice(2).trim())}</div>`;
+            i++; continue;
+          }
+          if (isHighlightStarter(line)) {
+            html += `<div class="doc-highlight">${formatInlineText(line)}</div>`;
+            i++; continue;
+          }
+          if (isLikelyBullet(line)) {
+            html += `<div class="doc-bullet">${formatInlineText(stripBulletPrefix(line))}</div>`;
+            i++; continue;
+          }
+          if (line.endsWith(':') && line.length <= 92) {
+            html += `<h3 class="doc-subheading">${escapeHtml(line)}</h3>`;
+            i++; continue;
+          }
+          if (isVerseCandidate(line) && i + 1 < lines.length && isVerseCandidate(lines[i + 1])) {
+            const vLines = [];
+            while (i < lines.length && isVerseCandidate(lines[i])) {
+              vLines.push(lines[i]);
+              i++;
+            }
+            html += `<div class="doc-verse">${vLines.map(vl => `<div class="verse-line">${formatInlineText(vl)}</div>`).join('')}</div>`;
+            continue;
+          }
+          html += `<p class="doc-p">${formatInlineText(line)}</p>`;
+          i++;
+        }
+      }
+      return html;
+    }
+
+    /* ============================================================
+       3. ĐỌC FILE PDF • WORD (.DOCX) • TXT • HTML
+       ============================================================ */
+    async function parsePdfFile(file) {
+      if (typeof pdfjsLib === 'undefined') throw new Error('Chưa tải được bộ đọc PDF');
+      parseLoadingOverlay.classList.remove('hidden');
+      parseLoadingText.textContent = `Đang mở file PDF: ${file.name}...`;
+
+      try {
+        const buffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+        const allFontSizes = [];
+        const lineMeta = [];
+
+        for (let p = 1; p <= pdf.numPages; p++) {
+          parseLoadingText.textContent = `Đang đọc & sắp xếp đẹp trang ${p} / ${pdf.numPages}...`;
+          const page = await pdf.getPage(p);
+          const content = await page.getTextContent();
+          const rows = [];
+          for (const item of content.items) {
+            const str = item.str || '';
+            if (!str.trim()) continue;
+            const x = item.transform[4];
+            const y = item.transform[5];
+            const h = Math.abs(item.transform[0]) || Math.abs(item.height) || 12;
+            let row = rows.find(r => Math.abs(r.y - y) <= Math.max(4, h * 0.45));
+            if (!row) { row = { y, maxH: h, items: [] }; rows.push(row); }
+            row.maxH = Math.max(row.maxH, h);
+            row.items.push({ x, str, h });
+          }
+          rows.sort((a, b) => b.y - a.y);
+
+          let prevY = null;
+          for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+            const r = rows[rIdx];
+            r.items.sort((a, b) => a.x - b.x);
+            const lineText = r.items.map(it => it.str).join(' ').replace(/\s{2,}/g, ' ').trim();
+            if (!lineText) continue;
+            if ((rIdx === 0 || rIdx === rows.length - 1) && /^(?:trang|page)?\s*[-–—]?\s*\d{1,4}\s*[-–—]?$/i.test(lineText)) continue;
+
+            const gapFromPrev = prevY !== null ? (prevY - r.y) : 0;
+            const isNewParagraph = prevY !== null && gapFromPrev > r.maxH * 1.65;
+            prevY = r.y;
+
+            allFontSizes.push(r.maxH);
+            lineMeta.push({ text: lineText, fontSize: r.maxH, isNewParagraph });
+          }
+        }
+
+        const totalChars = lineMeta.reduce((acc, m) => acc + m.text.length, 0);
+
+        if (totalChars < 30) {
+          const imgs = [];
+          for (let p = 1; p <= pdf.numPages; p++) {
+            parseLoadingText.textContent = `File PDF dạng ảnh — đang dựng trang ${p} / ${pdf.numPages}...`;
+            const page = await pdf.getPage(p);
+            const vp = page.getViewport({ scale: 1.6 });
+            const c = document.createElement('canvas');
+            c.width = vp.width; c.height = vp.height;
+            await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+            imgs.push(c.toDataURL('image/jpeg', 0.92));
+          }
+          return {
+            mode: 'scanned_pdf',
+            title: file.name.replace(/\.pdf$/i, ''),
+            rawText: '',
+            scannedPages: imgs,
+            pdfHeadings: []
+          };
+        }
+
+        const sortedSizes = [...allFontSizes].sort((a, b) => a - b);
+        const medianFont = sortedSizes[Math.floor(sortedSizes.length / 2)] || 12;
+        const headingSet = new Set();
+        const rebuiltLines = [];
+
+        for (let i = 0; i < lineMeta.length; i++) {
+          const m = lineMeta[i];
+          const isLargeHeading = m.fontSize >= medianFont * 1.18 && m.text.length <= 125;
+          if (isLargeHeading) headingSet.add(m.text);
+          const curIsSpecial = isLargeHeading || isMajorHeading(m.text, isLargeHeading) || isLikelyBullet(m.text) || isHighlightStarter(m.text);
+
+          if (!rebuiltLines.length) { rebuiltLines.push(m.text); continue; }
+          const prevText = rebuiltLines[rebuiltLines.length - 1];
+          const prevIsSpecial = !prevText || isMajorHeading(prevText, headingSet.has(prevText)) || prevText.endsWith(':');
+
+          if (m.isNewParagraph || curIsSpecial || prevIsSpecial) {
+            if (prevText !== '') rebuiltLines.push('');
+            rebuiltLines.push(m.text);
+          } else {
+            const prevLooksWrapped = prevText.length >= 46 && !/[.!?:…»”"]$/.test(prevText);
+            if (prevLooksWrapped) rebuiltLines[rebuiltLines.length - 1] = prevText + ' ' + m.text;
+            else rebuiltLines.push(m.text);
+          }
+        }
+
+        const finalText = rebuiltLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        const cleanFileTitle = file.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ').trim();
+        const firstLine = (finalText.split('\n')[0] || '').trim();
+        const autoTitle = (firstLine.length >= 4 && firstLine.length <= 125) ? '' : cleanFileTitle;
+
+        return {
+          mode: 'blocks',
+          title: autoTitle,
+          rawText: finalText,
+          scannedPages: [],
+          pdfHeadings: Array.from(headingSet)
+        };
+      } finally {
+        parseLoadingOverlay.classList.add('hidden');
+      }
+    }
+
+    async function parseDocxFile(file) {
+      if (typeof mammoth === 'undefined') throw new Error('Chưa tải được bộ đọc Word');
+      parseLoadingOverlay.classList.remove('hidden');
+      parseLoadingText.textContent = `Đang đọc file Word: ${file.name}...`;
+      try {
+        const buf = await file.arrayBuffer();
+        const res = await mammoth.extractRawText({ arrayBuffer: buf });
+        const text = (res.value || '').replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+        return {
+          mode: 'blocks',
+          title: '',
+          rawText: text || `(File "${file.name}" không có chữ)`,
+          scannedPages: [],
+          pdfHeadings: []
+        };
+      } finally {
+        parseLoadingOverlay.classList.add('hidden');
+      }
+    }
+
+    async function parseTextOrHtmlFile(file) {
+      const textRaw = await file.text();
+      let cleanText = textRaw;
+      if (/\.html?$/i.test(file.name)) {
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(textRaw, 'text/html');
+        // Chỉ loại bỏ thẻ kỹ thuật & thanh công cụ ẩn khi in (.no-print), giữ nguyên 100% nội dung bài viết!
+        doc.querySelectorAll('script, style, noscript, svg, canvas, .no-print, button, select, input, textarea').forEach(el => el.remove());
+        const mainRoot = doc.querySelector('main, article, #script-content, .print-container') || doc.body;
+        cleanText = mainRoot ? (mainRoot.innerText || mainRoot.textContent || '') : textRaw;
+      }
+      cleanText = (cleanText || '').replace(/\r\n/g, '\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      return {
+        mode: 'blocks',
+        title: '',
+        rawText: cleanText || `(File "${file.name}" đang trống)`,
+        scannedPages: [],
+        pdfHeadings: []
+      };
+    }
+
+    async function ensureItemParsed(item) {
+      if (!item) return null;
+      if (item.parsed) return item.parsed;
+      if (item.file) {
+        const lname = item.file.name.toLowerCase();
+        let parsed = null;
+        if (lname.endsWith('.pdf')) parsed = await parsePdfFile(item.file);
+        else if (lname.endsWith('.docx')) parsed = await parseDocxFile(item.file);
+        else parsed = await parseTextOrHtmlFile(item.file);
+        if (parsed && parsed.mode === 'blocks') item.parsed = parsed;
+        return parsed;
+      }
+      return null;
+    }
+
+    async function loadArticleAtIndex(idx, autoStart = false) {
+      if (!playlist.length) {
+        docBody.innerHTML = `<h1 class="doc-main-title">Kho Phát Đang Trống</h1><p class="doc-p text-center">Chọn thư mục hoặc tệp tài liệu ở Bảng Trái để bắt đầu phát.</p>`;
+        scannedPdfPages.classList.add('hidden');
+        docBody.classList.remove('hidden');
+        activeDocData = null;
+        renderPlaylistUI();
+        return;
+      }
+
+      clearTransitionCountdown();
+      currentIndex = ((idx % playlist.length) + playlist.length) % playlist.length;
+      const item = playlist[currentIndex];
+      renderPlaylistUI();
+
+      try {
+        const parsed = await ensureItemParsed(item);
+        activeDocData = parsed;
+        strokes = [];
+        virtualScrollY = 0;
+        renderActiveDocOnStage(item, parsed);
+
+        if (autoStart) startPlayback();
+        else applyScrollVisual();
+      } catch (err) {
+        console.error(err);
+        showToast(`⚠️ Bỏ qua file lỗi "${item.name}", chuyển bài tiếp theo...`);
+        if (playlist.length > 1 && autoStart) {
+          setTimeout(() => loadArticleAtIndex(currentIndex + 1, true), 1200);
+        }
+      }
+    }
+
+    function renderActiveDocOnStage(item, parsed) {
+      if (!parsed) return;
+      const cleanName = item.name.replace(/\.[^/.]+$/, '');
+      document.getElementById('currentArticleHint').innerHTML = `Bài ${currentIndex + 1}/${playlist.length} (<span id="percentDisplay">0%</span>)`;
+      stageQueueBadge.textContent = `📚 Bài ${currentIndex + 1} / ${playlist.length} • ${cleanName}`;
+
+      if (parsed.mode === 'scanned_pdf' && parsed.scannedPages && parsed.scannedPages.length > 0) {
+        docBody.classList.add('hidden');
+        scannedPdfPages.classList.remove('hidden');
+        scannedPdfPages.innerHTML = parsed.scannedPages.map((url, i) => `
+          <div class="w-full relative rounded-xl overflow-hidden shadow-lg border border-black/15 bg-white">
+            <img src="${url}" alt="Trang ${i + 1}" class="w-full h-auto block select-none" />
+          </div>
+        `).join('');
+        currentWordCount = 0;
+        currentScannedPageCount = parsed.scannedPages.length;
+
+        const imgs = scannedPdfPages.querySelectorAll('img');
+        let loaded = 0;
+        imgs.forEach(im => {
+          if (im.complete) { loaded++; if (loaded === imgs.length) recalcScrollBounds(); }
+          else im.addEventListener('load', () => { loaded++; if (loaded === imgs.length) recalcScrollBounds(); });
+        });
+        setTimeout(recalcScrollBounds, 120);
+      } else {
+        scannedPdfPages.classList.add('hidden');
+        docBody.classList.remove('hidden');
+        docBody.innerHTML = buildAutoFormattedHTML(parsed.rawText, parsed.title, cfg.layoutMode, parsed.pdfHeadings);
+
+        currentScannedPageCount = 0;
+        currentWordCount = (parsed.rawText || '').trim().split(/\s+/).filter(Boolean).length;
+        recalcScrollBounds();
+      }
+
+      recalcDurationForCurrent();
+      syncSavedPayload();
+    }
+
+    /* ============================================================
+       4. QUẢN LÝ DANH SÁCH PHÁT & HỘP KIỂM DUYỆT BÀI ĐANG MỞ
+       ============================================================ */
+    function isSupportedFile(file) {
+      const n = (file.name || '').toLowerCase();
+      if (n.startsWith('~$') || n.startsWith('.')) return false;
+      return n.endsWith('.pdf') || n.endsWith('.docx') || n.endsWith('.txt') || n.endsWith('.html') || n.endsWith('.htm');
+    }
+
+    function addFilesToPlaylist(fileList, replaceDefaultSamples = true) {
+      const valid = Array.from(fileList || []).filter(isSupportedFile);
+      if (!valid.length) {
+        showToast('Không thấy file .PDF, Word (.docx) hoặc .TXT nào hợp lệ!');
+        return;
+      }
+
+      valid.sort((a, b) => a.name.localeCompare(b.name, 'vi', { numeric: true, sensitivity: 'base' }));
+
+      const onlySamples = playlist.every(x => String(x.id).startsWith('ban1-'));
+      if (replaceDefaultSamples && onlySamples) {
+        playlist = [];
+        currentIndex = 0;
+      }
+
+      const startLen = playlist.length;
+      valid.forEach((f, i) => {
+        playlist.push({
+          id: `file-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+          name: f.name,
+          kind: f.name.toLowerCase().endsWith('.pdf') ? 'pdf' : (f.name.toLowerCase().endsWith('.docx') ? 'docx' : 'txt'),
+          file: f,
+          parsed: null
+        });
+      });
+
+      renderPlaylistUI();
+      if (startLen === 0) loadArticleAtIndex(0, false);
+      showToast(`📚 Đã nạp ${valid.length} tài liệu! Bấm "✏️ Kiểm Duyệt" nếu anh muốn soát chữ trước khi chạy!`);
+    }
+
+    function renderPlaylistUI() {
+      document.getElementById('playlistCountBadge').textContent = `${playlist.length} bài`;
+      const box = document.getElementById('playlistContainer');
+      if (!playlist.length) {
+        box.innerHTML = `<div class="text-xs text-gray-400 text-center py-3">Kho đang trống — bấm nút vàng trên để nạp bài!</div>`;
+        return;
+      }
+
+      box.innerHTML = playlist.map((item, idx) => {
+        const isCur = idx === currentIndex;
+        const icon = item.kind === 'pdf' ? '📕' : (item.kind === 'docx' ? '📘' : '📄');
+        const shortName = item.name.replace(/\.[^/.]+$/, '');
+        return `
+          <div data-pidx="${idx}" class="playlist-item flex items-center gap-1.5 px-2.5 py-2 rounded-xl border text-xs cursor-pointer transition ${
+            isCur
+              ? 'playlist-row-active font-black'
+              : 'bg-black/40 hover:bg-white/10 border-white/15 text-gray-100 font-semibold'
+          }">
+            <span class="shrink-0 font-mono opacity-80">${idx + 1}.</span>
+            <span class="shrink-0">${icon}</span>
+            <span class="flex-1 truncate" title="${escapeHtml(item.name)}">${escapeHtml(shortName)}</span>
+            <button type="button" data-del="${idx}" class="del-item-btn shrink-0 px-1.5 py-0.5 rounded hover:bg-red-600 text-gray-300 hover:text-white font-bold" title="Bỏ bài này">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('.playlist-item').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('.del-item-btn')) return;
+          loadArticleAtIndex(parseInt(el.dataset.pidx, 10), isPlaying);
+        });
+      });
+
+      box.querySelectorAll('.del-item-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = parseInt(btn.dataset.del, 10);
+          playlist.splice(idx, 1);
+          if (currentIndex >= playlist.length) currentIndex = Math.max(0, playlist.length - 1);
+          if (playlist.length === 0) {
+            pausePlayback(false);
+            loadArticleAtIndex(0, false);
+          } else if (idx === currentIndex) {
+            loadArticleAtIndex(currentIndex, isPlaying);
+          } else {
+            if (idx < currentIndex) currentIndex--;
+            renderPlaylistUI();
+          }
+          syncSavedPayload();
+        });
+      });
+
+      const activeEl = box.querySelector('.playlist-row-active');
+      if (activeEl) activeEl.scrollIntoView({ block: 'nearest' });
+    }
+
+    document.getElementById('inputFolder').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length) addFilesToPlaylist(e.target.files, true);
+      e.target.value = '';
+    });
+    document.getElementById('inputMultiFiles').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length) addFilesToPlaylist(e.target.files, true);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnShuffleList').addEventListener('click', () => {
+      if (playlist.length < 2) return;
+      const curItem = playlist[currentIndex];
+      for (let i = playlist.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [playlist[i], playlist[j]] = [playlist[j], playlist[i]];
+      }
+      currentIndex = Math.max(0, playlist.indexOf(curItem));
+      renderPlaylistUI();
+      showToast('🔀 Đã xáo trộn thứ tự danh sách!');
+    });
+
+    document.getElementById('btnClearList').addEventListener('click', () => {
+      pausePlayback(false);
+      playlist = [];
+      currentIndex = 0;
+      loadArticleAtIndex(0, false);
+      syncSavedPayload();
+      showToast('🗑️ Đã xóa sạch danh sách phát!');
+    });
+
+    // Kéo thả file trực tiếp vào màn hình
+    const dropOverlay = document.getElementById('dropOverlay');
+    let dragCounter = 0;
+    window.addEventListener('dragenter', (e) => { e.preventDefault(); dragCounter++; dropOverlay.classList.remove('hidden'); dropOverlay.classList.add('flex'); });
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dragCounter = Math.max(0, dragCounter - 1);
+      if (dragCounter === 0) { dropOverlay.classList.add('hidden'); dropOverlay.classList.remove('flex'); }
+    });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dragCounter = 0;
+      dropOverlay.classList.add('hidden'); dropOverlay.classList.remove('flex');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        addFilesToPlaylist(e.dataTransfer.files, true);
+      }
+    });
+
+    // HỘP KIỂM DUYỆT & CHỈNH SỬA TRỰC TIẾP TOÀN BỘ KHO BÀI ĐÃ NẠP (V15)
+    const reviewModal = document.getElementById('reviewModal');
+    const revSummaryInfo = document.getElementById('revSummaryInfo');
+    const revArticleSelect = document.getElementById('revArticleSelect');
+    const revDocTitle = document.getElementById('revDocTitle');
+    const revDocBody = document.getElementById('revDocBody');
+    const revWordCount = document.getElementById('revWordCount');
+    let reviewIndex = 0;
+
+    function countWordsStr(str) {
+      return (str || '').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateReviewWordCount() {
+      const wc = countWordsStr(revDocBody.value);
+      revWordCount.textContent = `${wc.toLocaleString('vi-VN')} chữ`;
+    }
+    revDocBody.addEventListener('input', updateReviewWordCount);
+
+    function refreshReviewDropdownAndSummary() {
+      let totalWordsAll = 0;
+      revArticleSelect.innerHTML = playlist.map((it, idx) => {
+        const wc = (it.parsed && it.parsed.rawText) ? countWordsStr(it.parsed.rawText) : 0;
+        totalWordsAll += wc;
+        const cleanTitle = it.name.replace(/\.[^/.]+$/, '');
+        const countTag = wc > 0 ? ` (${wc.toLocaleString('vi-VN')} chữ)` : ' (Chưa mở)';
+        return `<option value="${idx}" ${idx === reviewIndex ? 'selected' : ''}>Bài ${idx + 1}/${playlist.length}: ${escapeHtml(cleanTitle)}${countTag}</option>`;
+      }).join('');
+      revSummaryInfo.textContent = `Tổng kho hiện có ${playlist.length} bài (~${totalWordsAll.toLocaleString('vi-VN')} chữ đã đọc) — chọn từng bài bên dưới để soát & sửa chuẩn 100%!`;
+    }
+
+    async function loadArticleIntoReview(idx) {
+      if (!playlist.length) return;
+      reviewIndex = ((idx % playlist.length) + playlist.length) % playlist.length;
+      const item = playlist[reviewIndex];
+      const parsed = await ensureItemParsed(item);
+      refreshReviewDropdownAndSummary();
+
+      if (!parsed || parsed.mode === 'scanned_pdf') {
+        revDocTitle.value = item.name.replace(/\.[^/.]+$/, '');
+        revDocBody.value = '(Bài này là file PDF dạng ảnh chụp scan nên không có văn bản chữ để sửa)';
+        updateReviewWordCount();
+        return;
+      }
+
+      revDocTitle.value = parsed.title || item.name.replace(/\.[^/.]+$/, '');
+      revDocBody.value = parsed.rawText || '';
+      updateReviewWordCount();
+    }
+
+    async function openReviewModal() {
+      if (!playlist.length) {
+        showToast('Chưa có bài nào trong kho để kiểm duyệt!');
+        return;
+      }
+      if (isPlaying) pausePlayback(true);
+      reviewModal.classList.remove('hidden');
+      reviewModal.classList.add('flex');
+      await loadArticleIntoReview(currentIndex);
+      setTimeout(() => revDocBody.focus(), 60);
+    }
+
+    function closeReviewModal() {
+      reviewModal.classList.add('hidden');
+      reviewModal.classList.remove('flex');
+    }
+
+    document.getElementById('btnReviewCurrent').addEventListener('click', openReviewModal);
+    document.getElementById('btnCloseReview').addEventListener('click', closeReviewModal);
+    document.getElementById('btnCancelReview').addEventListener('click', closeReviewModal);
+    revArticleSelect.addEventListener('change', (e) => loadArticleIntoReview(parseInt(e.target.value, 10)));
+    document.getElementById('btnRevPrevArticle').addEventListener('click', () => loadArticleIntoReview(reviewIndex - 1));
+    document.getElementById('btnRevNextArticle').addEventListener('click', () => loadArticleIntoReview(reviewIndex + 1));
+
+    document.getElementById('btnSaveReview').addEventListener('click', () => {
+      const newBody = revDocBody.value.trim();
+      if (!newBody) {
+        showToast('Nội dung bài không được để trống!');
+        return;
+      }
+      const newTitle = revDocTitle.value.trim();
+      const targetItem = playlist[reviewIndex];
+      if (targetItem) {
+        if (newTitle) targetItem.name = newTitle;
+        const updatedParsed = {
+          mode: 'blocks',
+          title: newTitle,
+          rawText: newBody,
+          scannedPages: [],
+          pdfHeadings: targetItem.parsed ? (targetItem.parsed.pdfHeadings || []) : []
+        };
+        targetItem.parsed = updatedParsed;
+        refreshReviewDropdownAndSummary();
+        renderPlaylistUI();
+        syncSavedPayload();
+
+        // Đồng bộ ngay lên màn hình chính nếu đang đứng ở bài vừa sửa (hoặc chuyển tới bài đó)
+        currentIndex = reviewIndex;
+        activeDocData = updatedParsed;
+        renderActiveDocOnStage(targetItem, updatedParsed);
+      }
+      closeReviewModal();
+      showToast('✅ Đã lưu nội dung kiểm duyệt — chữ trên màn hình & bản A4 đã cập nhật!');
+    });
+
+    /* ============================================================
+       5. ĐỘNG CƠ CUỘN 60FPS & TỰ CHUYỂN BÀI LIÊN HOÀN
+       ============================================================ */
+    function recalcScrollBounds() {
+      const vpH = viewport.clientHeight || 500;
+      document.getElementById('topSpacer').style.height = Math.round(vpH * 0.14) + 'px';
+      document.getElementById('bottomSpacer').style.height = Math.round(vpH * 0.44) + 'px';
+      maxScrollY = Math.max(80, scrollTrack.scrollHeight - vpH);
+      virtualScrollY = Math.max(0, Math.min(virtualScrollY, maxScrollY));
+      applyScrollVisual();
+    }
+
+    function recalcDurationForCurrent() {
+      const hintEl = document.getElementById('paceHint');
+      if (cfg.speedMode === 'fixed') {
+        currentDurationSec = cfg.fixedMinutes * 60;
+        const wpm = currentWordCount > 0 ? Math.round(currentWordCount / Math.max(1, cfg.fixedMinutes)) : 0;
+        hintEl.textContent = currentWordCount > 0
+          ? `⏱️ Cố định ${cfg.fixedMinutes} phút (~${wpm} chữ/phút)`
+          : `⏱️ Cố định ${cfg.fixedMinutes} phút cho bài này`;
+      } else {
+        if (currentScannedPageCount > 0) {
+          const secPerPage = Math.round(35 * (65 / Math.max(35, cfg.targetWpm)));
+          currentDurationSec = Math.max(30, currentScannedPageCount * secPerPage);
+          hintEl.textContent = `✅ Tự căn ${formatMMSS(currentDurationSec)} (${currentScannedPageCount} trang)`;
+        } else {
+          const words = Math.max(40, currentWordCount);
+          currentDurationSec = Math.max(25, Math.round((words / cfg.targetWpm) * 60));
+          hintEl.textContent = `✅ ${currentWordCount.toLocaleString('vi-VN')} chữ → Chạy trong ${formatMMSS(currentDurationSec)}`;
+        }
+      }
+      totalDisplay.textContent = formatMMSS(currentDurationSec);
+      applyScrollVisual();
+    }
+
+    function applyScrollVisual() {
+      scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(3)}px, 0)`;
+      const prog = maxScrollY > 0 ? Math.max(0, Math.min(1, virtualScrollY / maxScrollY)) : 0;
+      scrubFill.style.width = `${(prog * 100).toFixed(2)}%`;
+      const pctEl = document.getElementById('percentDisplay');
+      if (pctEl) pctEl.textContent = `${Math.round(prog * 100)}%`;
+      elapsedDisplay.textContent = formatMMSS(prog * currentDurationSec);
+      totalDisplay.textContent = formatMMSS(currentDurationSec);
+      renderCanvas();
+    }
+
+    function animTick(ts) {
+      if (!isPlaying) return;
+      if (lastFrameTime === null) lastFrameTime = ts;
+      const dt = Math.min((ts - lastFrameTime) / 1000, 0.25);
+      lastFrameTime = ts;
+
+      virtualScrollY += (maxScrollY / Math.max(10, currentDurationSec)) * dt;
+      if (virtualScrollY >= maxScrollY) {
+        virtualScrollY = maxScrollY;
+        applyScrollVisual();
+        handleArticleFinished();
+        return;
+      }
+      applyScrollVisual();
+      requestAnimationFrame(animTick);
+    }
+
+    function clearTransitionCountdown() {
+      if (transitionTimer) { clearInterval(transitionTimer); transitionTimer = null; }
+      transitionBanner.classList.add('hidden');
+    }
+
+    function startPlayback() {
+      if (!playlist.length) { showToast('Anh nạp file ở Bảng Trái trước rồi bấm ▶ PLAY nhé!'); return; }
+      clearTransitionCountdown();
+      if (virtualScrollY >= maxScrollY - 2) { virtualScrollY = 0; applyScrollVisual(); }
+      isPlaying = true;
+      lastFrameTime = null;
+      btnPlayPause.innerHTML = '<span>⏸</span><span>Dừng</span>';
+      btnPlayPause.className = 'col-span-2 py-3 px-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-black text-base shadow-lg inline-flex items-center justify-center gap-1.5 transition';
+      document.getElementById('topTickerBar').classList.remove('paused');
+      document.getElementById('bottomTickerBar').classList.remove('paused');
+      if (chkMusicSync.checked && musicPlaylist.length > 0 && bgAudio.paused) {
+        bgAudio.play().then(updateMusicUI).catch(() => {});
+      }
+      requestAnimationFrame(animTick);
+    }
+
+    function pausePlayback(keepMusic = false) {
+      clearTransitionCountdown();
+      isPlaying = false;
+      lastFrameTime = null;
+      btnPlayPause.innerHTML = '<span>▶</span><span>PLAY</span>';
+      btnPlayPause.className = 'col-span-2 py-3 px-2 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black text-base shadow-lg inline-flex items-center justify-center gap-1.5 transition';
+      document.getElementById('topTickerBar').classList.add('paused');
+      document.getElementById('bottomTickerBar').classList.add('paused');
+      if (!keepMusic && chkMusicSync.checked && !bgAudio.paused) {
+        bgAudio.pause();
+        updateMusicUI();
+      }
+    }
+
+    function handleArticleFinished() {
+      isPlaying = false;
+      lastFrameTime = null;
+
+      const isLast = currentIndex >= playlist.length - 1;
+      if (isLast && !chkLoopPlaylist.checked) {
+        pausePlayback(false);
+        showToast('✅ Đã phát hết toàn bộ danh sách!');
+        return;
+      }
+
+      const nextIdx = isLast ? 0 : currentIndex + 1;
+      const nextItem = playlist[nextIdx];
+      const nextClean = nextItem ? nextItem.name.replace(/\.[^/.]+$/, '') : 'Bài tiếp theo';
+
+      transTag.textContent = `ĐÃ HẾT BÀI ${currentIndex + 1} / ${playlist.length}`;
+      transHeading.textContent = isLast
+        ? '🔁 Hết cả kho — Chuẩn bị lặp lại từ Bài 1'
+        : `☯️ Chuẩn bị chuyển sang Bài ${nextIdx + 1} / ${playlist.length}`;
+      transNextTitle.textContent = nextClean;
+
+      let rem = parseInt(transitionDelaySelect.value, 10) || 6;
+      transCountdownNum.textContent = rem;
+      transitionBanner.classList.remove('hidden');
+
+      transitionTimer = setInterval(() => {
+        rem--;
+        if (rem <= 0) {
+          clearTransitionCountdown();
+          loadArticleAtIndex(nextIdx, true);
+        } else {
+          transCountdownNum.textContent = rem;
+        }
+      }, 1000);
+    }
+
+    document.getElementById('btnSkipTransition').addEventListener('click', () => {
+      const nextIdx = (currentIndex + 1) % Math.max(1, playlist.length);
+      clearTransitionCountdown();
+      loadArticleAtIndex(nextIdx, true);
+    });
+
+    btnPlayPause.addEventListener('click', () => { if (isPlaying) pausePlayback(false); else startPlayback(); });
+    document.getElementById('btnPrevItem').addEventListener('click', () => { if (playlist.length) loadArticleAtIndex(currentIndex - 1, isPlaying); });
+    document.getElementById('btnNextItem').addEventListener('click', () => { if (playlist.length) loadArticleAtIndex(currentIndex + 1, isPlaying); });
+    document.getElementById('btnRestartCurrent').addEventListener('click', () => {
+      clearTransitionCountdown();
+      virtualScrollY = 0;
+      applyScrollVisual();
+      showToast('↺ Đã đưa về đầu bài!');
+    });
+
+    scrubBar.addEventListener('click', (e) => {
+      const r = scrubBar.getBoundingClientRect();
+      virtualScrollY = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * maxScrollY;
+      applyScrollVisual();
+    });
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      virtualScrollY = Math.max(0, Math.min(maxScrollY, virtualScrollY + e.deltaY * 0.65));
+      applyScrollVisual();
+    }, { passive: false });
+
+    let dragStartY = null, dragStartScroll = 0;
+    viewport.addEventListener('pointerdown', (e) => {
+      if (drawCanvas.classList.contains('drawing-active') || e.target.closest('button') || e.target.closest('#stageLiveBadge')) return;
+      dragStartY = e.clientY;
+      dragStartScroll = virtualScrollY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (dragStartY === null) return;
+      const dy = dragStartY - e.clientY;
+      if (Math.abs(dy) > 3) {
+        virtualScrollY = Math.max(0, Math.min(maxScrollY, dragStartScroll + dy));
+        applyScrollVisual();
+      }
+    });
+    window.addEventListener('pointerup', () => { dragStartY = null; });
+    window.addEventListener('pointercancel', () => { dragStartY = null; });
+
+    /* ============================================================
+       6. CHE KÍN 2 BÊN (H) & ẨN TRÀN MÀN HÌNH (F) + CÀI ĐẶT
+       ============================================================ */
+    const leftPanel = document.getElementById('leftPanel');
+    const rightPanel = document.getElementById('rightPanel');
+    const coverLeft = document.getElementById('coverLeft');
+    const coverRight = document.getElementById('coverRight');
+    const btnRestorePanels = document.getElementById('btnRestorePanels');
+
+    let isBothCovered = false;
+    let isBothHidden = false;
+
+    function setBothCovered(covered) {
+      if (isBothHidden) setBothHidden(false, true);
+      isBothCovered = covered;
+      coverLeft.classList.toggle('hidden', !covered);
+      coverRight.classList.toggle('hidden', !covered);
+      showToast(covered
+        ? '🙈 Đã che kín 2 bên (giữ nguyên khung giữa khớp Canva) — nhấn H để mở lại!'
+        : '🎛️ Đã mở lại 2 bảng điều khiển!');
+    }
+
+    function setBothHidden(hidden, silent = false) {
+      isBothHidden = hidden;
+      leftPanel.classList.toggle('hidden', hidden);
+      rightPanel.classList.toggle('hidden', hidden);
+      btnRestorePanels.classList.toggle('hidden', !hidden);
+      setTimeout(() => { recalcScrollBounds(); resizeDrawCanvas(); }, 50);
+      if (!silent) {
+        showToast(hidden
+          ? '⛶ Đã ẩn hẳn 2 bảng (tràn màn hình) — nhấn F để mở lại!'
+          : '🎛️ Đã hiện lại 2 bảng điều khiển!');
+      }
+    }
+
+    document.getElementById('btnCoverBoth').addEventListener('click', () => setBothCovered(true));
+    coverLeft.addEventListener('click', () => setBothCovered(false));
+    coverRight.addEventListener('click', () => setBothCovered(false));
+    document.getElementById('btnHideBoth').addEventListener('click', () => setBothHidden(true));
+    btnRestorePanels.addEventListener('click', () => setBothHidden(false));
+
+    function setSpeedMode(mode) {
+      cfg.speedMode = mode;
+      const isWpm = mode === 'wpm';
+      document.getElementById('btnSpeedModeWpm').classList.toggle('pill-active', isWpm);
+      document.getElementById('btnSpeedModeWpm').classList.toggle('bg-white/5', !isWpm);
+      document.getElementById('btnSpeedModeFixed').classList.toggle('pill-active', !isWpm);
+      document.getElementById('btnSpeedModeFixed').classList.toggle('bg-white/5', isWpm);
+      document.getElementById('wpmSpeedBox').classList.toggle('hidden', !isWpm);
+      document.getElementById('fixedMinBox').classList.toggle('hidden', isWpm);
+      recalcDurationForCurrent();
+      syncSavedPayload();
+    }
+    document.getElementById('btnSpeedModeWpm').addEventListener('click', () => setSpeedMode('wpm'));
+    document.getElementById('btnSpeedModeFixed').addEventListener('click', () => setSpeedMode('fixed'));
+
+    function setWpm(val) {
+      cfg.targetWpm = Math.max(35, Math.min(160, parseInt(val, 10) || 65));
+      document.getElementById('wpmVal').textContent = cfg.targetWpm;
+      document.getElementById('wpmSlider').value = cfg.targetWpm;
+      document.querySelectorAll('.wpm-preset').forEach(b => {
+        const act = parseInt(b.dataset.wpm, 10) === cfg.targetWpm;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/5', !act);
+      });
+      recalcDurationForCurrent();
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.wpm-preset').forEach(b => b.addEventListener('click', () => setWpm(b.dataset.wpm)));
+    document.getElementById('wpmSlider').addEventListener('input', (e) => setWpm(e.target.value));
+
+    function setFixedMin(mins) {
+      cfg.fixedMinutes = Math.max(1, Math.min(30, parseInt(mins, 10) || 10));
+      document.getElementById('fixedMinVal').textContent = cfg.fixedMinutes;
+      document.getElementById('fixedMinSlider').value = cfg.fixedMinutes;
+      document.querySelectorAll('.min-preset').forEach(b => {
+        const act = parseInt(b.dataset.min, 10) === cfg.fixedMinutes;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/5', !act);
+      });
+      recalcDurationForCurrent();
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.min-preset').forEach(b => b.addEventListener('click', () => setFixedMin(b.dataset.min)));
+    document.getElementById('fixedMinSlider').addEventListener('input', (e) => setFixedMin(e.target.value));
+
+    chkLoopPlaylist.addEventListener('change', (e) => { cfg.loopPlaylist = e.target.checked; syncSavedPayload(); });
+    transitionDelaySelect.addEventListener('change', (e) => { cfg.transitionDelay = parseInt(e.target.value, 10) || 6; syncSavedPayload(); });
+
+    function setDrawPauseMode(shouldPause, silent = false) {
+      cfg.pauseOnDraw = Boolean(shouldPause);
+      btnDrawModeFlow.classList.toggle('pill-active', !cfg.pauseOnDraw);
+      btnDrawModeFlow.classList.toggle('bg-white/5', cfg.pauseOnDraw);
+      btnDrawModeStop.classList.toggle('pill-active', cfg.pauseOnDraw);
+      btnDrawModeStop.classList.toggle('bg-white/5', !cfg.pauseOnDraw);
+      syncSavedPayload();
+      if (!silent) {
+        showToast(cfg.pauseOnDraw
+          ? '⏸️ Đã bật Nấc 2: Đặt bút vẽ là chữ tự dừng lại để giảng!'
+          : '✍️ Đã bật Nấc 1: Vừa chạy chữ vừa gạch/khoanh thoải mái!');
+      }
+    }
+    btnDrawModeFlow.addEventListener('click', () => setDrawPauseMode(false));
+    btnDrawModeStop.addEventListener('click', () => setDrawPauseMode(true));
+
+    function applyTheme(th) {
+      cfg.theme = th;
+      document.body.classList.remove('theme-dark', 'theme-warm', 'theme-emerald');
+      if (th === 'dark') document.body.classList.add('theme-dark');
+      else if (th === 'warm') document.body.classList.add('theme-warm');
+      else if (th === 'emerald') document.body.classList.add('theme-emerald');
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        const act = b.dataset.theme === th;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/5', !act);
+      });
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
+
+    function applyFontSize(px) {
+      cfg.fontSize = Math.max(18, Math.min(56, parseInt(px, 10) || 30));
+      document.documentElement.style.setProperty('--reader-font-size', cfg.fontSize + 'px');
+      document.getElementById('fontSizeLabel').textContent = cfg.fontSize + 'px';
+      syncSavedPayload();
+      recalcScrollBounds();
+    }
+    document.getElementById('btnFontInc').addEventListener('click', () => applyFontSize(cfg.fontSize + 2));
+    document.getElementById('btnFontDec').addEventListener('click', () => applyFontSize(cfg.fontSize - 2));
+
+    function applyGap(px) {
+      cfg.gap = parseInt(px, 10) || 24;
+      document.documentElement.style.setProperty('--reader-gap', cfg.gap + 'px');
+      document.querySelectorAll('.gap-btn').forEach(b => {
+        const act = parseInt(b.dataset.gap, 10) === cfg.gap;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/10', !act);
+      });
+      syncSavedPayload();
+      recalcScrollBounds();
+    }
+    document.querySelectorAll('.gap-btn').forEach(b => b.addEventListener('click', () => applyGap(b.dataset.gap)));
+
+    function applyColWidth(px) {
+      cfg.colWidth = Math.max(480, Math.min(1280, parseInt(px, 10) || 860));
+      document.documentElement.style.setProperty('--content-max-width', cfg.colWidth + 'px');
+      document.getElementById('colWidthSlider').value = cfg.colWidth;
+      document.getElementById('colWidthVal').textContent = cfg.colWidth;
+      syncSavedPayload();
+      recalcScrollBounds();
+    }
+    document.getElementById('colWidthSlider').addEventListener('input', (e) => applyColWidth(e.target.value));
+
+    document.getElementById('layoutModeSelect').addEventListener('change', (e) => {
+      cfg.layoutMode = e.target.value;
+      if (playlist[currentIndex] && activeDocData) renderActiveDocOnStage(playlist[currentIndex], activeDocData);
+      showToast('✨ Đã đổi kiểu trình bày bố cục!');
+    });
+
+    const pasteModal = document.getElementById('pasteModal');
+    function openPasteModal() {
+      if (isPlaying) pausePlayback(true);
+      document.getElementById('inDocTitle').value = '';
+      document.getElementById('inDocBody').value = '';
+      pasteModal.classList.remove('hidden'); pasteModal.classList.add('flex');
+      setTimeout(() => document.getElementById('inDocBody').focus(), 60);
+    }
+    function closePasteModal() { pasteModal.classList.add('hidden'); pasteModal.classList.remove('flex'); }
+    document.getElementById('btnOpenPasteModal').addEventListener('click', openPasteModal);
+    document.getElementById('btnClosePaste').addEventListener('click', closePasteModal);
+    document.getElementById('btnCancelPaste').addEventListener('click', closePasteModal);
+    document.getElementById('btnClearPaste').addEventListener('click', () => {
+      document.getElementById('inDocTitle').value = '';
+      document.getElementById('inDocBody').value = '';
+    });
+
+    function createPastedItem() {
+      const body = document.getElementById('inDocBody').value.trim();
+      if (!body) { showToast('Anh dán nội dung vào ô trống trước nhé!'); return null; }
+      const titleInput = document.getElementById('inDocTitle').value.trim();
+      const firstLine = (body.split('\n')[0] || 'Bài chia sẻ mới').trim().slice(0, 75);
+      return {
+        id: 'paste-' + Date.now(),
+        name: titleInput || firstLine,
+        kind: 'text',
+        file: null,
+        parsed: {
+          mode: 'blocks',
+          title: titleInput,
+          rawText: body,
+          scannedPages: [],
+          pdfHeadings: []
+        }
+      };
+    }
+
+    document.getElementById('btnAppendPaste').addEventListener('click', () => {
+      const item = createPastedItem();
+      if (!item) return;
+      playlist.push(item);
+      renderPlaylistUI();
+      syncSavedPayload();
+      closePasteModal();
+      showToast(`➕ Đã thêm "${item.name}" vào cuối danh sách!`);
+    });
+
+    document.getElementById('btnReplacePaste').addEventListener('click', () => {
+      const item = createPastedItem();
+      if (!item) return;
+      playlist.push(item);
+      closePasteModal();
+      loadArticleAtIndex(playlist.length - 1, true);
+      showToast(`✨ Đang phát bài "${item.name}"!`);
+    });
+
+    /* ============================================================
+       7. NHẠC GUITAR RIÊNG LẶP VÒNG
+       ============================================================ */
+    const bgAudio = document.getElementById('bgMusicPlayer');
+    const musicTrackCount = document.getElementById('musicTrackCount');
+    const musicTrackName = document.getElementById('musicTrackName');
+    const btnMusicPlay = document.getElementById('btnMusicPlay');
+    const btnMusicDuck = document.getElementById('btnMusicDuck');
+    const musicVolSlider = document.getElementById('musicVolSlider');
+    const musicVolVal = document.getElementById('musicVolVal');
+    let musicPlaylist = [], musicIndex = 0, musicNormalVol = 0.35, isMusicDucked = false;
+
+    function applyMusicVolume() {
+      bgAudio.volume = Math.max(0, Math.min(1, isMusicDucked ? Math.min(0.15, musicNormalVol * 0.35) : musicNormalVol));
+      musicVolVal.textContent = Math.round(bgAudio.volume * 100) + '%';
+    }
+    function updateMusicUI() {
+      const has = musicPlaylist.length > 0, playing = has && !bgAudio.paused;
+      musicTrackCount.textContent = `${musicPlaylist.length} bài`;
+      musicTrackName.textContent = has
+        ? `🎵 [${musicIndex + 1}/${musicPlaylist.length}] ${musicPlaylist[musicIndex].name}`
+        : 'Chưa chọn nhạc Guitar';
+      btnMusicPlay.textContent = playing ? '⏸ Dừng (M)' : '▶ Nhạc (M)';
+      btnMusicPlay.classList.toggle('bg-emerald-600', playing);
+      btnMusicDuck.classList.toggle('pill-active', isMusicDucked);
+    }
+
+    document.getElementById('inputMusicFiles').addEventListener('change', (e) => {
+      if (!e.target.files || !e.target.files.length) return;
+      musicPlaylist.forEach(x => { try { URL.revokeObjectURL(x.url); } catch (err) {} });
+      musicPlaylist = Array.from(e.target.files).map(f => ({ name: f.name, url: URL.createObjectURL(f) }));
+      musicIndex = 0;
+      bgAudio.src = musicPlaylist[0].url;
+      applyMusicVolume();
+      bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      showToast(`🎸 Đã nạp ${musicPlaylist.length} bài Nhạc Guitar — tự lặp liên tục!`);
+    });
+
+    function toggleMusicPlay() {
+      if (!musicPlaylist.length) { showToast('Anh chọn file Nhạc Guitar từ máy trước nhé!'); return; }
+      if (bgAudio.paused) bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      else { bgAudio.pause(); updateMusicUI(); }
+    }
+    btnMusicPlay.addEventListener('click', toggleMusicPlay);
+    document.getElementById('btnMusicNext').addEventListener('click', () => {
+      if (!musicPlaylist.length) return;
+      musicIndex = (musicIndex + 1) % musicPlaylist.length;
+      bgAudio.src = musicPlaylist[musicIndex].url;
+      bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+    });
+    function toggleMusicDuck() {
+      isMusicDucked = !isMusicDucked;
+      applyMusicVolume(); updateMusicUI();
+      showToast(isMusicDucked ? '🎙️ Đã hạ nhạc êm 15% khi nói!' : '🔊 Đã khôi phục âm lượng nhạc!');
+    }
+    btnMusicDuck.addEventListener('click', toggleMusicDuck);
+    musicVolSlider.addEventListener('input', () => {
+      musicNormalVol = Number(musicVolSlider.value) / 100;
+      isMusicDucked = false; applyMusicVolume(); updateMusicUI();
+    });
+    bgAudio.addEventListener('ended', () => {
+      if (!musicPlaylist.length) return;
+      if (musicIndex < musicPlaylist.length - 1) {
+        musicIndex++; bgAudio.src = musicPlaylist[musicIndex].url;
+        bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      } else if (chkMusicLoop.checked) {
+        musicIndex = 0; bgAudio.src = musicPlaylist[0].url;
+        bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      } else updateMusicUI();
+    });
+
+    /* ============================================================
+       8. STUDIO XUẤT TÀI LIỆU A4 (CHỤP ẢNH PNG • TẢI PDF • TẢI WORD • IN GIẤY)
+       ============================================================ */
+    const a4DocModal = document.getElementById('a4DocModal');
+    const a4PaperSheet = document.getElementById('a4PaperSheet');
+    const a4PaperContent = document.getElementById('a4PaperContent');
+    const captureModal = document.getElementById('captureModal');
+    const capturedPreviewImg = document.getElementById('capturedPreviewImg');
+    const btnDownloadImg = document.getElementById('btnDownloadImg');
+
+    function openA4StudioModal() {
+      if (!activeDocData) { showToast('Chưa có bài nào đang mở để xuất!'); return; }
+      if (isPlaying) pausePlayback(true);
+
+      if (activeDocData.mode === 'scanned_pdf' && activeDocData.scannedPages && activeDocData.scannedPages.length) {
+        a4PaperContent.innerHTML = activeDocData.scannedPages.map((u, idx) =>
+          `<img src="${u}" alt="Trang ${idx + 1}" class="w-full h-auto block mb-4 border border-gray-200" />`
+        ).join('');
+      } else {
+        a4PaperContent.innerHTML = docBody.innerHTML;
+      }
+
+      a4DocModal.classList.remove('hidden');
+      a4DocModal.classList.add('flex');
+    }
+
+    function closeA4StudioModal() {
+      a4DocModal.classList.add('hidden');
+      a4DocModal.classList.remove('flex');
+    }
+
+    document.getElementById('btnOpenA4Studio').addEventListener('click', openA4StudioModal);
+    document.getElementById('btnCloseA4Modal').addEventListener('click', closeA4StudioModal);
+
+    document.getElementById('btnCaptureA4Png').addEventListener('click', async () => {
+      if (typeof html2canvas === 'undefined') { showToast('Không tải được thư viện chụp ảnh!'); return; }
+      showToast('📸 Đang chụp trang tài liệu A4 thành ảnh PNG sắc nét...');
+      try {
+        const shot = await html2canvas(a4PaperSheet, {
+          backgroundColor: '#ffffff',
+          scale: 2,
+          useCORS: true,
+          logging: false
+        });
+        const dataUrl = shot.toDataURL('image/png');
+        capturedPreviewImg.src = dataUrl;
+        btnDownloadImg.href = dataUrl;
+        const curName = (playlist[currentIndex] ? playlist[currentIndex].name : 'tai-lieu-a4').replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-');
+        btnDownloadImg.download = `${curName}-A4.png`;
+        document.getElementById('captureModalHeading').textContent = '📸 Ảnh Chụp Trang Tài Liệu A4 (Sẵn Sàng Gửi Tặng Bà Con)';
+        captureModal.classList.remove('hidden');
+        captureModal.classList.add('flex');
+        showToast('✅ Đã chụp xong trang A4! Bấm "Tải Ảnh PNG Về Máy" để lưu.');
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể chụp ảnh lúc này (bài quá dài — anh thử dùng nút Tải File PDF bên cạnh nhé)!');
+      }
+    });
+
+    document.getElementById('btnDownloadRealPdf').addEventListener('click', async () => {
+      const curName = (playlist[currentIndex] ? playlist[currentIndex].name : 'tai-lieu-mat-ma-cuoc-doi').replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-');
+      if (typeof html2pdf !== 'undefined') {
+        showToast('📄 Đang đóng gói xuất thẳng file .PDF về máy (không cần máy in)...');
+        try {
+          const opt = {
+            margin: [12, 12, 12, 12],
+            filename: `${curName || 'tai-lieu-a4'}.pdf`,
+            image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          };
+          await html2pdf().set(opt).from(a4PaperSheet).save();
+          showToast('✅ Đã tải xong file .PDF về thư mục Tải xuống (Downloads) của máy!');
+          return;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      showToast('Đang mở hộp thoại Lưu PDF...');
+      window.print();
+    });
+
+    document.getElementById('btnDownloadWordDoc').addEventListener('click', () => {
+      try {
+        const curName = (playlist[currentIndex] ? playlist[currentIndex].name : 'tai-lieu-mat-ma-cuoc-doi')
+          .replace(/\.[^/.]+$/, '')
+          .replace(/[^a-zA-Z0-9_-]+/g, '-');
+
+        const wordHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="utf-8" />
+  <title>${escapeHtml(curName)}</title>
+  <style>
+    body { font-family: "Be Vietnam Pro", "Times New Roman", serif; font-size: 13pt; line-height: 1.7; color: #111111; }
+    h1 { font-size: 20pt; color: #991b1b; text-align: center; border-bottom: 2px solid #d97706; padding-bottom: 8px; }
+    h2 { font-size: 15pt; color: #991b1b; margin-top: 18px; border-left: 4px solid #d97706; padding-left: 10px; }
+    h3 { font-size: 13.5pt; color: #7c1111; margin-top: 12px; }
+    p, div { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div style="font-size:10pt;color:#666;border-bottom:1px solid #ccc;padding-bottom:6px;margin-bottom:14px;">
+    <strong>Kênh Mật Mã Cuộc Đời</strong> • Website: https://matmacuocdoi.vn • Kết nối: @789.414.153
+  </div>
+  ${a4PaperContent.innerHTML}
+  <hr style="margin-top:20px;" />
+  <p style="font-size:10pt;color:#555;text-align:center;">Tài liệu chia sẻ miễn phí vì cộng đồng — Mật Mã Cuộc Đời (https://matmacuocdoi.vn)</p>
+</body>
+</html>`;
+
+        const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${curName || 'tai-lieu-mat-ma-cuoc-doi'}.doc`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('📝 Đã tải xong file Word (.DOC) — mở sửa trên Word thoải mái!');
+      } catch (err) {
+        console.error(err);
+        showToast('Không xuất được file Word lúc này, anh thử lại nhé!');
+      }
+    });
+
+    document.getElementById('btnPrintA4Paper').addEventListener('click', () => {
+      window.print();
+    });
+
+    /* ============================================================
+       9. NHÃN SỐ BÀI • CHỮ CHẠY TV • TEM TRỰC TIẾP KÉO THẢ • BÚT VẼ • CHỤP MÀN HÌNH • XUẤT HTML
+       ============================================================ */
+    function applyQueueBadgeState(show) {
+      cfg.showQueueBadge = show;
+      document.getElementById('chkShowQueueBadge').checked = show;
+      stageQueueBadge.classList.toggle('hidden', !show);
+      syncSavedPayload();
+    }
+    document.getElementById('chkShowQueueBadge').addEventListener('change', (e) => applyQueueBadgeState(e.target.checked));
+
+    function renderTicker(elId, raw) {
+      const items = (raw || '').split('|').map(x => x.trim()).filter(Boolean);
+      document.getElementById(elId).innerHTML = items.map(t => `<span>${escapeHtml(t)}</span>`).join('<span class="opacity-60">✦</span>');
+    }
+    function applyTickersState(enabled) {
+      cfg.tickersEnabled = enabled;
+      document.getElementById('chkEnableTickers').checked = enabled;
+      document.getElementById('topTickerBar').classList.toggle('hidden', !enabled);
+      document.getElementById('bottomTickerBar').classList.toggle('hidden', !enabled);
+      document.getElementById('tickerLiftBox').classList.toggle('hidden', !enabled);
+      document.documentElement.style.setProperty('--top-offset', enabled ? (cfg.topOffset + 'px') : '0px');
+      document.documentElement.style.setProperty('--bottom-lift', enabled ? (cfg.bottomLift + 'px') : '0px');
+      syncSavedPayload();
+      setTimeout(() => { recalcScrollBounds(); resizeDrawCanvas(); }, 40);
+    }
+    document.getElementById('chkEnableTickers').addEventListener('change', (e) => applyTickersState(e.target.checked));
+    document.getElementById('topOffsetSlider').addEventListener('input', (e) => {
+      cfg.topOffset = Number(e.target.value);
+      document.getElementById('topOffsetVal').textContent = cfg.topOffset;
+      if (cfg.tickersEnabled) document.documentElement.style.setProperty('--top-offset', cfg.topOffset + 'px');
+      syncSavedPayload(); recalcScrollBounds();
+    });
+    document.getElementById('bottomLiftSlider').addEventListener('input', (e) => {
+      cfg.bottomLift = Number(e.target.value);
+      document.getElementById('bottomLiftVal').textContent = cfg.bottomLift;
+      if (cfg.tickersEnabled) document.documentElement.style.setProperty('--bottom-lift', cfg.bottomLift + 'px');
+      syncSavedPayload(); recalcScrollBounds();
+    });
+
+    const tickerModal = document.getElementById('tickerModal');
+    document.getElementById('btnEditTickers').addEventListener('click', () => {
+      document.getElementById('txtTopTicker').value = cfg.topTicker;
+      document.getElementById('txtBottomTicker').value = cfg.bottomTicker;
+      tickerModal.classList.remove('hidden'); tickerModal.classList.add('flex');
+    });
+    function closeTickerModal() { tickerModal.classList.add('hidden'); tickerModal.classList.remove('flex'); }
+    document.getElementById('btnCloseTicker').addEventListener('click', closeTickerModal);
+    document.getElementById('btnCloseTicker2').addEventListener('click', closeTickerModal);
+    document.getElementById('btnSaveTicker').addEventListener('click', () => {
+      cfg.topTicker = document.getElementById('txtTopTicker').value.trim() || cfg.topTicker;
+      cfg.bottomTicker = document.getElementById('txtBottomTicker').value.trim() || cfg.bottomTicker;
+      renderTicker('topTickerTrack', cfg.topTicker);
+      renderTicker('bottomTickerTrack', cfg.bottomTicker);
+      syncSavedPayload(); closeTickerModal();
+      showToast('✅ Đã lưu 2 dòng chữ chạy TV!');
+    });
+
+    // Tem TRỰC TIẾP có thể kéo thả tự do mọi góc màn hình không bao giờ che nút
+    const stageLiveBadge = document.getElementById('stageLiveBadge');
+    const liveStageClock = document.getElementById('liveStageClock');
+    const btnToggleLive = document.getElementById('btnToggleLive');
+    let isLiveOn = false, liveSec = 0, liveTimer = null;
+    function setLiveState(on) {
+      isLiveOn = on;
+      stageLiveBadge.classList.toggle('hidden', !on);
+      stageLiveBadge.classList.toggle('flex', on);
+      btnToggleLive.classList.toggle('pill-active', on);
+      btnToggleLive.textContent = on ? '🔴 ĐANG LIVE (Tắt)' : '🔴 TRỰC TIẾP (L)';
+      if (on) {
+        liveSec = 0; liveStageClock.textContent = '00:00';
+        clearInterval(liveTimer);
+        liveTimer = setInterval(() => { liveSec++; liveStageClock.textContent = formatMMSS(liveSec); }, 1000);
+        showToast('🔴 Đã bật tem TRỰC TIẾP (anh có thể kéo thả tem tới bất kỳ góc nào)!');
+      } else clearInterval(liveTimer);
+    }
+    btnToggleLive.addEventListener('click', () => setLiveState(!isLiveOn));
+
+    let liveDragOffX = 0, liveDragOffY = 0, isDraggingLive = false;
+    stageLiveBadge.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      isDraggingLive = true;
+      const r = stageLiveBadge.getBoundingClientRect();
+      const vpR = viewport.getBoundingClientRect();
+      liveDragOffX = e.clientX - r.left;
+      liveDragOffY = e.clientY - r.top;
+      stageLiveBadge.style.left = (r.left - vpR.left) + 'px';
+      stageLiveBadge.style.top = (r.top - vpR.top) + 'px';
+      stageLiveBadge.style.right = 'auto';
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDraggingLive) return;
+      const vpR = viewport.getBoundingClientRect();
+      const maxX = Math.max(0, vpR.width - stageLiveBadge.offsetWidth);
+      const maxY = Math.max(0, vpR.height - stageLiveBadge.offsetHeight);
+      const nx = Math.max(0, Math.min(maxX, e.clientX - vpR.left - liveDragOffX));
+      const ny = Math.max(0, Math.min(maxY, e.clientY - vpR.top - liveDragOffY));
+      stageLiveBadge.style.left = nx + 'px';
+      stageLiveBadge.style.top = ny + 'px';
+    });
+    window.addEventListener('pointerup', () => { isDraggingLive = false; });
+
+    // Bút vẽ bám chặt dòng chữ
+    const drawCanvas = document.getElementById('drawCanvas');
+    const ctx = drawCanvas.getContext('2d');
+    let activeTool = 'cursor', activeColor = '#ef4444', activeWidth = 5;
+    let strokes = [], currentStroke = null, isDrawing = false, laserTrail = [], laserAnimating = false;
+
+    function resizeDrawCanvas() {
+      const r = viewport.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      drawCanvas.width = Math.max(1, Math.floor(r.width * dpr));
+      drawCanvas.height = Math.max(1, Math.floor(r.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      renderCanvas();
+    }
+
+    function drawStrokeOnCtx(tCtx, s) {
+      tCtx.save();
+      tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+      if (s.color.toLowerCase() === '#ffffff') { tCtx.shadowColor = 'rgba(0,0,0,0.82)'; tCtx.shadowBlur = 6; }
+      else if (s.tool !== 'highlighter') { tCtx.shadowColor = 'rgba(0,0,0,0.22)'; tCtx.shadowBlur = 2; }
+      if (s.tool === 'highlighter') { tCtx.globalAlpha = 0.35; tCtx.lineWidth = Math.max(18, s.width * 3.4); }
+      else { tCtx.globalAlpha = 1; tCtx.lineWidth = s.width; }
+      tCtx.strokeStyle = s.color; tCtx.fillStyle = s.color;
+
+      if (s.tool === 'pen' || s.tool === 'highlighter') {
+        if (!s.points || !s.points.length) { tCtx.restore(); return; }
+        tCtx.beginPath(); tCtx.moveTo(s.points[0].x, s.points[0].y);
+        for (let i = 1; i < s.points.length; i++) tCtx.lineTo(s.points[i].x, s.points[i].y);
+        tCtx.stroke();
+      } else if (s.tool === 'circle') {
+        const rx = Math.abs(s.endX - s.startX) / 2, ry = Math.abs(s.endY - s.startY) / 2;
+        if (rx > 2 || ry > 2) { tCtx.beginPath(); tCtx.ellipse((s.startX + s.endX) / 2, (s.startY + s.endY) / 2, Math.max(rx, 2), Math.max(ry, 2), 0, 0, Math.PI * 2); tCtx.stroke(); }
+      } else if (s.tool === 'rect') {
+        const w = Math.abs(s.endX - s.startX), h = Math.abs(s.endY - s.startY);
+        if (w > 2 || h > 2) tCtx.strokeRect(Math.min(s.startX, s.endX), Math.min(s.startY, s.endY), w, h);
+      } else if (s.tool === 'arrow') {
+        const dx = s.endX - s.startX, dy = s.endY - s.startY;
+        if (Math.hypot(dx, dy) > 6) {
+          const ang = Math.atan2(dy, dx), hl = Math.max(16, s.width * 3.2);
+          tCtx.beginPath(); tCtx.moveTo(s.startX, s.startY); tCtx.lineTo(s.endX, s.endY); tCtx.stroke();
+          tCtx.beginPath(); tCtx.moveTo(s.endX, s.endY);
+          tCtx.lineTo(s.endX - hl * Math.cos(ang - Math.PI / 6), s.endY - hl * Math.sin(ang - Math.PI / 6));
+          tCtx.lineTo(s.endX - hl * Math.cos(ang + Math.PI / 6), s.endY - hl * Math.sin(ang + Math.PI / 6));
+          tCtx.closePath(); tCtx.fill();
+        }
+      }
+      tCtx.restore();
+    }
+
+    function renderCanvas() {
+      const r = viewport.getBoundingClientRect();
+      ctx.clearRect(0, 0, r.width, r.height);
+      ctx.save();
+      ctx.translate(0, -virtualScrollY);
+      for (const s of strokes) drawStrokeOnCtx(ctx, s);
+      if (currentStroke) drawStrokeOnCtx(ctx, currentStroke);
+      ctx.restore();
+
+      if (laserTrail.length > 0) {
+        const now = performance.now();
+        laserTrail = laserTrail.filter(pt => now - pt.t < 420);
+        if (laserTrail.length > 0) {
+          ctx.save();
+          for (let i = 1; i < laserTrail.length; i++) {
+            const age = (now - laserTrail[i].t) / 420, alpha = Math.max(0, 1 - age);
+            ctx.beginPath(); ctx.strokeStyle = activeColor; ctx.globalAlpha = alpha * 0.88;
+            ctx.lineWidth = Math.max(2, alpha * 10); ctx.lineCap = 'round';
+            ctx.moveTo(laserTrail[i - 1].x, laserTrail[i - 1].y); ctx.lineTo(laserTrail[i].x, laserTrail[i].y); ctx.stroke();
+          }
+          const h = laserTrail[laserTrail.length - 1];
+          ctx.globalAlpha = 1; ctx.shadowColor = activeColor; ctx.shadowBlur = 18;
+          ctx.fillStyle = activeColor; ctx.beginPath(); ctx.arc(h.x, h.y, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(h.x, h.y, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+      }
+    }
+
+    function animateLaser() {
+      if (!laserTrail.length) { laserAnimating = false; renderCanvas(); return; }
+      renderCanvas();
+      requestAnimationFrame(animateLaser);
+    }
+
+    function setDrawTool(t) {
+      activeTool = t;
+      document.querySelectorAll('.draw-tool-btn').forEach(btn => {
+        const act = btn.dataset.tool === t;
+        btn.classList.toggle('pill-active', act);
+        btn.classList.toggle('bg-white/5', !act);
+      });
+      drawCanvas.classList.toggle('drawing-active', ['pen', 'circle', 'arrow', 'rect', 'highlighter', 'laser'].includes(t));
+      drawCanvas.style.cursor = t === 'laser' ? 'none' : (t === 'cursor' ? 'default' : 'crosshair');
+    }
+    document.querySelectorAll('.draw-tool-btn').forEach(b => b.addEventListener('click', () => setDrawTool(b.dataset.tool)));
+    document.querySelectorAll('.color-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.color-swatch').forEach(x => x.classList.remove('active'));
+        sw.classList.add('active'); activeColor = sw.dataset.color;
+        if (activeTool === 'cursor') setDrawTool('circle');
+      });
+    });
+    document.getElementById('strokeWidthSelect').addEventListener('change', (e) => { activeWidth = Number(e.target.value); });
+
+    function getPt(e) {
+      const r = viewport.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: (e.clientY - r.top) + virtualScrollY };
+    }
+    drawCanvas.addEventListener('pointerdown', (e) => {
+      if (!drawCanvas.classList.contains('drawing-active') || activeTool === 'laser') return;
+      e.preventDefault();
+      drawCanvas.setPointerCapture(e.pointerId);
+      // Kiểm tra đúng 2 nấc anh đã chọn ở Mục 7:
+      if (isPlaying && cfg.pauseOnDraw) pausePlayback(true);
+      isDrawing = true;
+      const pt = getPt(e);
+      if (activeTool === 'pen' || activeTool === 'highlighter') currentStroke = { tool: activeTool, color: activeColor, width: activeWidth, points: [pt] };
+      else currentStroke = { tool: activeTool, color: activeColor, width: activeWidth, startX: pt.x, startY: pt.y, endX: pt.x, endY: pt.y };
+      renderCanvas();
+    });
+    drawCanvas.addEventListener('pointermove', (e) => {
+      if (activeTool === 'laser') {
+        const r = viewport.getBoundingClientRect();
+        laserTrail.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+        if (!laserAnimating) { laserAnimating = true; requestAnimationFrame(animateLaser); }
+        return;
+      }
+      if (!isDrawing || !currentStroke) return;
+      e.preventDefault();
+      const pt = getPt(e);
+      if (currentStroke.tool === 'pen' || currentStroke.tool === 'highlighter') currentStroke.points.push(pt);
+      else { currentStroke.endX = pt.x; currentStroke.endY = pt.y; }
+      renderCanvas();
+    });
+    function finishStroke() {
+      if (!isDrawing || !currentStroke) return;
+      isDrawing = false;
+      strokes.push(currentStroke);
+      currentStroke = null;
+      renderCanvas();
+    }
+    drawCanvas.addEventListener('pointerup', finishStroke);
+    drawCanvas.addEventListener('pointercancel', finishStroke);
+
+    function undoStroke() { strokes.pop(); renderCanvas(); }
+    function clearStrokes() { strokes = []; renderCanvas(); showToast('🗑️ Đã xóa sạch nét vẽ!'); }
+    document.getElementById('btnUndo').addEventListener('click', undoStroke);
+    document.getElementById('btnClearDraw').addEventListener('click', clearStrokes);
+
+    async function captureNow() {
+      if (typeof html2canvas === 'undefined') { showToast('Không tải được thư viện chụp ảnh!'); return; }
+      if (isPlaying) pausePlayback(true);
+      const targetEl = document.getElementById('centerStage');
+      drawCanvas.style.display = 'none';
+      const prevVis = btnRestorePanels.style.display;
+      btnRestorePanels.style.display = 'none';
+      try {
+        const shot = await html2canvas(targetEl, { scale: 2, useCORS: true, logging: false });
+        const sctx = shot.getContext('2d');
+        const tr = targetEl.getBoundingClientRect(), vr = viewport.getBoundingClientRect();
+        sctx.save();
+        sctx.scale(shot.width / tr.width, shot.height / tr.height);
+        sctx.beginPath(); sctx.rect(vr.left - tr.left, vr.top - tr.top, vr.width, vr.height); sctx.clip();
+        sctx.translate(vr.left - tr.left, (vr.top - tr.top) - virtualScrollY);
+        for (const s of strokes) drawStrokeOnCtx(sctx, s);
+        sctx.restore();
+
+        const dataUrl = shot.toDataURL('image/png');
+        capturedPreviewImg.src = dataUrl;
+        btnDownloadImg.href = dataUrl;
+        btnDownloadImg.download = `mat-ma-cuoc-doi-ban-1-v15-${Date.now()}.png`;
+        document.getElementById('captureModalHeading').textContent = '📸 Ảnh Chụp Màn Hình (Đã Kèm Toàn Bộ Nét Vẽ)';
+        drawCanvas.style.display = '';
+        btnRestorePanels.style.display = prevVis;
+        captureModal.classList.remove('hidden'); captureModal.classList.add('flex');
+        showToast('📸 Đã chụp xong! Bấm "Tải Ảnh PNG Về Máy" để lưu.');
+      } catch (e) {
+        drawCanvas.style.display = '';
+        btnRestorePanels.style.display = prevVis;
+        showToast('Không thể chụp ảnh lúc này!');
+      }
+    }
+    document.getElementById('btnCaptureStage').addEventListener('click', captureNow);
+    function closeCaptureModal() { captureModal.classList.add('hidden'); captureModal.classList.remove('flex'); }
+    document.getElementById('btnCloseCapture').addEventListener('click', closeCaptureModal);
+    document.getElementById('btnCloseCapture2').addEventListener('click', closeCaptureModal);
+
+    document.getElementById('btnExportHtml').addEventListener('click', () => {
+      pausePlayback(true);
+      closePasteModal(); closeReviewModal(); closeTickerModal(); closeCaptureModal(); closeA4StudioModal();
+      syncSavedPayload();
+      const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ban-1-tu-vi-phong-thuy-nang-luong-so-v15.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 Đã lưu file PDF sống "ban-1-tu-vi-phong-thuy-nang-luong-so-v15.html" về máy!');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const tg = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tg === 'input' || tg === 'textarea' || tg === 'select') return;
+      if (!pasteModal.classList.contains('hidden') || !reviewModal.classList.contains('hidden') || !tickerModal.classList.contains('hidden') || !a4DocModal.classList.contains('hidden')) return;
+
+      if (e.code === 'Space') { e.preventDefault(); if (isPlaying) pausePlayback(false); else startPlayback(); }
+      else if (e.key.toLowerCase() === 'e') { e.preventDefault(); openReviewModal(); }
+      else if (e.key.toLowerCase() === 'r') { e.preventDefault(); clearTransitionCountdown(); virtualScrollY = 0; applyScrollVisual(); showToast('↺ Về đầu bài!'); }
+      else if (e.key.toLowerCase() === 'h') { e.preventDefault(); setBothCovered(!isBothCovered); }
+      else if (e.key.toLowerCase() === 'f') { e.preventDefault(); setBothHidden(!isBothHidden); }
+      else if (e.key.toLowerCase() === 'p') { e.preventDefault(); captureNow(); }
+      else if (e.key.toLowerCase() === 'm') { e.preventDefault(); toggleMusicPlay(); }
+      else if (e.key.toLowerCase() === 'd') { e.preventDefault(); toggleMusicDuck(); }
+      else if (e.key.toLowerCase() === 'l') { e.preventDefault(); setLiveState(!isLiveOn); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoStroke(); }
+      else if (e.key === 'Escape' && activeTool !== 'cursor') { setDrawTool('cursor'); }
+    });
+
+    window.addEventListener('resize', () => { recalcScrollBounds(); resizeDrawCanvas(); });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    window.addEventListener('load', () => {
+      try {
+        const raw = document.getElementById('savedStatePayload').textContent.trim();
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.playlist) && parsed.playlist.length > 0) {
+            playlist = parsed.playlist.map(x => ({ ...x, file: null }));
+          }
+          if (parsed && parsed.cfg) cfg = { ...cfg, ...parsed.cfg };
+        }
+      } catch (e) {}
+
+      applyTheme(cfg.theme);
+      applyFontSize(cfg.fontSize);
+      applyGap(cfg.gap);
+      applyColWidth(cfg.colWidth);
+      document.getElementById('layoutModeSelect').value = cfg.layoutMode;
+      setSpeedMode(cfg.speedMode);
+      setWpm(cfg.targetWpm);
+      setFixedMin(cfg.fixedMinutes);
+      chkLoopPlaylist.checked = cfg.loopPlaylist;
+      transitionDelaySelect.value = String(cfg.transitionDelay);
+      setDrawPauseMode(Boolean(cfg.pauseOnDraw), true);
+      applyQueueBadgeState(cfg.showQueueBadge);
+      renderTicker('topTickerTrack', cfg.topTicker);
+      renderTicker('bottomTickerTrack', cfg.bottomTicker);
+      document.getElementById('topOffsetSlider').value = cfg.topOffset || 0;
+      document.getElementById('topOffsetVal').textContent = cfg.topOffset || 0;
+      document.getElementById('bottomLiftSlider').value = cfg.bottomLift;
+      document.getElementById('bottomLiftVal').textContent = cfg.bottomLift;
+      applyTickersState(cfg.tickersEnabled);
+
+      applyMusicVolume();
+      updateMusicUI();
+      resizeDrawCanvas();
+      loadArticleAtIndex(0, false);
+    });
+  </script>
+</body>
+</html>
