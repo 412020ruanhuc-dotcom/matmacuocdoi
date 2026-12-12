@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mật Mã Cuộc Đời - Phần Mềm Luận Giải Năng Lượng Số</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background-color: #f8f6f0; color: #1e293b; margin: 0; padding: 20px; line-height: 1.6; }
+  .container { max-width: 960px; margin: 0 auto; background: #ffffff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #e2d9c8; }
+  .header { background: linear-gradient(135deg, #8b1e1e, #b83227); color: #ffffff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0; font-size: 28px; letter-spacing: 1px; text-transform: uppercase; color: #fde08d; }
+  .header p { margin: 8px 0 0; font-size: 16px; color: #fff8e7; }
+  .form-section { padding: 28px; background: #fffdf9; border-bottom: 2px solid #f1ebd9; }
+  .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  @media (max-width: 650px) { .grid-inputs { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 17px; color: #334155; }
+  select, input { width: 100%; padding: 14px 16px; font-size: 19px; border: 2px solid #cbd5e1; border-radius: 10px; background: #ffffff; color: #0f172a; outline: none; }
+  select:focus, input:focus { border-color: #b83227; }
+  .btn-analyze { width: 100%; padding: 16px; font-size: 20px; font-weight: 700; color: #ffffff; background: #991b1b; border: none; border-radius: 10px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.2s; }
+  .btn-analyze:hover { background: #7f1d1d; }
+  .result-section { padding: 28px; display: none; }
+  .summary-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; text-align: center; }
+  .stat-card .title { font-size: 15px; color: #64748b; font-weight: 600; }
+  .stat-card .value { font-size: 24px; font-weight: 800; color: #0f172a; margin-top: 6px; }
+  .score-high { color: #15803d !important; }
+  .score-mid { color: #b45309 !important; }
+  .score-low { color: #b91c1c !important; }
+  .section-title { font-size: 20px; font-weight: 700; color: #8b1e1e; border-left: 5px solid #8b1e1e; padding-left: 12px; margin: 26px 0 14px; }
+  .pairs-container { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+  .pair-badge { padding: 10px 16px; border-radius: 8px; font-size: 17px; font-weight: 700; border: 1px solid; }
+  .cat-tinh { background: #f0fdf4; color: #166534; border-color: #86efac; }
+  .hung-tinh { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+  .dai-ky-card { background: #fff1f2; border: 1px solid #fecdd3; border-left: 5px solid #e11d48; padding: 14px 18px; border-radius: 8px; margin-bottom: 12px; font-size: 17px; color: #881337; }
+  .safe-card { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 5px solid #16a34a; padding: 14px 18px; border-radius: 8px; font-size: 17px; color: #14532d; }
+  .detail-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+  .detail-item h4 { margin: 0 0 8px; font-size: 18px; }
+  .detail-item p { margin: 6px 0; font-size: 16px; color: #334155; }
+  .essay-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 22px; font-size: 17px; color: #1e293b; white-space: pre-line; }
+  .action-bar { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
+  .btn-sub { padding: 12px 20px; font-size: 16px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; }
+  .btn-copy { background: #0f766e; color: #ffffff; }
+  .btn-print { background: #334155; color: #ffffff; }
+  @media print { .form-section, .action-bar { display: none; } body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Mật Mã Cuộc Đời</h1>
+    <p>Hệ Thống Luận Giải Từ Trường Năng Lượng Các Con Số • Website: matmacuocdoi.vn</p>
+  </div>
+
+  <div class="form-section">
+    <div class="grid-inputs">
+      <div>
+        <label for="numType">1. Chọn loại dãy số cần luận:</label>
+        <select id="numType">
+          <option value="phone">Số Điện Thoại (Số Động - Tác động hàng ngày)</option>
+          <option value="cccd">Căn Cước Công Dân (Số Tĩnh - Bản mệnh trọn đời)</option>
+          <option value="other">Dãy Số Bất Kỳ (Biển số xe, Số tài khoản, Số nhà...)</option>
+        </select>
+      </div>
+      <div>
+        <label for="gender">2. Giới tính người sử dụng:</label>
+        <select id="gender">
+          <option value="all">Chung (Nam & Nữ)</option>
+          <option value="male">Nam mạng</option>
+          <option value="female">Nữ mạng</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <label for="numInput">3. Nhập dãy số (viết liền hoặc có dấu cách đều được):</label>
+      <input type="text" id="numInput" placeholder="Ví dụ: 0934975866 hoặc 001068012345...">
+    </div>
+
+    <button class="btn-analyze" onclick="analyzeNumber()">Phân Tích & Luận Giải Ngay</button>
+  </div>
+
+  <div class="result-section" id="resultSection">
+    <div class="summary-box">
+      <div class="stat-card">
+        <div class="title">Dãy số gốc</div>
+        <div class="value" id="resRaw" style="font-size: 20px;">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="title">Chuỗi tách từ trường</div>
+        <div class="value" id="resClean" style="font-size: 20px;">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="title">Năng lượng tích cực</div>
+        <div class="value" id="resScore">--%</div>
+      </div>
+    </div>
+
+    <div class="section-title">1. Sơ Đồ Các Cặp Từ Trường Liên Hoàn</div>
+    <div class="pairs-container" id="pairsList"></div>
+
+    <div class="section-title">2. Kiểm Tra 4 Tổ Hợp Đại Kỵ Sát Chủ</div>
+    <div id="tabooList"></div>
+
+    <div class="section-title">3. Phân Tích Chi Tiết Từng Cặp Từ Trường</div>
+    <div id="detailsList"></div>
+
+    <div class="section-title">4. Tổng Luận Chuyên Sâu (Chuẩn Mật Mã Cuộc Đời)</div>
+    <div class="essay-box" id="finalEssay"></div>
+
+    <div class="action-bar">
+      <button class="btn-sub btn-copy" onclick="copyEssay()">Sao Chép Bài Luận Giải</button>
+      <button class="btn-sub btn-print" onclick="window.print()">In / Lưu Thành File PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GROUPS = {
+  DN: { name: "Diên Niên", type: "Cát Tinh", core: "Sự nghiệp, lãnh đạo, kỷ luật, giữ tiền", good: "Uy tín, chín chắn, có năng lực quản lý, chịu áp lực tốt, sự nghiệp ổn định và giữ được tài sản.", bad: "Vất vả, gánh vác nhiều việc không tên, bảo thủ; nữ dễ cô độc gồng gánh, nam khô khan; lưu ý xương khớp (cổ vai gáy, lưng, gối)." },
+  SK: { name: "Sinh Khí", type: "Cát Tinh", core: "Sinh lực, lạc quan, quý nhân, sức khỏe", good: "Tính cách cởi mở, hòa đồng, tinh thần lạc quan, nhiều mối quan hệ thiện lành, dễ gặp quý nhân giúp đỡ.", bad: "Nếu lạm dụng hoặc bị phá cách dễ sinh tâm lý trì trệ, lười thay đổi, thiếu quyết đoán, khó giữ vận may bền lâu." },
+  TY: { name: "Thiên Y", type: "Cát Tinh", core: "Tài lộc, dòng tiền, trí tuệ, quý nhân gia đạo", good: "Hanh thông tài lộc, trực giác nhạy bén, lương thiện, dễ gặp quý nhân và trở thành điểm tựa cho gia đình.", bad: "Nếu bị phá hoặc quá nhiều (từ 3-4 cặp) dễ tắc dòng tiền, bồn chồn mất ngủ; lưu ý tim mạch, huyết áp, đường huyết, mồ hôi tay." },
+  PV: { name: "Phục Vị", type: "Cát Tinh", core: "Ổn định, kiên trì, khuếch đại từ trường liền trước", good: "Vững vàng, kiên định, kéo dài và nhân đôi năng lượng tích cực nếu đứng sau Cát Tinh.", bad: "Nếu đứng ngay sau Hung Tinh sẽ khuếch đại mạnh mẽ tính phá hoại của Hung Tinh đó." }
+};
+
+const HUNGS = {
+  HH: { name: "Họa Hại", type: "Hung Tinh", core: "Ngôn từ, ngoại giao, bán hàng, thị phi", good: "Khi chế hóa tốt: ăn nói lưu loát, đàm phán giỏi, hợp nghề tư vấn, đào tạo, bán hàng, ẩm thực, du lịch.", bad: "Khi bị phá: nóng tính, cái tôi cao, dễ vướng thị phi, kiện tụng, khó giữ tiền, quý nhân hóa tiểu nhân; bệnh hô hấp (tai-mũi-họng-phổi), dạ dày." },
+  NQ: { name: "Ngũ Quỷ", type: "Hung Tinh", core: "Trí tuệ sắc sảo, nghiên cứu, sáng tạo, biến động", good: "Khi chế hóa tốt: tư duy chiều sâu, thông minh, nhạy bén thông tin, hợp nghề nghiên cứu, cố vấn, công nghệ, huyền học.", bad: "Khi bị phá: suy nghĩ nhiều, đa nghi, tâm trạng thất thường, thức khuya, biến động bất ngờ; bệnh thần kinh (đau nửa đầu, tiền đình, mất ngủ)." },
+  LS: { name: "Lục Sát", type: "Hung Tinh", core: "Thẩm mỹ, khéo léo, tính nữ, tình cảm", good: "Khi chế hóa tốt: tinh tế, duyên dáng, gu thẩm mỹ cao, thu hút nhân duyên, hợp ngành làm đẹp, thời trang, nghệ thuật (hợp nữ giới).", bad: "Khi bị phá: đa sầu đa cảm, trắc trở hôn nhân, dễ bị lợi dụng tình cảm, nam giới thiếu kiên định; bệnh bài tiết, nội tiết tố, da liễu, phụ khoa." },
+  TM: { name: "Tuyệt Mệnh", type: "Hung Tinh", core: "Quyết đoán, nhạy bén đầu tư, tài sản lớn, rủi ro cao", good: "Khi chế hóa tốt: nhãn quan đầu tư nhạy bén, quảng đại, quyết đoán, thuận lợi tích lũy bất động sản, tài sản lớn.", bad: "Khi bị phá: rủi ro tài chính cực lớn, đọng vốn, phá sản, bị lừa đảo, tranh chấp pháp lý nặng; bệnh nội tạng (tim, gan, thận, phổi) và va chạm, phẫu thuật." }
+};
+
+const ALL_DATA = { ...GROUPS, ...HUNGS };
+const PAIR_MAP = {
+  "19":"DN","91":"DN","87":"DN","78":"DN","34":"DN","43":"DN","26":"DN","62":"DN",
+  "14":"SK","41":"SK","67":"SK","76":"SK","39":"SK","93":"SK","28":"SK","82":"SK",
+  "13":"TY","31":"TY","68":"TY","86":"TY","49":"TY","94":"TY","27":"TY","72":"TY",
+  "11":"PV","22":"PV","33":"PV","44":"PV","66":"PV","77":"PV","88":"PV","99":"PV",
+  "17":"HH","71":"HH","89":"HH","98":"HH","46":"HH","64":"HH","23":"HH","32":"HH",
+  "18":"NQ","81":"NQ","79":"NQ","97":"NQ","36":"NQ","63":"NQ","24":"NQ","42":"NQ",
+  "16":"LS","61":"LS","47":"LS","74":"LS","38":"LS","83":"LS","29":"LS","92":"LS",
+  "12":"TM","21":"TM","69":"TM","96":"TM","48":"TM","84":"TM","37":"TM","73":"TM"
+};
+
+function analyzeNumber() {
+  const type = document.getElementById("numType").value;
+  const gender = document.getElementById("gender").value;
+  const raw = document.getElementById("numInput").value.replace(/\D/g, "");
+
+  if (raw.length < 3) {
+    alert("Bác vui lòng nhập dãy số có ít nhất 3 chữ số để phần mềm tách cặp phân tích ạ!");
+    return;
+  }
+
+  let working = raw;
+  if (type === "phone" && working.startsWith("0")) {
+    working = working.substring(1);
+  }
+
+  const hasFive = working.includes("5");
+  const cleanSeq = working.replace(/5/g, "");
+
+  if (cleanSeq.length < 2) {
+    alert("Dãy số sau khi lược bỏ số 0 đầu và số 5 không đủ 2 chữ số để ghép cặp.");
+    return;
+  }
+
+  let pairs = [];
+  for (let i = 0; i < cleanSeq.length - 1; i++) {
+    const code = cleanSeq[i] + cleanSeq[i + 1];
+    if (code.includes("0")) {
+      pairs.push({
+        code: code,
+        name: "Phạm Số 0 (Tứ Đại Giai Không)",
+        type: "Hung Tinh",
+        core: "Năng lượng bị rò rỉ, triệt tiêu cát khí hoặc khuếch đại bất ổn",
+        good: "Không có tác dụng tích cực khi đứng sát số 0.",
+        bad: "Làm suy yếu tài chính, sự nghiệp, tình cảm gia đình và sức khỏe của chủ nhân."
+      });
+    } else {
+      const grpKey = PAIR_MAP[code];
+      pairs.push({ code: code, ...ALL_DATA[grpKey] });
+    }
+  }
+
+  // Kiểm tra 4 Đại Kỵ
+  let taboos = [];
+  if (cleanSeq.includes("0")) {
+    taboos.push("ĐẠI KỴ 1 — PHẠM SỐ 0 (TỨ ĐẠI GIAI KHÔNG): Trong dãy số xuất hiện số 0 ở thân hoặc cuối. Số 0 làm tiêu tán năng lượng của Cát Tinh và khuếch đại tính xấu của Hung Tinh, tác động bất lợi lên cả 4 trụ cột: Tài chính – Sự nghiệp – Gia đình – Sức khỏe.");
+  }
+
+  let lastEffectiveIdx = pairs.length - 1;
+  while (lastEffectiveIdx > 0 && pairs[lastEffectiveIdx].name === "Phục Vị") {
+    lastEffectiveIdx--;
+  }
+  if (pairs[lastEffectiveIdx].type === "Hung Tinh") {
+    const hasTailPhucVi = lastEffectiveIdx < pairs.length - 1;
+    taboos.push("ĐẠI KỴ 2 — HẬU VẬN BỊ PHÁ: Phần đuôi dãy số kết thúc bằng Hung Tinh (" + pairs[lastEffectiveIdx].code + " - " + pairs[lastEffectiveIdx].name + ")" + (hasTailPhucVi ? " lại đi kèm số lặp Phục Vị ở cuối nên năng lượng bất lợi bị khuếch đại mạnh theo thời gian." : ", khiến càng dùng lâu hậu vận càng gặp cản trở, hao hụt thành quả."));
+  }
+
+  let consecutiveHung = 0;
+  let hasLienThu = false;
+  for (let p of pairs) {
+    if (p.type === "Hung Tinh") {
+      consecutiveHung++;
+      if (consecutiveHung >= 2) hasLienThu = true;
+    } else {
+      consecutiveHung = 0;
+    }
+  }
+  if (hasLienThu) {
+    taboos.push("ĐẠI KỴ 3 — HUNG TINH LIÊN THỦ: Có từ 2 cặp Hung Tinh đứng nối tiếp nhau không có sự chế hóa, khiến các tác động tiêu cực cộng hưởng, gây áp lực đồng thời lên tâm lý, tài chính và sức khỏe.");
+  }
+
+  let counts = {};
+  for (let p of pairs) {
+    if (p.type === "Cát Tinh" && p.name !== "Phục Vị") {
+      counts[p.name] = (counts[p.name] || 0) + 1;
+    }
+  }
+  for (let k in counts) {
+    if (counts[k] >= 3) {
+      taboos.push("ĐẠI KỴ 4 — MẤT CÂN BẰNG ÂM DƯƠNG (VẬT CỰC TẤT PHẢN): Xuất hiện tới " + counts[k] + " cặp " + k + " cùng loại mà thiếu sự tiết chế, dễ rơi vào thế 'thịnh cực tất suy', gây phản tác dụng.");
+    }
+  }
+
+  // Tính % năng lượng tích cực
+  let positivePoints = 0;
+  for (let i = 0; i < pairs.length; i++) {
+    if (pairs[i].type === "Cát Tinh") {
+      if (pairs[i].name === "Phục Vị" && i > 0 && pairs[i - 1].type === "Hung Tinh") {
+        positivePoints += 0.1;
+      } else {
+        positivePoints += 1;
+      }
+    } else {
+      positivePoints += 0.25;
+    }
+  }
+  let score = Math.round((positivePoints / pairs.length) * 100);
+  score -= taboos.length * 10;
+  if (score > 98) score = 98;
+  if (score < 12) score = 12;
+
+  // Hiển thị kết quả
+  document.getElementById("resultSection").style.display = "block";
+  document.getElementById("resRaw").innerText = raw;
+  document.getElementById("resClean").innerText = cleanSeq.split("").join(" - ") + (hasFive ? " (đã ẩn số 5)" : "");
+
+  const scoreEl = document.getElementById("resScore");
+  scoreEl.innerText = score + "%";
+  scoreEl.className = "value " + (score >= 90 ? "score-high" : (score >= 60 ? "score-mid" : "score-low"));
+
+  const pairsList = document.getElementById("pairsList");
+  pairsList.innerHTML = "";
+  pairs.forEach(p => {
+    const badge = document.createElement("div");
+    badge.className = "pair-badge " + (p.type === "Cát Tinh" ? "cat-tinh" : "hung-tinh");
+    badge.innerText = p.code + " • " + p.name;
+    pairsList.appendChild(badge);
+  });
+
+  const tabooList = document.getElementById("tabooList");
+  tabooList.innerHTML = "";
+  if (taboos.length === 0) {
+    tabooList.innerHTML = '<div class="safe-card"><strong>Cấu trúc an toàn:</strong> Dãy số này không phạm phải 4 tổ hợp Đại Kỵ Sát Chủ cơ bản.</div>';
+  } else {
+    taboos.forEach(t => {
+      tabooList.innerHTML += '<div class="dai-ky-card">' + t + '</div>';
+    });
+  }
+
+  const detailsList = document.getElementById("detailsList");
+  detailsList.innerHTML = "";
+  pairs.forEach((p, idx) => {
+    const titleColor = p.type === "Cát Tinh" ? "#166534" : "#991b1b";
+    detailsList.innerHTML += '<div class="detail-item">' +
+      '<h4 style="color:' + titleColor + '">Cặp ' + (idx + 1) + ': [' + p.code + '] — ' + p.name + ' (' + p.type + ')</h4>' +
+      '<p><strong>Bản chất cốt lõi:</strong> ' + p.core + '.</p>' +
+      '<p><strong>Mặt tích cực (khi cân bằng):</strong> ' + p.good + '</p>' +
+      '<p><strong>Mặt cần lưu ý (khi bị phá cách):</strong> ' + p.bad + '</p>' +
+      '</div>';
+  });
+
+  const typeLabel = type === "phone" ? "Số Điện Thoại (Số Động tác động hàng ngày)" : (type === "cccd" ? "Căn Cước Công Dân (Số Tĩnh mặc định trọn đời)" : "Dãy Số Cá Nhân");
+  let genderNote = "";
+  if (gender === "female") genderNote = " Với nữ mạng, cần đặc biệt lưu ý sự cân bằng giữa công việc và đời sống tình cảm, tránh ôm đồm quá sức.";
+  if (gender === "male") genderNote = " Với nam mạng, trường năng lượng này tác động trực tiếp đến bản lĩnh quyết đoán, uy tín sự nghiệp và cách ứng xử trong gia đạo.";
+
+  let verdict = "";
+  if (type === "phone") {
+    verdict = score >= 90 && taboos.length === 0
+      ? "Dãy số này đạt ngưỡng năng lượng tích cực lý tưởng (trên 90%), các từ trường tương hỗ hài hòa, rất tốt để nâng đỡ bản mệnh và kích hoạt tài lộc, bình an."
+      : "Dãy số điện thoại này chỉ đạt " + score + "% năng lượng tích cực (chưa đạt chuẩn trên 90% của một số cải vận) và đang tồn tại " + taboos.length + " điểm đại kỵ cần lưu ý. Vì là Số Động nghe gọi mỗi ngày, từ trường này đang tác động trực tiếp lên tâm lý, hành vi và vận trình thực tế của người dùng.";
+  } else if (type === "cccd") {
+    verdict = "Vì Căn Cước Công Dân là Số Tĩnh cố định cả đời không thể thay đổi, những điểm khuyết hay từ trường hung trên dãy số này chính là bài học bản mệnh mà đương số hay gặp phải. Cách hóa giải thiết thực nhất là chọn một Số Điện Thoại (Số Động) đạt chuẩn trên 90% năng lượng tích cực để bù đắp và nâng đỡ lại.";
+  } else {
+    verdict = "Dãy số đạt mức năng lượng tích cực " + score + "%. Cần đối chiếu thêm với mục đích sử dụng thực tế để phát huy ưu điểm và tiết chế mặt bất lợi.";
+  }
+
+  const essayText = "LUẬN GIẢI TỪ TRƯỜNG NĂNG LƯỢNG SỐ — KÊNH MẬT MÃ CUỘC ĐỜI\n\n" +
+    "• Đối tượng phân tích: " + typeLabel + " — Dãy số: " + raw + "\n" +
+    "• Chuỗi từ trường sau khi tách: " + pairs.map(x => x.code + " (" + x.name + ")").join(" → ") + "\n" +
+    "• Chỉ số năng lượng tích cực: " + score + "%\n\n" +
+    "1. ĐÁNH GIÁ TỔNG QUAN:\n" + verdict + genderNote + "\n\n" +
+    "2. TÁC ĐỘNG ĐẾN TÍNH CÁCH, TÀI LỘC & SỨC KHỎE:\n" +
+    pairs.map(p => "- Cặp " + p.code + " (" + p.name + "): " + (taboos.length > 0 && p.type === "Hung Tinh" ? p.bad : p.good)).join("\n") + "\n\n" +
+    "3. LỜI KHUYÊN TỪ CHUYÊN GIA TUẤN ANH (MẬT MÃ CUỘC ĐỜI):\n" +
+    "Con số không tự nhiên sinh ra phép màu, mà chính tần số dao động lặp đi lặp lại mỗi ngày sẽ dẫn dắt cảm xúc, hành vi và quyết định của chúng ta. Hiểu đúng mật mã của các con số là để chủ động điều chỉnh, nâng cao dương khí nội tại và sống thuận theo quy luật cân bằng Âm – Dương. Chúc quý cô bác, anh chị luôn vững tâm, sáng suốt và bình an!";
+
+  document.getElementById("finalEssay").innerText = essayText;
+}
+
+function copyEssay() {
+  const text = document.getElementById("finalEssay").innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("Đã sao chép toàn bộ bài luận giải vào bộ nhớ! Bác có thể dán ngay sang Zalo hoặc Facebook để gửi cho khách hàng.");
+  });
+}
+</script>
+</body>
+</html>
