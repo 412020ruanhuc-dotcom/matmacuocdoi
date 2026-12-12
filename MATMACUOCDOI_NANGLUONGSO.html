@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MẬT MÃ CUỘC ĐỜI - NĂNG LƯỢNG SỐ</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background-color: #f8f6f0; color: #1e293b; margin: 0; padding: 20px; line-height: 1.65; }
+  .container { max-width: 1000px; margin: 0 auto; background: #ffffff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #e2d9c8; }
+  .header { background: linear-gradient(135deg, #8b1e1e, #b83227); color: #ffffff; padding: 28px 24px; text-align: center; }
+  .header h1 { margin: 0; font-size: 28px; letter-spacing: 1px; text-transform: uppercase; color: #fde08d; }
+  .header p { margin: 8px 0 0; font-size: 16px; color: #fff8e7; }
+  .form-section { padding: 28px; background: #fffdf9; border-bottom: 2px solid #f1ebd9; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1.5fr; gap: 14px; margin-bottom: 18px; }
+  @media (max-width: 720px) { .grid-2, .grid-4 { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 700; margin-bottom: 8px; font-size: 16px; color: #334155; }
+  select, input { width: 100%; padding: 13px 15px; font-size: 18px; border: 2px solid #cbd5e1; border-radius: 10px; background: #ffffff; color: #0f172a; outline: none; }
+  select:focus, input:focus { border-color: #b83227; }
+  .btn-analyze { width: 100%; padding: 17px; font-size: 20px; font-weight: 700; color: #ffffff; background: #991b1b; border: none; border-radius: 10px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; }
+  .btn-analyze:hover { background: #7f1d1d; }
+  .result-section { padding: 28px; display: none; }
+  .block-card { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+  .block-title { font-size: 21px; font-weight: 800; color: #8b1e1e; border-bottom: 2px solid #f1ebd9; padding-bottom: 10px; margin: 0 0 16px; text-transform: uppercase; }
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .info-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; }
+  .info-box .lbl { font-size: 14px; color: #64748b; font-weight: 600; }
+  .info-box .val { font-size: 18px; font-weight: 700; color: #0f172a; margin-top: 4px; }
+  .pairs-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+  .badge { padding: 8px 14px; border-radius: 8px; font-size: 16px; font-weight: 700; border: 1px solid; }
+  .cat { background: #f0fdf4; color: #166534; border-color: #86efac; }
+  .hung { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+  .alert-bad { background: #fff1f2; border-left: 5px solid #e11d48; padding: 12px 16px; border-radius: 6px; margin-bottom: 10px; color: #881337; font-size: 16px; }
+  .alert-good { background: #f0fdf4; border-left: 5px solid #16a34a; padding: 12px 16px; border-radius: 6px; margin-bottom: 10px; color: #14532d; font-size: 16px; }
+  .essay-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 22px; font-size: 17px; color: #1e293b; white-space: pre-line; }
+  .action-bar { display: flex; gap: 14px; margin-top: 20px; flex-wrap: wrap; }
+  .btn-sub { padding: 13px 22px; font-size: 16px; font-weight: 700; border-radius: 8px; border: none; cursor: pointer; }
+  .btn-copy { background: #0f766e; color: #ffffff; }
+  .btn-print { background: #334155; color: #ffffff; }
+  @media print { .form-section, .action-bar { display: none; } body { background: #fff; padding: 0; } .container { box-shadow: none; border: none; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>Mật Mã Cuộc Đời</h1>
+    <p>Phần Mềm Luận Giải Toàn Diện: CCCD • Số Điện Thoại • Ngày Tháng Năm Giờ Sinh</p>
+  </div>
+
+  <div class="form-section">
+    <div class="grid-2">
+      <div>
+        <label for="cccdInput">1. Số Căn Cước Công Dân (Số Tĩnh - 12 số):</label>
+        <input type="text" id="cccdInput" placeholder="Nhập đủ 12 số CCCD...">
+      </div>
+      <div>
+        <label for="phoneInput">2. Số Điện Thoại đang dùng (Số Động):</label>
+        <input type="text" id="phoneInput" placeholder="Nhập số điện thoại...">
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div>
+        <label for="dobDay">3. Ngày sinh (Dương):</label>
+        <input type="number" id="dobDay" min="1" max="31" placeholder="VD: 15">
+      </div>
+      <div>
+        <label for="dobMonth">4. Tháng sinh (Dương):</label>
+        <input type="number" id="dobMonth" min="1" max="12" placeholder="VD: 8">
+      </div>
+      <div>
+        <label for="dobYear">5. Năm sinh (Dương):</label>
+        <input type="number" id="dobYear" min="1930" max="2030" placeholder="VD: 1973">
+      </div>
+      <div>
+        <label for="birthHour">6. Giờ sinh (12 Canh Giờ):</label>
+        <select id="birthHour">
+          <option value="0">Giờ Tý (23:00 - 00:59)</option>
+          <option value="1">Giờ Sửu (01:00 - 02:59)</option>
+          <option value="2">Giờ Dần (03:00 - 04:59)</option>
+          <option value="3">Giờ Mão (05:00 - 06:59)</option>
+          <option value="4">Giờ Thìn (07:00 - 08:59)</option>
+          <option value="5">Giờ Tỵ (09:00 - 10:59)</option>
+          <option value="6">Giờ Ngọ (11:00 - 12:59)</option>
+          <option value="7">Giờ Mùi (13:00 - 14:59)</option>
+          <option value="8">Giờ Thân (15:00 - 16:59)</option>
+          <option value="9">Giờ Dậu (17:00 - 18:59)</option>
+          <option value="10">Giờ Tuất (19:00 - 20:59)</option>
+          <option value="11">Giờ Hợi (21:00 - 22:59)</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <label for="gender">7. Giới tính đương số:</label>
+      <select id="gender">
+        <option value="male">Nam mạng</option>
+        <option value="female">Nữ mạng</option>
+      </select>
+    </div>
+
+    <button class="btn-analyze" onclick="runFullAnalysis()">Luận Giải Toàn Diện Mật Mã Cuộc Đời</button>
+  </div>
+
+  <div class="result-section" id="resultSection">
+    <div id="outputArea"></div>
+    <div class="action-bar">
+      <button class="btn-sub btn-copy" onclick="copyFullReport()">Sao Chép Toàn Bộ Bài Luận</button>
+      <button class="btn-sub btn-print" onclick="window.print()">In / Xuất Ra File PDF</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+// BỘ QUY ĐỔI DƯƠNG LỊCH -> ÂM LỊCH CHUẨN VIỆT NAM (MÚI GIỜ +7)
+function jdFromDate(dd, mm, yy) {
+  var a = Math.floor((14 - mm) / 12);
+  var y = yy + 4800 - a;
+  var m = mm + 12 * a - 3;
+  var jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+  if (jd < 2299161) {
+    jd = dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32083;
+  }
+  return jd;
+}
+
+function getNewMoonDay(k, timeZone) {
+  var T = k / 1236.85;
+  var T2 = T * T;
+  var T3 = T2 * T;
+  var dr = Math.PI / 180;
+  var Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+  Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+  var M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+  var Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+  var F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+  var C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+  C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+  C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+  C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+  C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+  C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+  C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+  var deltat;
+  if (T < -11) {
+    deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
+  } else {
+    deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
+  }
+  var JdNew = Jd1 + C1 - deltat;
+  return Math.floor(JdNew + 0.5 + timeZone / 24);
+}
+
+function getSunLongitude(jdn, timeZone) {
+  var T = (jdn - 2451545.5 - timeZone / 24) / 36525;
+  var T2 = T * T;
+  var dr = Math.PI / 180;
+  var M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+  var L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+  var DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+  DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+  var L = L0 + DL;
+  L = L * dr;
+  L = L - Math.PI * 2 * (Math.floor(L / (Math.PI * 2)));
+  return Math.floor(L / Math.PI * 6);
+}
+
+function getLunarMonth11(yy, timeZone) {
+  var off = jdFromDate(31, 12, yy) - 2415021;
+  var k = Math.floor(off / 29.530588853);
+  var nm = getNewMoonDay(k, timeZone);
+  var sunLong = getSunLongitude(nm, timeZone);
+  if (sunLong >= 9) nm = getNewMoonDay(k - 1, timeZone);
+  return nm;
+}
+
+function getLeapMonthOffset(a11, timeZone) {
+  var k = Math.floor((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+  var last = 0, i = 1, arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+  do {
+    last = arc;
+    i++;
+    arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+  } while (arc != last && i < 14);
+  return i - 1;
+}
+
+function convertSolar2Lunar(dd, mm, yy, timeZone) {
+  var dayNumber = jdFromDate(dd, mm, yy);
+  var k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+  var monthStart = getNewMoonDay(k + 1, timeZone);
+  if (monthStart > dayNumber) monthStart = getNewMoonDay(k, timeZone);
+  var a11 = getLunarMonth11(yy, timeZone);
+  var b11 = a11;
+  var lunarYear;
+  if (a11 >= monthStart) {
+    lunarYear = yy;
+    a11 = getLunarMonth11(yy - 1, timeZone);
+  } else {
+    lunarYear = yy + 1;
+    b11 = getLunarMonth11(yy + 1, timeZone);
+  }
+  var lunarDay = dayNumber - monthStart + 1;
+  var diff = Math.floor((monthStart - a11) / 29);
+  var lunarLeap = 0;
+  var lunarMonth = diff + 11;
+  if (b11 - a11 > 365) {
+    var leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+    if (diff >= leapMonthDiff) {
+      lunarMonth = diff + 10;
+      if (diff == leapMonthDiff) lunarLeap = 1;
+    }
+  }
+  if (lunarMonth > 12) lunarMonth = lunarMonth - 12;
+  if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+  return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap, jd: dayNumber };
+}
+
+const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+const CHI_ELEMENT = ["Thủy", "Thổ", "Mộc", "Mộc", "Thổ", "Hỏa", "Hỏa", "Thổ", "Kim", "Kim", "Thổ", "Thủy"];
+
+const NAP_AM_30 = [
+  "Hải Trung Kim", "Lư Trung Hỏa", "Đại Lâm Mộc", "Lộ Bàng Thổ", "Kiếm Phong Kim",
+  "Sơn Đầu Hỏa", "Giản Hạ Thủy", "Thành Đầu Thổ", "Bạch Lạp Kim", "Dương Liễu Mộc",
+  "Tuyền Trung Thủy", "Ốc Thượng Thổ", "Tích Lịch Hỏa", "Tùng Bách Mộc", "Trường Lưu Thủy",
+  "Sa Trung Kim", "Sơn Hạ Hỏa", "Bình Địa Mộc", "Bích Thượng Thổ", "Kim Bạch Kim",
+  "Phú Đăng Hỏa", "Thiên Hà Thủy", "Đại Trạch Thổ", "Thoa Xuyến Kim", "Tang Đố Mộc",
+  "Đại Khê Thủy", "Sa Trung Thổ", "Thiên Thượng Hỏa", "Thạch Lựu Mộc", "Đại Hải Thủy"
+];
+
+function getNapAm(canIdx, chiIdx) {
+  for (let i = 0; i < 60; i++) {
+    if (i % 10 === canIdx && i % 12 === chiIdx) {
+      return NAP_AM_30[Math.floor(i / 2)];
+    }
+  }
+  return "";
+}
+
+const LUC_XUNG = { 0:6, 6:0, 1:7, 7:1, 2:8, 8:2, 3:9, 9:3, 4:10, 10:4, 5:11, 11:5 };
+const TAM_HOP = [
+  { group:, name: "Thân - Tý - Thìn (Thủy cục)" },
+  { group:, name: "Hợi - Mão - Mùi (Mộc cục)" },
+  { group:, name: "Dần - Ngọ - Tuất (Hỏa cục)" },
+  { group:, name: "Tỵ - Dậu - Sửu (Kim cục)" }
+];
+const TU_HANH_XUNG = [
+  { group:, name: "Tý - Ngọ - Mão - Dậu" },
+  { group:, name: "Dần - Thân - Tỵ - Hợi" },
+  { group:, name: "Thìn - Tuất - Sửu - Mùi" }
+];
+
+const GROUPS = {
+  DN: { name: "Diên Niên", type: "Cát Tinh", core: "Sự nghiệp, lãnh đạo, kỷ luật, giữ tiền", good: "Uy tín, chín chắn, có năng lực quản lý, chịu áp lực tốt, sự nghiệp ổn định và giữ được tài sản.", bad: "Vất vả, gánh vác nhiều việc không tên, bảo thủ; nữ dễ cô độc gồng gánh, nam khô khan; lưu ý xương khớp (cổ vai gáy, lưng, gối)." },
+  SK: { name: "Sinh Khí", type: "Cát Tinh", core: "Sinh lực, lạc quan, quý nhân, sức khỏe", good: "Tính cách cởi mở, hòa đồng, tinh thần lạc quan, nhiều mối quan hệ thiện lành, dễ gặp quý nhân giúp đỡ.", bad: "Nếu lạm dụng hoặc bị phá cách dễ sinh tâm lý trì trệ, lười thay đổi, thiếu quyết đoán, khó giữ vận may bền lâu." },
+  TY: { name: "Thiên Y", type: "Cát Tinh", core: "Tài lộc, dòng tiền, trí tuệ, quý nhân gia đạo", good: "Hanh thông tài lộc, trực giác nhạy bén, lương thiện, dễ gặp quý nhân và trở thành điểm tựa cho gia đình.", bad: "Nếu bị phá hoặc quá nhiều (từ 3-4 cặp) dễ tắc dòng tiền, bồn chồn mất ngủ; lưu ý tim mạch, huyết áp, đường huyết, mồ hôi tay." },
+  PV: { name: "Phục Vị", type: "Cát Tinh", core: "Ổn định, kiên trì, khuếch đại từ trường liền trước", good: "Vững vàng, kiên định, kéo dài và nhân đôi năng lượng tích cực nếu đứng sau Cát Tinh.", bad: "Nếu đứng ngay sau Hung Tinh sẽ khuếch đại mạnh mẽ tính phá hoại của Hung Tinh đó." },
+  HH: { name: "Họa Hại", type: "Hung Tinh", core: "Ngôn từ, ngoại giao, bán hàng, thị phi", good: "Khi chế hóa tốt: ăn nói lưu loát, đàm phán giỏi, hợp nghề tư vấn, đào tạo, bán hàng, ẩm thực, du lịch.", bad: "Khi bị phá: nóng tính, cái tôi cao, dễ vướng thị phi, kiện tụng, khó giữ tiền, quý nhân hóa tiểu nhân; bệnh hô hấp (tai-mũi-họng-phổi), dạ dày." },
+  NQ: { name: "Ngũ Quỷ", type: "Hung Tinh", core: "Trí tuệ sắc sảo, nghiên cứu, sáng tạo, biến động", good: "Khi chế hóa tốt: tư duy chiều sâu, thông minh, nhạy bén thông tin, hợp nghề nghiên cứu, cố vấn, công nghệ, huyền học.", bad: "Khi bị phá: suy nghĩ nhiều, đa nghi, tâm trạng thất thường, thức khuya, biến động bất ngờ; bệnh thần kinh (đau nửa đầu, tiền đình, mất ngủ)." },
+  LS: { name: "Lục Sát", type: "Hung Tinh", core: "Thẩm mỹ, khéo léo, tính nữ, tình cảm", good: "Khi chế hóa tốt: tinh tế, duyên dáng, gu thẩm mỹ cao, thu hút nhân duyên, hợp ngành làm đẹp, thời trang, nghệ thuật (hợp nữ giới).", bad: "Khi bị phá: đa sầu đa cảm, trắc trở hôn nhân, dễ bị lợi dụng tình cảm, nam giới thiếu kiên định; bệnh bài tiết, nội tiết tố, da liễu, phụ khoa." },
+  TM: { name: "Tuyệt Mệnh", type: "Hung Tinh", core: "Quyết đoán, nhạy bén đầu tư, tài sản lớn, rủi ro cao", good: "Khi chế hóa tốt: nhãn quan đầu tư nhạy bén, quảng đại, quyết đoán, thuận lợi tích lũy bất động sản, tài sản lớn.", bad: "Khi bị phá: rủi ro tài chính cực lớn, đọng vốn, phá sản, bị lừa đảo, tranh chấp pháp lý nặng; bệnh nội tạng (tim, gan, thận, phổi) và va chạm, phẫu thuật." }
+};
+
+const PAIR_MAP = {
+  "19":"DN","91":"DN","87":"DN","78":"DN","34":"DN","43":"DN","26":"DN","62":"DN",
+  "14":"SK","41":"SK","67":"SK","76":"SK","39":"SK","93":"SK","28":"SK","82":"SK",
+  "13":"TY","31":"TY","68":"TY","86":"TY","49":"TY","94":"TY","27":"TY","72":"TY",
+  "11":"PV","22":"PV","33":"PV","44":"PV","66":"PV","77":"PV","88":"PV","99":"PV",
+  "17":"HH","71":"HH","89":"HH","98":"HH","46":"HH","64":"HH","23":"HH","32":"HH",
+  "18":"NQ","81":"NQ","79":"NQ","97":"NQ","36":"NQ","63":"NQ","24":"NQ","42":"NQ",
+  "16":"LS","61":"LS","47":"LS","74":"LS","38":"LS","83":"LS","29":"LS","92":"LS",
+  "12":"TM","21":"TM","69":"TM","96":"TM","48":"TM","84":"TM","37":"TM","73":"TM"
+};
+
+function evaluateSequence(rawInput, isPhone) {
+  let working = rawInput.replace(/\D/g, "");
+  if (isPhone && working.startsWith("0")) {
+    working = working.substring(1);
+  }
+  const hasFive = working.includes("5");
+  const cleanSeq = working.replace(/5/g, "");
+  let pairs = [];
+  for (let i = 0; i < cleanSeq.length - 1; i++) {
+    const code = cleanSeq[i] + cleanSeq[i + 1];
+    if (code.includes("0")) {
+      pairs.push({
+        code: code, name: "Phạm Số 0 (Tứ Đại Giai Không)", type: "Hung Tinh",
+        core: "Năng lượng bị rò rỉ, triệt tiêu cát khí hoặc khuếch đại bất ổn",
+        good: "Không có tác dụng tích cực khi đứng sát số 0.",
+        bad: "Làm suy yếu tài chính, sự nghiệp, tình cảm gia đình và sức khỏe."
+      });
+    } else {
+      pairs.push({ code: code, ...GROUPS[PAIR_MAP[code]] });
+    }
+  }
+
+  let taboos = [];
+  if (cleanSeq.includes("0")) {
+    taboos.push("Phạm Số 0 (Tứ Đại Giai Không): Có số 0 ở thân hoặc cuối dãy số, làm rò rỉ năng lượng và phá 4 trụ cột (Tài chính - Sự nghiệp - Gia đình - Sức khỏe).");
+  }
+  let lastIdx = pairs.length - 1;
+  while (lastIdx > 0 && pairs[lastIdx].name === "Phục Vị") lastIdx--;
+  if (pairs.length > 0 && pairs[lastIdx].type === "Hung Tinh") {
+    taboos.push("Hậu vận bị phá: Đuôi số kết thúc bằng Hung Tinh [" + pairs[lastIdx].code + " - " + pairs[lastIdx].name + "]" + (lastIdx < pairs.length - 1 ? " kèm số lặp Phục Vị khuếch đại bất lợi." : "."));
+  }
+  let consec = 0, lienThu = false;
+  for (let p of pairs) {
+    if (p.type === "Hung Tinh") { consec++; if (consec >= 2) lienThu = true; }
+    else consec = 0;
+  }
+  if (lienThu) {
+    taboos.push("Hung tinh liên thủ: Có từ 2 cặp Hung Tinh đứng nối tiếp nhau không có sự chế hóa, cộng hưởng áp lực lên tâm lý và tài chính.");
+  }
+  let counts = {};
+  for (let p of pairs) {
+    if (p.type === "Cát Tinh" && p.name !== "Phục Vị") counts[p.name] = (counts[p.name] || 0) + 1;
+  }
+  for (let k in counts) {
+    if (counts[k] >= 3) {
+      taboos.push("Mất cân bằng Âm Dương (Vật cực tất phản): Dư thừa tới " + counts[k] + " cặp " + k + " cùng loại, dễ rơi vào thế thịnh cực tất suy.");
+    }
+  }
+
+  let pos = 0;
+  for (let i = 0; i < pairs.length; i++) {
+    if (pairs[i].type === "Cát Tinh") {
+      pos += (pairs[i].name === "Phục Vị" && i > 0 && pairs[i - 1].type === "Hung Tinh") ? 0.1 : 1;
+    } else {
+      pos += 0.25;
+    }
+  }
+  let score = pairs.length > 0 ? Math.round((pos / pairs.length) * 100) - taboos.length * 10 : 0;
+  if (score > 98) score = 98;
+  if (score < 12) score = 12;
+
+  return { raw: rawInput.replace(/\D/g, ""), cleanSeq, hasFive, pairs, taboos, score };
+}
+
+const TAM_HOP_LIST = [
+  { group:, name: "Thân - Tý - Thìn (Thủy cục)" },
+  { group:, name: "Hợi - Mão - Mùi (Mộc cục)" },
+  { group:, name: "Dần - Ngọ - Tuất (Hỏa cục)" },
+  { group:, name: "Tỵ - Dậu - Sửu (Kim cục)" }
+];
+const TU_HANH_XUNG_LIST = [
+  { group:, name: "Tý - Ngọ - Mão - Dậu" },
+  { group:, name: "Dần - Thân - Tỵ - Hợi" },
+  { group:, name: "Thìn - Tuất - Sửu - Mùi" }
+];
+
+function runFullAnalysis() {
+  const cccdRaw = document.getElementById("cccdInput").value.trim();
+  const phoneRaw = document.getElementById("phoneInput").value.trim();
+  const dd = parseInt(document.getElementById("dobDay").value, 10);
+  const mm = parseInt(document.getElementById("dobMonth").value, 10);
+  const yy = parseInt(document.getElementById("dobYear").value, 10);
+  const hourChiIdx = parseInt(document.getElementById("birthHour").value, 10);
+  const gender = document.getElementById("gender").value;
+
+  if (!cccdRaw && !phoneRaw) {
+    alert("Bác vui lòng nhập ít nhất Số Căn Cước Công Dân hoặc Số Điện Thoại để phần mềm luận giải ạ!");
+    return;
+  }
+  if (!dd || !mm || !yy || dd < 1 || dd > 31 || mm < 1 || mm > 12) {
+    alert("Bác vui lòng nhập đầy đủ Ngày, Tháng, Năm sinh Dương lịch hợp lệ!");
+    return;
+  }
+
+  const lunar = convertSolar2Lunar(dd, mm, yy, 7);
+  const yearCanIdx = (lunar.year + 6) % 10;
+  const yearChiIdx = (lunar.year + 8) % 12;
+  const yearCanChi = CAN[yearCanIdx] + " " + CHI[yearChiIdx];
+  const yearNapAm = getNapAm(yearCanIdx, yearChiIdx);
+  const yearCot = CHI_ELEMENT[yearChiIdx];
+
+  const monthCanIdx = (yearCanIdx * 2 + lunar.month + 1) % 10;
+  const monthChiIdx = (lunar.month + 1) % 12;
+  const monthCanChi = CAN[monthCanIdx] + " " + CHI[monthChiIdx];
+
+  const dayCanIdx = (lunar.jd + 9) % 10;
+  const dayChiIdx = (lunar.jd + 1) % 12;
+  const dayCanChi = CAN[dayCanIdx] + " " + CHI[dayChiIdx];
+
+  const hourCanIdx = (dayCanIdx * 2 + hourChiIdx) % 10;
+  const hourCanChi = CAN[hourCanIdx] + " " + CHI[hourChiIdx];
+
+  const pillars = [
+    { label: "Năm sinh", chi: yearChiIdx, canChi: yearCanChi },
+    { label: "Tháng sinh", chi: monthChiIdx, canChi: monthCanChi },
+    { label: "Ngày sinh", chi: dayChiIdx, canChi: dayCanChi },
+    { label: "Giờ sinh", chi: hourChiIdx, canChi: hourCanChi }
+  ];
+
+  let xungList = [];
+  let hopList = [];
+  for (let i = 0; i < pillars.length; i++) {
+    for (let j = i + 1; j < pillars.length; j++) {
+      if (LUC_XUNG[pillars[i].chi] === pillars[j].chi) {
+        xungList.push(pillars[i].label + " (" + pillars[i].canChi + ") Lục Xung trực tiếp với " + pillars[j].label + " (" + pillars[j].canChi + ") — Dễ tạo biến động, va chạm nội tâm hoặc thay đổi môi trường sống/làm việc.");
+      }
+    }
+  }
+
+  const chiSet = pillars.map(p => p.chi);
+  TAM_HOP_LIST.forEach(th => {
+    const matched = th.group.filter(c => chiSet.includes(c));
+    if (matched.length >= 2) {
+      hopList.push("Có sự hội tụ của bộ Tam Hợp " + th.name + " giữa các trụ sinh — Tạo quý nhân tương trợ, dễ gặp thuận lợi khi biết nắm bắt thời cơ.");
+    }
+  });
+  TU_HANH_XUNG_LIST.forEach(thx => {
+    const matched = thx.group.filter(c => chiSet.includes(c));
+    if (matched.length >= 3) {
+      xungList.push("Tụ nhiều Địa Chi thuộc nhóm Tứ Hành Xung (" + thx.name + ") — Cuộc đời nhiều thử thách, tâm trí hay lo nghĩ, cần giữ sự điềm tĩnh và tránh nóng vội.");
+    }
+  });
+
+  const cccdRes = cccdRaw.replace(/\D/g, "").length >= 3 ? evaluateSequence(cccdRaw, false) : null;
+  const phoneRes = phoneRaw.replace(/\D/g, "").length >= 3 ? evaluateSequence(phoneRaw, true) : null;
+
+  let html = "";
+
+  // PHẦN I: CĂN CƯỚC CÔNG DÂN (SỐ TĨNH)
+  html += '<div class="block-card">';
+  html += '<h3 class="block-title">Phần I. Luận Giải Căn Cước Công Dân (Số Tĩnh — Bản Mệnh Mặc Định)</h3>';
+  if (cccdRes) {
+    html += '<div class="info-grid">';
+    html += '<div class="info-box"><div class="lbl">Dãy số CCCD</div><div class="val">' + cccdRes.raw + '</div></div>';
+    html += '<div class="info-box"><div class="lbl">Chuỗi tách từ trường</div><div class="val">' + cccdRes.cleanSeq.split("").join("-") + '</div></div>';
+    html += '<div class="info-box"><div class="lbl">Điểm năng lượng gốc</div><div class="val" style="color:' + (cccdRes.score >= 70 ? '#15803d' : '#b91c1c') + '">' + cccdRes.score + '%</div></div>';
+    html += '</div>';
+    html += '<div class="pairs-row">' + cccdRes.pairs.map(p => '<span class="badge ' + (p.type === 'Cát Tinh' ? 'cat' : 'hung') + '">' + p.code + ' • ' + p.name + '</span>').join("") + '</div>';
+    if (cccdRes.taboos.length > 0) {
+      html += cccdRes.taboos.map(t => '<div class="alert-bad"><strong>Điểm khuyết trên CCCD:</strong> ' + t + '</div>').join("");
+    } else {
+      html += '<div class="alert-good">Nền tảng dãy số CCCD tương đối ổn định, không phạm 4 tổ hợp đại kỵ lớn.</div>';
+    }
+    html += '<div class="essay-box" style="margin-top:12px;">' +
+      '<strong>Luận giải Số Tĩnh (CCCD):</strong> Vì dãy số Căn Cước Công Dân là định danh cố định suốt đời không thể thay đổi, các cặp số trên đây quy định trường năng lượng nền tảng và những bài học cuộc đời mà đương số thường gặp:\n' +
+      cccdRes.pairs.map(p => '• Cặp [' + p.code + ' - ' + p.name + ']: ' + (p.type === 'Hung Tinh' ? p.bad : p.good)).join("\n") +
+      '</div>';
+  } else {
+    html += '<p>Chưa nhập số Căn Cước Công Dân.</p>';
+  }
+  html += '</div>';
+
+  // PHẦN II: SỐ ĐIỆN THOẠI (SỐ ĐỘNG)
+  html += '<div class="block-card">';
+  html += '<h3 class="block-title">Phần II. Luận Giải Số Điện Thoại (Số Động — Tác Động Hàng Ngày)</h3>';
+  if (phoneRes) {
+    html += '<div class="info-grid">';
+    html += '<div class="info-box"><div class="lbl">Số điện thoại</div><div class="val">' + phoneRes.raw + '</div></div>';
+    html += '<div class="info-box"><div class="lbl">Chuỗi tách từ trường</div><div class="val">' + phoneRes.cleanSeq.split("").join("-") + '</div></div>';
+    html += '<div class="info-box"><div class="lbl">Năng lượng tích cực</div><div class="val" style="color:' + (phoneRes.score >= 90 ? '#15803d' : '#b91c1c') + '">' + phoneRes.score + '% ' + (phoneRes.score >= 90 ? '(Đạt chuẩn >90%)' : '(Chưa đạt chuẩn >90%)') + '</div></div>';
+    html += '</div>';
+    html += '<div class="pairs-row">' + phoneRes.pairs.map(p => '<span class="badge ' + (p.type === 'Cát Tinh' ? 'cat' : 'hung') + '">' + p.code + ' • ' + p.name + '</span>').join("") + '</div>';
+    if (phoneRes.taboos.length > 0) {
+      html += phoneRes.taboos.map(t => '<div class="alert-bad"><strong>Cảnh báo đại kỵ SĐT:</strong> ' + t + '</div>').join("");
+    } else {
+      html += '<div class="alert-good">Số điện thoại không phạm 4 tổ hợp Đại Kỵ Sát Chủ.</div>';
+    }
+    html += '<div class="essay-box" style="margin-top:12px;">' +
+      '<strong>Luận giải Số Động (Số Điện Thoại):</strong> Nghe gọi và tương tác mỗi ngày khiến từ trường của số điện thoại tác động trực tiếp lên tâm lý, cách ứng xử và tài lộc hiện tại:\n' +
+      phoneRes.pairs.map(p => '• Cặp [' + p.code + ' - ' + p.name + ']: ' + (phoneRes.taboos.length > 0 && p.type === 'Hung Tinh' ? p.bad : p.good)).join("\n") +
+      '</div>';
+  } else {
+    html += '<p>Chưa nhập Số Điện Thoại.</p>';
+  }
+  html += '</div>';
+
+  // PHẦN III: NGÀY THÁNG NĂM GIỜ SINH (DƯƠNG -> ÂM LỊCH & XUNG HỢP)
+  html += '<div class="block-card">';
+  html += '<h3 class="block-title">Phần III. Quy Đổi Âm Lịch, Ngũ Hành Bản Mệnh & Xung Hợp Tứ Trụ</h3>';
+  html += '<div class="info-grid">';
+  html += '<div class="info-box"><div class="lbl">Ngày Dương Lịch</div><div class="val">' + dd + '/' + mm + '/' + yy + '</div></div>';
+  html += '<div class="info-box"><div class="lbl">Ngày Âm Lịch</div><div class="val">' + lunar.day + '/' + lunar.month + '/' + lunar.year + (lunar.leap ? ' (Nhuận)' : '') + '</div></div>';
+  html += '<div class="info-box"><div class="lbl">Cốt Con Giáp & Nạp Âm</div><div class="val">Cốt ' + yearCot + ' • ' + yearNapAm + '</div></div>';
+  html += '</div>';
+
+  html += '<div class="info-grid">';
+  html += '<div class="info-box"><div class="lbl">Trụ Năm Sinh</div><div class="val">' + yearCanChi + '</div></div>';
+  html += '<div class="info-box"><div class="lbl">Trụ Tháng Sinh</div><div class="val">' + monthCanChi + '</div></div>';
+  html += '<div class="info-box"><div class="lbl">Trụ Ngày Sinh</div><div class="val">' + dayCanChi + '</div></div>';
+  html += '<div class="info-box"><div class="lbl">Trụ Giờ Sinh</div><div class="val">' + hourCanChi + '</div></div>';
+  html += '</div>';
+
+  if (xungList.length > 0) {
+    html += xungList.map(x => '<div class="alert-bad"><strong>Xung Khắc Nội Tại:</strong> ' + x + '</div>').join("");
+  }
+  if (hopList.length > 0) {
+    html += hopList.map(h => '<div class="alert-good"><strong>Tương Hợp Nội Tại:</strong> ' + h + '</div>').join("");
+  }
+  if (xungList.length === 0 && hopList.length === 0) {
+    html += '<div class="alert-good"><strong>Bình hòa Tứ Trụ:</strong> Bốn trụ Năm - Tháng - Ngày - Giờ sinh ở thế bình hòa, không phạm Lục Xung trực diện.</div>';
+  }
+
+  // PHẦN IV: TỔNG HỢP ĐỐI CHIẾU & ĐỊNH HƯỚNG CẢI VẬN MẬT MÃ CUỘC ĐỜI
+  let advice = "TỔNG KẾT & ĐỊNH HƯỚNG TỪ CHUYÊN GIA TUẤN ANH (MẬT MÃ CUỘC ĐỜI):\n\n";
+  advice += "• Đương số (" + (gender === "male" ? "Nam mạng" : "Nữ mạng") + ") sinh năm " + yearCanChi + " (Âm lịch: " + lunar.day + "/" + lunar.month + "/" + lunar.year + ", giờ " + hourCanChi + "), mang bản chất Địa Chi hành " + yearCot + " và Ngũ Hành Nạp Âm " + yearNapAm + ".\n";
+  if (cccdRes && phoneRes) {
+    if (phoneRes.score >= 90 && phoneRes.taboos.length === 0) {
+      advice += "• Sự kết hợp Số Tĩnh & Số Động: Số điện thoại hiện tại đạt " + phoneRes.score + "% năng lượng tích cực (vượt chuẩn 90%), có khả năng nâng đỡ và bù đắp rất tốt cho những điểm khuyết trên dãy số CCCD (" + cccdRes.score + "%). Hãy duy trì sử dụng ổn định.\n";
+    } else {
+      advice += "• Sự kết hợp Số Tĩnh & Số Động: Dãy số CCCD (Số Tĩnh) cố định ở mức " + cccdRes.score + "%, trong khi Số Điện Thoại đang dùng (Số Động) chỉ đạt " + phoneRes.score + "% (chưa đạt chuẩn trên 90%). Vì số điện thoại tác động hàng ngày lên tâm lý và hành vi, đương số nên cân nhắc điều chỉnh sang một dãy số hậu thiên có trường năng lượng tích cực trên 90% để hóa giải xung khắc và trợ lực cho bản mệnh.\n";
+    }
+  }
+  advice += "• Lời nhắn nhủ: Vận mệnh có thể dự đoán, nhưng cải vận nằm trong tầm tay. Khi hiểu rõ mật mã của bản mệnh và điều chỉnh trường năng lượng con số xung quanh cho thuận lý Âm – Dương, kết hợp với sự rèn luyện tâm tính điềm đạm, cuộc sống tự khắc hanh thông và bình an.";
+
+  html += '<div class="essay-box" style="margin-top:16px;">' + advice + '</div>';
+  html += '</div>';
+
+  document.getElementById("outputArea").innerHTML = html;
+  document.getElementById("resultSection").style.display = "block";
+}
+
+function copyFullReport() {
+  const text = document.getElementById("outputArea").innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("Đã sao chép toàn bộ hồ sơ luận giải toàn diện vào bộ nhớ! Bác có thể dán ngay vào Zalo hoặc Word để gửi khách hàng.");
+  });
+}
+</script>
+</body>
+</html>
