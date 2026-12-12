@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tủ Sách &amp; Công Cụ Huyền Học Miễn Phí Cho Cộng Đồng</title>
+  <!-- Tailwind CSS để hiển thị đẹp và tự động co giãn trên cả điện thoại lẫn máy tính -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       THIẾT LẬP CHUNG & HỖ TRỢ TĂNG/GIẢM CỠ CHỮ CHO NGƯỜI LỚN TUỔI
+       ========================================================================= */
+    :root {
+      --base-font-size: 16px;
+    }
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f6f4ef;
+      color: #1e293b;
+    }
+    /* Thanh vẽ hào Dương (liền) và hào Âm (đứt) cho quẻ Kinh Dịch */
+    .hao-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 12px;
+      width: 100%;
+    }
+    .hao-yang {
+      width: 100%;
+      height: 10px;
+      border-radius: 4px;
+      background-color: #1e3a6e;
+    }
+    .hao-yin {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      height: 10px;
+    }
+    .hao-yin span {
+      width: 44%;
+      height: 100%;
+      border-radius: 4px;
+      background-color: #1e3a6e;
+    }
+    .hao-dong .hao-yang,
+    .hao-dong .hao-yin span {
+      background-color: #b45309;
+    }
+    /* Hiệu ứng thông báo nổi (thay thế alert) */
+    #toast-box {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       PHẦN ĐẦU TRANG (HEADER) — TÔNG XANH TRĂNG & VÀNG ẤM DỄ NHÌN
+       ========================================================================= -->
+  <header class="bg-gradient-to-br from-[#0b1b34] via-[#1a3663] to-[#0e5f73] text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider bg-white/15 border border-white/25 text-amber-200 px-3 py-1 rounded-full mb-2">
+            ☯ Tài Liệu Cộng Đồng · 100% Miễn Phí Vĩnh Viễn
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Góc Huyền Học &amp; Lịch Vạn Niên Cộng Đồng
+          </h1>
+          <p class="text-sky-100/90 text-sm sm:text-base mt-1">
+            Chạy hoàn toàn độc lập trên trình duyệt — không quảng cáo, không đăng nhập, không thu phí.
+          </p>
+        </div>
+
+        <!-- Nút phóng to / thu nhỏ cỡ chữ (tiện cho người đọc lớn tuổi) -->
+        <div class="flex items-center gap-2 self-start sm:self-center bg-white/10 border border-white/20 p-1.5 rounded-xl">
+          <span class="text-xs text-sky-100 px-2 font-medium">Cỡ chữ:</span>
+          <button type="button" id="btn-font-dec" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-sm font-bold transition" title="Giảm cỡ chữ">A-</button>
+          <button type="button" id="btn-font-reset" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-sm font-bold transition" title="Cỡ chữ chuẩn">Chuẩn</button>
+          <button type="button" id="btn-font-inc" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-900 hover:bg-amber-300 text-sm font-bold transition" title="Tăng cỡ chữ">A+</button>
+        </div>
+      </div>
+
+      <!-- Thanh chọn nhanh 4 chức năng chính -->
+      <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6" aria-label="Chức năng chính">
+        <button type="button" data-tab="lich" class="nav-tab active flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-bold text-sm transition bg-amber-400 text-slate-900 shadow">
+          <span>📅</span> <span>Lịch Âm &amp; Giờ Tốt</span>
+        </button>
+        <button type="button" data-tab="maihoa" class="nav-tab flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-bold text-sm transition bg-white/10 hover:bg-white/20 text-white border border-white/15">
+          <span>☯</span> <span>Lập Quẻ Mai Hoa</span>
+        </button>
+        <button type="button" data-tab="thanso" class="nav-tab flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-bold text-sm transition bg-white/10 hover:bg-white/20 text-white border border-white/15">
+          <span>🔢</span> <span>Thần Số Học</span>
+        </button>
+        <button type="button" data-tab="huongdan" class="nav-tab flex items-center justify-center gap-2 px-3 py-3 rounded-xl font-bold text-sm transition bg-white/10 hover:bg-white/20 text-white border border-white/15">
+          <span>📘</span> <span>Cách Đưa Lên GitHub</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       PHẦN NỘI DUNG CHÍNH
+       ========================================================================= -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- =======================================================================
+         TAB 1: LỊCH ÂM DƯƠNG & GIỜ HOÀNG ĐẠO (TỰ TÍNH TOÁN CHÍNH XÁC)
+         ======================================================================= -->
+    <section id="panel-lich" class="tab-panel space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-stone-200">
+          <div>
+            <h2 class="text-xl font-extrabold text-[#1a3663]">Tra Cứu Lịch Âm &amp; Giờ Hoàng Đạo</h2>
+            <p class="text-sm text-slate-600 mt-0.5">Chọn bất kỳ ngày dương lịch nào để xem Âm lịch, Can Chi và 6 khung giờ tốt trong ngày.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="date" id="lich-date-input" class="border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 bg-stone-50 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            <button type="button" id="btn-lich-today" class="px-4 py-2.5 rounded-xl bg-[#1a3663] hover:bg-[#13294d] text-white text-sm font-bold transition">
+              Hôm nay
+            </button>
+          </div>
+        </div>
+
+        <!-- Khung hiển thị ngày Dương & ngày Âm -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <!-- Thẻ Dương Lịch -->
+          <div class="rounded-2xl bg-gradient-to-br from-sky-50 to-white border border-sky-200 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-800">Dương Lịch</div>
+            <div class="mt-2 flex items-baseline gap-3">
+              <span id="lich-solar-day" class="text-4xl font-extrabold text-[#1a3663]">--</span>
+              <div>
+                <div id="lich-solar-month-year" class="text-base font-bold text-slate-700">Tháng -- năm ----</div>
+                <div id="lich-weekday" class="text-sm font-semibold text-teal-700">Thứ --</div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-sky-100 text-sm text-slate-600 flex items-center justify-between">
+              <span>Tiết khí gần nhất:</span>
+              <strong id="lich-tietkhi" class="text-slate-900">--</strong>
+            </div>
+          </div>
+
+          <!-- Thẻ Âm Lịch & Can Chi -->
+          <div class="rounded-2xl bg-gradient-to-br from-amber-50 to-white border border-amber-200 p-5">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Âm Lịch &amp; Can Chi</div>
+            <div class="mt-2 flex items-baseline gap-3">
+              <span id="lich-lunar-day" class="text-4xl font-extrabold text-amber-800">--</span>
+              <div>
+                <div id="lich-lunar-month-year" class="text-base font-bold text-slate-800">Tháng -- Âm lịch</div>
+                <div id="lich-canchi-year" class="text-sm font-semibold text-amber-700">Năm --</div>
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-amber-200/60 grid grid-cols-2 gap-2 text-sm">
+              <div><span class="text-slate-500">Tháng:</span> <strong id="lich-canchi-month" class="text-slate-900">--</strong></div>
+              <div><span class="text-slate-500">Ngày:</span> <strong id="lich-canchi-day" class="text-slate-900">--</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giờ Hoàng Đạo & Giờ Hắc Đạo -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+            <h3 class="text-sm font-extrabold uppercase tracking-wide text-emerald-800 mb-3 flex items-center gap-2">
+              <span>☀</span> 6 Giờ Hoàng Đạo (Giờ Tốt)
+            </h3>
+            <div id="lich-gio-hoang" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <div class="rounded-2xl border border-stone-200 bg-stone-50 p-4">
+            <h3 class="text-sm font-extrabold uppercase tracking-wide text-stone-700 mb-3 flex items-center gap-2">
+              <span>🌙</span> 6 Giờ Hắc Đạo (Nên Tránh Việc Lớn)
+            </h3>
+            <div id="lich-gio-hac" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Nút sao chép nhanh để chia sẻ cho cộng đồng (Zalo / Facebook) -->
+        <div class="mt-5 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-500">Thuật toán thiên văn lịch Việt Nam (múi giờ GMT+7), chạy ngoại tuyến không cần mạng.</p>
+          <button type="button" id="btn-copy-lich" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition">
+            📋 Chép Lịch Hôm Nay Để Gửi Zalo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: LẬP QUẺ MAI HOA DỊCH SỐ & 64 QUẺ KINH DỊCH
+         ======================================================================= -->
+    <section id="panel-maihoa" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6">
+        <h2 class="text-xl font-extrabold text-[#1a3663]">Lập Quẻ Mai Hoa Dịch Số (64 Quẻ Kinh Dịch)</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Chọn một trong 4 cách lập quẻ truyền thống bên dưới. Hệ thống tự tính Quẻ Chủ, Quẻ Hỗ, Quẻ Biến, Hào Động và Ngũ Hành Thể – Dụng.
+        </p>
+
+        <!-- Chọn phương thức lập quẻ -->
+        <div class="flex flex-wrap gap-2 mt-4" role="tablist">
+          <button type="button" data-mh-mode="time" class="mh-mode-btn px-4 py-2 rounded-xl text-sm font-bold bg-[#1a3663] text-white">⏰ Theo Thời Điểm Hiện Tại</button>
+          <button type="button" data-mh-mode="3num" class="mh-mode-btn px-4 py-2 rounded-xl text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">🔢 Theo 3 Số Tự Chọn</button>
+          <button type="button" data-mh-mode="digits" class="mh-mode-btn px-4 py-2 rounded-xl text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">📱 Theo Dãy Số (SĐT / Biển Số)</button>
+          <button type="button" data-mh-mode="random" class="mh-mode-btn px-4 py-2 rounded-xl text-sm font-bold bg-stone-100 text-slate-700 hover:bg-stone-200">🎋 Rút Quẻ Ngẫu Nhiên</button>
+        </div>
+
+        <!-- Ô nhập câu hỏi tùy chọn -->
+        <div class="mt-4">
+          <label for="mh-question" class="block text-sm font-semibold text-slate-700 mb-1">Việc cần hỏi (không bắt buộc):</label>
+          <input type="text" id="mh-question" placeholder="Ví dụ: Công việc tuần này thế nào? Chuyến đi sắp tới có thuận lợi không?" class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm bg-stone-50 focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+
+        <!-- Khối nhập liệu thay đổi theo chế độ -->
+        <div id="mh-input-time" class="mh-input-group mt-4 p-4 rounded-xl bg-sky-50 border border-sky-200 text-sm text-sky-900">
+          Hệ thống sẽ tự lấy <strong>Năm, Tháng, Ngày Âm lịch và Giờ hiện tại</strong> theo phép Mai Hoa cổ điển của Thiệu Khang Tiết để lập quẻ.
+        </div>
+
+        <div id="mh-input-3num" class="mh-input-group hidden mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="mh-n1" class="block text-xs font-bold text-slate-600 mb-1">Số thứ 1 (Quẻ Thượng)</label>
+            <input type="number" id="mh-n1" min="1" value="18" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-stone-50" />
+          </div>
+          <div>
+            <label for="mh-n2" class="block text-xs font-bold text-slate-600 mb-1">Số thứ 2 (Quẻ Hạ)</label>
+            <input type="number" id="mh-n2" min="1" value="25" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-stone-50" />
+          </div>
+          <div>
+            <label for="mh-n3" class="block text-xs font-bold text-slate-600 mb-1">Số thứ 3 (Hào Động)</label>
+            <input type="number" id="mh-n3" min="1" value="9" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-stone-50" />
+          </div>
+        </div>
+
+        <div id="mh-input-digits" class="mh-input-group hidden mt-4">
+          <label for="mh-digits" class="block text-xs font-bold text-slate-600 mb-1">Nhập dãy số (ít nhất 2 chữ số — ví dụ số điện thoại, số CCCD, biển số xe, số seri tiền):</label>
+          <input type="text" id="mh-digits" placeholder="Ví dụ: 0912345678 hoặc 29A-68686" class="w-full border border-stone-300 rounded-xl px-4 py-2.5 text-sm bg-stone-50" />
+        </div>
+
+        <div id="mh-input-random" class="mh-input-group hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900">
+          Tĩnh tâm nghĩ về việc muốn hỏi trong vài giây, sau đó bấm nút <strong>"Lập Quẻ Ngay"</strong> bên dưới để hệ thống gieo quẻ ngẫu nhiên.
+        </div>
+
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button type="button" id="btn-cast-hexagram" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-extrabold text-sm shadow transition">
+            ☯ Lập Quẻ Ngay
+          </button>
+          <button type="button" id="btn-copy-que" class="hidden px-4 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">
+            📋 Chép Kết Quả Quẻ
+          </button>
+        </div>
+      </div>
+
+      <!-- KHU VỰC HIỂN THỊ KẾT QUẢ QUẺ -->
+      <div id="mh-result-box" class="hidden space-y-5">
+        <!-- Tóm tắt phương pháp & Thể Dụng -->
+        <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6">
+          <div id="mh-meta-note" class="text-xs font-semibold text-slate-500 mb-4"></div>
+
+          <!-- 3 Quẻ: Chủ - Hỗ - Biến -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="mh-hex-cards"></div>
+
+          <!-- Phân tích Ngũ Hành Thể - Dụng -->
+          <div id="mh-the-dung-box" class="mt-5 p-4 sm:p-5 rounded-2xl border"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: TRA CỨU THẦN SỐ HỌC (PYTHAGORAS)
+         ======================================================================= -->
+    <section id="panel-thanso" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6">
+        <h2 class="text-xl font-extrabold text-[#1a3663]">Tra Cứu Thần Số Học Miễn Phí</h2>
+        <p class="text-sm text-slate-600 mt-1">
+          Nhập ngày sinh Dương lịch để tính <strong>Con Số Chủ Đạo</strong> (trục tính cách &amp; định hướng cuộc đời) và <strong>Năm Cá Nhân</strong> hiện tại.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <div>
+            <label for="ts-day" class="block text-xs font-bold text-slate-600 mb-1">Ngày sinh (1–31)</label>
+            <input type="number" id="ts-day" min="1" max="31" placeholder="VD: 15" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-stone-50" />
+          </div>
+          <div>
+            <label for="ts-month" class="block text-xs font-bold text-slate-600 mb-1">Tháng sinh (1–12)</label>
+            <input type="number" id="ts-month" min="1" max="12" placeholder="VD: 8" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-stone-50" />
+          </div>
+          <div>
+            <label for="ts-year" class="block text-xs font-bold text-slate-600 mb-1">Năm sinh (VD: 1968)</label>
+            <input type="number" id="ts-year" min="1900" max="2100" placeholder="VD: 1968" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-stone-50" />
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button type="button" id="btn-calc-thanso" class="px-6 py-3 rounded-xl bg-[#1a3663] hover:bg-[#13294d] text-white font-bold text-sm transition">
+            🔢 Xem Kết Quả Thần Số Học
+          </button>
+          <button type="button" id="btn-copy-thanso" class="hidden px-4 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition">
+            📋 Chép Kết Quả Gửi Cộng Đồng
+          </button>
+        </div>
+
+        <div id="ts-result-box" class="hidden mt-6 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 4: HƯỚNG DẪN TỪNG BƯỚC ĐƯA TRANG NÀY LÊN GITHUB PAGES (CHO BÁC)
+         ======================================================================= -->
+    <section id="panel-huongdan" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl shadow-sm border border-stone-200 p-5 sm:p-6 space-y-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-[#1a3663]">Hướng Dẫn Đưa Trang Này Lên GitHub Miễn Phí Vĩnh Viễn</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Bác chỉ cần thao tác đúng 4 bước đơn giản trên trình duyệt, không cần cài bất kỳ phần mềm nào. Toàn bộ trang web chỉ nằm gọn trong 1 file duy nhất này.
+          </p>
+        </div>
+
+        <ol class="space-y-4 text-sm sm:text-base text-slate-700">
+          <li class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+            <strong class="text-[#1a3663] block mb-1">Bước 1: Lưu file này về máy tính</strong>
+            Đổi tên file thành <code class="px-2 py-0.5 bg-amber-100 text-amber-900 rounded font-bold">index.html</code> (hoặc giữ nguyên tên nếu bác muốn đưa vào làm một trang con trên kho GitHub hiện có).
+          </li>
+          <li class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+            <strong class="text-[#1a3663] block mb-1">Bước 2: Tải lên kho (Repository) trên GitHub</strong>
+            Vào kho GitHub của bác → bấm nút <strong>Add file</strong> → chọn <strong>Upload files</strong> → kéo thả file <code class="px-1.5 py-0.5 bg-stone-200 rounded">index.html</code> vào → kéo xuống bấm nút xanh <strong>Commit changes</strong>.
+          </li>
+          <li class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+            <strong class="text-[#1a3663] block mb-1">Bước 3: Bật GitHub Pages (chỉ làm 1 lần đầu)</strong>
+            Vào mục <strong>Settings</strong> → nhìn cột bên trái chọn <strong>Pages</strong> → ở dòng <em>Branch</em> chọn <strong>main</strong> → bấm <strong>Save</strong>. Đợi 1–2 phút, GitHub sẽ cấp đường dẫn dạng <code class="px-1.5 py-0.5 bg-stone-200 rounded">https://ten-cua-bac.github.io/ten-kho/</code>.
+          </li>
+          <li class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <strong class="text-emerald-900 block mb-1">Bước 4: Gửi đường dẫn cho mọi người dùng miễn phí</strong>
+            Trang này chạy hoàn toàn trên máy của người xem, không phụ thuộc máy chủ của bất kỳ ai nên không bao giờ bị khóa hay mất phí. Sau này bác muốn thêm công cụ mới (như Bát Tự Tứ Trụ, Thư viện bài viết của bác...), bác chỉ cần nhờ tạo thêm file mới rồi tải lên chung kho GitHub là xong!
+          </li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CHÂN TRANG -->
+  <footer class="bg-white border-t border-stone-200 py-5 px-4 mt-8">
+    <div class="max-w-5xl mx-auto text-center text-xs sm:text-sm text-slate-500 space-y-1">
+      <p class="font-semibold text-slate-700">Góc Huyền Học Cộng Đồng — Chia Sẻ Miễn Phí &amp; Phi Lợi Nhuận</p>
+      <p>Các thông tin Lịch Vạn Niên, Kinh Dịch và Thần Số Học mang tính chất tham khảo văn hóa truyền thống và chiêm nghiệm tích cực.</p>
+    </div>
+  </footer>
+
+  <!-- HỘP THÔNG BÁO NỔI (THAY THẾ ALERT) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-xl opacity-0 pointer-events-none translate-y-2" role="status" aria-live="polite"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * PHẦN 1: TIỆN ÍCH CHUNG (THÔNG BÁO, SAO CHÉP, CHUYỂN TAB, CỠ CHỮ)
+     * =========================================================================
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2800);
+    }
+
+    /** Sao chép văn bản an toàn trên cả trình duyệt cũ & iFrame */
+    function copyToClipboard(text, okMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(okMsg || 'Đã sao chép vào bộ nhớ tạm!');
+        } else {
+          showToast('Không thể sao chép tự động, bác vui lòng bôi đen để chép.');
+        }
+      } catch (e) {
+        showToast('Có lỗi khi sao chép.');
+      }
+    }
+
+    // Điều chỉnh cỡ chữ cho dễ đọc
+    let currentFontSize = 16;
+    function applyFontSize(px) {
+      currentFontSize = Math.max(14, Math.min(22, px));
+      document.documentElement.style.setProperty('--base-font-size', currentFontSize + 'px');
+    }
+    document.getElementById('btn-font-inc').addEventListener('click', () => {
+      applyFontSize(currentFontSize + 1.5);
+      showToast('Đã tăng cỡ chữ (' + Math.round(currentFontSize) + 'px)');
+    });
+    document.getElementById('btn-font-dec').addEventListener('click', () => {
+      applyFontSize(currentFontSize - 1.5);
+      showToast('Đã giảm cỡ chữ (' + Math.round(currentFontSize) + 'px)');
+    });
+    document.getElementById('btn-font-reset').addEventListener('click', () => {
+      applyFontSize(16);
+      showToast('Đã về cỡ chữ chuẩn');
+    });
+
+    // Chuyển đổi 4 tab chính
+    document.querySelectorAll('.nav-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab');
+        document.querySelectorAll('.nav-tab').forEach((b) => {
+          b.classList.remove('bg-amber-400', 'text-slate-900', 'shadow', 'active');
+          b.classList.add('bg-white/10', 'text-white', 'border', 'border-white/15');
+        });
+        btn.classList.remove('bg-white/10', 'text-white', 'border', 'border-white/15');
+        btn.classList.add('bg-amber-400', 'text-slate-900', 'shadow', 'active');
+
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        const panel = document.getElementById('panel-' + tabId);
+        if (panel) panel.classList.remove('hidden');
+      });
+    });
+
+    /**
+     * =========================================================================
+     * PHẦN 2: THUẬT TOÁN LỊCH ÂM VIỆT NAM (GMT+7) & GIỜ HOÀNG ĐẠO
+     * Dựa trên công thức thiên văn chuẩn (Jean Meeus / Hồ Ngọc Đức - Public Domain)
+     * =========================================================================
+     */
+    const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+    const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+    const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+    const KHUNG_GIO = [
+      '23h–01h', '01h–03h', '03h–05h', '05h–07h', '07h–09h', '09h–11h',
+      '11h–13h', '13h–15h', '15h–17h', '17h–19h', '19h–21h', '21h–23h'
+    ];
+    const TIET_KHI = [
+      'Xuân Phân', 'Thanh Minh', 'Cốc Vũ', 'Lập Hạ', 'Tiểu Mãn', 'Mang Chủng',
+      'Hạ Chí', 'Tiểu Thử', 'Đại Thử', 'Lập Thu', 'Xử Thử', 'Bạch Lộ',
+      'Thu Phân', 'Hàn Lộ', 'Sương Giáng', 'Lập Đông', 'Tiểu Tuyết', 'Đại Tuyết',
+      'Đông Chí', 'Tiểu Hàn', 'Đại Hàn', 'Lập Xuân', 'Vũ Thủy', 'Kinh Trập'
+    ];
+
+    // Bảng chỉ số Chi của 6 Giờ Hoàng Đạo theo Chi Ngày (0=Tý .. 11=Hợi)
+    const GIO_HOANG_DAO_THEO_CHI = {
+      0: [0, 1, 3, 6, 8, 9],   // Tý
+      6: [0, 1, 3, 6, 8, 9],   // Ngọ
+      1: [2, 3, 5, 8, 10, 11], // Sửu
+      7: [2, 3, 5, 8, 10, 11], // Mùi
+      2: [0, 1, 4, 5, 7, 10],  // Dần
+      8: [0, 1, 4, 5, 7, 10],  // Thân
+      3: [0, 2, 3, 6, 7, 9],   // Mão
+      9: [0, 2, 3, 6, 7, 9],   // Dậu
+      4: [2, 4, 5, 8, 9, 11],  // Thìn
+      10: [2, 4, 5, 8, 9, 11], // Tuất
+      5: [1, 4, 6, 7, 10, 11], // Tỵ
+      11: [1, 4, 6, 7, 10, 11] // Hợi
+    };
+
+    function INT(d) { return Math.floor(d); }
+
+    function jdFromDate(dd, mm, yy) {
+      const a = INT((14 - mm) / 12);
+      const y = yy + 4800 - a;
+      const m = mm + 12 * a - 3;
+      let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+      if (jd < 2299161) {
+        jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+      }
+      return jd;
+    }
+
+    function getNewMoonDay(k, timeZone) {
+      const T = k / 1236.85;
+      const T2 = T * T;
+      const T3 = T2 * T;
+      const dr = Math.PI / 180;
+      let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+      Jd1 += 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+      const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+      const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+      const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+      let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+      C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+      C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+      C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+      C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+      C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+      C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+      let deltat;
+      if (T < -11) {
+        deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
+      } else {
+        deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
+      }
+      const JdNew = Jd1 + C1 - deltat;
+      return INT(JdNew + 0.5 + timeZone / 24);
+    }
+
+    function getSunLongitudeExact(jdn, timeZone) {
+      const T = (jdn - 2451545.5 - timeZone / 24) / 36525;
+      const T2 = T * T;
+      const dr = Math.PI / 180;
+      const M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+      const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+      let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+      DL += (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+      let L = (L0 + DL) * dr;
+      L = L - Math.PI * 2 * INT(L / (Math.PI * 2));
+      return L;
+    }
+
+    function getSunLongitude(jdn, timeZone) {
+      return INT(getSunLongitudeExact(jdn, timeZone) / Math.PI * 6);
+    }
+
+    function getTietKhiIndex(jdn, timeZone) {
+      return INT(getSunLongitudeExact(jdn + 1, timeZone) / Math.PI * 12) % 24;
+    }
+
+    function getLunarMonth11(yy, timeZone) {
+      const off = jdFromDate(31, 12, yy) - 2415021;
+      const k = INT(off / 29.530588853);
+      let nm = getNewMoonDay(k, timeZone);
+      const sunLong = getSunLongitude(nm, timeZone);
+      if (sunLong >= 9) {
+        nm = getNewMoonDay(k - 1, timeZone);
+      }
+      return nm;
+    }
+
+    function getLeapMonthOffset(a11, timeZone) {
+      const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+      let last = 0;
+      let i = 1;
+      let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+      do {
+        last = arc;
+        i++;
+        arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+      } while (arc !== last && i < 14);
+      return i - 1;
+    }
+
+    function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+      const dayNumber = jdFromDate(dd, mm, yy);
+      const k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+      let monthStart = getNewMoonDay(k + 1, timeZone);
+      if (monthStart > dayNumber) {
+        monthStart = getNewMoonDay(k, timeZone);
+      }
+      let a11 = getLunarMonth11(yy, timeZone);
+      let b11 = a11;
+      let lunarYear;
+      if (a11 >= monthStart) {
+        lunarYear = yy;
+        a11 = getLunarMonth11(yy - 1, timeZone);
+      } else {
+        lunarYear = yy + 1;
+        b11 = getLunarMonth11(yy + 1, timeZone);
+      }
+      const lunarDay = dayNumber - monthStart + 1;
+      const diff = INT((monthStart - a11) / 29);
+      let lunarLeap = 0;
+      let lunarMonth = diff + 11;
+      if (b11 - a11 > 365) {
+        const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+        if (diff >= leapMonthDiff) {
+          lunarMonth = diff + 10;
+          if (diff === leapMonthDiff) lunarLeap = 1;
+        }
+      }
+      if (lunarMonth > 12) lunarMonth -= 12;
+      if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+      return { day: lunarDay, month: lunarMonth, year: lunarYear, leap: lunarLeap, jd: dayNumber };
+    }
+
+    let lastLichShareText = '';
+
+    function renderLich(dateObj) {
+      const dd = dateObj.getDate();
+      const mm = dateObj.getMonth() + 1;
+      const yy = dateObj.getFullYear();
+      const lunar = convertSolar2Lunar(dd, mm, yy, 7);
+
+      const yearCan = CAN[(lunar.year + 6) % 10];
+      const yearChi = CHI[(lunar.year + 8) % 12];
+      const monthCan = CAN[(lunar.year * 12 + lunar.month + 3) % 10];
+      const monthChi = CHI[(lunar.month + 1) % 12];
+      const dayCan = CAN[(lunar.jd + 9) % 10];
+      const dayChiIdx = (lunar.jd + 1) % 12;
+      const dayChi = CHI[dayChiIdx];
+      const weekdayName = WEEKDAYS[dateObj.getDay()];
+      const tietKhi = TIET_KHI[getTietKhiIndex(lunar.jd, 7)];
+
+      document.getElementById('lich-solar-day').textContent = String(dd).padStart(2, '0');
+      document.getElementById('lich-solar-month-year').textContent = `Tháng ${mm} năm ${yy}`;
+      document.getElementById('lich-weekday').textContent = weekdayName;
+      document.getElementById('lich-tietkhi').textContent = tietKhi;
+
+      document.getElementById('lich-lunar-day').textContent = String(lunar.day).padStart(2, '0');
+      document.getElementById('lich-lunar-month-year').textContent =
+        `Tháng ${lunar.month}${lunar.leap ? ' (Nhuận)' : ''} Âm lịch`;
+      document.getElementById('lich-canchi-year').textContent = `Năm ${yearCan} ${yearChi}`;
+      document.getElementById('lich-canchi-month').textContent = `${monthCan} ${monthChi}`;
+      document.getElementById('lich-canchi-day').textContent = `${dayCan} ${dayChi}`;
+
+      const hoangIdxList = GIO_HOANG_DAO_THEO_CHI[dayChiIdx] || [];
+      const hoangHtml = [];
+      const hacHtml = [];
+      const hoangTextList = [];
+
+      for (let i = 0; i < 12; i++) {
+        const isHoang = hoangIdxList.includes(i);
+        const chip = isHoang
+          ? `<div class="rounded-xl bg-white border border-emerald-200 px-2.5 py-2 text-center shadow-sm">
+               <div class="text-xs font-extrabold text-emerald-800">Giờ ${CHI[i]}</div>
+               <div class="text-[11px] font-medium text-slate-600">${KHUNG_GIO[i]}</div>
+             </div>`
+          : `<div class="rounded-xl bg-white border border-stone-200 px-2.5 py-2 text-center">
+               <div class="text-xs font-bold text-stone-700">Giờ ${CHI[i]}</div>
+               <div class="text-[11px] text-stone-500">${KHUNG_GIO[i]}</div>
+             </div>`;
+        if (isHoang) {
+          hoangHtml.push(chip);
+          hoangTextList.push(`${CHI[i]} (${KHUNG_GIO[i]})`);
+        } else {
+          hacHtml.push(chip);
+        }
+      }
+
+      document.getElementById('lich-gio-hoang').innerHTML = hoangHtml.join('');
+      document.getElementById('lich-gio-hac').innerHTML = hacHtml.join('');
+
+      lastLichShareText =
+        `📅 LỊCH VẠN NIÊN: ${weekdayName}, ngày ${dd}/${mm}/${yy} (Dương lịch)\n` +
+        `🌙 Âm lịch: Ngày ${lunar.day}/${lunar.month}${lunar.leap ? ' Nhuận' : ''}/${lunar.year}\n` +
+        `☯ Can Chi: Ngày ${dayCan} ${dayChi}, tháng ${monthCan} ${monthChi}, năm ${yearCan} ${yearChi}\n` +
+        `🌿 Tiết khí: ${tietKhi}\n` +
+        `☀ Giờ Hoàng Đạo: ${hoangTextList.join(', ')}`;
+    }
+
+    function setLichToday() {
+      const now = new Date();
+      const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      document.getElementById('lich-date-input').value = iso;
+      renderLich(now);
+    }
+
+    document.getElementById('lich-date-input').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      const parts = e.target.value.split('-').map(Number);
+      renderLich(new Date(parts[0], parts[1] - 1, parts[2]));
+    });
+    document.getElementById('btn-lich-today').addEventListener('click', () => {
+      setLichToday();
+      showToast('Đã trở về ngày hôm nay.');
+    });
+    document.getElementById('btn-copy-lich').addEventListener('click', () => {
+      copyToClipboard(lastLichShareText, 'Đã chép thông tin Lịch hôm nay để dán gửi Zalo!');
+    });
+
+    /**
+     * =========================================================================
+     * PHẦN 3: MAI HOA DỊCH SỐ & ĐỦ 64 QUẺ KINH DỊCH
+     * =========================================================================
+     */
+    // Tiên Thiên Bát Quái (1..8), mảng lines xếp từ dưới lên trên [Hào 1, Hào 2, Hào 3]
+    const TRIGRAMS = {
+      1: { id: 1, name: 'Càn', tuong: 'Thiên (Trời)', hanh: 'Kim', symbol: '☰', lines: [1, 1, 1] },
+      2: { id: 2, name: 'Đoài', tuong: 'Trạch (Đầm)', hanh: 'Kim', symbol: '☱', lines: [1, 1, 0] },
+      3: { id: 3, name: 'Ly', tuong: 'Hỏa (Lửa)', hanh: 'Hỏa', symbol: '☲', lines: [1, 0, 1] },
+      4: { id: 4, name: 'Chấn', tuong: 'Lôi (Sấm)', hanh: 'Mộc', symbol: '☳', lines: [1, 0, 0] },
+      5: { id: 5, name: 'Tốn', tuong: 'Phong (Gió)', hanh: 'Mộc', symbol: '☴', lines: [0, 1, 1] },
+      6: { id: 6, name: 'Khảm', tuong: 'Thủy (Nước)', hanh: 'Thủy', symbol: '☵', lines: [0, 1, 0] },
+      7: { id: 7, name: 'Cấn', tuong: 'Sơn (Núi)', hanh: 'Thổ', symbol: '☶', lines: [0, 0, 1] },
+      8: { id: 8, name: 'Khôn', tuong: 'Địa (Đất)', hanh: 'Thổ', symbol: '☷', lines: [0, 0, 0] }
+    };
+
+    // Bảng tra đủ 64 quẻ Kinh Dịch theo khóa "Thượng-Hạ" (1..8)
+    const HEXAGRAMS = {
+      '1-1': { no: 1, name: 'Thuần Càn', y: 'Cương kiện, sáng suốt, tự cường không ngừng — việc lớn hanh thông nếu giữ chính đạo.' },
+      '1-2': { no: 10, name: 'Thiên Trạch Lý', y: 'Đi đứng cẩn trọng, giữ lễ nghĩa và kỷ luật thì vượt qua được chỗ hiểm nguy.' },
+      '1-3': { no: 13, name: 'Thiên Hỏa Đồng Nhân', y: 'Đồng lòng hiệp lực, rộng mở giao lưu với người cùng chí hướng ắt nên việc.' },
+      '1-4': { no: 25, name: 'Thiên Lôi Vô Vọng', y: 'Chân thật, thuận theo lẽ tự nhiên, tránh mưu cầu phi thực tế thì được bình an.' },
+      '1-5': { no: 44, name: 'Thiên Phong Cấu', y: 'Gặp gỡ bất ngờ; cần tỉnh táo phân biệt thiện ác, không nên vội vàng tin ngay.' },
+      '1-6': { no: 6, name: 'Thiên Thủy Tụng', y: 'Dễ phát sinh tranh cãi, bất đồng; nên lấy hòa làm quý, tránh kiện tụng kéo dài.' },
+      '1-7': { no: 33, name: 'Thiên Sơn Độn', y: 'Thời thế chưa thuận, nên biết lùi một bước để bảo toàn lực lượng và chờ dịp.' },
+      '1-8': { no: 12, name: 'Thiên Địa Bĩ', y: 'Khí vận đang bế tắc; hãy kiên nhẫn tu dưỡng nội lực, hết bĩ rồi sẽ đến thái.' },
+
+      '2-1': { no: 43, name: 'Trạch Thiên Quải', y: 'Quyết đoán dứt khoát loại bỏ cái xấu, nhưng vẫn cần mềm mỏng tránh nóng nảy.' },
+      '2-2': { no: 58, name: 'Thuần Đoài', y: 'Vui vẻ, hòa nhã, lời nói khéo léo đem lại thiện cảm và sự ủng hộ từ xung quanh.' },
+      '2-3': { no: 49, name: 'Trạch Hỏa Cách', y: 'Đổi mới, cải cách cái cũ đã lỗi thời; chuẩn bị kỹ càng thì sự thay đổi sẽ tốt đẹp.' },
+      '2-4': { no: 17, name: 'Trạch Lôi Tùy', y: 'Linh hoạt thuận theo thời thế và lẽ phải, lắng nghe ý kiến hay để dễ thành công.' },
+      '2-5': { no: 28, name: 'Trạch Phong Đại Quá', y: 'Gánh nặng vượt quá mức bình thường; cần san sẻ áp lực và giữ nền tảng vững vàng.' },
+      '2-6': { no: 47, name: 'Trạch Thủy Khốn', y: 'Gặp giai đoạn khó khăn, eo hẹp; giữ vững tâm chí và chữ tín sẽ dần thoát khốn.' },
+      '2-7': { no: 31, name: 'Trạch Sơn Hàm', y: 'Cảm ứng chân thành, duyên lành gặp gỡ, rất thuận cho tình cảm và sự hợp tác.' },
+      '2-8': { no: 45, name: 'Trạch Địa Tụy', y: 'Tụ hội nhân tài, đoàn kết cộng đồng; nên có người dẫn dắt rõ ràng để phát huy sức mạnh.' },
+
+      '3-1': { no: 14, name: 'Hỏa Thiên Đại Hữu', y: 'Sáng tỏ, sung túc, có thành quả lớn; càng thuận lợi càng nên khiêm nhường chia sẻ.' },
+      '3-2': { no: 38, name: 'Hỏa Trạch Khuê', y: 'Quan điểm còn trái ngược; nên kiên nhẫn tìm điểm chung trong những việc nhỏ trước.' },
+      '3-3': { no: 30, name: 'Thuần Ly', y: 'Sáng suốt, rõ ràng, dựa vào chính nghĩa và tri thức để soi đường đi tới.' },
+      '3-4': { no: 21, name: 'Hỏa Lôi Phệ Hạp', y: 'Cần tháo gỡ thẳng thắn vướng mắc đang cản trở thì mọi việc mới thông suốt.' },
+      '3-5': { no: 50, name: 'Hỏa Phong Đỉnh', y: 'Vững chắc như chiếc đỉnh ba chân, cát lợi cho việc dựng nghiệp và nuôi dưỡng nhân tài.' },
+      '3-6': { no: 64, name: 'Hỏa Thủy Vị Tế', y: 'Sự việc còn dang dở, chưa hoàn tất hẳn; cần cẩn trọng đến bước cuối cùng.' },
+      '3-7': { no: 56, name: 'Hỏa Sơn Lữ', y: 'Cảnh đi xa hoặc môi trường mới; nên giữ thái độ mềm mỏng, nhún nhường sẽ bình an.' },
+      '3-8': { no: 35, name: 'Hỏa Địa Tấn', y: 'Tiến triển sáng sủa như mặt trời mọc, có cơ hội thăng tiến và được ghi nhận.' },
+
+      '4-1': { no: 34, name: 'Lôi Thiên Đại Tráng', y: 'Khí thế mạnh mẽ; cần kết hợp sức mạnh với sự điềm đạm, tránh hành động quá đà.' },
+      '4-2': { no: 54, name: 'Lôi Trạch Quy Muội', y: 'Nên cân nhắc kỹ thứ tự trước sau và chừng mực, không nên vội vã theo cảm tính.' },
+      '4-3': { no: 55, name: 'Lôi Hỏa Phong', y: 'Thời điểm thịnh vượng, dồi dào; hãy tận dụng lúc sáng sủa để làm việc có ích.' },
+      '4-4': { no: 51, name: 'Thuần Chấn', y: 'Có biến động hoặc tin bất ngờ làm giật mình; giữ tâm bình tĩnh thì sau lại yên vui.' },
+      '4-5': { no: 32, name: 'Lôi Phong Hằng', y: 'Bền bỉ, kiên trì giữ nếp tốt lâu dài sẽ tạo nên kết quả vững chắc.' },
+      '4-6': { no: 40, name: 'Lôi Thủy Giải', y: 'Khó khăn được cởi trói, mọi nút thắt dần sáng tỏ; nên nhanh chóng bắt tay làm lại.' },
+      '4-7': { no: 62, name: 'Lôi Sơn Tiểu Quá', y: 'Nên làm việc vừa sức, khiêm tốn và cẩn mật, chưa thích hợp cho việc quá lớn.' },
+      '4-8': { no: 16, name: 'Lôi Địa Dự', y: 'Khởi sắc, vui vẻ, được lòng người; tuy thuận lợi vẫn cần lo xa dự phòng.' },
+
+      '5-1': { no: 9, name: 'Phong Thiên Tiểu Súc', y: 'Tích lũy từng chút một; mây đã tụ nhưng mưa chưa rơi, cần thêm chút kiên nhẫn.' },
+      '5-2': { no: 61, name: 'Phong Trạch Trung Phu', y: 'Lấy sự chân thành, tin cậy làm gốc thì cảm hóa được mọi người, việc khó cũng qua.' },
+      '5-3': { no: 37, name: 'Phong Hỏa Gia Nhân', y: 'Gia đạo ấm êm, trên dưới thuận hòa; chăm lo tốt nền tảng gia đình là gốc của mọi việc.' },
+      '5-4': { no: 42, name: 'Phong Lôi Ích', y: 'Tăng thêm lợi ích, được trợ duyên; thấy điều thiện thì làm ngay, thấy lỗi thì sửa ngay.' },
+      '5-5': { no: 57, name: 'Thuần Tốn', y: 'Nhẹ nhàng, uyển chuyển như gió thấm sâu; kiên trì thuyết phục sẽ đạt kết quả tốt.' },
+      '5-6': { no: 59, name: 'Phong Thủy Hoán', y: 'Tan rã những ngăn cách cũ để mở ra sự gắn kết mới, nên hướng về mục tiêu chung.' },
+      '5-7': { no: 53, name: 'Phong Sơn Tiệm', y: 'Tiến từng bước vững chắc, tuần tự như cây lớn trên núi, chậm mà chắc chắn thành công.' },
+      '5-8': { no: 20, name: 'Phong Địa Quán', y: 'Tĩnh tâm quan sát toàn cục trước khi quyết định, làm gương sáng cho người xung quanh.' },
+
+      '6-1': { no: 5, name: 'Thủy Thiên Nhu', y: 'Chờ đợi đúng thời cơ, dưỡng sức và giữ niềm tin; vội vàng lúc này sẽ bất lợi.' },
+      '6-2': { no: 60, name: 'Thủy Trạch Tiết', y: 'Biết tiết chế, có chừng mực trong chi tiêu và lời nói thì giữ được sự bền lâu.' },
+      '6-3': { no: 63, name: 'Thủy Hỏa Ký Tế', y: 'Sự việc đã vào guồng và đạt kết quả tốt; cần đề phòng chủ quan để giữ vững thành quả.' },
+      '6-4': { no: 3, name: 'Thủy Lôi Truân', y: 'Khởi đầu còn nhiều gian nan như mầm non phá đất; kiên trì tìm người đồng hành sẽ thông.' },
+      '6-5': { no: 48, name: 'Thủy Phong Tỉnh', y: 'Như giếng nước mát nuôi sống cộng đồng — giữ vững giá trị cốt lõi và không ngừng trau dồi.' },
+      '6-6': { no: 29, name: 'Thuần Khảm', y: 'Thử thách nối tiếp đòi hỏi bản lĩnh; giữ lòng thành tín và bền chí sẽ vượt qua dòng xiết.' },
+      '6-7': { no: 39, name: 'Thủy Sơn Kiển', y: 'Phía trước có trở ngại; nên tạm dừng kiểm điểm lại phương hướng và tìm quý nhân góp ý.' },
+      '6-8': { no: 8, name: 'Thủy Địa Tỷ', y: 'Thân thiện, đoàn kết, nương tựa nhau làm việc thiện sẽ gặp nhiều may mắn.' },
+
+      '7-1': { no: 26, name: 'Sơn Thiên Đại Súc', y: 'Tích lũy dồi dào về tri thức và nguồn lực, đã đủ nền tảng để tiến hành việc lớn.' },
+      '7-2': { no: 41, name: 'Sơn Trạch Tổn', y: 'Chấp nhận bớt cái nhỏ trước mắt để đổi lấy lợi ích bền vững về sau; bớt nóng giận, giữ tâm an.' },
+      '7-3': { no: 22, name: 'Sơn Hỏa Bí', y: 'Trang nhã, đẹp đẽ về hình thức; tuy nhiên nên chú trọng thực chất hơn là phô trương.' },
+      '7-4': { no: 27, name: 'Sơn Lôi Di', y: 'Chú ý nuôi dưỡng sức khỏe, lời ăn tiếng nói cẩn trọng, giữ gìn nếp sống lành mạnh.' },
+      '7-5': { no: 18, name: 'Sơn Phong Cổ', y: 'Chấn chỉnh lại những việc tồn đọng lâu ngày; dám sửa sai thì cũ hóa mới, xấu chuyển tốt.' },
+      '7-6': { no: 4, name: 'Sơn Thủy Mông', y: 'Thông tin còn mờ mịt; nên chịu khó học hỏi, hỏi ý kiến người có kinh nghiệm trước khi làm.' },
+      '7-7': { no: 52, name: 'Thuần Cấn', y: 'Biết dừng đúng lúc, giữ tâm tĩnh tại vững chãi như núi, không nên xao động chạy theo bên ngoài.' },
+      '7-8': { no: 23, name: 'Sơn Địa Bác', y: 'Khí lực đang suy giảm; nên thu gọn việc không cần thiết, giữ gìn sức khỏe và chờ thời phục hồi.' },
+
+      '8-1': { no: 11, name: 'Địa Thiên Thái', y: 'Trời đất giao hòa, hanh thông thuận lợi, trong ngoài đồng thuận — quẻ rất tốt lành.' },
+      '8-2': { no: 19, name: 'Địa Trạch Lâm', y: 'Vận khí đang lên, có cơ hội mở rộng; hãy giữ lòng bao dung và chuẩn bị chu đáo.' },
+      '8-3': { no: 36, name: 'Địa Hỏa Minh Di', y: 'Ánh sáng tạm khuất; nên giữ mình kín đáo, khiêm nhường và bảo toàn sự sáng suốt bên trong.' },
+      '8-4': { no: 24, name: 'Địa Lôi Phục', y: 'Khởi đầu mới sau giai đoạn lắng xuống, dương khí quay lại, mọi việc dần tốt đẹp trở lại.' },
+      '8-5': { no: 46, name: 'Địa Phong Thăng', y: 'Đi lên bền vững, công sức bỏ ra bắt đầu đơm hoa kết trái, gặp quý nhân nâng đỡ.' },
+      '8-6': { no: 7, name: 'Địa Thủy Sư', y: 'Cần có kế hoạch kỷ luật, rõ ràng và người dẫn dắt chính trực thì việc khó cũng thành.' },
+      '8-7': { no: 15, name: 'Địa Sơn Khiêm', y: 'Khiêm tốn là đức tính quý nhất — càng nhún nhường, tôn trọng mọi người thì càng hanh thông.' },
+      '8-8': { no: 2, name: 'Thuần Khôn', y: 'Dày đức, bao dung, nhẫn nại đón nhận và nâng đỡ; thuận theo lẽ phải sẽ đắc phúc lâu dài.' }
+    };
+
+    function findTrigramByLines(arr3) {
+      for (let id = 1; id <= 8; id++) {
+        const l = TRIGRAMS[id].lines;
+        if (l[0] === arr3[0] && l[1] === arr3[1] && l[2] === arr3[2]) return id;
+      }
+      return 1;
+    }
+
+    function mod1toN(val, n) {
+      const r = Math.abs(Math.floor(val)) % n;
+      return r === 0 ? n : r;
+    }
+
+    // Quan hệ Ngũ Hành: trả về mức độ Cát/Hung giữa Thể và Dụng
+    function evaluateTheDung(hanhThe, hanhDung) {
+      const SINH = { 'Mộc': 'Hỏa', 'Hỏa': 'Thổ', 'Thổ': 'Kim', 'Kim': 'Thủy', 'Thủy': 'Mộc' };
+      const KHAC = { 'Mộc': 'Thổ', 'Thổ': 'Thủy', 'Thủy': 'Hỏa', 'Hỏa': 'Kim', 'Kim': 'Mộc' };
+
+      if (hanhThe === hanhDung) {
+        return {
+          title: 'Thể – Dụng Tỷ Hòa (Cát)',
+          badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+          boxClass: 'bg-emerald-50 border-emerald-200 text-emerald-950',
+          desc: `Cả Thể (${hanhThe}) và Dụng (${hanhDung}) đều cùng ngũ hành — đôi bên hài hòa, đồng thuận, việc đang hỏi dễ đạt kết quả êm đẹp.`
+        };
+      }
+      if (SINH[hanhDung] === hanhThe) {
+        return {
+          title: 'Dụng Sinh Thể (Đại Cát)',
+          badgeClass: 'bg-emerald-600 text-white border-emerald-600',
+          boxClass: 'bg-emerald-50 border-emerald-300 text-emerald-950',
+          desc: `Dụng (${hanhDung}) sinh cho Thể (${hanhThe}) — hoàn cảnh bên ngoài hỗ trợ, dễ có tin vui, quý nhân giúp sức hoặc thu hoạch thuận lợi.`
+        };
+      }
+      if (KHAC[hanhThe] === hanhDung) {
+        return {
+          title: 'Thể Khắc Dụng (Khá Cát — Chủ Động)',
+          badgeClass: 'bg-sky-100 text-sky-900 border-sky-200',
+          boxClass: 'bg-sky-50 border-sky-200 text-sky-950',
+          desc: `Thể (${hanhThe}) khắc Dụng (${hanhDung}) — bản thân nắm thế chủ động, tuy cần bỏ công sức nhưng kiên trì sẽ làm chủ và hoàn thành được việc.`
+        };
+      }
+      if (SINH[hanhThe] === hanhDung) {
+        return {
+          title: 'Thể Sinh Dụng (Hao Tổn Nhẹ)',
+          badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+          boxClass: 'bg-amber-50 border-amber-200 text-amber-950',
+          desc: `Thể (${hanhThe}) sinh ra Dụng (${hanhDung}) — dễ tốn công sức, thời gian hoặc chi phí cho việc này; nên tính toán vừa sức, tránh ôm đồm.`
+        };
+      }
+      return {
+        title: 'Dụng Khắc Thể (Thận Trọng)',
+        badgeClass: 'bg-rose-100 text-rose-900 border-rose-200',
+        boxClass: 'bg-rose-50 border-rose-200 text-rose-950',
+        desc: `Dụng (${hanhDung}) khắc Thể (${hanhThe}) — khách quan còn nhiều trở ngại hoặc áp lực; chưa nên nóng vội quyết định lớn, hãy hoãn lại xem xét kỹ.`
+      };
+    }
+
+    function renderHexagramCard(label, upperId, lowerId, dongHao, roleUpper, roleLower) {
+      const upper = TRIGRAMS[upperId];
+      const lower = TRIGRAMS[lowerId];
+      const hex = HEXAGRAMS[`${upperId}-${lowerId}`];
+      const lines = [...lower.lines, ...upper.lines]; // index 0 = Hào 1 .. index 5 = Hào 6
+
+      // Hiển thị từ Hào 6 (trên cùng) xuống Hào 1 (dưới cùng)
+      let linesHtml = '';
+      for (let i = 5; i >= 0; i--) {
+        const haoNum = i + 1;
+        const isDong = dongHao === haoNum;
+        const bar = lines[i] === 1
+          ? '<div class="hao-yang"></div>'
+          : '<div class="hao-yin"><span></span><span></span></div>';
+        linesHtml += `
+          <div class="flex items-center gap-2 ${isDong ? 'hao-dong' : ''}">
+            <span class="text-[11px] font-bold w-6 text-right ${isDong ? 'text-amber-700' : 'text-slate-400'}">H${haoNum}</span>
+            <div class="hao-line flex-1">${bar}</div>
+            <span class="text-[11px] font-bold w-5 ${isDong ? 'text-amber-700' : 'text-transparent'}">●</span>
+          </div>`;
+      }
+
+      const tagUpper = roleUpper ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-extrabold">${roleUpper}</span>` : '';
+      const tagLower = roleLower ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-sky-100 text-sky-900 text-[10px] font-extrabold">${roleLower}</span>` : '';
+
+      return `
+        <div class="rounded-2xl border border-stone-200 bg-stone-50/70 p-4 flex flex-col">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-800 mb-1">${label}</div>
+          <div class="text-lg font-extrabold text-[#1a3663]">Quẻ ${hex.no}: ${hex.name}</div>
+          <div class="text-xs text-slate-600 mt-1 space-y-0.5">
+            <div>Thượng: <strong>${upper.symbol} ${upper.name}</strong> (${upper.hanh})${tagUpper}</div>
+            <div>Hạ: <strong>${lower.symbol} ${lower.name}</strong> (${lower.hanh})${tagLower}</div>
+          </div>
+          <div class="my-4 space-y-1.5 bg-white p-3 rounded-xl border border-stone-200">
+            ${linesHtml}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-auto">${hex.y}</p>
+        </div>
+      `;
+    }
+
+    let currentMhMode = 'time';
+    let lastQueShareText = '';
+
+    document.querySelectorAll('.mh-mode-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentMhMode = btn.getAttribute('data-mh-mode');
+        document.querySelectorAll('.mh-mode-btn').forEach((b) => {
+          b.classList.remove('bg-[#1a3663]', 'text-white');
+          b.classList.add('bg-stone-100', 'text-slate-700');
+        });
+        btn.classList.remove('bg-stone-100', 'text-slate-700');
+        btn.classList.add('bg-[#1a3663]', 'text-white');
+
+        document.querySelectorAll('.mh-input-group').forEach((g) => g.classList.add('hidden'));
+        document.getElementById('mh-input-' + currentMhMode).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('btn-cast-hexagram').addEventListener('click', () => {
+      let upperId, lowerId, dongHao, methodNote;
+
+      if (currentMhMode === 'time') {
+        const now = new Date();
+        const lunar = convertSolar2Lunar(now.getDate(), now.getMonth() + 1, now.getFullYear(), 7);
+        const chiNamSo = ((lunar.year + 8) % 12) + 1; // Tý=1 .. Hợi=12
+        const hour = now.getHours();
+        const chiGioSo = (Math.floor(((hour + 1) % 24) / 2)) + 1; // 23-1h=Tý(1)
+        const tongThuong = chiNamSo + lunar.month + lunar.day;
+        const tongHa = tongThuong + chiGioSo;
+
+        upperId = mod1toN(tongThuong, 8);
+        lowerId = mod1toN(tongHa, 8);
+        dongHao = mod1toN(tongHa, 6);
+        methodNote = `Lập theo thời điểm: ${now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })} — Ngày ${lunar.day}/${lunar.month} Âm lịch (Giờ ${CHI[chiGioSo - 1]}) · Hào động: Hào ${dongHao}`;
+      } else if (currentMhMode === '3num') {
+        const n1 = parseInt(document.getElementById('mh-n1').value, 10);
+        const n2 = parseInt(document.getElementById('mh-n2').value, 10);
+        const n3 = parseInt(document.getElementById('mh-n3').value, 10);
+        if (isNaN(n1) || isNaN(n2) || isNaN(n3) || n1 < 1 || n2 < 1 || n3 < 1) {
+          showToast('Bác vui lòng nhập đủ 3 số nguyên dương lớn hơn 0.');
+          return;
+        }
+        upperId = mod1toN(n1, 8);
+        lowerId = mod1toN(n2, 8);
+        dongHao = mod1toN(n3, 6);
+        methodNote = `Lập theo 3 số tự chọn (${n1}, ${n2}, ${n3}) · Hào động: Hào ${dongHao}`;
+      } else if (currentMhMode === 'digits') {
+        const raw = (document.getElementById('mh-digits').value || '').replace(/\D/g, '');
+        if (raw.length < 2) {
+          showToast('Bác vui lòng nhập dãy số có ít nhất 2 chữ số.');
+          return;
+        }
+        const half = Math.floor(raw.length / 2);
+        const sumPart = (s) => s.split('').reduce((acc, ch) => acc + Number(ch), 0);
+        const s1 = sumPart(raw.slice(0, half));
+        const s2 = sumPart(raw.slice(half));
+        upperId = mod1toN(s1 || 8, 8);
+        lowerId = mod1toN(s2 || 8, 8);
+        dongHao = mod1toN((s1 + s2) || 6, 6);
+        methodNote = `Lập theo dãy số "${raw}" (Nửa đầu tổng ${s1}, nửa sau tổng ${s2}) · Hào động: Hào ${dongHao}`;
+      } else {
+        const r1 = Math.floor(Math.random() * 64) + 1;
+        const r2 = Math.floor(Math.random() * 64) + 1;
+        const r3 = Math.floor(Math.random() * 6) + 1;
+        upperId = mod1toN(r1, 8);
+        lowerId = mod1toN(r2, 8);
+        dongHao = r3;
+        methodNote = `Rút quẻ ngẫu nhiên · Hào động: Hào ${dongHao}`;
+      }
+
+      // Tính Quẻ Hỗ (Hào 2-3-4 làm Hạ Hỗ, Hào 3-4-5 làm Thượng Hỗ)
+      const mainLines = [...TRIGRAMS[lowerId].lines, ...TRIGRAMS[upperId].lines];
+      const hoLowerId = findTrigramByLines([mainLines[1], mainLines[2], mainLines[3]]);
+      const hoUpperId = findTrigramByLines([mainLines[2], mainLines[3], mainLines[4]]);
+
+      // Tính Quẻ Biến (đảo âm/dương tại Hào Động)
+      const bienLines = mainLines.slice();
+      bienLines[dongHao - 1] = bienLines[dongHao - 1] === 1 ? 0 : 1;
+      const bienLowerId = findTrigramByLines([bienLines[0], bienLines[1], bienLines[2]]);
+      const bienUpperId = findTrigramByLines([bienLines[3], bienLines[4], bienLines[5]]);
+
+      // Xác định Quẻ Thể (không chứa hào động) và Quẻ Dụng (chứa hào động)
+      const dongInLower = dongHao <= 3;
+      const theTrigram = dongInLower ? TRIGRAMS[upperId] : TRIGRAMS[lowerId];
+      const dungTrigram = dongInLower ? TRIGRAMS[lowerId] : TRIGRAMS[upperId];
+      const evalTD = evaluateTheDung(theTrigram.hanh, dungTrigram.hanh);
+
+      const question = (document.getElementById('mh-question').value || '').trim();
+      document.getElementById('mh-meta-note').textContent =
+        (question ? `Việc hỏi: "${question}" · ` : '') + methodNote;
+
+      document.getElementById('mh-hex-cards').innerHTML =
+        renderHexagramCard('1. Quẻ Chủ (Hiện tại)', upperId, lowerId, dongHao, dongInLower ? 'THỂ' : 'DỤNG', dongInLower ? 'DỤNG' : 'THỂ') +
+        renderHexagramCard('2. Quẻ Hỗ (Diễn biến giữa)', hoUpperId, hoLowerId, 0, '', '') +
+        renderHexagramCard('3. Quẻ Biến (Kết cục)', bienUpperId, bienLowerId, 0, '', '');
+
+      document.getElementById('mh-the-dung-box').className = `mt-5 p-4 sm:p-5 rounded-2xl border ${evalTD.boxClass}`;
+      document.getElementById('mh-the-dung-box').innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="text-sm font-extrabold uppercase">Luận Ngũ Hành Thể – Dụng:</span>
+          <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${evalTD.badgeClass}">${evalTD.title}</span>
+        </div>
+        <p class="text-sm leading-relaxed">${evalTD.desc}</p>
+        <p class="text-xs opacity-80 mt-2">
+          Gợi ý đọc nhanh: Xem <strong>Quẻ Chủ</strong> để biết tình hình hiện tại, <strong>Quẻ Hỗ</strong> để thấy quá trình diễn tiến, và <strong>Quẻ Biến</strong> để nhìn xu hướng kết quả sau cùng.
+        </p>
+      `;
+
+      const hexChu = HEXAGRAMS[`${upperId}-${lowerId}`];
+      const hexHo = HEXAGRAMS[`${hoUpperId}-${hoLowerId}`];
+      const hexBien = HEXAGRAMS[`${bienUpperId}-${bienLowerId}`];
+      lastQueShareText =
+        `☯ KẾT QUẢ QUẺ MAI HOA DỊCH SỐ\n` +
+        (question ? `❓ Việc hỏi: ${question}\n` : '') +
+        `• Quẻ Chủ: ${hexChu.name} (Động hào ${dongHao}) — ${hexChu.y}\n` +
+        `• Quẻ Hỗ: ${hexHo.name} — ${hexHo.y}\n` +
+        `• Quẻ Biến: ${hexBien.name} — ${hexBien.y}\n` +
+        `• Thể (${theTrigram.name}/${theTrigram.hanh}) – Dụng (${dungTrigram.name}/${dungTrigram.hanh}): ${evalTD.title}`;
+
+      document.getElementById('mh-result-box').classList.remove('hidden');
+      document.getElementById('btn-copy-que').classList.remove('hidden');
+      document.getElementById('mh-result-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('btn-copy-que').addEventListener('click', () => {
+      copyToClipboard(lastQueShareText, 'Đã chép kết quả Quẻ để chia sẻ!');
+    });
+
+    /**
+     * =========================================================================
+     * PHẦN 4: TRA CỨU THẦN SỐ HỌC (SỐ CHỦ ĐẠO & NĂM CÁ NHÂN)
+     * =========================================================================
+     */
+    const LIFE_PATH_INFO = {
+      2: { title: 'Số 2 — Người Hòa Giải & Giàu Trực Giác', desc: 'Nhạy cảm, tinh tế, khéo léo trong giao tiếp và giỏi lắng nghe. Rất hợp vai trò kết nối cộng đồng, hỗ trợ và đem lại sự bình yên cho người khác.' },
+      3: { title: 'Số 3 — Người Truyền Cảm Hứng & Sáng Tạo', desc: 'Hoạt ngôn, lạc quan, giàu trí tưởng tượng và năng lượng tích cực. Khi tập trung kỷ luật, bạn dễ lan tỏa niềm vui và tri thức đến số đông.' },
+      4: { title: 'Số 4 — Người Xây Dựng Nền Tảng Vững Chắc', desc: 'Thực tế, nguyên tắc, chăm chỉ và rất đáng tin cậy. Thành công đến từ sự bền bỉ, có kế hoạch rõ ràng từng bước một.' },
+      5: { title: 'Số 5 — Người Tự Do & Linh Hoạt Thích Nghi', desc: 'Yêu trải nghiệm mới, nhanh nhạy, giàu lòng trắc ẩn và không ngại đổi mới. Hợp với môi trường năng động, giao lưu rộng rãi.' },
+      6: { title: 'Số 6 — Người Chăm Sóc & Giàu Tình Thương', desc: 'Trách nhiệm với gia đình và cộng đồng, có năng khiếu thẩm mỹ và trái tim ấm áp. Hạnh phúc lớn nhất là được giúp đỡ người xung quanh.' },
+      7: { title: 'Số 7 — Người Chiêm Nghiệm & Tri Thức Sâu Sắc', desc: 'Thích tìm hiểu bản chất sự vật, có trực giác tốt và chiều sâu tâm linh/triết lý. Rất hợp nghiên cứu, giảng dạy và đúc kết kinh nghiệm sống.' },
+      8: { title: 'Số 8 — Người Điều Hành & Bản Lĩnh Thực Thi', desc: 'Độc lập, quyết đoán, có tầm nhìn tổ chức và quản trị tốt. Khi kết hợp năng lực thực tế với tấm lòng phụng sự sẽ tạo giá trị lớn.' },
+      9: { title: 'Số 9 — Người Phụng Sự Cộng Đồng & Bao Dung', desc: 'Lý tưởng cao đẹp, nhân ái, giàu kinh nghiệm sống và sẵn lòng cho đi. Mang năng lượng hoàn thiện, hướng tới việc giúp ích cho xã hội.' },
+      10: { title: 'Số 10 — Người Tiên Phong & Thích Nghi Mạnh Mẽ', desc: 'Tự tin, độc lập, có khả năng lãnh đạo tự nhiên và linh hoạt xoay chuyển tình thế. Càng rèn luyện bản lĩnh càng dễ tạo đột phá.' },
+      11: { title: 'Số Master 11 — Trực Giác Sâu & Ánh Sáng Dẫn Đường', desc: 'Con số bậc thầy về tâm linh và cảm nhận tinh tế. Dễ truyền cảm hứng sâu sắc và nâng đỡ tinh thần cho nhiều người nếu giữ được sự cân bằng.' },
+      22: { title: 'Số Master 22 — Kiến Trúc Sư Của Những Công Trình Lớn', desc: 'Kết hợp giữa trực giác lớn và năng lực tổ chức thực tế. Có khả năng biến ý tưởng vì cộng đồng thành thành quả hữu ích lâu dài.' },
+      33: { title: 'Số Master 33 — Bậc Thầy Của Lòng Từ Ái & Dẫn Dắt', desc: 'Năng lượng yêu thương vô điều kiện, tận tụy giảng dạy và chữa lành tinh thần. Cần nhớ chăm sóc tốt sức khỏe bản thân song song với việc giúp đời.' }
+    };
+
+    const PERSONAL_YEAR_INFO = {
+      1: 'Năm Khởi Đầu Mới — thích hợp gieo hạt ý tưởng mới, bắt đầu thói quen tốt.',
+      2: 'Năm Kết Nối & Kiên Nhẫn — chú trọng hợp tác, lắng nghe và nuôi dưỡng các mối quan hệ.',
+      3: 'Năm Sáng Tạo & Chia Sẻ — thuận lợi viết lách, nói chuyện, lan tỏa kiến thức.',
+      4: 'Năm Củng Cố Nền Tảng — tập trung sức khỏe, sắp xếp công việc ngăn nắp, bền vững.',
+      5: 'Năm Thay Đổi & Mở Mang — đón nhận cơ hội mới, linh hoạt thích nghi với biến chuyển.',
+      6: 'Năm Gia Đình & Phụng Sự — ấm áp tình thân, chăm lo tổ ấm và giúp đỡ cộng đồng.',
+      7: 'Năm Chiêm Nghiệm & Học Hỏi — thời điểm tuyệt vời để đọc sách, tĩnh tâm, nâng cao chiều sâu.',
+      8: 'Năm Thu Hoạch & Thành Quả — công sức các năm trước bắt đầu kết trái rõ rệt.',
+      9: 'Năm Hoàn Tất & Buông Bỏ Cái Cũ — dọn dẹp việc tồn đọng, sẵn sàng cho chu kỳ mới tươi sáng.'
+    };
+
+    function sumDigits(n) {
+      return String(n).split('').reduce((a, b) => a + Number(b), 0);
+    }
+
+    function calcLifePath(d, m, y) {
+      let total = sumDigits(d) + sumDigits(m) + sumDigits(y);
+      const steps = [total];
+      while (total > 11 && total !== 22 && total !== 33) {
+        total = sumDigits(total);
+        steps.push(total);
+      }
+      return { num: total, steps };
+    }
+
+    function calcPersonalYear(d, m, currentYear) {
+      let total = sumDigits(d) + sumDigits(m) + sumDigits(currentYear);
+      while (total > 9) total = sumDigits(total);
+      return total;
+    }
+
+    let lastThanSoShareText = '';
+
+    document.getElementById('btn-calc-thanso').addEventListener('click', () => {
+      const d = parseInt(document.getElementById('ts-day').value, 10);
+      const m = parseInt(document.getElementById('ts-month').value, 10);
+      const y = parseInt(document.getElementById('ts-year').value, 10);
+
+      if (isNaN(d) || isNaN(m) || isNaN(y) || d < 1 || d > 31 || m < 1 || m > 12 || y < 1900 || y > 2100) {
+        showToast('Bác vui lòng nhập ngày, tháng, năm sinh dương lịch hợp lệ.');
+        return;
+      }
+
+      const lp = calcLifePath(d, m, y);
+      const curYear = new Date().getFullYear();
+      const py = calcPersonalYear(d, m, curYear);
+      const info = LIFE_PATH_INFO[lp.num] || LIFE_PATH_INFO[sumDigits(lp.num)];
+
+      const box = document.getElementById('ts-result-box');
+      box.classList.remove('hidden');
+      box.innerHTML = `
+        <div class="rounded-2xl bg-gradient-to-br from-[#1a3663] to-[#0e5f73] text-white p-5 sm:p-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-200">Con Số Chủ Đạo (Ngày sinh ${d}/${m}/${y})</div>
+          <div class="mt-2 flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-3xl font-extrabold shadow shrink-0">
+              ${lp.num}
+            </div>
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold">${info.title}</h3>
+              <p class="text-xs text-sky-100 mt-1">Cách cộng rút gọn: ${lp.steps.join(' → ')}</p>
+            </div>
+          </div>
+          <p class="text-sm sm:text-base text-sky-50 mt-4 leading-relaxed">${info.desc}</p>
+        </div>
+
+        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Chu Kỳ Năm Cá Nhân ${curYear}</div>
+          <div class="mt-1 text-lg font-extrabold text-slate-900">Năm Cá Nhân Số ${py}</div>
+          <p class="text-sm text-slate-700 mt-1 leading-relaxed">${PERSONAL_YEAR_INFO[py]}</p>
+        </div>
+      `;
+
+      lastThanSoShareText =
+        `🔢 KẾT QUẢ THẦN SỐ HỌC (Ngày sinh ${d}/${m}/${y})\n` +
+        `• Con Số Chủ Đạo: ${lp.num} — ${info.title}\n` +
+        `  ${info.desc}\n` +
+        `• Năm Cá Nhân ${curYear}: Số ${py} — ${PERSONAL_YEAR_INFO[py]}`;
+
+      document.getElementById('btn-copy-thanso').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-copy-thanso').addEventListener('click', () => {
+      copyToClipboard(lastThanSoShareText, 'Đã chép kết quả Thần Số Học!');
+    });
+
+    // Khởi chạy Lịch hôm nay ngay khi mở trang
+    window.addEventListener('load', () => {
+      setLichToday();
+    });
+  </script>
+</body>
+</html>
