@@ -1,0 +1,2448 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="QDBhdMFrHbz_Pav-10nzvZhiB2TZNNj8eJ9GCtE24qQ" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<title>Thiên Cơ - Hệ Thống Huyền Học ứng dụng AI</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="/static/css/style.css?v=20261127vip1" rel="stylesheet">
+<link href="/static/css/disclaimer_collapse.css?v=2" rel="stylesheet">
+
+<style>
+/* [BỔ SUNG 2026-09-01, chỉ thị Chiến "khi bật sẽ hiện ngay trên đầu của trang thienco.net...
+   thể lệ tham gia sẽ cần ghi rõ ngay dưới vòng quay" + "học tập làm những vòng quay đẹp... đưa
+   giao diện nền là giao diện xanh trăng giống style chủ đạo của thienco-hub"] Banner + bánh xe
+   Vòng quay may mắn - ẩn mặc định (display:none), chỉ JS hiện lên khi /api/wheel/status trả
+   isActive=true (xem extra_scripts bên dưới) - không gây layout shift/lỗi hiển thị nếu chiến dịch
+   đang tắt. Nền "xanh trăng" (navy -> xanh dương đậm -> xanh ngọc) dùng ĐÚNG 3 màu đã có sẵn
+   trong style.css (--app-luchao #1e3a6e chính là tông "xanh trăng"/moonlight của hub, --app-
+   phongthuy #0e7490 xanh ngọc) - không bịa màu mới, giữ đồng bộ với các app khác của hub. */
+#lucky-wheel-banner {
+    display: none; max-width: 760px; margin: 0 auto 32px; padding: 34px 24px 28px;
+    border-radius: 24px; position: relative; overflow: hidden; text-align: center;
+    background: linear-gradient(150deg, #081527 0%, #1e3a6e 55%, #0e7490 100%);
+    box-shadow: 0 16px 44px rgba(11,29,58,.4);
+}
+#lucky-wheel-banner::before {
+    content: ''; position: absolute; top: -110px; left: 50%; transform: translateX(-50%);
+    width: 360px; height: 360px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 70%);
+}
+#lucky-wheel-banner .lw-spark { position: absolute; color: rgba(240,193,75,.55); font-size: 1.1rem; pointer-events: none; }
+#lucky-wheel-banner .lw-spark.s1 { top: 18px; left: 26px; }
+#lucky-wheel-banner .lw-spark.s2 { top: 40px; right: 34px; font-size: .8rem; }
+#lucky-wheel-banner .lw-spark.s3 { bottom: 96px; left: 18px; font-size: .85rem; }
+#lucky-wheel-banner h2 {
+    margin: 0 0 4px; font-size: 1.55rem; font-weight: 800; position: relative;
+    background: linear-gradient(90deg, #ffe9ad, #f0c14b);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+#lucky-wheel-banner .lw-sub { color: #cfe3f5; font-size: .92rem; margin-bottom: 20px; position: relative; }
+#lucky-wheel-widget { display: flex; flex-direction: column; align-items: center; gap: 14px; position: relative; }
+#lucky-wheel-canvas-wrap { position: relative; width: 260px; height: 260px; }
+#lucky-wheel-canvas-wrap svg { width: 100%; height: 100%; overflow: visible; }
+#lw-spin-group { transform-origin: 130px 130px; transition: transform 4.3s cubic-bezier(.11,.7,.13,1); }
+#lucky-wheel-pointer {
+    position: absolute; top: 2px; left: 50%; transform: translateX(-50%); z-index: 3;
+    width: 0; height: 0; border-left: 13px solid transparent; border-right: 13px solid transparent;
+    border-top: 24px solid #f0c14b; filter: drop-shadow(0 2px 3px rgba(0,0,0,.45));
+}
+.lw-spin-btn {
+    background: linear-gradient(135deg, #f7d774, #d9a520); border: none; color: #241a02;
+    font-weight: 800; letter-spacing: .4px; padding: 12px 38px; border-radius: 999px;
+    cursor: pointer; font-size: 1.05rem; box-shadow: 0 8px 20px rgba(217,165,32,.4);
+    transition: transform .15s ease;
+}
+.lw-spin-btn:hover:not(:disabled) { transform: translateY(-2px); }
+.lw-spin-btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+.lw-balance { font-size: .9rem; color: #cfe3f5; }
+.lw-balance b { color: #ffe08a; font-size: 1.08rem; }
+.lw-result { font-weight: 700; color: #7cffb2; min-height: 1.4em; }
+.lw-terms {
+    margin-top: 18px; font-size: .78rem; color: #e7f1fb; text-align: left;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 12px; padding: 12px 16px; position: relative;
+}
+/* [BỔ SUNG 2026-09-05, chỉ thị Chiến "hiển thị danh sách 2 tab... biến thể lệ thành 1 tab tổng 3
+   tab"] Biến khối .lw-terms (vốn chỉ hiện text thể lệ) thành khung ngoài của 3 tab - KHÔNG mở
+   rộng UI, dùng lại đúng khung/màu sẵn có, chỉ thêm thanh chọn tab + 3 panel bên trong. */
+.lw-tab-header { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.lw-tab-btn {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #cfe3f5;
+    font-size: .72rem; padding: 5px 10px; border-radius: 20px; cursor: pointer;
+    transition: background .15s, color .15s; font-family: inherit;
+}
+.lw-tab-btn.active { background: rgba(240,193,75,.85); border-color: rgba(240,193,75,.85); color: #1a2942; font-weight: 700; }
+.lw-tab-panel { display: none; }
+.lw-tab-panel.active { display: block; }
+#lw-tab-terms { white-space: pre-line; }
+.lw-list-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.lw-list-row:last-child { border-bottom: none; }
+.lw-list-row .lw-list-name { color: #fff; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lw-list-row .lw-list-value { color: #f0c14b; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.lw-list-empty, .lw-list-loading { color: #9fb7cc; font-size: .76rem; padding: 6px 0; }
+/* [BỔ SUNG 2026-09-07, chỉ thị Chiến "hiển thị cả thống kê trung bình... của cả hệ thống ở phần
+   hiển thị thống kê trong game top10"] Dòng tổng TB xu/lượt toàn hệ thống, đứng trên danh sách. */
+.lw-list-avg-system { color: #9fb7cc; font-size: .76rem; padding: 4px 0 8px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 4px; }
+.lw-list-avg-system b { color: #f0c14b; }
+/* [SỬA 2026-09-07, chỉ thị Chiến "trình bày thế này không đẹp nên tạo 1 cột trung bình riêng
+   giống trong quản trị admin"] Bảng xếp hạng top10 dùng layout DẠNG CỘT riêng (lw-board-*, KHÁC
+   .lw-list-row dùng chung với tab "10 lượt quay gần nhất" - tab đó chỉ 2 cột tên/giá trị, không
+   đụng tới) - mirror đúng tinh thần bảng "TB xu/lượt" ở trang admin /admin/wheel-slots. */
+.lw-board-header, .lw-board-row { display: grid; grid-template-columns: 1fr 58px 34px 58px; gap: 6px; align-items: baseline; }
+.lw-board-header { color: #9fb7cc; font-size: .66rem; text-transform: uppercase; letter-spacing: .02em; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,.15); margin-bottom: 2px; }
+.lw-board-header .lw-board-col { text-align: right; }
+.lw-board-row { padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+.lw-board-row:last-child { border-bottom: none; }
+.lw-board-name { color: #fff; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lw-board-col { color: #f0c14b; font-weight: 700; white-space: nowrap; text-align: right; font-size: .82rem; }
+.lw-board-avg { color: #9fb7cc; font-weight: 600; }
+/* [BỔ SUNG 2026-09-05, chỉ thị Chiến "khi người chơi không có lượt quay thì ẩn vòng quay đi ghi
+   thông báo bạn không có lượt quay nào và chỉ hiện thể lệ + 2 tab còn lại"] Thay hẳn banner khi
+   spinBalance===0 (xem lwInit()) - chỉ ẩn bánh xe, hiện thông báo này, khối 3 tab vẫn giữ nguyên. */
+#lw-no-spin-msg {
+    margin: 4px 0 4px; padding: 16px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16);
+    border-radius: 12px; font-size: .88rem; color: #f0f4f8; text-align: center;
+}
+/* [BỔ SUNG 2026-09-08, chỉ thị Chiến "vòng quay may mắn đang lạm phát xu... dùng đủ X xu sẽ được
+   quay 1 lần và hiện thanh process ở chỗ vòng quay hiển thị tiến trình dùng xu"; SỬA cùng ngày
+   "Nếu chưa có vòng quay thì hiển thị thanh processing... phần dưới 3 tab giữ nguyên"] Thanh tiến
+   trình CHỈ hiện bên trong #lw-no-spin-msg (đúng lúc hết lượt quay) - 3 tab bên dưới không đổi. */
+.lw-progress-wrap { margin-top: 12px; text-align: left; }
+.lw-progress-label { font-size: .76rem; color: #cfe3f5; margin-bottom: 5px; }
+.lw-progress-label b { color: #ffe08a; }
+.lw-progress-bar { background: rgba(255,255,255,.15); border-radius: 8px; height: 10px; overflow: hidden; }
+.lw-progress-fill { background: linear-gradient(90deg, #f0c14b, #ffdf7e); height: 100%; border-radius: 8px; transition: width .3s ease; }
+/* [BỔ SUNG 2026-09-01, chỉ thị Chiến "khi người chơi hết lượt quay thưởng thì chỉ hiện 1 thanh
+   tiêu đề... nếu người dùng click vào thanh tiêu đề đó thì mới hiển thị toàn bộ giao diện...
+   còn khi người dùng có lượt quay thì tự động xổ xuống hiển thị toàn bộ vòng quay"] Thanh tiêu đề
+   thu gọn - CHỈ hiện khi spinBalance === 0 (đã hết lượt, KHÁC null = chưa đăng nhập, vẫn xổ đầy đủ
+   để mời chào đăng nhập). Ẩn mặc định, JS bật lên đúng lúc cần (xem lwInit()). */
+#lw-collapsed-bar {
+    display: none; cursor: pointer; align-items: center; justify-content: center; gap: 10px;
+    color: #ffe08a; font-weight: 700; font-size: .98rem; position: relative; user-select: none;
+}
+#lw-collapsed-bar i { transition: transform .2s ease; }
+#lw-collapsed-bar:hover { color: #fff3cf; }
+/* [BỔ SUNG 2026-09-01, chỉ thị Chiến "thêm nút thu nhỏ vòng quay ngược với nút xổ vòng quay
+   xuống"] Nút thu gọn thủ công (chiều ngược lại #lw-collapsed-bar) - luôn có mặt khi đang xổ, cho
+   phép người chơi tự ẩn banner đi dù vẫn còn lượt quay, không phụ thuộc spinBalance. */
+#lw-expanded-content { position: relative; }
+#lw-collapse-btn {
+    position: absolute; top: 0; right: 0; z-index: 5; width: 30px; height: 30px; border-radius: 50%;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #cfe3f5;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: .8rem;
+    transition: background .15s, color .15s;
+}
+#lw-collapse-btn:hover { background: rgba(255,255,255,.22); color: #fff; }
+
+/* [BỔ SUNG 2026-09-03, chỉ thị Chiến "1 cái fly modal ở góc dưới bên phải trang chủ hiển thị ngày
+   dương lịch hôm nay + thứ mấy + ngày âm lịch + nút CTA click xem ngày chi tiết"] Dữ liệu lấy qua
+   GET /xemngay/api/lich-am (endpoint free/công khai đã có sẵn cho app Xem Ngày, không thêm route
+   mới). Màu theo đúng token --app-xemngay* (style.css) - cùng bộ nhận diện với app Xem Ngày mà
+   widget đang quảng bá. Chỉ ở home.html (không đụng base.html) nên không hiện ở trang khác.
+   [SỬA 2026-09-03, chỉ thị Chiến "tối ưu diện tích - đẩy âm/dương lên 1 dòng, phía dưới 2 cột nên
+   làm/nên tránh (dùng full_display.nen_lam/kieng_lam đã có sẵn, xem xemngay_router.py), nếu nhiều
+   quá thì CTA Xem đầy đủ để mở rộng widget, mobile cũng vậy chỉ khác bề ngang; khi người dùng đã
+   bấm nút thì huỷ tự đóng 30s, chỉ đóng bằng nút X"] Bỏ hẳn bản "dải ngang thấp" desktop/mobile
+   riêng biệt trước đó - cấu trúc MỚI (dòng ngày + lưới 2 cột) giống nhau ở cả 2, chỉ khác bề ngang
+   qua media query bên dưới, đơn giản hơn nhiều so với duy trì 2 layout khác hẳn nhau. */
+#xn-fly {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999; width: 320px;
+    background: #fff; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--app-xemngay-soft);
+    box-shadow: 0 14px 34px rgba(120,72,0,.2), 0 2px 8px rgba(0,0,0,.08);
+    opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease;
+}
+#xn-fly.xn-fly-show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+#xn-fly-close {
+    position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border: none;
+    background: rgba(255,255,255,.28); color: #fff; border-radius: 50%; font-size: 15px;
+    line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .15s; z-index: 2;
+}
+#xn-fly-close:hover { background: rgba(255,255,255,.44); }
+#xn-fly-datebar {
+    background: linear-gradient(135deg, var(--app-xemngay), var(--app-xemngay-mid));
+    color: #fff; padding: 10px 32px 9px 14px;
+    display: flex; align-items: baseline; flex-wrap: wrap; row-gap: 2px; column-gap: 8px;
+}
+#xn-fly-daynum { font-size: 1.15rem; font-weight: 800; }
+#xn-fly-weekday { font-size: .74rem; font-weight: 600; opacity: .92; }
+#xn-fly-lunar { font-size: .74rem; opacity: .92; }
+#xn-fly-nk-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; padding: 10px 14px 2px; }
+.xn-fly-nk-title {
+    font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em;
+    margin: 0 0 4px; display: flex; align-items: center; gap: 4px;
+}
+/* Trùng đúng giá trị --xn-cat/--xn-hung (xemngay.css) để đồng bộ màu Nên làm=xanh/Nên tránh=đỏ với
+   app Xem Ngày - home.html không nạp xemngay.css nên lặp giá trị trực tiếp thay vì tham chiếu var. */
+.xn-fly-nk-col.nen .xn-fly-nk-title { color: #1f6b4a; }
+.xn-fly-nk-col.kieng .xn-fly-nk-title { color: #b91c1c; }
+.xn-fly-nk-col ul { list-style: none; margin: 0; padding: 0; max-height: 4.7em; overflow: hidden; }
+#xn-fly.xn-fly-expanded .xn-fly-nk-col ul { max-height: none; }
+.xn-fly-nk-col li { font-size: .72rem; line-height: 1.55; color: #3a3226; padding-left: .75em; position: relative; }
+.xn-fly-nk-col li::before { content: '•'; position: absolute; left: 0; opacity: .5; }
+.xn-fly-nk-col li.xn-fly-nk-empty { padding-left: 0; color: #8a806c; font-style: italic; }
+.xn-fly-nk-col li.xn-fly-nk-empty::before { content: none; }
+#xn-fly-expand {
+    display: none; width: calc(100% - 28px); margin: 2px 14px 0; padding: 5px 0;
+    background: none; border: none; color: var(--app-xemngay-mid); font-weight: 700; font-size: .72rem;
+    cursor: pointer; text-align: center;
+}
+#xn-fly-expand.xn-fly-visible { display: block; }
+#xn-fly-expand:hover { text-decoration: underline; }
+/* [BỔ SUNG 2026-10-07, chỉ thị Chiến "thêm giờ hoàng đạo và giờ hắc đạo"] 2 dòng, mỗi dòng lưới 3 cột
+   x 2 hàng (6 khung giờ) - vàng cho Hoàng Đạo, xám đá cho Hắc Đạo. Dữ liệu: full response của
+   /xemngay/api/lich-am (gio_hoang_dao / gio_hac_dao). */
+#xn-fly-gio-wrap { padding: 4px 14px 0; display: none; }
+#xn-fly-gio-wrap.xn-fly-visible { display: block; }
+.xn-fly-gio-row { margin-top: 6px; }
+.xn-fly-gio-title {
+    font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; margin: 0 0 3px;
+    display: flex; align-items: center; gap: 4px;
+}
+.xn-fly-gio-row.hoang .xn-fly-gio-title { color: #8a5a00; }
+.xn-fly-gio-row.hac .xn-fly-gio-title { color: #5b5348; }
+.xn-fly-gio-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.xn-fly-chip { font-size: .64rem; line-height: 1.35; padding: 2px 4px; border-radius: 6px; text-align: center; white-space: nowrap; }
+.xn-fly-chip b { font-weight: 700; }
+.xn-fly-gio-row.hoang .xn-fly-chip { background: #fff4d1; color: #6b4700; border: 1px solid #f0d78a; }
+.xn-fly-gio-row.hac .xn-fly-chip { background: #efedea; color: #4a4339; border: 1px solid #d6d1c8; }
+@media (max-width: 480px) { #xn-fly-gio-wrap { padding: 4px 12px 0; } }
+#xn-fly-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--app-xemngay-soft); color: var(--app-xemngay-mid); font-weight: 700;
+    font-size: .8rem; border-radius: 10px; padding: 8px 10px; text-decoration: none;
+    margin: 8px 14px 12px; transition: background .15s;
+}
+#xn-fly-cta:hover { background: #fdedb0; color: var(--app-xemngay-mid); }
+/* [BỔ SUNG 2026-09-03, chỉ thị Chiến "thêm ghi chú tự mất sau 30 giây đồng thời hiển thị giây đếm
+   ngược"] Số giây đếm ngược qua JS (setInterval, xem IIFE cuối extra_scripts) - đồng thời chính
+   là cơ chế tự đóng (bỏ hẳn setTimeout 30000ms cũ, chỉ 1 nguồn sự thật duy nhất). Đổi câu chữ khi
+   người dùng bấm "Xem đầy đủ" (huỷ đếm ngược, xem JS). */
+#xn-fly-timer-note { margin: 0 14px 10px; font-size: .66rem; color: #9a8f77; text-align: center; }
+@media (max-width: 480px) { #xn-fly-timer-note { margin-left: 12px; margin-right: 12px; } }
+@media (max-width: 480px) {
+  #xn-fly { left: 12px; right: 12px; bottom: 12px; width: auto; }
+  #xn-fly-nk-wrap { padding: 8px 12px 2px; }
+  .xn-fly-nk-col li { font-size: .7rem; }
+  #xn-fly-expand { width: calc(100% - 24px); margin-left: 12px; margin-right: 12px; }
+  #xn-fly-cta { margin: 6px 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { #xn-fly { transition: opacity .2s ease; transform: none; } }
+</style>
+
+</head>
+<body>
+<main class="site-main">
+
+﻿<header class="topbar">
+    <a href="/" class="brand"><i class="fas fa-yin-yang" aria-hidden="true"></i> THIÊN CƠ</a>
+    
+    <div class="account">
+        
+            <a href="/login" class="btn-google"><i class="fab fa-google"></i> Đăng nhập với Google</a>
+        
+    </div>
+</header>
+<!-- [BỔ SUNG 2026-09-02, chỉ thị Chiến "xây dựng hệ thống thông báo dạng 1 dòng title chạy ngay
+     dưới category để hiện thị các thông báo của hệ thống dành cho user, không để thông báo trên
+     header gây rối mắt"] Thay thế badge từng đặt trong header (đã bỏ) - 1 dòng chữ chạy (marquee)
+     ngay dưới thanh nav, dùng chung cho MỌI thông báo hệ thống (hiện tại mới có 1 nguồn: nhắc hạn
+     xu thưởng, xem JS bên dưới) - ẩn mặc định, JS điền nội dung + hiện khi có thông báo đang hoạt
+     động. Chỉ user đăng nhập mới có nguồn thông báo hiện tại nên bọc trong điều kiện đăng nhập. -->
+
+<style>
+/* [BỔ SUNG 2026-09-02] Thanh thông báo hệ thống dạng chữ chạy (marquee), 1 dòng, ngay dưới nav. */
+.system-notice-ticker {
+    background: #fff7e6; border-bottom: 1px solid #ffe1a8; overflow: hidden;
+    white-space: nowrap; height: 30px; display: flex; align-items: center;
+}
+.system-notice-track {
+    display: inline-flex; white-space: nowrap;
+    color: #a15c00; font-weight: 600; font-size: 13px;
+    animation: system-notice-scroll 8s linear infinite;
+}
+/* 2 doan giong het nhau (JS gan cung noi dung) each kem 1 khoang trong sau no - dich chuyen
+   DUNG BANG do rong 1 doan (translateX(-50%) tren tong do rong track = 2 doan) nen luc doan 1
+   vua ra khoi man hinh thi doan 2 dang o DUNG vi tri doan 1 luc bat dau - lap lien tuc khong
+   khoang dung/giat. */
+.system-notice-seg { padding-right: 64px; }
+@keyframes system-notice-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .system-notice-track { animation: none; }
+    .system-notice-text-dup, #system-notice-text-dup { display: none; }
+}
+</style>
+<!-- [SỬA 2026-09-05, chỉ thị Chiến "ghim danh sách app hay dùng lên trên đầu... hiển thị 1 dòng
+     icon nhỏ + tên app... nếu người dùng không cài đặt ghim app nào [thì hiện] những app mà người
+     dùng hay vào nhất, còn nếu người dùng cài đặt ghim app nào thì hiển thị cố định app đó, cho
+     phép max 6 app ghim... có thể thay đổi danh sách tùy ý"] Thay thế hoàn toàn thanh
+     .app-switch-bar cũ (luôn hiện đủ 8 app, giống nhau cho mọi user) bằng lưới icon kiểu màn hình
+     điện thoại, cá nhân hoá theo app/nav_pins.py::resolve_app_order() - xem JS/CSS bên dưới.
+     App không lọt top vẫn xem đủ qua trang chủ (lưới FEATURES sẵn có), không cần link "xem tất
+     cả" riêng. -->
+<div id="pinned-apps-grid" class="pinned-apps-grid" aria-label="App đã ghim"></div>
+<div id="pinned-apps-modal" class="pinned-apps-modal-overlay" hidden>
+    <div class="pinned-apps-modal" role="dialog" aria-modal="true" aria-label="Chọn app ghim">
+        <div class="pinned-apps-modal-head">
+            <span>Tuỳ chỉnh app ghim (tối đa 6)</span>
+            <button type="button" class="pinned-apps-modal-close" id="pinned-apps-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="pinned-apps-modal-section">
+            <div class="pinned-apps-modal-label">Đã ghim</div>
+            <div id="pinned-apps-selected-list" class="pinned-apps-selected-list"></div>
+        </div>
+        <div class="pinned-apps-modal-section">
+            <div class="pinned-apps-modal-label">Chọn thêm</div>
+            <div id="pinned-apps-available-list" class="pinned-apps-available-list"></div>
+        </div>
+        <div class="pinned-apps-modal-foot">
+            <span id="pinned-apps-modal-hint" class="pinned-apps-modal-hint"></span>
+            <button type="button" class="btn-outline" id="pinned-apps-modal-save">Lưu</button>
+        </div>
+    </div>
+</div>
+<!-- [SỬA 2026-09-04, chỉ thị Chiến "vị trí hiển thị đang bị thông báo chạy che mất, cần tìm vị
+     trí khác không tranh chấp với thông báo chạy"] Banner khuyến mãi CHUYỂN xuống dưới thanh
+     chuyển-app (trước đứng sát ngay dưới #system-notice-ticker) - tách khỏi thanh thông báo cá
+     nhân (nhắc hạn xu/bài luận/lượt quay) vốn chiếm cùng 1 dải màu nổi bật ngay dưới nav, để 2
+     dải không xếp chồng liên tiếp gây rối mắt/che lẫn nhau. -->
+<div id="tc-promo-banner" class="tc-promo-banner" hidden>
+    <!-- [BỔ SUNG 2026-09-15, chỉ thị Chiến "cần bổ xung thêm link để người dùng có thể click vào
+         link để vào app luôn hoặc vào phần nào đó admin thiết đặt"] Doi tu <div> sang <a> - JS
+         ben duoi tu dat/xoa href theo tung khuyen mai (server tinh san o field "href", xem
+         home_router.py::promotions_active_public()). Khong co href -> giu class "tc-promo-no-
+         link" (con tro binh thuong, khong phai link) thay vi href="#" (tranh nhay len dau trang
+         khi bam). -->
+    <a id="tc-promo-banner-inner" class="tc-promo-banner-inner tc-promo-no-link" href="#">
+        <span class="tc-promo-fire">🔥</span>
+        <span class="tc-promo-text" id="tc-promo-text"></span>
+        <span class="tc-promo-countdown" id="tc-promo-countdown"></span>
+    </a>
+</div>
+
+<style>
+.tc-promo-banner {
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #ff4d4f 0%, #ff7a45 50%, #ffa940 100%);
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    overflow: hidden;
+}
+.tc-promo-banner-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.tc-promo-banner-inner.tc-promo-no-link { cursor: default; }
+.tc-promo-fire { font-size: 16px; }
+.tc-promo-text { letter-spacing: .2px; }
+.tc-promo-countdown {
+    background: rgba(255,255,255,.22);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+}
+@media (max-width: 480px) {
+    .tc-promo-banner-inner { font-size: 12.5px; padding: 7px 10px; }
+}
+</style>
+<script>
+(function () {
+    var bannerEl = document.getElementById('tc-promo-banner');
+    var linkEl = document.getElementById('tc-promo-banner-inner');
+    var textEl = document.getElementById('tc-promo-text');
+    var countdownEl = document.getElementById('tc-promo-countdown');
+    if (!bannerEl) return;
+
+    var appKey = (window.location.pathname.split('/')[1] || '');
+    var countdownTimer = null;
+
+    function formatCountdown(ms) {
+        if (ms <= 0) return '00:00:00';
+        var totalSec = Math.floor(ms / 1000);
+        var days = Math.floor(totalSec / 86400);
+        var hours = Math.floor((totalSec % 86400) / 3600);
+        var mins = Math.floor((totalSec % 3600) / 60);
+        var secs = totalSec % 60;
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        var hms = pad(hours) + ':' + pad(mins) + ':' + pad(secs);
+        return days > 0 ? (days + ' ngày ' + hms) : hms;
+    }
+
+    function startCountdown(endsAtIso) {
+        if (countdownTimer) clearInterval(countdownTimer);
+        var endsAt = new Date(endsAtIso).getTime();
+        function tick() {
+            var remain = endsAt - Date.now();
+            if (remain <= 0) {
+                countdownEl.textContent = '';
+                clearInterval(countdownTimer);
+                return;
+            }
+            countdownEl.textContent = 'Kết thúc sau: ' + formatCountdown(remain);
+        }
+        tick();
+        countdownTimer = setInterval(tick, 1000);
+    }
+
+    fetch('/api/promotions/active?app_key=' + encodeURIComponent(appKey))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+            var promos = (data && data.promotions) || [];
+            if (!promos.length) return;
+
+            var best = promos[0]; // server da sap xep % giam gia GIAM DAN.
+            var extra = promos.length - 1;
+            var text = best.message;
+            // [BỔ SUNG 2026-09-14, "chỉ khuyến mãi với 1 đối tượng thành viên" + quyết định
+            // "hiện cho tất cả, kèm ghi chú giới hạn"] audienceNote != null nghĩa là KM này giới
+            // hạn theo VIP - vẫn hiện banner cho MỌI người (kể cả chưa đăng nhập), chỉ thêm ghi
+            // chú để không gây hiểu lầm "ai cũng dùng được".
+            if (best.audienceNote) text += ' (' + best.audienceNote + ')';
+            if (extra > 0) text += ' · và ' + extra + ' ưu đãi khác';
+            textEl.textContent = text;
+
+            // [BỔ SUNG 2026-09-15, chỉ thị Chiến "cần bổ xung thêm link để người dùng có thể
+            // click vào link để vào app luôn hoặc vào phần nào đó admin thiết đặt"] href đã được
+            // server tính sẵn (link_url admin nhập, hoặc mặc định trang chính của app nếu
+            // scope="app") - client chỉ việc gắn/gỡ, không tự suy luận URL app ở đây.
+            if (best.href) {
+                linkEl.href = best.href;
+                linkEl.classList.remove('tc-promo-no-link');
+            } else {
+                linkEl.removeAttribute('href');
+                linkEl.classList.add('tc-promo-no-link');
+            }
+
+            var soonestEndsAt = promos.reduce(function (min, p) {
+                return (!min || new Date(p.endsAt) < new Date(min)) ? p.endsAt : min;
+            }, null);
+            if (soonestEndsAt) startCountdown(soonestEndsAt);
+
+            bannerEl.hidden = false;
+        })
+        .catch(function () { /* loi mang - im lang an banner, khong lam hong trang */ });
+})();
+</script>
+<script>
+(function () {
+    var gridEl = document.getElementById('pinned-apps-grid');
+    if (!gridEl) return;
+
+    var modalEl = document.getElementById('pinned-apps-modal');
+    var selectedListEl = document.getElementById('pinned-apps-selected-list');
+    var availableListEl = document.getElementById('pinned-apps-available-list');
+    var hintEl = document.getElementById('pinned-apps-modal-hint');
+    var saveBtn = document.getElementById('pinned-apps-modal-save');
+    var closeBtn = document.getElementById('pinned-apps-modal-close');
+
+    var MAX_PINNED = 6;
+    var SHORT_NAMES = {
+        khamthientuhoa: 'Khâm Thiên', tuvinamphai: 'Tử Vi', luchao: 'Lục Hào', batu: 'Bát Tự', tarot: 'Tarot',
+        thansohoc: 'Thần Số Học', simso: 'Mai Hoa Dịch Số', xemngay: 'Xem Ngày', danhtinhhoc: 'Danh Tính', labannghe: 'La Bàn Nghề'
+    };
+    var allApps = [];       // du 8 app (tu data.apps) - dung cho modal.
+    var appByKey = {};
+    var savedPinnedKeys = []; // danh sach app_key user DA LUU (rong = chua tu ghim, dang hien auto).
+    var fixedKeys = [];       // [18/10/2026] app GHIM CO DINH (Que hom nay): luon o dau, khong the bo, KHONG tinh vao toi da 6.
+    var selectedKeys = [];    // dang sua trong modal (chua luu).
+
+    function labelFor(app) { return SHORT_NAMES[app.app] || app.title; }
+
+    function dotClassFor(app) {
+        return app.freeAvailable === true ? 'pinned-app-dot-free'
+            : app.freeAvailable === false ? 'pinned-app-dot-used' : '';
+    }
+
+    function cellHtml(app) {
+        var currentPath = window.location.pathname;
+        var active = currentPath === app.homeUrl || currentPath.indexOf(app.homeUrl + '/') === 0;
+        var dot = dotClassFor(app);
+        return '<a href="' + app.homeUrl + '" class="pinned-app-cell' + (active ? ' active' : '') + (app.vipBadge ? ' vip' : '') + '">'
+            + '<span class="pinned-app-icon"><i class="fas ' + app.icon + '" aria-hidden="true"></i>'
+            + (dot ? '<span class="pinned-app-dot ' + dot + '" aria-hidden="true"></span>' : '')
+            + (app.freeBadge ? '<span class="pinned-app-free">MIỄN PHÍ</span>' : '')
+            + (app.vipBadge ? '<span class="pinned-app-vip"><i class="fas fa-crown" aria-hidden="true"></i> VIP</span>' : '')
+            + '</span>'
+            + '<span class="pinned-app-name">' + labelFor(app) + (app.vipBadge ? ' <span class="pinned-app-stars" title="Dịch vụ VIP 5 sao">★★★★★</span>' : '') + '</span>'
+            + '</a>';
+    }
+
+    // [BỔ SUNG 2026-09-05, chỉ thị Chiến "thêm 1 icon Home mặc định ở đầu tiên để người dùng
+    // thoát về trang home"] Pill Home KHÔNG qua API/không tính vào 6 app ghim - mirror ĐÚNG
+    // homePillHtml() cũ của thanh app-switch-bar (dựng tĩnh, luôn đứng ĐẦU).
+    function homeCellHtml() {
+        var active = window.location.pathname === '/';
+        return '<a href="/" class="pinned-app-cell' + (active ? ' active' : '') + '">'
+            + '<span class="pinned-app-icon"><i class="fas fa-house" aria-hidden="true"></i></span>'
+            + '<span class="pinned-app-name">Home</span>'
+            + '</a>';
+    }
+
+    function withFixed(list) {
+        var fixed = fixedKeys.map(function (k) { return appByKey[k]; }).filter(Boolean);
+        return fixed.concat(list.filter(function (a) { return fixedKeys.indexOf(a.app) === -1; }));
+    }
+
+    function renderGrid(pinnedApps, loggedIn) {
+        var html = homeCellHtml() + pinnedApps.map(cellHtml).join('');
+        if (loggedIn) {
+            html += '<button type="button" class="pinned-app-cell pinned-apps-edit-btn" id="pinned-apps-edit-btn" aria-label="Tuỳ chỉnh app ghim">'
+                + '<span class="pinned-app-icon"><i class="fas fa-gear" aria-hidden="true"></i></span>'
+                + '<span class="pinned-app-name">Tuỳ chỉnh</span>'
+                + '</button>';
+        }
+        gridEl.innerHTML = html;
+        var editBtn = document.getElementById('pinned-apps-edit-btn');
+        if (editBtn) editBtn.addEventListener('click', openModal);
+    }
+
+    function selectedRowHtml(app, index) {
+        return '<div class="pinned-apps-row" data-key="' + app.app + '">'
+            + '<i class="fas ' + app.icon + '" aria-hidden="true"></i>'
+            + '<span class="pinned-apps-row-name">' + labelFor(app) + '</span>'
+            + '<span class="pinned-apps-row-actions">'
+            + '<button type="button" class="pinned-apps-move-up"' + (index === 0 ? ' disabled' : '') + ' aria-label="Lên">&uarr;</button>'
+            + '<button type="button" class="pinned-apps-move-down"' + (index === selectedKeys.length - 1 ? ' disabled' : '') + ' aria-label="Xuống">&darr;</button>'
+            + '<button type="button" class="pinned-apps-remove" aria-label="Bỏ ghim">&times;</button>'
+            + '</span>'
+            + '</div>';
+    }
+
+    function availableRowHtml(app, disabled) {
+        return '<button type="button" class="pinned-apps-avail-item" data-key="' + app.app + '"' + (disabled ? ' disabled' : '') + '>'
+            + '<i class="fas ' + app.icon + '" aria-hidden="true"></i>'
+            + '<span>' + labelFor(app) + '</span>'
+            + '</button>';
+    }
+
+    function renderModalLists() {
+        var full = selectedKeys.length >= MAX_PINNED;
+        var fixedRows = fixedKeys.map(function (k) { return appByKey[k]; }).filter(Boolean).map(function (a) {
+            return '<div class="pinned-apps-fixed-row"><i class="fas ' + a.icon + '" aria-hidden="true"></i>'
+                + '<span class="pinned-apps-row-name">' + labelFor(a) + '</span>'
+                + '<span class="pinned-apps-fixed-tag"><i class="fas fa-thumbtack" aria-hidden="true"></i> Cố định · không tính vào 6 app</span></div>';
+        }).join('');
+        selectedListEl.innerHTML = fixedRows + (selectedKeys.length
+            ? selectedKeys.map(function (key, i) { return selectedRowHtml(appByKey[key], i); }).join('')
+            : '<div class="pinned-apps-empty-hint">Chưa ghim app nào - đang hiện tự động app hay dùng.</div>');
+
+        availableListEl.innerHTML = allApps
+            .filter(function (a) { return selectedKeys.indexOf(a.app) === -1 && fixedKeys.indexOf(a.app) === -1; })
+            .map(function (a) { return availableRowHtml(a, full); })
+            .join('');
+
+        hintEl.textContent = full
+            ? 'Đã đủ tối đa 6 app - bỏ bớt để chọn app khác.'
+            : (MAX_PINNED - selectedKeys.length) + ' chỗ trống còn lại.';
+    }
+
+    function openModal() {
+        selectedKeys = savedPinnedKeys.slice();
+        renderModalLists();
+        modalEl.hidden = false;
+    }
+
+    function closeModal() { modalEl.hidden = true; }
+
+    selectedListEl.addEventListener('click', function (e) {
+        var row = e.target.closest('.pinned-apps-row');
+        if (!row) return;
+        var key = row.getAttribute('data-key');
+        var idx = selectedKeys.indexOf(key);
+        if (e.target.closest('.pinned-apps-move-up') && idx > 0) {
+            selectedKeys.splice(idx - 1, 0, selectedKeys.splice(idx, 1)[0]);
+        } else if (e.target.closest('.pinned-apps-move-down') && idx < selectedKeys.length - 1) {
+            selectedKeys.splice(idx + 1, 0, selectedKeys.splice(idx, 1)[0]);
+        } else if (e.target.closest('.pinned-apps-remove')) {
+            selectedKeys.splice(idx, 1);
+        } else {
+            return;
+        }
+        renderModalLists();
+    });
+
+    availableListEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.pinned-apps-avail-item');
+        if (!btn || btn.disabled) return;
+        if (selectedKeys.length >= MAX_PINNED) return;
+        selectedKeys.push(btn.getAttribute('data-key'));
+        renderModalLists();
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeModal(); });
+
+    saveBtn.addEventListener('click', function () {
+        saveBtn.disabled = true;
+        fetch('/api/nav/pinned-apps', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app_keys: selectedKeys }),
+        }).then(function (r) { return r.json(); }).then(function (data) {
+            saveBtn.disabled = false;
+            if (!data || data.status !== 'success') return;
+            savedPinnedKeys = (data.pinnedApps || []).slice();
+            var pinnedApps = withFixed(savedPinnedKeys.length
+                ? savedPinnedKeys.map(function (k) { return appByKey[k]; }).filter(Boolean)
+                : autoFallbackApps);
+            renderGrid(pinnedApps, true);
+            closeModal();
+        }).catch(function () { saveBtn.disabled = false; });
+    });
+
+    var autoFallbackApps = [];
+
+    fetch('/api/nav/apps-status').then(function (r) { return r.json(); }).then(function (data) {
+        allApps = data.apps || [];
+        appByKey = {};
+        allApps.forEach(function (a) { appByKey[a.app] = a; });
+        fixedKeys = data.fixedApps || [];
+        var pinnedApps = data.pinned || [];        // da gom app co dinh o dau
+        var nguoiDung = pinnedApps.filter(function (a) { return fixedKeys.indexOf(a.app) === -1; });
+        savedPinnedKeys = data.isCustomPinned ? nguoiDung.map(function (a) { return a.app; }) : [];
+        autoFallbackApps = nguoiDung;
+        renderGrid(pinnedApps, !!data.loggedIn);
+    }).catch(function () {
+        gridEl.innerHTML = '';
+    });
+})();
+</script>
+<style>
+/* [SỬA 2026-09-05, chỉ thị Chiến "các app ghim khi hiển thị cần cho hiển thị ở giữa màn hình
+   thay vì đang lệch sang bên trái"] Cột GRID cố định px (không phải 1fr) + justify-content:center
+   - khi có ÍT HƠN 6 app (vd top 3 mặc định), lưới KHÔNG còn bị kéo giãn hết chiều rộng header rồi
+   dồn về bên trái, mà tự co lại đúng bằng số app đang có và canh giữa. */
+.pinned-apps-grid { display: grid; grid-template-columns: repeat(8, 70px); justify-content: center; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); }
+@media (max-width: 700px) {
+    .pinned-apps-grid { grid-template-columns: repeat(3, 70px); gap: 12px 10px; padding: 12px 14px; }
+}
+.pinned-app-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #555; background: none; border: none; font: inherit; cursor: pointer; padding: 0; }
+.pinned-app-icon { position: relative; width: 44px; height: 44px; border-radius: 14px; background: var(--hub-accent-soft, #f5f0ff); color: var(--hub-accent, #6f42c1); display: flex; align-items: center; justify-content: center; font-size: 18px; transition: background 0.15s, color 0.15s; }
+.pinned-app-cell:hover .pinned-app-icon, .pinned-app-cell.active .pinned-app-icon { background: var(--hub-accent, #6f42c1); color: #fff; }
+.pinned-app-name { font-size: 11px; font-weight: 600; text-align: center; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pinned-app-dot { position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #fff; }
+.pinned-app-dot-free { background: #2fb344; }
+/* [18/10/2026] nhan MIEN PHI (giong dai tren icon the app chinh) */
+.pinned-app-free { position: absolute; top: -8px; right: -16px; background: #16a34a; color: #fff; font-size: 8px; font-weight: 800; letter-spacing: .03em; line-height: 1; padding: 3px 6px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); white-space: nowrap; transform: rotate(8deg); pointer-events: none; }
+.pinned-app-dot-used { background: #c3c9d1; }
+/* [27/11/2026] app VIP 5 sao (khamthientuhoa): icon vang + nhan VIP + 5 sao */
+.pinned-app-cell.vip .pinned-app-icon, .pinned-app-icon.vip { background: linear-gradient(135deg, #8a6200, #e6b422 60%, #f7d56b); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #e6b422; }
+.pinned-app-vip { position: absolute; top: -9px; right: -14px; display: inline-flex; align-items: center; gap: 2px; background: linear-gradient(135deg, #7a5200, #d4a017 55%, #f7d56b); color: #fff; font-size: 8px; font-weight: 900; letter-spacing: .04em; line-height: 1; padding: 3px 5px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(122,82,0,.45); white-space: nowrap; transform: rotate(8deg); pointer-events: none; }
+.pinned-app-vip i { font-size: 8px; }
+.pinned-app-stars { display: block; color: #e6a100; font-size: 7px; letter-spacing: 1px; line-height: 1; margin-top: 1px; }
+.pinned-apps-edit-btn .pinned-app-icon { background: #f5f6fa; color: #888; }
+/* [18/10/2026] app GHIM CO DINH trong modal tuy chinh: dong khoa, khong co nut sua */
+.pinned-apps-fixed-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #f3faf5; border: 1px dashed #2fb344; margin-bottom: 6px; font-size: 14px; }
+.pinned-apps-fixed-row .pinned-apps-row-name { flex: 1; font-weight: 600; }
+.pinned-apps-fixed-tag { font-size: 11px; font-weight: 700; color: #1a7a42; white-space: nowrap; }
+
+.pinned-apps-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pinned-apps-modal-overlay[hidden] { display: none; }
+.pinned-apps-modal { background: #fff; border-radius: 16px; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; padding: 16px; }
+.pinned-apps-modal-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px; margin-bottom: 12px; }
+.pinned-apps-modal-close { background: none; border: none; font-size: 22px; line-height: 1; cursor: pointer; color: #888; }
+.pinned-apps-modal-label { font-size: 12px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 6px; }
+.pinned-apps-modal-section { margin-bottom: 14px; }
+.pinned-apps-row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; background: #f8f8fb; margin-bottom: 6px; font-size: 13px; }
+.pinned-apps-row-name { flex: 1; font-weight: 600; }
+.pinned-apps-row-actions { display: flex; align-items: center; gap: 2px; }
+.pinned-apps-row-actions button { width: 26px; height: 26px; border-radius: 8px; border: none; background: #fff; cursor: pointer; color: #666; }
+.pinned-apps-row-actions button:disabled { opacity: .3; cursor: default; }
+.pinned-apps-remove { color: #e5484d !important; }
+.pinned-apps-avail-item { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 20px; background: #f5f6fa; border: none; font-size: 12.5px; font-weight: 600; color: #555; cursor: pointer; margin: 0 6px 6px 0; }
+.pinned-apps-avail-item:disabled { opacity: .4; cursor: not-allowed; }
+.pinned-apps-empty-hint { font-size: 12.5px; color: #999; padding: 6px 0; }
+.pinned-apps-modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,.06); }
+.pinned-apps-modal-hint { font-size: 11.5px; color: #999; }
+</style>
+<style>
+.topbar-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.topbar-nav-link { padding: 6px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: #555; text-decoration: none; transition: background 0.15s, color 0.15s; }
+.topbar-nav-link:hover { background: rgba(0,0,0,0.04); color: var(--hub-accent, #6f42c1); }
+.topbar-nav-link.active { color: var(--hub-accent, #6f42c1); background: var(--hub-accent-soft, #f5f0ff); }
+.account-link { display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; padding: 4px 8px; border-radius: 8px; transition: background 0.15s; }
+.account-link:hover { background: rgba(0,0,0,0.04); }
+.account-xu-stack { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.xu-balance-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--hub-accent-soft, #f5f0ff); color: var(--hub-accent, #6f42c1); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.checkin-link { font-size: 11px; font-weight: 600; color: var(--hub-accent, #1f6b4a); line-height: 1.25; text-decoration: underline; text-underline-offset: 2px; max-width: min(280px, 42vw); }
+.account-link:hover .checkin-link { color: #155a3d; }
+/* Dark topbar (bài luận Lục Hào) — giữ link điểm danh dễ đọc */
+.topbar.topbar-dark .brand,
+.topbar.topbar-dark .user-name { color: #fff; }
+.topbar.topbar-dark .topbar-nav-link { color: rgba(255,255,255,0.85); }
+.topbar.topbar-dark .topbar-nav-link:hover,
+.topbar.topbar-dark .topbar-nav-link.active { color: #fff; background: rgba(255,255,255,0.12); }
+.topbar.topbar-dark .btn-outline { border-color: rgba(255,255,255,0.7); color: #fff; }
+.topbar.topbar-dark .btn-outline:hover { background: rgba(255,255,255,0.12); }
+.topbar.topbar-dark .account-link:hover { background: rgba(255,255,255,0.08); }
+/* [BỔ SUNG 2026-09-02, chỉ thị Chiến "Phễu 2 bước: Dropdown Navbar -> Trang chi tiết... biến cụm
+   Avatar + Tên + Tag [VIP] thành 1 thành phần có thể Hover/Click"] Dropdown xổ xuống khi hover/
+   focus vào cụm avatar+tên - chứa thẻ VIP mini (tái dùng NGUYÊN .vip-card/.vip-card-theme-* đã có
+   ở style.css, chỉ thu nhỏ qua .vip-card-mini) + link sang /vip-club. */
+/* [SỬA 2026-09-02, phát hiện qua báo cáo Chiến "di chuột xuống chỗ thẻ thì thẻ lại biến mất"]
+   `top: calc(100% + 10px)` tạo 1 khoảng TRỐNG hình học (không thuộc box phần tử nào) giữa trigger
+   và dropdown - chuột đi qua khoảng trống đó bị tính là "rời khỏi" trigger, kích hoạt
+   display:none TRƯỚC KHI chuột kịp chạm dropdown (lỗi kinh điển của dropdown CSS thuần). Sửa:
+   khoảng cách thị giác 10px chuyển thành padding-bottom NGAY TRÊN .account-menu-trigger (mở rộng
+   vùng hover xuống dưới - padding VẪN thuộc box của trigger nên không có khoảng chết), dropdown
+   áp thẳng top:100% theo box đã mở rộng đó (không dùng margin/gap riêng nữa). */
+.account-menu-trigger { position: relative; display: flex; align-items: center; gap: 8px; padding-bottom: 10px; }
+.account-vip-dropdown {
+    display: none; position: absolute; top: 100%; right: 0; z-index: 40;
+    width: 300px; background: #fff; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.22);
+    padding: 12px; border: 1px solid rgba(0,0,0,.06);
+}
+.account-menu-trigger:hover .account-vip-dropdown,
+.account-menu-trigger:focus-within .account-vip-dropdown { display: block; }
+.account-vip-dropdown .vip-card-mini { margin: 0 0 10px; aspect-ratio: 16/10; padding: 14px 16px; }
+.account-vip-dropdown .vip-card-mini .vip-card-name { font-size: 1.05rem; margin-bottom: 2px; }
+.account-vip-dropdown .vip-card-mini .vip-card-label { font-size: 9.5px; }
+.account-vip-dropdown .vip-card-mini .vip-card-progress-caption { font-size: .68rem; }
+.account-vip-dropdown .vip-card-mini .vip-card-top-message { font-size: .78rem; }
+.account-vip-dropdown .vip-card-mini .vip-card-badge { font-size: 1.1rem; top: 10px; right: 12px; }
+.account-vip-dropdown .vip-card-mini .vip-card-eco-label { font-size: 8px; top: 10px; left: 14px; }
+.account-vip-dropdown .vip-card-mini .vip-card-body { margin-top: 20px; }
+.vip-dropdown-free { margin-bottom: 10px; padding: 14px 16px; border-radius: 12px; background: #f5f6fa; }
+.vip-dropdown-free-title { font-size: .88rem; font-weight: 700; color: var(--hub-ink, #2d2d2d); display: flex; align-items: center; gap: 6px; }
+.vip-dropdown-free-title i { color: #8a8f98; }
+.vip-dropdown-free-caption { font-size: .78rem; color: #667; margin-top: 4px; }
+.vip-dropdown-link {
+    display: flex; align-items: center; justify-content: center; gap: 6px; font-size: .84rem;
+    font-weight: 700; color: var(--hub-accent, #6f42c1); text-decoration: none; padding: 6px 4px;
+    border-radius: 8px; transition: background .15s;
+}
+.vip-dropdown-link:hover { background: var(--hub-accent-soft, #f5f0ff); }
+@media (max-width: 700px) { .account-vip-dropdown { right: -12px; width: 260px; } }
+/* [SUA 2026-09-25, chi thi "giao dien mobile bi lech ve ben trai o moi giao dien"] .account KHONG cho
+   xuong dong - chip xu + link diem danh + thanh dung luong bai luan (min-width:170px, them 2026-09-24)
+   + 3 nut xep 1 hang rong ~678px tren man hinh 375px -> ca trang bi keo rong, lech trai. Tren mobile cho
+   header/khoi tai khoan xuong dong va thu nho thanh dung luong; khong doi gi o man hinh rong. */
+@media (max-width: 600px) {
+    .topbar { flex-wrap: wrap; row-gap: 8px; }
+    .topbar .account { flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; max-width: 100%; margin-left: auto; }
+    .account-menu-trigger, .account-link { min-width: 0; flex-wrap: wrap; }
+    .account-xu-stack { min-width: 0; max-width: 100%; }
+    .essay-limit-chip { min-width: 0 !important; width: 100%; }
+}
+.topbar.topbar-dark .xu-balance-chip { background: rgba(255,255,255,0.18); color: #fff; }
+.topbar.topbar-dark .checkin-link { color: #b8f5cc; }
+.topbar.topbar-dark .account-link:hover .checkin-link { color: #dfffe9; }
+
+#fq-fly {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999; width: 320px;
+    background: #fff; border-radius: 16px; overflow: hidden;
+    border: 1px solid #cdeedd;
+    box-shadow: 0 14px 34px rgba(20,90,60,.18), 0 2px 8px rgba(0,0,0,.08);
+    opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease;
+}
+#fq-fly.fq-fly-show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+#fq-fly-close {
+    position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border: none;
+    background: rgba(255,255,255,.28); color: #fff; border-radius: 50%; font-size: 15px;
+    line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .15s; z-index: 2;
+}
+#fq-fly-close:hover { background: rgba(255,255,255,.44); }
+#fq-fly-headbar {
+    background: linear-gradient(135deg, #2b8a5e, #1f6b4a);
+    color: #fff; padding: 10px 32px 9px 14px; font-size: .86rem; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+}
+#fq-fly-body { padding: 10px 14px 2px; }
+#fq-fly-cards { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.fq-fly-card {
+    display: block; padding: 6px 10px; border-radius: 8px; background: #f3faf5; border: 1px solid #cdeedd;
+    text-decoration: none; font-size: .72rem; color: #1f6b4a; line-height: 1.4;
+}
+.fq-fly-card-expiry { display: block; font-size: .64rem; color: #6b8f7a; }
+#fq-fly-empty-hint { font-size: .72rem; color: #667; margin: 0 0 8px; }
+#fq-fly-xu-summary { font-size: .72rem; color: #2b5a3f; line-height: 1.7; margin-bottom: 6px; }
+#fq-fly-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: #eafaf1; color: #1f6b4a; font-weight: 700;
+    font-size: .8rem; border-radius: 10px; padding: 8px 10px; text-decoration: none;
+    margin: 0 14px 10px;
+}
+#fq-fly-cta:hover { background: #d7f3e3; }
+#fq-fly-timer-note { margin: 0 14px 10px; font-size: .66rem; color: #9a8f77; text-align: center; }
+@media (max-width: 480px) { #fq-fly { left: 12px; right: 12px; bottom: 12px; width: auto; } #fq-fly-timer-note { margin-left: 12px; margin-right: 12px; } }
+@media (prefers-reduced-motion: reduce) { #fq-fly { transition: opacity .2s ease; transform: none; } }
+</style>
+
+
+<style>
+.tc-disc-overlay {
+  position: fixed; inset: 0; z-index: 10080;
+  background: rgba(15, 20, 18, 0.6);
+  display: none; align-items: center; justify-content: center;
+  padding: 16px; box-sizing: border-box;
+}
+.tc-disc-overlay.open { display: flex; }
+.tc-disc-modal {
+  width: min(560px, 100%);
+  max-height: 88vh;
+  display: flex; flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  padding: 24px 22px 18px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #222;
+}
+.tc-disc-modal h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #b3261e;
+  display: flex; align-items: center; gap: 8px;
+}
+.tc-disc-body {
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #333;
+  background: #f7f4ee;
+  border: 1px solid #ece4d3;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.tc-disc-body a { color: #1f6b4a; font-weight: 600; }
+.tc-disc-check {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  margin-bottom: 16px;
+  user-select: none;
+}
+.tc-disc-check input {
+  width: 18px; height: 18px; flex: 0 0 auto; margin-top: 2px; cursor: pointer;
+}
+.tc-disc-footer { display: flex; justify-content: flex-end; }
+.tc-disc-confirm-btn {
+  border: none; border-radius: 10px; padding: 11px 22px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  background: #1f6b4a; color: #fff;
+}
+.tc-disc-confirm-btn:disabled {
+  background: #b9c4bd; cursor: not-allowed;
+}
+</style>
+
+<div class="tc-disc-overlay" id="tc-disc-overlay" role="dialog" aria-modal="true" hidden>
+  <div class="tc-disc-modal">
+    <h2 id="tc-disc-title"><i class="fas fa-triangle-exclamation"></i> <span></span></h2>
+    <div class="tc-disc-body" id="tc-disc-body"></div>
+    <label class="tc-disc-check">
+      <input type="checkbox" id="tc-disc-checkbox">
+      <span id="tc-disc-checklabel"></span>
+    </label>
+    <div class="tc-disc-footer">
+      <button type="button" class="tc-disc-confirm-btn" id="tc-disc-confirm-btn" disabled></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (window.__tcDisclaimerBooted) return;
+  window.__tcDisclaimerBooted = true;
+
+  var cache = {};
+  var overlay = document.getElementById('tc-disc-overlay');
+  var titleEl = document.querySelector('#tc-disc-title span');
+  var bodyEl = document.getElementById('tc-disc-body');
+  var checkLabelEl = document.getElementById('tc-disc-checklabel');
+  var checkbox = document.getElementById('tc-disc-checkbox');
+  var confirmBtn = document.getElementById('tc-disc-confirm-btn');
+  if (!overlay || !confirmBtn) return;
+
+  var pendingResolve = null;
+
+  function fetchConfig(appKey) {
+    if (cache[appKey]) return Promise.resolve(cache[appKey]);
+    return fetch('/api/disclaimer/' + encodeURIComponent(appKey), { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { cache[appKey] = d; return d; })
+      .catch(function () { return { available: false }; });
+  }
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    overlay.hidden = true;
+  }
+
+  // Lop 2 (post-action, footer): cac trang goi window.tcRequireDisclaimer() TRUOC hanh dong that
+  // se co san config trong cache o day — dung ham nay de render lai noi dung cho phan "chan bai
+  // luan giai", KHONG can goi API lan 2. Tra ve null neu chua fetch (vd chua tung goi requireDisclaimer).
+  window.tcGetDisclaimerConfig = function (appKey) {
+    return cache[appKey] || null;
+  };
+
+  // Nap truoc (KHONG hien modal) de lop 2 (footer) co san du lieu tu DB ngay khi bai luan render,
+  // ma khong can nguoi dung phai di qua 1 "hanh dong duoc gate" nao ca — dung cho trang co footer
+  // dong (vd luchao.js goi tcPrefetchDisclaimer('luchao') som trong luc khoi tao trang).
+  window.tcPrefetchDisclaimer = function (appKey) {
+    return fetchConfig(appKey);
+  };
+
+  checkbox.addEventListener('change', function () {
+    confirmBtn.disabled = !checkbox.checked;
+  });
+
+  // API DUY NHAT can goi truoc hanh dong that (bam nut Luan giai / thanh toan).
+  // Tra ve Promise<boolean> — resolve(true) khi duoc phep di tiep, KHONG bao gio resolve(false)
+  // (neu nguoi dung khong xac nhan thi Promise cu treo, hanh dong that khong bao gio duoc goi).
+  window.tcRequireDisclaimer = function (appKey, actionContext) {
+    return fetchConfig(appKey).then(function (cfg) {
+      if (!cfg.available) return true; // chua cau hinh -> khong chan, tranh gay luong luan giai
+
+      var lsKey = 'tc_disclaimer_' + appKey + '_v' + cfg.version;
+      var skip = cfg.alreadyAccepted === true
+        || (cfg.alreadyAccepted === null && window.localStorage && localStorage.getItem(lsKey) === '1');
+      if (skip) return true;
+
+      return new Promise(function (resolve) {
+        pendingResolve = resolve;
+        titleEl.textContent = cfg.title || 'TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM';
+        bodyEl.innerHTML = cfg.bodyHtml || '';
+        checkLabelEl.textContent = cfg.checkboxLabel || '';
+        confirmBtn.textContent = cfg.confirmLabel || 'Xác nhận & Tiếp tục';
+        checkbox.checked = false;
+        confirmBtn.disabled = true;
+        overlay.hidden = false;
+        overlay.classList.add('open');
+
+        var onConfirm = function () {
+          if (confirmBtn.disabled) return;
+          try {
+            if (window.localStorage) localStorage.setItem(lsKey, '1');
+          } catch (e) {}
+          fetch('/api/disclaimer/' + encodeURIComponent(appKey) + '/ack', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ version: cfg.version, action_context: actionContext || null }),
+          }).catch(function () {});
+          confirmBtn.removeEventListener('click', onConfirm);
+          closeModal();
+          if (pendingResolve) { pendingResolve(true); pendingResolve = null; }
+        };
+        confirmBtn.addEventListener('click', onConfirm);
+      });
+    });
+  };
+
+  // [08/10/2026, chỉ đạo Chiến "miễn trừ trách nhiệm của các app khác cần bổ sung giống Lục Hào"] Mọi khối miễn trừ cuối bài luận giải (sinh bằng JS hay viết sẵn trong template) gắn
+  // data-disclaimer-app="<app_key>" sẽ được NẠP nội dung đầy đủ từ DB (bản riêng của app, hoặc __default__ nếu app chưa có bản riêng) - sửa tại /admin/disclaimers, không cần deploy.
+  // Nội dung viết sẵn trong HTML/JS chỉ là bản dự phòng khi API lỗi. App mới: thêm data-disclaimer-app vào khối .ai-disclaimer là đủ (xem docs/checklist-app-moi.md).
+  function tcEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var hydrateQueued = false;
+  function tcHydrateDisclaimers() {
+    hydrateQueued = false;
+    var list = document.querySelectorAll('[data-disclaimer-app]:not([data-dh])');
+    Array.prototype.forEach.call(list, function (el) {
+      el.setAttribute('data-dh', 'pending');
+      var app = el.getAttribute('data-disclaimer-app');
+      fetchConfig(app).then(function (cfg) {
+        if (cfg && cfg.available && cfg.bodyHtml) {
+          el.innerHTML = '<strong class="disc-title">' + tcEsc(cfg.title || 'TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM') + ':</strong> ' + cfg.bodyHtml;
+        }
+      }).catch(function () { /* giữ bản dự phòng */ }).then(function () {
+        el.setAttribute('data-dh', 'done');
+        document.dispatchEvent(new Event('tc:disclaimer-hydrated'));
+      });
+    });
+  }
+  function tcQueueHydrate() {
+    if (hydrateQueued) return;
+    hydrateQueued = true;
+    setTimeout(tcHydrateDisclaimers, 30);
+  }
+  if ('MutationObserver' in window) new MutationObserver(tcQueueHydrate).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tcQueueHydrate); else tcQueueHydrate();
+
+  
+})();
+</script>
+
+
+<!-- [SỬA 2026-09-02, chỉ thị Chiến "Xóa bỏ hoàn toàn khối thẻ VIP 3D lớn đang hiển thị ở giữa
+     trang Home... phễu 2 bước: Dropdown Navbar -> Trang chi tiết"] Thẻ VIP KHÔNG còn ở trang chủ -
+     chuyển hẳn sang dropdown ở _header.html (mini card) + trang /vip-club riêng (hero card lớn +
+     bảng so sánh đặc quyền + CTA). Xem app/templates/vip_club.html. -->
+
+<div id="lucky-wheel-banner">
+    <div id="lw-collapsed-bar" onclick="lwExpand()">
+        <span id="lw-collapsed-text">🎡 Bạn đã hết lượt quay hôm nay — bấm để xem Vòng quay may mắn</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+    <div id="lw-expanded-content">
+        <button type="button" id="lw-collapse-btn" onclick="lwCollapse()" title="Thu gọn"><i class="fas fa-chevron-up"></i></button>
+        <span class="lw-spark s1">✨</span><span class="lw-spark s2">⭐</span><span class="lw-spark s3">✨</span>
+        <h2>🌕 Vòng quay may mắn</h2>
+        <p class="lw-sub">Quay ngay để nhận xu miễn phí!</p>
+        <div id="lucky-wheel-widget">
+            <div id="lucky-wheel-canvas-wrap">
+                <div id="lucky-wheel-pointer"></div>
+                <svg id="lucky-wheel-svg" viewBox="0 0 260 260"></svg>
+            </div>
+            <div class="lw-balance">Số lượt quay còn lại: <b id="lw-balance-num">0</b></div>
+            <button type="button" class="lw-spin-btn" id="lw-spin-btn" onclick="lwSpin()">QUAY NGAY</button>
+            <div class="lw-result" id="lw-result"></div>
+        </div>
+        <div id="lw-no-spin-msg" style="display:none;">
+            🎡 Bạn không có lượt quay nào — xem thể lệ bên dưới để biết cách nhận thêm lượt quay.
+            <div class="lw-progress-wrap" id="lw-progress-wrap" style="display:none;">
+                <div class="lw-progress-label">Tiến trình dùng xu: <b id="lw-progress-text">0/0 xu</b></div>
+                <div class="lw-progress-bar"><div class="lw-progress-fill" id="lw-progress-fill" style="width:0%;"></div></div>
+            </div>
+        </div>
+        <div class="lw-terms" id="lw-terms" style="display:none;">
+            <div class="lw-tab-header">
+                <button type="button" class="lw-tab-btn active" onclick="lwSwitchTab(this,'terms')">Thể lệ</button>
+                <button type="button" class="lw-tab-btn" onclick="lwSwitchTab(this,'recent')">10 lượt quay gần nhất</button>
+                <button type="button" class="lw-tab-btn" onclick="lwSwitchTab(this,'leaderboard')">Top điểm cao nhất</button>
+            </div>
+            <div class="lw-tab-panel active" id="lw-tab-terms"></div>
+            <div class="lw-tab-panel" id="lw-tab-recent"><div class="lw-list-loading">Đang tải...</div></div>
+            <div class="lw-tab-panel" id="lw-tab-leaderboard"><div class="lw-list-loading">Đang tải...</div></div>
+        </div>
+    </div>
+</div>
+
+<!-- [BỔ SUNG 2026-09-15, chỉ thị Chiến "người dùng có thể không biết mình có lượt dùng miễn phí
+     nào - thêm 1 khối nhỏ hiển thị các lượt dùng miễn phí + hạn dùng ở trên trang home"] Chỉ hiện
+     cho user ĐÃ đăng nhập (free_ticket_cards luôn rỗng cho khách - xem home_router.py::home()).
+     Dữ liệu/URL đích được server tính sẵn (free_ticket_cards) - template chỉ render, không tự
+     suy luận app/URL ở đây. -->
+
+
+<section class="hero">
+    <h1>Thiên Cơ - Hệ Thống Huyền Học ứng dụng AI</h1>
+    <p>Xem số mệnh , gieo quẻ, xem ngày, chọn số - tất cả trong một nơi</p>
+</section>
+
+
+<div class="feature-groups">
+    
+    <section class="feature-group" id="group-so-menh">
+        <div class="feature-group-head">
+            <h2>Xem Số Mệnh</h2>
+            <p>Vận mệnh trọn đời, dựa trên ngày/giờ sinh</p>
+        </div>
+        <div class="feature-grid">
+            
+            
+            <a href="/khamthientuhoa" class="feature-card app-khamthientuhoa">
+            
+                
+                <span class="badge-school">Tử Vi</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-dragon" aria-hidden="true"></i>
+                    <span class="vip-crown-tag"><i class="fas fa-crown" aria-hidden="true"></i> VIP</span>
+                </div>
+                <h3>Khâm Thiên Tứ Hóa</h3>
+                <div class="vip-stars" aria-label="Dịch vụ VIP 5 sao"><span class="vip-stars-row">★★★★★</span><span class="vip-stars-text">Dịch vụ VIP 5 sao</span></div>
+                <p>Khâm Thiên Tứ Hóa trường phái Tử vi xuất phát từ cung đình sử dụng Tự hóa và phi cung luận đoán theo dòng khí luân chuyển có độ chính xác rất cao</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/tuvinamphai" class="feature-card app-tuvinamphai">
+            
+                
+                <span class="badge-school">Tử Vi</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Tử Vi Nam Phái</h3>
+                
+                <p>Lập lá số Tử Vi Đẩu Số theo trường phái Nam Phái — luận mệnh qua 12 cung số</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/tuvinamphai/lessons" class="feature-card app-tuvinamphai">
+            
+                
+                <span class="badge-school">Tử Vi</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Tử Vi</h3>
+                
+                <p>Thư viện bài học luận giải Tử Vi Nam Phái công khai</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/batu" class="feature-card app-batu">
+            
+                
+                <span class="badge-school">Bát Tự</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-dharmachakra" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bát Tự Tứ Trụ</h3>
+                
+                <p>Lập lá số, luận giải Vượng Suy chuyên sâu bởi AI</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/batu/lessons" class="feature-card app-batu">
+            
+                
+                <span class="badge-school">Bát Tự</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Bát Tự</h3>
+                
+                <p>Thư viện bài học luận giải Bát Tự Vượng Suy công khai</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/manhphai" class="feature-card app-manhphai">
+            
+                
+                <span class="badge-school">Bát Tự</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-eye-low-vision" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bát Tự Manh Phái</h3>
+                
+                <p>Tố công / thể-dụng / khách-chủ — luận giải theo trường phái Manh Phái (盲派)</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/manhphai/lessons" class="feature-card app-manhphai">
+            
+                
+                <span class="badge-school">Bát Tự</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Manh Phái</h3>
+                
+                <p>Thư viện bài học luận giải Bát Tự Manh Phái công khai</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/battucachcuc" class="feature-card app-battucachcuc">
+            
+                
+                <span class="badge-school">Bát Tự</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-cubes-stacked" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bát Tự Cách Cục</h3>
+                
+                <p>Cách cục theo Nguyệt Lệnh — Chủ cách, Cách phụ, Dụng Thần / Tướng Thần, Thành–Phá cách</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/battucachcuc/lessons" class="feature-card app-battucachcuc">
+            
+                
+                <span class="badge-school">Bát Tự</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Bát Tự Cách Cục</h3>
+                
+                <p>Thư viện bài học luận giải Bát Tự Cách Cục công khai</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/thansohoc" class="feature-card app-thansohoc">
+            
+                
+                <span class="badge-school">Thần Số Học</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-hashtag" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Thần Số Học</h3>
+                
+                <p>Số chủ đạo, chu kỳ vận — đọc vận mệnh qua ngày sinh và tên</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/thansohoc/lessons" class="feature-card app-thansohoc">
+            
+                
+                <span class="badge-school">Thần Số Học</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-scroll" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Thần Số</h3>
+                
+                <p>Thư viện bài học luận giải Thần Số Học công khai</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/danhtinhhoc" class="feature-card app-danhtinhhoc">
+            
+                
+                <span class="badge-school">Tên Việt</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-signature" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Danh Tính Học</h3>
+                
+                <p>Đánh giá tên bạn đang cân nhắc (điểm âm vận theo quy ước) và tìm tên theo họ và tiêu chí; xem thêm theo chữ Hán</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/danhtinhhoc/lessons" class="feature-card app-danhtinhhoc">
+            
+                
+                <span class="badge-school">Tên Việt</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Danh Tính Học</h3>
+                
+                <p>Thư viện bài đánh giá tên chuyên sâu công khai (bài dùng vé miễn phí)</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <div class="feature-card coming-soon app-luongthiphitinh" aria-disabled="true">
+            
+                
+                <span class="badge-school">Tử Vi</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-compass" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Lương Phái Phi Tinh</h3>
+                
+                <p>Tử Vi phi tinh hệ Lương Phái — an sao theo TuViLogic, phi hoá Lộc Quyền Khoa Kỵ</p>
+                
+                <span class="badge-soon">Sắp ra mắt</span>
+            
+            </div>
+            
+            
+            
+            <div class="feature-card coming-soon app-luongthiphitinh" aria-disabled="true">
+            
+                
+                <span class="badge-school">Tử Vi</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Lương Phái Phi Tinh</h3>
+                
+                <p>Thư viện bài luận giải Lương Phái Phi Tinh công khai</p>
+                
+                <span class="badge-soon">Sắp ra mắt</span>
+            
+            </div>
+            
+            
+        </div>
+    </section>
+    
+    <section class="feature-group" id="group-su-viec">
+        <div class="feature-group-head">
+            <h2>Xem Sự Việc / Quyết Định</h2>
+            <p>Hỏi một việc cụ thể, không cần biết mệnh</p>
+        </div>
+        <div class="feature-grid">
+            
+            
+            <a href="/luchao" class="feature-card app-luchao">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-yin-yang" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Gieo Quẻ Lục Hào</h3>
+                
+                <p>Lập quẻ, luận giải chi tiết chuyên sâu bởi chuyên gia Lục Hào</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/luchao/lessons" class="feature-card app-luchao">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-scroll" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Quẻ Mẫu Luận Giải</h3>
+                
+                <p>Thư viện bài học luận giải quẻ mẫu Lục Hào công khai</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/xem-serial-tien" class="feature-card app-simso">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-money-bill-wave" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Xem Serial Tiền</h3>
+                
+                <p>Bốc số từ tờ tiền, hỏi bất kỳ việc gì bạn đang quan tâm.</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/xem-3-so" class="feature-card app-simso">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-hashtag" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Xem Theo 3 Số Tự Chọn</h3>
+                
+                <p>Chọn 3 con số bất kỳ, hỏi việc bạn đang quan tâm.</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/rut-the-tre" class="feature-card app-simso">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-scroll" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Rút Thẻ Tre</h3>
+                
+                <p>Bấm rút thẻ, hệ thống tự sinh số — hỏi việc bạn muốn xem.</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/xem-theo-thoi-gian" class="feature-card app-simso">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-clock" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Xem Theo Thời Gian</h3>
+                
+                <p>Lập quẻ theo thời điểm hiện tại, hỏi việc bạn đang quan tâm.</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/tarot" class="feature-card app-tarot">
+            
+                
+                <span class="badge-school">Tarot</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-clone" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Tarot</h3>
+                
+                <p>Trải bài Tarot — luận giải biểu tượng và lời khuyên theo chủ đề</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/tarot/lessons" class="feature-card app-tarot">
+            
+                
+                <span class="badge-school">Tarot</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Tarot</h3>
+                
+                <p>Thư viện bài học luận giải Tarot công khai</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/kymon" class="feature-card app-kymon">
+            
+                
+                <span class="badge-school">Kỳ Môn</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-th" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Kỳ Môn</h3>
+                
+                <p>Kỳ Môn Độn Giáp — chọn thời, phương vị và cửa sinh cho việc lớn</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/kymon/lessons" class="feature-card app-kymon">
+            
+                
+                <span class="badge-school">Kỳ Môn</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Kỳ Môn</h3>
+                
+                <p>Thư viện bài luận giải Kỳ Môn Độn Giáp miễn phí công khai</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/quehangngay" class="feature-card app-quehangngay">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-yin-yang" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Quẻ hôm nay</h3>
+                
+                <p>Mỗi ngày một quẻ Kinh Dịch — gợi ý hành động nhẹ nhàng cho ngày mới</p>
+                
+                <span class="badge-free-quota">
+                    <i class="fas fa-gift"></i> Miễn phí · mỗi ngày một quẻ
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/labannghe" class="feature-card app-labannghe">
+            
+                
+                <span class="badge-school">Nghề nghiệp</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-compass" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>La Bàn Nghề — Định hướng nghề nghiệp trong kỷ nguyên AI</h3>
+                
+                <p>Xem công việc của bạn tiếp xúc với AI ở đâu, lợi thế nào nên giữ và lộ trình kỹ năng — xu hướng, không phải dự đoán</p>
+                
+                <span class="badge-free-quota">
+                    <i class="fas fa-gift"></i> Miễn phí
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/labannghe/lessons" class="feature-card app-labannghe">
+            
+                
+                <span class="badge-school">Nghề nghiệp</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Báo cáo La Bàn Nghề</h3>
+                
+                <p>Thư viện báo cáo nghề nghiệp công khai (đã ẩn thông tin cá nhân)</p>
+                
+                
+            
+            </a>
+            
+            
+        </div>
+    </section>
+    
+    <section class="feature-group" id="group-ngay-gio">
+        <div class="feature-group-head">
+            <h2>Xem Ngày Giờ</h2>
+            <p>Chọn thời điểm tốt để hành động</p>
+        </div>
+        <div class="feature-grid">
+            
+            
+            <a href="/xemngay" class="feature-card app-xemngay">
+            
+                
+                <span class="badge-school">Xem Ngày</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Xem Ngày Tốt Xấu</h3>
+                
+                <p>Chọn ngày tốt cho khai trương, cưới hỏi, xuất hành...</p>
+                
+                <span class="badge-free-quota">
+                    <i class="fas fa-gift"></i> Luôn miễn phí xem ngày theo dân gian
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/xemngay/lich" class="feature-card app-xemngay">
+            
+                
+                <span class="badge-school">Xem Ngày</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Lịch Xem Ngày</h3>
+                
+                <p>Tra cứu Trạch Cát + bài luận AI công khai theo từng ngày</p>
+                
+                
+            
+            </a>
+            
+            
+        </div>
+    </section>
+    
+    <section class="feature-group" id="group-vat-pham">
+        <div class="feature-group-head">
+            <h2>Xem Vật Phẩm / Con Số</h2>
+            <p>Đọc đặc tính từ số điện thoại, CCCD, biển số xe</p>
+        </div>
+        <div class="feature-grid">
+            
+            
+            <a href="/xem-so-dien-thoai" class="feature-card app-simso">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Xem Số Điện Thoại</h3>
+                
+                <p>Đọc nhịp độ thông tin và ấn tượng giao tiếp từ dãy số.</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/xem-can-cuoc" class="feature-card app-simso">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-id-card" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Xem Số Căn Cước</h3>
+                
+                <p>Lập quẻ Mai Hoa từ số CCCD.</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/xem-bien-so" class="feature-card app-simso">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-car" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Xem Biển Số Xe</h3>
+                
+                <p>Lập quẻ Mai Hoa từ số seri biển số.</p>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/mai-hoa-dich-so" class="feature-card app-simso">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Mai Hoa Dịch Số</h3>
+                
+                <p>Xem tất cả cách lập quẻ → số điện thoại, CCCD, biển số, serial tiền, 3 số tự chọn, rút thẻ tre, theo thời điểm</p>
+                
+                <span class="badge-free-quota ">
+                    <i class="fas fa-gift"></i> Miễn phí 1 lượt / app (đăng nhập để dùng) — nhận khi kích hoạt tài khoản; nhận lại khi điểm danh đủ 7 ngày (mỗi lượt có hạn sử dụng 7 ngày kể từ ngày cấp)
+                </span>
+                
+                
+            
+            </a>
+            
+            
+            
+            <a href="/simso/lessons" class="feature-card app-simso">
+            
+                
+                <span class="badge-school">Kinh Dịch</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-book-open" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Bài Luận Mai Hoa Dịch Số</h3>
+                
+                <p>Thư viện bài luận Mai Hoa Dịch Số công khai</p>
+                
+                
+            
+            </a>
+            
+            
+        </div>
+    </section>
+    
+    <section class="feature-group" id="group-phong-thuy">
+        <div class="feature-group-head">
+            <h2>Phong Thủy &amp; Không Gian Sống</h2>
+            <p>Hướng, bố cục và hóa giải không gian</p>
+        </div>
+        <div class="feature-grid">
+            
+            
+            <div class="feature-card coming-soon app-phongthuy" aria-disabled="true">
+            
+                
+                <span class="badge-school">Phong Thủy</span>
+                
+                <div class="feature-icon">
+                    <i class="fas fa-compass" aria-hidden="true"></i>
+                    
+                </div>
+                <h3>Phong Thủy</h3>
+                
+                <p>La bàn / hình thế — chọn hướng, hóa giải và bố cục không gian</p>
+                
+                <span class="badge-soon">Sắp ra mắt</span>
+            
+            </div>
+            
+            
+        </div>
+    </section>
+    
+</div>
+
+
+<!-- [BỔ SUNG 2026-09-03, chỉ thị Chiến "fly modal góc dưới bên phải trang chủ" + SỬA cùng ngày "tối
+     ưu diện tích - đẩy âm/dương lên 1 dòng, 2 cột nên làm/nên tránh, CTA Xem đầy đủ mở rộng widget" +
+     "chỉ hiện buổi sáng tới 12h trưa (GMT+7), chiều tối không hiện"] show_xn_fly_widget do SERVER
+     tính theo GMT+7 (home_router.py::home()) - điều kiện Jinja bọc ngoài quyết định CÓ GỬI markup
+     widget về trình duyệt hay không, không phải ẩn bằng CSS/JS (đúng tinh thần "chiều tối KHÔNG
+     hiện", không chỉ là hiện rồi ẩn ngay). Nội dung bên trong điền qua JS (IIFE cuối extra_scripts)
+     - rỗng lúc render để không lộ layout trống nếu fetch chậm/lỗi. -->
+<div id="xn-fly" aria-live="polite">
+    <button type="button" id="xn-fly-close" aria-label="Đóng">&times;</button>
+    <div id="xn-fly-datebar">
+        <span><i class="fas fa-calendar-day"></i> <b id="xn-fly-daynum">&nbsp;</b> <span id="xn-fly-weekday"></span></span>
+        <span id="xn-fly-lunar">Âm lịch —</span>
+    </div>
+    <div id="xn-fly-nk-wrap">
+        <div class="xn-fly-nk-col nen">
+            <p class="xn-fly-nk-title"><i class="fas fa-circle-check"></i> Nên làm</p>
+            <ul id="xn-fly-nen-list"></ul>
+        </div>
+        <div class="xn-fly-nk-col kieng">
+            <p class="xn-fly-nk-title"><i class="fas fa-circle-xmark"></i> Nên tránh</p>
+            <ul id="xn-fly-kieng-list"></ul>
+        </div>
+    </div>
+    <button type="button" id="xn-fly-expand">Xem đầy đủ <i class="fas fa-chevron-down"></i></button>
+    <div id="xn-fly-gio-wrap">
+        <div class="xn-fly-gio-row hoang">
+            <p class="xn-fly-gio-title"><i class="fas fa-sun"></i> Giờ Hoàng Đạo</p>
+            <div class="xn-fly-gio-chips" id="xn-fly-gio-hoang"></div>
+        </div>
+        <div class="xn-fly-gio-row hac">
+            <p class="xn-fly-gio-title"><i class="fas fa-moon"></i> Giờ Hắc Đạo</p>
+            <div class="xn-fly-gio-chips" id="xn-fly-gio-hac"></div>
+        </div>
+    </div>
+    <a href="/xemngay" id="xn-fly-cta">Xem ngày chi tiết <i class="fas fa-arrow-right"></i></a>
+    <!-- [BỔ SUNG 2026-09-03, chỉ thị Chiến "thêm ghi chú tự mất sau 30 giây đồng thời hiển thị giây
+         đếm ngược"] Số giây điền/đếm qua JS (xn-fly-timer-sec). -->
+    <p id="xn-fly-timer-note">Tự đóng sau <span id="xn-fly-timer-sec">15</span> giây</p>
+</div>
+
+
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-brand">
+            <a href="/" class="site-footer-logo"><i class="fas fa-yin-yang"></i> THIÊN CƠ</a>
+            <p class="site-footer-tagline">Thiên Cơ - Hệ Thống Huyền Học ứng dụng AI</p>
+        </div>
+        <nav class="site-footer-nav" aria-label="Liên kết chân trang">
+            <div class="site-footer-col">
+                <h3>Thiên Cơ Hub</h3>
+                <ul>
+                    <li><a href="/sitemap">Sơ đồ trang</a></li>
+                    <li><a href="/sitemap.xml">Sitemap XML</a></li>
+                    <li><a href="https://khamthientuhoa.com/" target="_blank" rel="noopener noreferrer">Khâm Thiên Tứ Hóa</a></li>
+                </ul>
+            </div>
+            <div class="site-footer-col site-footer-col-wide">
+                <h3>Kho Sách Quý</h3>
+                <ul class="site-footer-ksq">
+                    <li><a href="https://tuvi.khosachquy.com/" target="_blank" rel="noopener noreferrer">Tử Vi Đẩu Số</a></li>
+                    <li><a href="https://battu.khosachquy.com/" target="_blank" rel="noopener noreferrer">Bát Tự Tứ Trụ</a></li>
+                    <li><a href="https://kinhdich.khosachquy.com/" target="_blank" rel="noopener noreferrer">Kinh Dịch</a></li>
+                    <li><a href="https://phongthuy.khosachquy.com/" target="_blank" rel="noopener noreferrer">Phong Thủy</a></li>
+                    <li><a href="https://yhoc.khosachquy.com/" target="_blank" rel="noopener noreferrer">Y Học Cổ Truyền</a></li>
+                    <li><a href="https://tamthuc.khosachquy.com/" target="_blank" rel="noopener noreferrer">Tam Thức Kỳ Môn</a></li>
+                </ul>
+            </div>
+            <div class="site-footer-col site-footer-col-wide">
+                <h3>Cộng đồng</h3>
+                <div id="site-footer-communities" class="site-footer-communities">
+                    <span class="site-footer-communities-loading">Đang tải…</span>
+                </div>
+            </div>
+        </nav>
+        <p class="site-footer-copy">&copy; 2026 Thiên Cơ Hub · <a href="https://thienco.net/">thienco.net</a></p>
+    </div>
+</footer>
+
+
+<script>
+// [BỔ SUNG 2026-09-01, chỉ thị Chiến "khi bật sẽ hiện ngay trên đầu của trang thienco.net...
+// thể lệ tham gia sẽ cần ghi rõ ngay dưới vòng quay" + "học tập làm những vòng quay đẹp như này
+// và đưa giao diện nền là giao diện xanh trăng giống style chủ đạo của thienco-hub"] Toàn bộ ẩn/
+// hiện + logic quay đều qua JS gọi /api/wheel/status,spin (đã có sẵn từ trước) - trang chủ KHÔNG
+// cần đổi route Python nào, tránh đụng vào home_router.py::home() vốn đã khá phức tạp.
+let lwSlots = [];
+let lwSpinning = false;
+let lwTotalRotation = 0;
+
+// [BỔ SUNG 2026-09-01, chỉ thị Chiến "thêm link đến chỗ lấy mã luôn cho người dùng biết chỗ lấy
+// mã mời người dùng"] Thể lệ (termsText) là text THUẦN (không phải HTML) - tự động biến URL
+// (http/https) trong đó thành link bấm được khi hiển thị, thay vì hiện nguyên chuỗi URL tĩnh.
+// Escape HTML TRƯỚC khi tìm URL để không ai (kể cả admin tự ghi đè thể lệ) chèn được thẻ HTML lạ.
+function lwEscapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+    ));
+}
+function lwLinkifyTerms(s) {
+    // [SỬA 2026-09-01] Câu nguồn thường đặt URL sát dấu câu (vd "...trang Tài khoản:
+    // https://thienco.net/account: +1 lượt quay") - tách dấu câu cuối cùng ra khỏi href
+    // để không tạo link hỏng dạng "https://.../account:".
+    return lwEscapeHtml(s).replace(/(https?:\/\/[^\s<]+)/g, function (url) {
+        const m = url.match(/^(.*?)([.,;:!?)]*)$/);
+        const cleanUrl = m[1];
+        const trailing = m[2];
+        return '<a href="' + cleanUrl + '" target="_blank" rel="noopener" style="color:#ffe08a;text-decoration:underline;">' + cleanUrl + '</a>' + trailing;
+    });
+}
+
+// [BỔ SUNG 2026-09-01, phát hiện qua báo cáo Chiến "vòng quay bạn làm xấu quá"] TẤT CẢ mốc thưởng
+// thật hiện đang cùng 1 màu mặc định (#0d6efd, giá trị mặc định ô chọn màu ở trang admin) - dùng
+// thẳng colorHex sẽ ra bánh xe 1 màu duy nhất, không phải lỗi CODE mà do CHƯA có dữ liệu màu đa
+// dạng. Chủ động bỏ qua colorHex, LUÔN tô theo bảng màu cố định dưới đây (đúng 6 màu ĐÃ CÓ SẴN
+// trong style.css - --app-luchao/#1e3a6e chính là tông "xanh trăng" (moonlight) làm chủ đạo của
+// hub, xen kẽ vàng gold --hub-secondary/#b8860b - không bịa màu mới) để bánh xe LUÔN đẹp/rõ ràng
+// bất kể admin đã cấu hình màu riêng cho từng mốc hay chưa.
+const LW_PALETTE = ['#f0c14b', '#1e3a6e', '#0e7490', '#d9a520', '#1f6b4a', '#12294a'];
+
+function lwPolarPoint(cx, cy, r, angleDeg) {
+    const rad = (angleDeg - 90) * Math.PI / 180;
+    return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+}
+
+function lwBuildWheelSvg() {
+    const svg = document.getElementById('lucky-wheel-svg');
+    const n = lwSlots.length;
+    if (!n) return;
+    const per = 360 / n;
+    const cx = 130, cy = 130, rOuter = 122, rRing = 128;
+    const parts = [];
+
+    // Vành trang trí cố định (KHÔNG quay) - viền vàng + các đinh ốc nhỏ xen kẽ, mirror phong cách
+    // vòng quay thưởng thực tế (xem ảnh tham khảo Chiến gửi).
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="${rRing}" fill="none" stroke="#f0c14b" stroke-width="5"/>`);
+    const soDinhOc = 24;
+    for (let i = 0; i < soDinhOc; i++) {
+        const [sx, sy] = lwPolarPoint(cx, cy, rRing, (360 / soDinhOc) * i);
+        parts.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="3" fill="${i % 2 === 0 ? '#fff6da' : '#f0c14b'}"/>`);
+    }
+
+    // Nhóm QUAY được (chỉ phần này bị xoay khi spin, xem lw-spin-group trong CSS/lwSpin()).
+    parts.push('<g id="lw-spin-group">');
+    lwSlots.forEach((s, i) => {
+        const startAngle = i * per;
+        const endAngle = (i + 1) * per;
+        const [x1, y1] = lwPolarPoint(cx, cy, rOuter, startAngle);
+        const [x2, y2] = lwPolarPoint(cx, cy, rOuter, endAngle);
+        const largeArc = per > 180 ? 1 : 0;
+        const mau = LW_PALETTE[i % LW_PALETTE.length];
+        parts.push(
+            `<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${rOuter},${rOuter} 0 ${largeArc} 1 `
+            + `${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${mau}" stroke="#0b1d3a" stroke-width="1.5"/>`
+        );
+
+        const midAngle = startAngle + per / 2;
+        const [tx, ty] = lwPolarPoint(cx, cy, rOuter * 0.62, midAngle);
+        // Lat nua duoi banh xe (90-270 do) can xoay them 180 de chu KHONG bi nguoc dau.
+        let rot = midAngle;
+        if (midAngle > 90 && midAngle < 270) rot += 180;
+        const laMauVang = (mau === '#f0c14b' || mau === '#d9a520');
+        const mauChu = laMauVang ? '#1a1204' : '#fef6e0';
+        parts.push(
+            `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})" `
+            + `text-anchor="middle" font-weight="700" fill="${mauChu}">`
+            + `<tspan x="${tx.toFixed(1)}" font-size="15">${s.rewardCoins}</tspan>`
+            + `<tspan x="${tx.toFixed(1)}" dy="13" font-size="9" opacity=".85">xu</tspan>`
+            + '</text>'
+        );
+    });
+    parts.push('</g>');
+
+    // Trục giữa cố định (đè lên trên nhóm quay - không quay theo).
+    parts.push(`<circle cx="${cx}" cy="${cy}" r="30" fill="#0b1d3a" stroke="#f0c14b" stroke-width="3"/>`);
+    parts.push(`<text x="${cx}" y="${cy + 9}" text-anchor="middle" font-size="26">🌕</text>`);
+
+    svg.innerHTML = parts.join('');
+}
+
+async function lwInit() {
+    try {
+        const res = await fetch('/api/wheel/status');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.isActive) return;
+        lwSlots = data.slots || [];
+        if (!lwSlots.length) return;
+        lwBuildWheelSvg();
+        document.getElementById('lw-balance-num').textContent = data.spinBalance == null ? '—' : data.spinBalance;
+        if (data.termsText) {
+            document.getElementById('lw-tab-terms').innerHTML = lwLinkifyTerms(data.termsText);
+            document.getElementById('lw-terms').style.display = '';
+        }
+        const btn = document.getElementById('lw-spin-btn');
+        if (data.spinBalance == null) {
+            btn.textContent = 'ĐĂNG NHẬP ĐỂ QUAY';
+        } else if (data.spinBalance < 1) {
+            btn.disabled = true;
+            btn.textContent = 'HẾT LƯỢT QUAY';
+        }
+        // [SỬA 2026-09-05, chỉ thị Chiến "khi người chơi không có lượt quay thì ẩn vòng quay đi
+        // ghi thông báo bạn không có lượt quay nào và chỉ hiện thể lệ + 2 tab còn lại"] THAY THẾ
+        // hành vi cũ 2026-09-02 (ẩn HẲN toàn bộ banner khi spinBalance===0) - giờ chỉ ẩn KHỐI BÁNH
+        // XE (#lucky-wheel-widget), hiện thông báo hết lượt, VẪN giữ khối 3-tab (thể lệ/lượt quay
+        // gần nhất/top điểm) để user hết lượt vẫn xem được thông tin. null (chưa đăng nhập) vẫn xổ
+        // đầy đủ để mời chào đăng nhập chơi thử - khác "hết lượt" (đã có tài khoản, biết chắc là 0).
+        const heHetLuot = data.spinBalance === 0;
+        document.getElementById('lucky-wheel-widget').style.display = heHetLuot ? 'none' : '';
+        document.getElementById('lw-no-spin-msg').style.display = heHetLuot ? '' : 'none';
+        // [BỔ SUNG 2026-09-08, chỉ thị Chiến "Nếu chưa có vòng quay thì hiển thị thanh processing
+        // bar điểm để đạt 1 vòng quay ở chỗ vòng quay + phần dưới 3 tab giữ nguyên"] CHỈ hiện khi
+        // hết lượt (heHetLuot) VÀ SPEND_COIN đang bật có ngưỡng (spendCoinProgress khác null).
+        const sp = data.spendCoinProgress;
+        const progressWrap = document.getElementById('lw-progress-wrap');
+        if (heHetLuot && sp && sp.threshold > 0) {
+            const conThieu = Math.max(0, sp.threshold - sp.progress);
+            document.getElementById('lw-progress-text').textContent = sp.progress + '/' + sp.threshold + ' xu (còn thiếu ' + conThieu + ' xu để có thêm 1 lượt quay)';
+            document.getElementById('lw-progress-fill').style.width = Math.min(100, (sp.progress / sp.threshold) * 100) + '%';
+            progressWrap.style.display = '';
+        } else {
+            progressWrap.style.display = 'none';
+        }
+        document.getElementById('lw-collapsed-bar').style.display = 'none';
+        document.getElementById('lw-expanded-content').style.display = 'block';
+        // [SỬA 2026-09-01, phát hiện qua báo cáo Chiến "đã bật vòng quay may mắn nhưng chưa thấy
+        // hiện trên đầu trang chủ"] `.style.display = ''` chỉ XOÁ inline style, KHÔNG thắng được
+        // rule CSS `#lucky-wheel-banner { display: none; ... }` trong stylesheet - phần tử vẫn ẩn
+        // vì fallback về đúng rule đó. Phải gán rõ giá trị hiển thị ('block'), không để rỗng.
+        document.getElementById('lucky-wheel-banner').style.display = 'block';
+    } catch (e) {
+        // Loi mang/API - im lang khong hien banner, khong lam vo trang chinh.
+    }
+}
+
+// [BỔ SUNG 2026-09-05, chỉ thị Chiến "hiển thị danh sách 2 tab là 10 người quay cuối cùng và số
+// người quay được nhiều điểm nhất"] 3 tab trong CÙNG khối .lw-terms cũ (không mở rộng UI) - tab
+// "Thể lệ" đã có sẵn nội dung (lwInit() điền), 2 tab còn lại LAZY-LOAD đúng lúc user bấm vào lần
+// đầu (tránh gọi API thừa cho user không bao giờ mở tab này).
+var lwRecentLoaded = false;
+var lwLeaderboardLoaded = false;
+
+function lwEscapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+}
+
+function lwSwitchTab(btnEl, tabKey) {
+    document.querySelectorAll('.lw-tab-btn').forEach(function (b) { b.classList.remove('active'); });
+    document.querySelectorAll('.lw-tab-panel').forEach(function (p) { p.classList.remove('active'); });
+    btnEl.classList.add('active');
+    document.getElementById('lw-tab-' + tabKey).classList.add('active');
+    if (tabKey === 'recent' && !lwRecentLoaded) { lwLoadRecentSpins(); }
+    if (tabKey === 'leaderboard' && !lwLeaderboardLoaded) { lwLoadLeaderboard(); }
+}
+
+function lwFormatSpinTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    const pad = function (n) { return String(n).padStart(2, '0'); };
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1);
+}
+
+async function lwLoadRecentSpins() {
+    lwRecentLoaded = true;
+    const panel = document.getElementById('lw-tab-recent');
+    try {
+        const res = await fetch('/api/wheel/recent-spins');
+        const data = await res.json();
+        const spins = (data && data.spins) || [];
+        panel.innerHTML = spins.length
+            ? spins.map(function (s) {
+                return '<div class="lw-list-row"><span class="lw-list-name">' + lwEscapeHtml(s.name)
+                    + '</span><span class="lw-list-value">+' + Number(s.rewardCoins) + ' xu · ' + lwFormatSpinTime(s.createdAt) + '</span></div>';
+            }).join('')
+            : '<div class="lw-list-empty">Chưa có lượt quay nào.</div>';
+    } catch (e) {
+        lwRecentLoaded = false;
+        panel.innerHTML = '<div class="lw-list-empty">Không tải được, thử lại sau.</div>';
+    }
+}
+
+async function lwLoadLeaderboard() {
+    lwLeaderboardLoaded = true;
+    const panel = document.getElementById('lw-tab-leaderboard');
+    try {
+        const res = await fetch('/api/wheel/leaderboard');
+        const data = await res.json();
+        const players = (data && data.players) || [];
+        // [BỔ SUNG 2026-09-07, chỉ thị Chiến "hiển thị cả thống kê trung bình 1 lần quay của
+        // từng người và của cả hệ thống ở phần hiển thị thống kê trong game top10 cho người dùng
+        // thấy"] Dòng tổng TB xu/lượt toàn hệ thống ở đầu, mỗi dòng người chơi thêm TB riêng.
+        const avgHeader = '<div class="lw-list-avg-system">Trung bình toàn hệ thống: <b>'
+            + Number((data && data.avgCoinsPerSpinSystem) || 0) + ' xu/lượt</b></div>';
+        // [SỬA 2026-09-07, chỉ thị Chiến "trình bày thế này không đẹp nên tạo 1 cột trung bình
+        // riêng giống trong quản trị admin"] Trước đây nhồi "391 xu (54 lượt, TB 7.2 xu/lượt)"
+        // vào 1 dòng chữ - đổi sang layout DẠNG CỘT (lw-board-*, xem CSS) mirror đúng bảng
+        // "TB xu/lượt" ở trang admin, có hàng tiêu đề cột riêng.
+        if (!players.length) {
+            panel.innerHTML = avgHeader + '<div class="lw-list-empty">Chưa có ai quay.</div>';
+            return;
+        }
+        const colHeaderHtml = '<div class="lw-board-header"><span></span>'
+            + '<span class="lw-board-col">Tổng xu</span><span class="lw-board-col">Lượt</span>'
+            + '<span class="lw-board-col">TB/lượt</span></div>';
+        const rowsHtml = players.map(function (p, i) {
+            return '<div class="lw-board-row"><span class="lw-board-name">' + (i + 1) + '. ' + lwEscapeHtml(p.name) + '</span>'
+                + '<span class="lw-board-col">' + Number(p.totalCoins) + ' xu</span>'
+                + '<span class="lw-board-col">' + Number(p.spinCount) + '</span>'
+                + '<span class="lw-board-col lw-board-avg">' + Number(p.avgCoinsPerSpin) + ' xu</span></div>';
+        }).join('');
+        panel.innerHTML = avgHeader + colHeaderHtml + rowsHtml;
+    } catch (e) {
+        lwLeaderboardLoaded = false;
+        panel.innerHTML = '<div class="lw-list-empty">Không tải được, thử lại sau.</div>';
+    }
+}
+
+function lwExpand() {
+    document.getElementById('lw-collapsed-bar').style.display = 'none';
+    document.getElementById('lw-expanded-content').style.display = 'block';
+}
+
+// [BỔ SUNG 2026-09-01, chỉ thị Chiến "thêm nút thu nhỏ vòng quay ngược với nút xổ vòng quay
+// xuống"] Thu gọn THỦ CÔNG - khác nhánh tự thu gọn khi hết lượt trong lwInit() (đổi câu chữ thanh
+// tiêu đề cho đúng ngữ cảnh: hết lượt hay chỉ đang tạm ẩn dù vẫn còn lượt).
+function lwCollapse() {
+    const conLuot = document.getElementById('lw-balance-num').textContent;
+    document.getElementById('lw-collapsed-text').textContent = (conLuot === '0')
+        ? '🎡 Bạn đã hết lượt quay hôm nay — bấm để xem Vòng quay may mắn'
+        : '🎡 Vòng quay may mắn — bấm để mở lại';
+    document.getElementById('lw-expanded-content').style.display = 'none';
+    document.getElementById('lw-collapsed-bar').style.display = 'flex';
+}
+
+async function lwSpin() {
+    if (lwSpinning) return;
+    const btn = document.getElementById('lw-spin-btn');
+    const balanceNow = document.getElementById('lw-balance-num').textContent;
+    if (balanceNow === '—') {
+        window.location.href = '/login';
+        return;
+    }
+    lwSpinning = true;
+    btn.disabled = true;
+    document.getElementById('lw-result').textContent = '';
+    try {
+        const res = await fetch('/api/wheel/spin', { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) {
+            document.getElementById('lw-result').textContent = data.message || 'Có lỗi xảy ra.';
+            document.getElementById('lw-result').style.color = '#dc3545';
+            lwSpinning = false;
+            btn.disabled = false;
+            return;
+        }
+        const idx = lwSlots.findIndex((s) => s.id === data.slotId);
+        const n = lwSlots.length;
+        const per = 360 / n;
+        const midAngle = idx * per + per / 2;
+        // [BỔ SUNG 2026-09-01] Cộng dồn góc quay qua nhiều lần quay (thay vì đặt lại 1 giá trị
+        // tuyệt đối nhỏ mỗi lần - dễ khiến bánh xe "quay ngược" ở lượt thứ 2 trở đi vì CSS transition
+        // luôn nội suy từ góc HIỆN TẠI) - luôn cộng thêm ĐÚNG 5 vòng + phần lẻ để dừng đúng góc kim.
+        const goMucTieuTrongVong = ((-midAngle) % 360 + 360) % 360;
+        const goHienTaiTrongVong = ((lwTotalRotation % 360) + 360) % 360;
+        let goLech = goMucTieuTrongVong - goHienTaiTrongVong;
+        if (goLech <= 0) goLech += 360;
+        lwTotalRotation += 5 * 360 + goLech;
+        const spinGroup = document.getElementById('lw-spin-group');
+        spinGroup.style.transform = `rotate(${lwTotalRotation}deg)`;
+        setTimeout(() => {
+            document.getElementById('lw-result').style.color = '#28a745';
+            // [BỔ SUNG 2026-09-02, chỉ thị Chiến "khi thông báo người dùng trúng xu hay gửi kèm
+            // một câu hài hước bất kỳ, câu này được admin cấu hình sẵn"] funnyQuote có thể null
+            // nếu admin chưa cấu hình câu nào - dùng innerHTML (thay vì textContent) để xuống
+            // dòng được, escape thủ công vì day la text tu admin (khong phai HTML tin cay).
+            const thongBaoChinh = `🎉 Chúc mừng! Bạn nhận được ${data.rewardCoins} xu!`;
+            const thongBaoDayDu = data.funnyQuote
+                ? `${lwEscapeHtml(thongBaoChinh)}<br><span style="font-weight:400;font-style:italic;">${lwEscapeHtml(data.funnyQuote)}</span>`
+                : lwEscapeHtml(thongBaoChinh);
+            document.getElementById('lw-result').innerHTML = thongBaoDayDu;
+            document.getElementById('lw-balance-num').textContent = data.spinBalance;
+            lwSpinning = false;
+            if (data.spinBalance < 1) {
+                btn.disabled = true;
+                btn.textContent = 'HẾT LƯỢT QUAY';
+            } else {
+                btn.disabled = false;
+            }
+        }, 4200);
+    } catch (e) {
+        document.getElementById('lw-result').textContent = 'Có lỗi xảy ra, vui lòng thử lại.';
+        lwSpinning = false;
+        btn.disabled = false;
+    }
+}
+
+lwInit();
+</script>
+
+<script>
+// [BỔ SUNG 2026-09-03, chỉ thị Chiến "fly modal góc dưới bên phải trang chủ hiển thị ngày dương +
+// thứ + âm lịch + CTA xem ngày chi tiết, có nút close, chỉ hiện ở trang chủ, hiện 30 giây rồi tự
+// biến mất" + SỬA cùng ngày "tối ưu diện tích - đẩy âm/dương lên 1 dòng, 2 cột nên làm/nên tránh,
+// nếu nhiều quá thì CTA Xem đầy đủ để mở rộng widget (giữ nguyên CTA Xem ngày chi tiết); khi người
+// dùng đã bấm nút thì huỷ tự đóng 30s, chỉ đóng bằng nút X"] Lấy dữ liệu qua GET
+// /xemngay/api/lich-am (đã có sẵn cho app Xem Ngày - free, không đăng nhập, không trừ xu; đã có sẵn
+// full_display.nen_lam/kieng_lam - không thêm route Python mới). IIFE riêng, không đụng biến/hàm
+// lw* của vòng quay may mắn ở trên.
+(function () {
+    var el = document.getElementById('xn-fly');
+    if (!el) return;
+    // [BỔ SUNG 2026-09-18, chỉ thị Chiến "khối lượt miễn phí hiện dạng fly, hiện sau fly lịch vào
+    // buổi sáng"] Báo cho fq-fly (widget lượt miễn phí, đặt ở _header.html - hiện MỌI trang) biết
+    // khi nào xn-fly đã XONG (đóng/bỏ qua) để fq-fly bắt đầu đếm giờ SAU đó, không chồng lên nhau.
+    function xnFlyNotifyDone() {
+        try { document.dispatchEvent(new CustomEvent('xnFlyDone')); } catch (e) {}
+    }
+    // [BỔ SUNG 2026-09-03, chỉ thị Chiến "1 phiên vào của 1 người chỉ hiển thị widget này 1 lần
+    // duy nhất"] sessionStorage (KHÔNG phải localStorage) - đúng nghĩa "1 phiên truy cập" (tự xoá
+    // khi đóng tab/trình duyệt, mở lại phiên mới thì hiện lại được), khác phiên đăng nhập server
+    // (session cookie có thể sống nhiều ngày) nên không dùng request.session phía backend cho việc
+    // này. Đặt cờ ngay khi THỰC SỰ hiện (trong setTimeout bên dưới, không phải ngay đầu IIFE) - nếu
+    // fetch lỗi/không hiện được thì lần vào trang sau trong CÙNG phiên vẫn được thử lại.
+    var XN_FLY_SEEN_KEY = 'xn_fly_seen';
+    try {
+        if (sessionStorage.getItem(XN_FLY_SEEN_KEY)) { xnFlyNotifyDone(); return; }
+    } catch (e) { /* sessionStorage có thể bị chặn (chế độ ẩn danh nghiêm ngặt) - bỏ qua, hiện bình thường */ }
+    var closeBtn = document.getElementById('xn-fly-close');
+    var expandBtn = document.getElementById('xn-fly-expand');
+    var nenListEl = document.getElementById('xn-fly-nen-list');
+    var kiengListEl = document.getElementById('xn-fly-kieng-list');
+    var timerNoteEl = document.getElementById('xn-fly-timer-note');
+    var timerSecEl = document.getElementById('xn-fly-timer-sec');
+    var nenItems = [];
+    var kiengItems = [];
+    var XN_FLY_NK_CAP = 3;
+    // [BỔ SUNG 2026-09-03, chỉ thị Chiến "thêm ghi chú tự mất sau 30 giây đồng thời hiển thị giây
+    // đếm ngược"] countdownInterval vừa hiện số giây vừa TỰ ĐÓNG khi về 0 - 1 nguồn sự thật duy
+    // nhất (bỏ hẳn setTimeout 30000ms riêng của bản trước, tránh 2 cơ chế lệch nhau).
+    // [SỬA 2026-10-07, chỉ thị Chiến "tự hết trong 15 giây"] 30s -> 15s, hằng số duy nhất cho cả số
+    // giây khởi điểm lẫn lúc bắt đầu đếm (trước đây lặp số 30 ở 2 chỗ).
+    var XN_FLY_AUTO_HIDE_SECONDS = 15;
+    var countdownInterval = null;
+    var secondsLeft = XN_FLY_AUTO_HIDE_SECONDS;
+
+    function stopCountdown() {
+        if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+    }
+
+    function xnFlyEsc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
+    function renderXnFlyNk(ul, items, capped, emptyText) {
+        if (!items.length) {
+            ul.innerHTML = '<li class="xn-fly-nk-empty">' + xnFlyEsc(emptyText) + '</li>';
+            return;
+        }
+        var show = capped ? items.slice(0, XN_FLY_NK_CAP) : items;
+        ul.innerHTML = show.map(function (x) { return '<li>' + xnFlyEsc(x) + '</li>'; }).join('');
+    }
+
+    function hideXnFly() {
+        el.classList.remove('xn-fly-show');
+        stopCountdown();
+        xnFlyNotifyDone();
+    }
+    closeBtn.addEventListener('click', hideXnFly);
+
+    // Người dùng đã chủ động bấm "Xem đầy đủ" - không còn tự đóng sau 15s nữa, chỉ đóng bằng nút X.
+    expandBtn.addEventListener('click', function () {
+        renderXnFlyNk(nenListEl, nenItems, false, 'Chưa có việc nào đặc biệt nên làm hôm nay.');
+        renderXnFlyNk(kiengListEl, kiengItems, false, 'Không có việc gì đặc biệt cần tránh hôm nay.');
+        el.classList.add('xn-fly-expanded');
+        expandBtn.classList.remove('xn-fly-visible');
+        stopCountdown();
+        if (timerNoteEl) timerNoteEl.textContent = 'Đã ghim - bấm ✕ để đóng khi cần.';
+    });
+
+    fetch('/xemngay/api/lich-am')
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            if (!data || data.status !== 'success') return;
+            var fd = data.full_display || {};
+            var meta = fd.meta || {};
+            // [SỬA 2026-09-03, chỉ thị Chiến "cho hiện cả tháng nữa ví dụ 3-9"] Trước chỉ hiện mỗi
+            // số ngày, dễ nhầm khi qua đầu tháng - thêm tháng dương dạng "d-m" (bỏ số 0 đầu).
+            var dmParts = String(data.date_str || '').split('/');
+            var dayNum = parseInt(dmParts[0], 10);
+            var monthNum = parseInt(dmParts[1], 10);
+            document.getElementById('xn-fly-daynum').textContent =
+                (isNaN(dayNum) || isNaN(monthNum)) ? '' : (dayNum + '-' + monthNum);
+            document.getElementById('xn-fly-weekday').textContent = data.weekday_label || '';
+            document.getElementById('xn-fly-lunar').textContent = 'Âm lịch ' + (meta.am_lich || '—');
+
+            nenItems = fd.nen_lam || [];
+            kiengItems = fd.kieng_lam || [];
+            renderXnFlyNk(nenListEl, nenItems, true, 'Chưa có việc nào đặc biệt nên làm hôm nay.');
+            renderXnFlyNk(kiengListEl, kiengItems, true, 'Không có việc gì đặc biệt cần tránh hôm nay.');
+            if (nenItems.length > XN_FLY_NK_CAP || kiengItems.length > XN_FLY_NK_CAP) {
+                expandBtn.classList.add('xn-fly-visible');
+            }
+
+            // [BỔ SUNG 2026-10-07, chỉ thị Chiến "thêm giờ hoàng đạo và giờ hắc đạo"]
+            var gioHoang = data.gio_hoang_dao || [];
+            var gioHac = data.gio_hac_dao || [];
+            function renderGioChips(containerId, list) {
+                var box = document.getElementById(containerId);
+                box.innerHTML = list.map(function (g) {
+                    return '<span class="xn-fly-chip"><b>' + xnFlyEsc(g.chi) + '</b> ' + xnFlyEsc(g.khung_gio) + '</span>';
+                }).join('');
+                box.parentNode.style.display = list.length ? '' : 'none';
+            }
+            renderGioChips('xn-fly-gio-hoang', gioHoang);
+            renderGioChips('xn-fly-gio-hac', gioHac);
+            if (gioHoang.length || gioHac.length) {
+                document.getElementById('xn-fly-gio-wrap').classList.add('xn-fly-visible');
+            }
+
+            // Trễ nhẹ trước khi hiện (hiệu ứng "xuất hiện" thay vì đập ngay vào mắt lúc trang vừa
+            // tải xong) rồi đếm ngược 15 giây, tự ẩn khi về 0 - trừ khi người dùng đã tự bấm đóng,
+            // hoặc bấm "Xem đầy đủ" (huỷ đếm ngược ở handler bên trên) trước đó.
+            setTimeout(function () {
+                el.classList.add('xn-fly-show');
+                try { sessionStorage.setItem(XN_FLY_SEEN_KEY, '1'); } catch (e) {}
+                secondsLeft = XN_FLY_AUTO_HIDE_SECONDS;
+                if (timerSecEl) timerSecEl.textContent = String(secondsLeft);
+                countdownInterval = setInterval(function () {
+                    secondsLeft -= 1;
+                    if (secondsLeft <= 0) { hideXnFly(); return; }
+                    if (timerSecEl) timerSecEl.textContent = String(secondsLeft);
+                }, 1000);
+            }, 500);
+        })
+        .catch(function () { xnFlyNotifyDone(); });
+})();
+</script>
+
+<script src="/static/js/question_limit.js?v=1"></script>
+<script src="/static/js/footer_communities.js?v=1"></script>
+<script src="/static/js/disclaimer_collapse.js?v=3"></script>
+<script>
+/* Device fingerprint nhe: UUID localStorage + cookie — bat farm nhieu nick tren CUNG trinh duyet.
+   Khong dung de khoa chi vi chung WiFi (khac may = khac id). */
+(function () {
+  try {
+    var key = 'tc_device_id';
+    var id = localStorage.getItem(key);
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : (Date.now().toString(16) + '-' + Math.random().toString(16).slice(2));
+      localStorage.setItem(key, id);
+    }
+    document.cookie = key + '=' + encodeURIComponent(id)
+      + ';path=/;max-age=31536000;SameSite=Lax';
+    window.__tcDeviceId = id;
+  } catch (e) {}
+})();
+</script>
+<!-- Device fingerprint manh (FingerprintJS OSS v3, MIT, tu host) — chong farm nhieu nick tren cung
+     1 thiet bi vat ly. Sinh visitorId (canvas/WebGL/fonts/timezone...) va luu vao cookie tc_fp de
+     backend doc luc dang ky (xem app/multi_account_guard.py). Best-effort: neu that bai thi bo qua.
+     Gui kem confidence.score (0..1, tc_fp_conf) — thap thuong la webview/it entropy (Zalo/FB in-app,
+     de "trung gia" giua nhieu may khac nhau), dung de HA MUC hanh dong khi trung fingerprint. -->
+<script src="/static/js/fingerprintjs.umd.min.js"></script>
+<script>
+(function () {
+  try {
+    if (!(window.FingerprintJS && FingerprintJS.load)) return;
+    FingerprintJS.load().then(function (fp) { return fp.get(); }).then(function (r) {
+      var vid = r && r.visitorId;
+      if (!vid) return;
+      document.cookie = "tc_fp=" + encodeURIComponent(vid) + ";path=/;max-age=31536000;SameSite=Lax";
+      window.__tcFp = vid;
+      var score = r && r.confidence && typeof r.confidence.score === "number" ? r.confidence.score : null;
+      if (score != null) {
+        document.cookie = "tc_fp_conf=" + encodeURIComponent(score.toFixed(2)) + ";path=/;max-age=31536000;SameSite=Lax";
+      }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<!-- Hipeter — site vệ tinh, config từ CMS (Cloudflare-safe) -->
+<script>
+  window.HIPETER_API = "https://cms.khosachquy.com/api/public/hipeter/config";
+  window.HIPETER_SITE = location.hostname;
+</script>
+<script src="https://cms.khosachquy.com/static/hipeter-loader.v1.js?v=20260802o" defer></script>
+<!-- Theme giao dien theo mua/su kien (chi thi nguoi dung 2026-09-06) — tu goi API cong khai de
+     biet co theme dang active hay khong, KHONG anh huong render neu loi/khong co theme nao dang
+     chay (xem app/static/js/seasonal_theme.js). -->
+<script defer src="/static/js/seasonal_theme.js?v=44"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"bd424f6813cc4ca79bb7b815627e2372","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
