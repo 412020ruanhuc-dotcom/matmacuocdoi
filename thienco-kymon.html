@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="QDBhdMFrHbz_Pav-10nzvZhiB2TZNNj8eJ9GCtE24qQ" />
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/static/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<title>Kỳ Môn Độn Giáp - Thiên Cơ</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<link href="/static/css/style.css?v=20261127vip1" rel="stylesheet">
+<link href="/static/css/disclaimer_collapse.css?v=2" rel="stylesheet">
+
+<meta name="description" content="Lập bàn Kỳ Môn Độn Giáp (nhánh Trương Chí Xuân/Đỗ Tân Hội, chuyển bàn) theo giờ hỏi việc hoặc giờ hành động, luận giải AI cùng Thầy Gia Cát Lượng.">
+
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/kymon.css?v=20261014nut2" rel="stylesheet">
+<link href="/static/css/tts_player.css?v=1" rel="stylesheet">
+<link href="/static/css/kymon_chat.css?v=1" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</head>
+<body>
+<main class="site-main">
+
+﻿<header class="topbar">
+    <a href="/" class="brand"><i class="fas fa-yin-yang" aria-hidden="true"></i> THIÊN CƠ</a>
+    
+    <div class="account">
+        
+            <a href="/login" class="btn-google"><i class="fab fa-google"></i> Đăng nhập với Google</a>
+        
+    </div>
+</header>
+<!-- [BỔ SUNG 2026-09-02, chỉ thị Chiến "xây dựng hệ thống thông báo dạng 1 dòng title chạy ngay
+     dưới category để hiện thị các thông báo của hệ thống dành cho user, không để thông báo trên
+     header gây rối mắt"] Thay thế badge từng đặt trong header (đã bỏ) - 1 dòng chữ chạy (marquee)
+     ngay dưới thanh nav, dùng chung cho MỌI thông báo hệ thống (hiện tại mới có 1 nguồn: nhắc hạn
+     xu thưởng, xem JS bên dưới) - ẩn mặc định, JS điền nội dung + hiện khi có thông báo đang hoạt
+     động. Chỉ user đăng nhập mới có nguồn thông báo hiện tại nên bọc trong điều kiện đăng nhập. -->
+
+<style>
+/* [BỔ SUNG 2026-09-02] Thanh thông báo hệ thống dạng chữ chạy (marquee), 1 dòng, ngay dưới nav. */
+.system-notice-ticker {
+    background: #fff7e6; border-bottom: 1px solid #ffe1a8; overflow: hidden;
+    white-space: nowrap; height: 30px; display: flex; align-items: center;
+}
+.system-notice-track {
+    display: inline-flex; white-space: nowrap;
+    color: #a15c00; font-weight: 600; font-size: 13px;
+    animation: system-notice-scroll 8s linear infinite;
+}
+/* 2 doan giong het nhau (JS gan cung noi dung) each kem 1 khoang trong sau no - dich chuyen
+   DUNG BANG do rong 1 doan (translateX(-50%) tren tong do rong track = 2 doan) nen luc doan 1
+   vua ra khoi man hinh thi doan 2 dang o DUNG vi tri doan 1 luc bat dau - lap lien tuc khong
+   khoang dung/giat. */
+.system-notice-seg { padding-right: 64px; }
+@keyframes system-notice-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .system-notice-track { animation: none; }
+    .system-notice-text-dup, #system-notice-text-dup { display: none; }
+}
+</style>
+<!-- [SỬA 2026-09-05, chỉ thị Chiến "ghim danh sách app hay dùng lên trên đầu... hiển thị 1 dòng
+     icon nhỏ + tên app... nếu người dùng không cài đặt ghim app nào [thì hiện] những app mà người
+     dùng hay vào nhất, còn nếu người dùng cài đặt ghim app nào thì hiển thị cố định app đó, cho
+     phép max 6 app ghim... có thể thay đổi danh sách tùy ý"] Thay thế hoàn toàn thanh
+     .app-switch-bar cũ (luôn hiện đủ 8 app, giống nhau cho mọi user) bằng lưới icon kiểu màn hình
+     điện thoại, cá nhân hoá theo app/nav_pins.py::resolve_app_order() - xem JS/CSS bên dưới.
+     App không lọt top vẫn xem đủ qua trang chủ (lưới FEATURES sẵn có), không cần link "xem tất
+     cả" riêng. -->
+<div id="pinned-apps-grid" class="pinned-apps-grid" aria-label="App đã ghim"></div>
+<div id="pinned-apps-modal" class="pinned-apps-modal-overlay" hidden>
+    <div class="pinned-apps-modal" role="dialog" aria-modal="true" aria-label="Chọn app ghim">
+        <div class="pinned-apps-modal-head">
+            <span>Tuỳ chỉnh app ghim (tối đa 6)</span>
+            <button type="button" class="pinned-apps-modal-close" id="pinned-apps-modal-close" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="pinned-apps-modal-section">
+            <div class="pinned-apps-modal-label">Đã ghim</div>
+            <div id="pinned-apps-selected-list" class="pinned-apps-selected-list"></div>
+        </div>
+        <div class="pinned-apps-modal-section">
+            <div class="pinned-apps-modal-label">Chọn thêm</div>
+            <div id="pinned-apps-available-list" class="pinned-apps-available-list"></div>
+        </div>
+        <div class="pinned-apps-modal-foot">
+            <span id="pinned-apps-modal-hint" class="pinned-apps-modal-hint"></span>
+            <button type="button" class="btn-outline" id="pinned-apps-modal-save">Lưu</button>
+        </div>
+    </div>
+</div>
+<!-- [SỬA 2026-09-04, chỉ thị Chiến "vị trí hiển thị đang bị thông báo chạy che mất, cần tìm vị
+     trí khác không tranh chấp với thông báo chạy"] Banner khuyến mãi CHUYỂN xuống dưới thanh
+     chuyển-app (trước đứng sát ngay dưới #system-notice-ticker) - tách khỏi thanh thông báo cá
+     nhân (nhắc hạn xu/bài luận/lượt quay) vốn chiếm cùng 1 dải màu nổi bật ngay dưới nav, để 2
+     dải không xếp chồng liên tiếp gây rối mắt/che lẫn nhau. -->
+<div id="tc-promo-banner" class="tc-promo-banner" hidden>
+    <!-- [BỔ SUNG 2026-09-15, chỉ thị Chiến "cần bổ xung thêm link để người dùng có thể click vào
+         link để vào app luôn hoặc vào phần nào đó admin thiết đặt"] Doi tu <div> sang <a> - JS
+         ben duoi tu dat/xoa href theo tung khuyen mai (server tinh san o field "href", xem
+         home_router.py::promotions_active_public()). Khong co href -> giu class "tc-promo-no-
+         link" (con tro binh thuong, khong phai link) thay vi href="#" (tranh nhay len dau trang
+         khi bam). -->
+    <a id="tc-promo-banner-inner" class="tc-promo-banner-inner tc-promo-no-link" href="#">
+        <span class="tc-promo-fire">🔥</span>
+        <span class="tc-promo-text" id="tc-promo-text"></span>
+        <span class="tc-promo-countdown" id="tc-promo-countdown"></span>
+    </a>
+</div>
+
+<style>
+.tc-promo-banner {
+    margin-bottom: 14px;
+    background: linear-gradient(90deg, #ff4d4f 0%, #ff7a45 50%, #ffa940 100%);
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    overflow: hidden;
+}
+.tc-promo-banner-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.tc-promo-banner-inner.tc-promo-no-link { cursor: default; }
+.tc-promo-fire { font-size: 16px; }
+.tc-promo-text { letter-spacing: .2px; }
+.tc-promo-countdown {
+    background: rgba(255,255,255,.22);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+}
+@media (max-width: 480px) {
+    .tc-promo-banner-inner { font-size: 12.5px; padding: 7px 10px; }
+}
+</style>
+<script>
+(function () {
+    var bannerEl = document.getElementById('tc-promo-banner');
+    var linkEl = document.getElementById('tc-promo-banner-inner');
+    var textEl = document.getElementById('tc-promo-text');
+    var countdownEl = document.getElementById('tc-promo-countdown');
+    if (!bannerEl) return;
+
+    var appKey = (window.location.pathname.split('/')[1] || '');
+    var countdownTimer = null;
+
+    function formatCountdown(ms) {
+        if (ms <= 0) return '00:00:00';
+        var totalSec = Math.floor(ms / 1000);
+        var days = Math.floor(totalSec / 86400);
+        var hours = Math.floor((totalSec % 86400) / 3600);
+        var mins = Math.floor((totalSec % 3600) / 60);
+        var secs = totalSec % 60;
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        var hms = pad(hours) + ':' + pad(mins) + ':' + pad(secs);
+        return days > 0 ? (days + ' ngày ' + hms) : hms;
+    }
+
+    function startCountdown(endsAtIso) {
+        if (countdownTimer) clearInterval(countdownTimer);
+        var endsAt = new Date(endsAtIso).getTime();
+        function tick() {
+            var remain = endsAt - Date.now();
+            if (remain <= 0) {
+                countdownEl.textContent = '';
+                clearInterval(countdownTimer);
+                return;
+            }
+            countdownEl.textContent = 'Kết thúc sau: ' + formatCountdown(remain);
+        }
+        tick();
+        countdownTimer = setInterval(tick, 1000);
+    }
+
+    fetch('/api/promotions/active?app_key=' + encodeURIComponent(appKey))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+            var promos = (data && data.promotions) || [];
+            if (!promos.length) return;
+
+            var best = promos[0]; // server da sap xep % giam gia GIAM DAN.
+            var extra = promos.length - 1;
+            var text = best.message;
+            // [BỔ SUNG 2026-09-14, "chỉ khuyến mãi với 1 đối tượng thành viên" + quyết định
+            // "hiện cho tất cả, kèm ghi chú giới hạn"] audienceNote != null nghĩa là KM này giới
+            // hạn theo VIP - vẫn hiện banner cho MỌI người (kể cả chưa đăng nhập), chỉ thêm ghi
+            // chú để không gây hiểu lầm "ai cũng dùng được".
+            if (best.audienceNote) text += ' (' + best.audienceNote + ')';
+            if (extra > 0) text += ' · và ' + extra + ' ưu đãi khác';
+            textEl.textContent = text;
+
+            // [BỔ SUNG 2026-09-15, chỉ thị Chiến "cần bổ xung thêm link để người dùng có thể
+            // click vào link để vào app luôn hoặc vào phần nào đó admin thiết đặt"] href đã được
+            // server tính sẵn (link_url admin nhập, hoặc mặc định trang chính của app nếu
+            // scope="app") - client chỉ việc gắn/gỡ, không tự suy luận URL app ở đây.
+            if (best.href) {
+                linkEl.href = best.href;
+                linkEl.classList.remove('tc-promo-no-link');
+            } else {
+                linkEl.removeAttribute('href');
+                linkEl.classList.add('tc-promo-no-link');
+            }
+
+            var soonestEndsAt = promos.reduce(function (min, p) {
+                return (!min || new Date(p.endsAt) < new Date(min)) ? p.endsAt : min;
+            }, null);
+            if (soonestEndsAt) startCountdown(soonestEndsAt);
+
+            bannerEl.hidden = false;
+        })
+        .catch(function () { /* loi mang - im lang an banner, khong lam hong trang */ });
+})();
+</script>
+<script>
+(function () {
+    var gridEl = document.getElementById('pinned-apps-grid');
+    if (!gridEl) return;
+
+    var modalEl = document.getElementById('pinned-apps-modal');
+    var selectedListEl = document.getElementById('pinned-apps-selected-list');
+    var availableListEl = document.getElementById('pinned-apps-available-list');
+    var hintEl = document.getElementById('pinned-apps-modal-hint');
+    var saveBtn = document.getElementById('pinned-apps-modal-save');
+    var closeBtn = document.getElementById('pinned-apps-modal-close');
+
+    var MAX_PINNED = 6;
+    var SHORT_NAMES = {
+        khamthientuhoa: 'Khâm Thiên', tuvinamphai: 'Tử Vi', luchao: 'Lục Hào', batu: 'Bát Tự', tarot: 'Tarot',
+        thansohoc: 'Thần Số Học', simso: 'Mai Hoa Dịch Số', xemngay: 'Xem Ngày', danhtinhhoc: 'Danh Tính', labannghe: 'La Bàn Nghề'
+    };
+    var allApps = [];       // du 8 app (tu data.apps) - dung cho modal.
+    var appByKey = {};
+    var savedPinnedKeys = []; // danh sach app_key user DA LUU (rong = chua tu ghim, dang hien auto).
+    var fixedKeys = [];       // [18/10/2026] app GHIM CO DINH (Que hom nay): luon o dau, khong the bo, KHONG tinh vao toi da 6.
+    var selectedKeys = [];    // dang sua trong modal (chua luu).
+
+    function labelFor(app) { return SHORT_NAMES[app.app] || app.title; }
+
+    function dotClassFor(app) {
+        return app.freeAvailable === true ? 'pinned-app-dot-free'
+            : app.freeAvailable === false ? 'pinned-app-dot-used' : '';
+    }
+
+    function cellHtml(app) {
+        var currentPath = window.location.pathname;
+        var active = currentPath === app.homeUrl || currentPath.indexOf(app.homeUrl + '/') === 0;
+        var dot = dotClassFor(app);
+        return '<a href="' + app.homeUrl + '" class="pinned-app-cell' + (active ? ' active' : '') + (app.vipBadge ? ' vip' : '') + '">'
+            + '<span class="pinned-app-icon"><i class="fas ' + app.icon + '" aria-hidden="true"></i>'
+            + (dot ? '<span class="pinned-app-dot ' + dot + '" aria-hidden="true"></span>' : '')
+            + (app.freeBadge ? '<span class="pinned-app-free">MIỄN PHÍ</span>' : '')
+            + (app.vipBadge ? '<span class="pinned-app-vip"><i class="fas fa-crown" aria-hidden="true"></i> VIP</span>' : '')
+            + '</span>'
+            + '<span class="pinned-app-name">' + labelFor(app) + (app.vipBadge ? ' <span class="pinned-app-stars" title="Dịch vụ VIP 5 sao">★★★★★</span>' : '') + '</span>'
+            + '</a>';
+    }
+
+    // [BỔ SUNG 2026-09-05, chỉ thị Chiến "thêm 1 icon Home mặc định ở đầu tiên để người dùng
+    // thoát về trang home"] Pill Home KHÔNG qua API/không tính vào 6 app ghim - mirror ĐÚNG
+    // homePillHtml() cũ của thanh app-switch-bar (dựng tĩnh, luôn đứng ĐẦU).
+    function homeCellHtml() {
+        var active = window.location.pathname === '/';
+        return '<a href="/" class="pinned-app-cell' + (active ? ' active' : '') + '">'
+            + '<span class="pinned-app-icon"><i class="fas fa-house" aria-hidden="true"></i></span>'
+            + '<span class="pinned-app-name">Home</span>'
+            + '</a>';
+    }
+
+    function withFixed(list) {
+        var fixed = fixedKeys.map(function (k) { return appByKey[k]; }).filter(Boolean);
+        return fixed.concat(list.filter(function (a) { return fixedKeys.indexOf(a.app) === -1; }));
+    }
+
+    function renderGrid(pinnedApps, loggedIn) {
+        var html = homeCellHtml() + pinnedApps.map(cellHtml).join('');
+        if (loggedIn) {
+            html += '<button type="button" class="pinned-app-cell pinned-apps-edit-btn" id="pinned-apps-edit-btn" aria-label="Tuỳ chỉnh app ghim">'
+                + '<span class="pinned-app-icon"><i class="fas fa-gear" aria-hidden="true"></i></span>'
+                + '<span class="pinned-app-name">Tuỳ chỉnh</span>'
+                + '</button>';
+        }
+        gridEl.innerHTML = html;
+        var editBtn = document.getElementById('pinned-apps-edit-btn');
+        if (editBtn) editBtn.addEventListener('click', openModal);
+    }
+
+    function selectedRowHtml(app, index) {
+        return '<div class="pinned-apps-row" data-key="' + app.app + '">'
+            + '<i class="fas ' + app.icon + '" aria-hidden="true"></i>'
+            + '<span class="pinned-apps-row-name">' + labelFor(app) + '</span>'
+            + '<span class="pinned-apps-row-actions">'
+            + '<button type="button" class="pinned-apps-move-up"' + (index === 0 ? ' disabled' : '') + ' aria-label="Lên">&uarr;</button>'
+            + '<button type="button" class="pinned-apps-move-down"' + (index === selectedKeys.length - 1 ? ' disabled' : '') + ' aria-label="Xuống">&darr;</button>'
+            + '<button type="button" class="pinned-apps-remove" aria-label="Bỏ ghim">&times;</button>'
+            + '</span>'
+            + '</div>';
+    }
+
+    function availableRowHtml(app, disabled) {
+        return '<button type="button" class="pinned-apps-avail-item" data-key="' + app.app + '"' + (disabled ? ' disabled' : '') + '>'
+            + '<i class="fas ' + app.icon + '" aria-hidden="true"></i>'
+            + '<span>' + labelFor(app) + '</span>'
+            + '</button>';
+    }
+
+    function renderModalLists() {
+        var full = selectedKeys.length >= MAX_PINNED;
+        var fixedRows = fixedKeys.map(function (k) { return appByKey[k]; }).filter(Boolean).map(function (a) {
+            return '<div class="pinned-apps-fixed-row"><i class="fas ' + a.icon + '" aria-hidden="true"></i>'
+                + '<span class="pinned-apps-row-name">' + labelFor(a) + '</span>'
+                + '<span class="pinned-apps-fixed-tag"><i class="fas fa-thumbtack" aria-hidden="true"></i> Cố định · không tính vào 6 app</span></div>';
+        }).join('');
+        selectedListEl.innerHTML = fixedRows + (selectedKeys.length
+            ? selectedKeys.map(function (key, i) { return selectedRowHtml(appByKey[key], i); }).join('')
+            : '<div class="pinned-apps-empty-hint">Chưa ghim app nào - đang hiện tự động app hay dùng.</div>');
+
+        availableListEl.innerHTML = allApps
+            .filter(function (a) { return selectedKeys.indexOf(a.app) === -1 && fixedKeys.indexOf(a.app) === -1; })
+            .map(function (a) { return availableRowHtml(a, full); })
+            .join('');
+
+        hintEl.textContent = full
+            ? 'Đã đủ tối đa 6 app - bỏ bớt để chọn app khác.'
+            : (MAX_PINNED - selectedKeys.length) + ' chỗ trống còn lại.';
+    }
+
+    function openModal() {
+        selectedKeys = savedPinnedKeys.slice();
+        renderModalLists();
+        modalEl.hidden = false;
+    }
+
+    function closeModal() { modalEl.hidden = true; }
+
+    selectedListEl.addEventListener('click', function (e) {
+        var row = e.target.closest('.pinned-apps-row');
+        if (!row) return;
+        var key = row.getAttribute('data-key');
+        var idx = selectedKeys.indexOf(key);
+        if (e.target.closest('.pinned-apps-move-up') && idx > 0) {
+            selectedKeys.splice(idx - 1, 0, selectedKeys.splice(idx, 1)[0]);
+        } else if (e.target.closest('.pinned-apps-move-down') && idx < selectedKeys.length - 1) {
+            selectedKeys.splice(idx + 1, 0, selectedKeys.splice(idx, 1)[0]);
+        } else if (e.target.closest('.pinned-apps-remove')) {
+            selectedKeys.splice(idx, 1);
+        } else {
+            return;
+        }
+        renderModalLists();
+    });
+
+    availableListEl.addEventListener('click', function (e) {
+        var btn = e.target.closest('.pinned-apps-avail-item');
+        if (!btn || btn.disabled) return;
+        if (selectedKeys.length >= MAX_PINNED) return;
+        selectedKeys.push(btn.getAttribute('data-key'));
+        renderModalLists();
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modalEl.addEventListener('click', function (e) { if (e.target === modalEl) closeModal(); });
+
+    saveBtn.addEventListener('click', function () {
+        saveBtn.disabled = true;
+        fetch('/api/nav/pinned-apps', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ app_keys: selectedKeys }),
+        }).then(function (r) { return r.json(); }).then(function (data) {
+            saveBtn.disabled = false;
+            if (!data || data.status !== 'success') return;
+            savedPinnedKeys = (data.pinnedApps || []).slice();
+            var pinnedApps = withFixed(savedPinnedKeys.length
+                ? savedPinnedKeys.map(function (k) { return appByKey[k]; }).filter(Boolean)
+                : autoFallbackApps);
+            renderGrid(pinnedApps, true);
+            closeModal();
+        }).catch(function () { saveBtn.disabled = false; });
+    });
+
+    var autoFallbackApps = [];
+
+    fetch('/api/nav/apps-status').then(function (r) { return r.json(); }).then(function (data) {
+        allApps = data.apps || [];
+        appByKey = {};
+        allApps.forEach(function (a) { appByKey[a.app] = a; });
+        fixedKeys = data.fixedApps || [];
+        var pinnedApps = data.pinned || [];        // da gom app co dinh o dau
+        var nguoiDung = pinnedApps.filter(function (a) { return fixedKeys.indexOf(a.app) === -1; });
+        savedPinnedKeys = data.isCustomPinned ? nguoiDung.map(function (a) { return a.app; }) : [];
+        autoFallbackApps = nguoiDung;
+        renderGrid(pinnedApps, !!data.loggedIn);
+    }).catch(function () {
+        gridEl.innerHTML = '';
+    });
+})();
+</script>
+<style>
+/* [SỬA 2026-09-05, chỉ thị Chiến "các app ghim khi hiển thị cần cho hiển thị ở giữa màn hình
+   thay vì đang lệch sang bên trái"] Cột GRID cố định px (không phải 1fr) + justify-content:center
+   - khi có ÍT HƠN 6 app (vd top 3 mặc định), lưới KHÔNG còn bị kéo giãn hết chiều rộng header rồi
+   dồn về bên trái, mà tự co lại đúng bằng số app đang có và canh giữa. */
+.pinned-apps-grid { display: grid; grid-template-columns: repeat(8, 70px); justify-content: center; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06); }
+@media (max-width: 700px) {
+    .pinned-apps-grid { grid-template-columns: repeat(3, 70px); gap: 12px 10px; padding: 12px 14px; }
+}
+.pinned-app-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #555; background: none; border: none; font: inherit; cursor: pointer; padding: 0; }
+.pinned-app-icon { position: relative; width: 44px; height: 44px; border-radius: 14px; background: var(--hub-accent-soft, #f5f0ff); color: var(--hub-accent, #6f42c1); display: flex; align-items: center; justify-content: center; font-size: 18px; transition: background 0.15s, color 0.15s; }
+.pinned-app-cell:hover .pinned-app-icon, .pinned-app-cell.active .pinned-app-icon { background: var(--hub-accent, #6f42c1); color: #fff; }
+.pinned-app-name { font-size: 11px; font-weight: 600; text-align: center; max-width: 68px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pinned-app-dot { position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #fff; }
+.pinned-app-dot-free { background: #2fb344; }
+/* [18/10/2026] nhan MIEN PHI (giong dai tren icon the app chinh) */
+.pinned-app-free { position: absolute; top: -8px; right: -16px; background: #16a34a; color: #fff; font-size: 8px; font-weight: 800; letter-spacing: .03em; line-height: 1; padding: 3px 6px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); white-space: nowrap; transform: rotate(8deg); pointer-events: none; }
+.pinned-app-dot-used { background: #c3c9d1; }
+/* [27/11/2026] app VIP 5 sao (khamthientuhoa): icon vang + nhan VIP + 5 sao */
+.pinned-app-cell.vip .pinned-app-icon, .pinned-app-icon.vip { background: linear-gradient(135deg, #8a6200, #e6b422 60%, #f7d56b); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #e6b422; }
+.pinned-app-vip { position: absolute; top: -9px; right: -14px; display: inline-flex; align-items: center; gap: 2px; background: linear-gradient(135deg, #7a5200, #d4a017 55%, #f7d56b); color: #fff; font-size: 8px; font-weight: 900; letter-spacing: .04em; line-height: 1; padding: 3px 5px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(122,82,0,.45); white-space: nowrap; transform: rotate(8deg); pointer-events: none; }
+.pinned-app-vip i { font-size: 8px; }
+.pinned-app-stars { display: block; color: #e6a100; font-size: 7px; letter-spacing: 1px; line-height: 1; margin-top: 1px; }
+.pinned-apps-edit-btn .pinned-app-icon { background: #f5f6fa; color: #888; }
+/* [18/10/2026] app GHIM CO DINH trong modal tuy chinh: dong khoa, khong co nut sua */
+.pinned-apps-fixed-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: #f3faf5; border: 1px dashed #2fb344; margin-bottom: 6px; font-size: 14px; }
+.pinned-apps-fixed-row .pinned-apps-row-name { flex: 1; font-weight: 600; }
+.pinned-apps-fixed-tag { font-size: 11px; font-weight: 700; color: #1a7a42; white-space: nowrap; }
+
+.pinned-apps-modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.pinned-apps-modal-overlay[hidden] { display: none; }
+.pinned-apps-modal { background: #fff; border-radius: 16px; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; padding: 16px; }
+.pinned-apps-modal-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 15px; margin-bottom: 12px; }
+.pinned-apps-modal-close { background: none; border: none; font-size: 22px; line-height: 1; cursor: pointer; color: #888; }
+.pinned-apps-modal-label { font-size: 12px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: .3px; margin-bottom: 6px; }
+.pinned-apps-modal-section { margin-bottom: 14px; }
+.pinned-apps-row { display: flex; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 10px; background: #f8f8fb; margin-bottom: 6px; font-size: 13px; }
+.pinned-apps-row-name { flex: 1; font-weight: 600; }
+.pinned-apps-row-actions { display: flex; align-items: center; gap: 2px; }
+.pinned-apps-row-actions button { width: 26px; height: 26px; border-radius: 8px; border: none; background: #fff; cursor: pointer; color: #666; }
+.pinned-apps-row-actions button:disabled { opacity: .3; cursor: default; }
+.pinned-apps-remove { color: #e5484d !important; }
+.pinned-apps-avail-item { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 20px; background: #f5f6fa; border: none; font-size: 12.5px; font-weight: 600; color: #555; cursor: pointer; margin: 0 6px 6px 0; }
+.pinned-apps-avail-item:disabled { opacity: .4; cursor: not-allowed; }
+.pinned-apps-empty-hint { font-size: 12.5px; color: #999; padding: 6px 0; }
+.pinned-apps-modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,.06); }
+.pinned-apps-modal-hint { font-size: 11.5px; color: #999; }
+</style>
+<style>
+.topbar-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.topbar-nav-link { padding: 6px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 600; color: #555; text-decoration: none; transition: background 0.15s, color 0.15s; }
+.topbar-nav-link:hover { background: rgba(0,0,0,0.04); color: var(--hub-accent, #6f42c1); }
+.topbar-nav-link.active { color: var(--hub-accent, #6f42c1); background: var(--hub-accent-soft, #f5f0ff); }
+.account-link { display: flex; align-items: center; gap: 8px; text-decoration: none; color: inherit; padding: 4px 8px; border-radius: 8px; transition: background 0.15s; }
+.account-link:hover { background: rgba(0,0,0,0.04); }
+.account-xu-stack { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.xu-balance-chip { display: inline-flex; align-items: center; gap: 5px; background: var(--hub-accent-soft, #f5f0ff); color: var(--hub-accent, #6f42c1); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+.checkin-link { font-size: 11px; font-weight: 600; color: var(--hub-accent, #1f6b4a); line-height: 1.25; text-decoration: underline; text-underline-offset: 2px; max-width: min(280px, 42vw); }
+.account-link:hover .checkin-link { color: #155a3d; }
+/* Dark topbar (bài luận Lục Hào) — giữ link điểm danh dễ đọc */
+.topbar.topbar-dark .brand,
+.topbar.topbar-dark .user-name { color: #fff; }
+.topbar.topbar-dark .topbar-nav-link { color: rgba(255,255,255,0.85); }
+.topbar.topbar-dark .topbar-nav-link:hover,
+.topbar.topbar-dark .topbar-nav-link.active { color: #fff; background: rgba(255,255,255,0.12); }
+.topbar.topbar-dark .btn-outline { border-color: rgba(255,255,255,0.7); color: #fff; }
+.topbar.topbar-dark .btn-outline:hover { background: rgba(255,255,255,0.12); }
+.topbar.topbar-dark .account-link:hover { background: rgba(255,255,255,0.08); }
+/* [BỔ SUNG 2026-09-02, chỉ thị Chiến "Phễu 2 bước: Dropdown Navbar -> Trang chi tiết... biến cụm
+   Avatar + Tên + Tag [VIP] thành 1 thành phần có thể Hover/Click"] Dropdown xổ xuống khi hover/
+   focus vào cụm avatar+tên - chứa thẻ VIP mini (tái dùng NGUYÊN .vip-card/.vip-card-theme-* đã có
+   ở style.css, chỉ thu nhỏ qua .vip-card-mini) + link sang /vip-club. */
+/* [SỬA 2026-09-02, phát hiện qua báo cáo Chiến "di chuột xuống chỗ thẻ thì thẻ lại biến mất"]
+   `top: calc(100% + 10px)` tạo 1 khoảng TRỐNG hình học (không thuộc box phần tử nào) giữa trigger
+   và dropdown - chuột đi qua khoảng trống đó bị tính là "rời khỏi" trigger, kích hoạt
+   display:none TRƯỚC KHI chuột kịp chạm dropdown (lỗi kinh điển của dropdown CSS thuần). Sửa:
+   khoảng cách thị giác 10px chuyển thành padding-bottom NGAY TRÊN .account-menu-trigger (mở rộng
+   vùng hover xuống dưới - padding VẪN thuộc box của trigger nên không có khoảng chết), dropdown
+   áp thẳng top:100% theo box đã mở rộng đó (không dùng margin/gap riêng nữa). */
+.account-menu-trigger { position: relative; display: flex; align-items: center; gap: 8px; padding-bottom: 10px; }
+.account-vip-dropdown {
+    display: none; position: absolute; top: 100%; right: 0; z-index: 40;
+    width: 300px; background: #fff; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.22);
+    padding: 12px; border: 1px solid rgba(0,0,0,.06);
+}
+.account-menu-trigger:hover .account-vip-dropdown,
+.account-menu-trigger:focus-within .account-vip-dropdown { display: block; }
+.account-vip-dropdown .vip-card-mini { margin: 0 0 10px; aspect-ratio: 16/10; padding: 14px 16px; }
+.account-vip-dropdown .vip-card-mini .vip-card-name { font-size: 1.05rem; margin-bottom: 2px; }
+.account-vip-dropdown .vip-card-mini .vip-card-label { font-size: 9.5px; }
+.account-vip-dropdown .vip-card-mini .vip-card-progress-caption { font-size: .68rem; }
+.account-vip-dropdown .vip-card-mini .vip-card-top-message { font-size: .78rem; }
+.account-vip-dropdown .vip-card-mini .vip-card-badge { font-size: 1.1rem; top: 10px; right: 12px; }
+.account-vip-dropdown .vip-card-mini .vip-card-eco-label { font-size: 8px; top: 10px; left: 14px; }
+.account-vip-dropdown .vip-card-mini .vip-card-body { margin-top: 20px; }
+.vip-dropdown-free { margin-bottom: 10px; padding: 14px 16px; border-radius: 12px; background: #f5f6fa; }
+.vip-dropdown-free-title { font-size: .88rem; font-weight: 700; color: var(--hub-ink, #2d2d2d); display: flex; align-items: center; gap: 6px; }
+.vip-dropdown-free-title i { color: #8a8f98; }
+.vip-dropdown-free-caption { font-size: .78rem; color: #667; margin-top: 4px; }
+.vip-dropdown-link {
+    display: flex; align-items: center; justify-content: center; gap: 6px; font-size: .84rem;
+    font-weight: 700; color: var(--hub-accent, #6f42c1); text-decoration: none; padding: 6px 4px;
+    border-radius: 8px; transition: background .15s;
+}
+.vip-dropdown-link:hover { background: var(--hub-accent-soft, #f5f0ff); }
+@media (max-width: 700px) { .account-vip-dropdown { right: -12px; width: 260px; } }
+/* [SUA 2026-09-25, chi thi "giao dien mobile bi lech ve ben trai o moi giao dien"] .account KHONG cho
+   xuong dong - chip xu + link diem danh + thanh dung luong bai luan (min-width:170px, them 2026-09-24)
+   + 3 nut xep 1 hang rong ~678px tren man hinh 375px -> ca trang bi keo rong, lech trai. Tren mobile cho
+   header/khoi tai khoan xuong dong va thu nho thanh dung luong; khong doi gi o man hinh rong. */
+@media (max-width: 600px) {
+    .topbar { flex-wrap: wrap; row-gap: 8px; }
+    .topbar .account { flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; max-width: 100%; margin-left: auto; }
+    .account-menu-trigger, .account-link { min-width: 0; flex-wrap: wrap; }
+    .account-xu-stack { min-width: 0; max-width: 100%; }
+    .essay-limit-chip { min-width: 0 !important; width: 100%; }
+}
+.topbar.topbar-dark .xu-balance-chip { background: rgba(255,255,255,0.18); color: #fff; }
+.topbar.topbar-dark .checkin-link { color: #b8f5cc; }
+.topbar.topbar-dark .account-link:hover .checkin-link { color: #dfffe9; }
+
+#fq-fly {
+    position: fixed; right: 20px; bottom: 20px; z-index: 9999; width: 320px;
+    background: #fff; border-radius: 16px; overflow: hidden;
+    border: 1px solid #cdeedd;
+    box-shadow: 0 14px 34px rgba(20,90,60,.18), 0 2px 8px rgba(0,0,0,.08);
+    opacity: 0; transform: translateY(14px) scale(.97); pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease;
+}
+#fq-fly.fq-fly-show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+#fq-fly-close {
+    position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border: none;
+    background: rgba(255,255,255,.28); color: #fff; border-radius: 50%; font-size: 15px;
+    line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .15s; z-index: 2;
+}
+#fq-fly-close:hover { background: rgba(255,255,255,.44); }
+#fq-fly-headbar {
+    background: linear-gradient(135deg, #2b8a5e, #1f6b4a);
+    color: #fff; padding: 10px 32px 9px 14px; font-size: .86rem; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+}
+#fq-fly-body { padding: 10px 14px 2px; }
+#fq-fly-cards { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.fq-fly-card {
+    display: block; padding: 6px 10px; border-radius: 8px; background: #f3faf5; border: 1px solid #cdeedd;
+    text-decoration: none; font-size: .72rem; color: #1f6b4a; line-height: 1.4;
+}
+.fq-fly-card-expiry { display: block; font-size: .64rem; color: #6b8f7a; }
+#fq-fly-empty-hint { font-size: .72rem; color: #667; margin: 0 0 8px; }
+#fq-fly-xu-summary { font-size: .72rem; color: #2b5a3f; line-height: 1.7; margin-bottom: 6px; }
+#fq-fly-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: #eafaf1; color: #1f6b4a; font-weight: 700;
+    font-size: .8rem; border-radius: 10px; padding: 8px 10px; text-decoration: none;
+    margin: 0 14px 10px;
+}
+#fq-fly-cta:hover { background: #d7f3e3; }
+#fq-fly-timer-note { margin: 0 14px 10px; font-size: .66rem; color: #9a8f77; text-align: center; }
+@media (max-width: 480px) { #fq-fly { left: 12px; right: 12px; bottom: 12px; width: auto; } #fq-fly-timer-note { margin-left: 12px; margin-right: 12px; } }
+@media (prefers-reduced-motion: reduce) { #fq-fly { transition: opacity .2s ease; transform: none; } }
+</style>
+
+
+<style>
+.tc-disc-overlay {
+  position: fixed; inset: 0; z-index: 10080;
+  background: rgba(15, 20, 18, 0.6);
+  display: none; align-items: center; justify-content: center;
+  padding: 16px; box-sizing: border-box;
+}
+.tc-disc-overlay.open { display: flex; }
+.tc-disc-modal {
+  width: min(560px, 100%);
+  max-height: 88vh;
+  display: flex; flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  padding: 24px 22px 18px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #222;
+}
+.tc-disc-modal h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #b3261e;
+  display: flex; align-items: center; gap: 8px;
+}
+.tc-disc-body {
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #333;
+  background: #f7f4ee;
+  border: 1px solid #ece4d3;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.tc-disc-body a { color: #1f6b4a; font-weight: 600; }
+.tc-disc-check {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  margin-bottom: 16px;
+  user-select: none;
+}
+.tc-disc-check input {
+  width: 18px; height: 18px; flex: 0 0 auto; margin-top: 2px; cursor: pointer;
+}
+.tc-disc-footer { display: flex; justify-content: flex-end; }
+.tc-disc-confirm-btn {
+  border: none; border-radius: 10px; padding: 11px 22px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  background: #1f6b4a; color: #fff;
+}
+.tc-disc-confirm-btn:disabled {
+  background: #b9c4bd; cursor: not-allowed;
+}
+</style>
+
+<div class="tc-disc-overlay" id="tc-disc-overlay" role="dialog" aria-modal="true" hidden>
+  <div class="tc-disc-modal">
+    <h2 id="tc-disc-title"><i class="fas fa-triangle-exclamation"></i> <span></span></h2>
+    <div class="tc-disc-body" id="tc-disc-body"></div>
+    <label class="tc-disc-check">
+      <input type="checkbox" id="tc-disc-checkbox">
+      <span id="tc-disc-checklabel"></span>
+    </label>
+    <div class="tc-disc-footer">
+      <button type="button" class="tc-disc-confirm-btn" id="tc-disc-confirm-btn" disabled></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (window.__tcDisclaimerBooted) return;
+  window.__tcDisclaimerBooted = true;
+
+  var cache = {};
+  var overlay = document.getElementById('tc-disc-overlay');
+  var titleEl = document.querySelector('#tc-disc-title span');
+  var bodyEl = document.getElementById('tc-disc-body');
+  var checkLabelEl = document.getElementById('tc-disc-checklabel');
+  var checkbox = document.getElementById('tc-disc-checkbox');
+  var confirmBtn = document.getElementById('tc-disc-confirm-btn');
+  if (!overlay || !confirmBtn) return;
+
+  var pendingResolve = null;
+
+  function fetchConfig(appKey) {
+    if (cache[appKey]) return Promise.resolve(cache[appKey]);
+    return fetch('/api/disclaimer/' + encodeURIComponent(appKey), { credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { cache[appKey] = d; return d; })
+      .catch(function () { return { available: false }; });
+  }
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    overlay.hidden = true;
+  }
+
+  // Lop 2 (post-action, footer): cac trang goi window.tcRequireDisclaimer() TRUOC hanh dong that
+  // se co san config trong cache o day — dung ham nay de render lai noi dung cho phan "chan bai
+  // luan giai", KHONG can goi API lan 2. Tra ve null neu chua fetch (vd chua tung goi requireDisclaimer).
+  window.tcGetDisclaimerConfig = function (appKey) {
+    return cache[appKey] || null;
+  };
+
+  // Nap truoc (KHONG hien modal) de lop 2 (footer) co san du lieu tu DB ngay khi bai luan render,
+  // ma khong can nguoi dung phai di qua 1 "hanh dong duoc gate" nao ca — dung cho trang co footer
+  // dong (vd luchao.js goi tcPrefetchDisclaimer('luchao') som trong luc khoi tao trang).
+  window.tcPrefetchDisclaimer = function (appKey) {
+    return fetchConfig(appKey);
+  };
+
+  checkbox.addEventListener('change', function () {
+    confirmBtn.disabled = !checkbox.checked;
+  });
+
+  // API DUY NHAT can goi truoc hanh dong that (bam nut Luan giai / thanh toan).
+  // Tra ve Promise<boolean> — resolve(true) khi duoc phep di tiep, KHONG bao gio resolve(false)
+  // (neu nguoi dung khong xac nhan thi Promise cu treo, hanh dong that khong bao gio duoc goi).
+  window.tcRequireDisclaimer = function (appKey, actionContext) {
+    return fetchConfig(appKey).then(function (cfg) {
+      if (!cfg.available) return true; // chua cau hinh -> khong chan, tranh gay luong luan giai
+
+      var lsKey = 'tc_disclaimer_' + appKey + '_v' + cfg.version;
+      var skip = cfg.alreadyAccepted === true
+        || (cfg.alreadyAccepted === null && window.localStorage && localStorage.getItem(lsKey) === '1');
+      if (skip) return true;
+
+      return new Promise(function (resolve) {
+        pendingResolve = resolve;
+        titleEl.textContent = cfg.title || 'TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM';
+        bodyEl.innerHTML = cfg.bodyHtml || '';
+        checkLabelEl.textContent = cfg.checkboxLabel || '';
+        confirmBtn.textContent = cfg.confirmLabel || 'Xác nhận & Tiếp tục';
+        checkbox.checked = false;
+        confirmBtn.disabled = true;
+        overlay.hidden = false;
+        overlay.classList.add('open');
+
+        var onConfirm = function () {
+          if (confirmBtn.disabled) return;
+          try {
+            if (window.localStorage) localStorage.setItem(lsKey, '1');
+          } catch (e) {}
+          fetch('/api/disclaimer/' + encodeURIComponent(appKey) + '/ack', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({ version: cfg.version, action_context: actionContext || null }),
+          }).catch(function () {});
+          confirmBtn.removeEventListener('click', onConfirm);
+          closeModal();
+          if (pendingResolve) { pendingResolve(true); pendingResolve = null; }
+        };
+        confirmBtn.addEventListener('click', onConfirm);
+      });
+    });
+  };
+
+  // [08/10/2026, chỉ đạo Chiến "miễn trừ trách nhiệm của các app khác cần bổ sung giống Lục Hào"] Mọi khối miễn trừ cuối bài luận giải (sinh bằng JS hay viết sẵn trong template) gắn
+  // data-disclaimer-app="<app_key>" sẽ được NẠP nội dung đầy đủ từ DB (bản riêng của app, hoặc __default__ nếu app chưa có bản riêng) - sửa tại /admin/disclaimers, không cần deploy.
+  // Nội dung viết sẵn trong HTML/JS chỉ là bản dự phòng khi API lỗi. App mới: thêm data-disclaimer-app vào khối .ai-disclaimer là đủ (xem docs/checklist-app-moi.md).
+  function tcEsc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var hydrateQueued = false;
+  function tcHydrateDisclaimers() {
+    hydrateQueued = false;
+    var list = document.querySelectorAll('[data-disclaimer-app]:not([data-dh])');
+    Array.prototype.forEach.call(list, function (el) {
+      el.setAttribute('data-dh', 'pending');
+      var app = el.getAttribute('data-disclaimer-app');
+      fetchConfig(app).then(function (cfg) {
+        if (cfg && cfg.available && cfg.bodyHtml) {
+          el.innerHTML = '<strong class="disc-title">' + tcEsc(cfg.title || 'TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM') + ':</strong> ' + cfg.bodyHtml;
+        }
+      }).catch(function () { /* giữ bản dự phòng */ }).then(function () {
+        el.setAttribute('data-dh', 'done');
+        document.dispatchEvent(new Event('tc:disclaimer-hydrated'));
+      });
+    });
+  }
+  function tcQueueHydrate() {
+    if (hydrateQueued) return;
+    hydrateQueued = true;
+    setTimeout(tcHydrateDisclaimers, 30);
+  }
+  if ('MutationObserver' in window) new MutationObserver(tcQueueHydrate).observe(document.documentElement, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tcQueueHydrate); else tcQueueHydrate();
+
+  
+})();
+</script>
+<div class="kymon-page">
+  <!-- [SUA - theo yeu cau Chi Dao, ap dung tu ban demo da duyet] Bo dong "Nhanh Truong Chi Xuan /
+  Do Tan Hoi (chuyen ban)" - nhan quyet dinh kien truc/tong phai NOI BO, khong co gia tri voi
+  nguoi dung thuong, con co the vo tinh moi tranh cai truong phai khong can thiet. -->
+  <header class="kymon-hero">
+    <h1>Kỳ Môn Độn Giáp</h1>
+    <p class="kymon-lead">Lập bàn 9 cung theo đúng thời điểm hỏi việc hoặc thời điểm hành động — luận giải cùng Thầy Gia Cát Lượng.</p>
+  </header>
+
+  
+
+  
+  <div class="alert alert-info" id="kymon-guest-note">Bạn có thể <strong>lập bàn Kỳ Môn Độn Giáp miễn phí, không cần đăng nhập</strong>. Muốn luận giải AI, chat với Thầy Gia Cát Lượng, chia sẻ hay lưu lịch sử, vui lòng <a href="/login">đăng nhập</a>.</div>
+  
+
+  <section class="kymon-card" id="form-section">
+    <h2><i class="fas fa-list-check"></i> Chọn chế độ &amp; câu hỏi</h2>
+
+    <div class="kymon-mode-toggle" id="mode-toggle">
+      <button type="button" class="kymon-mode-btn active" data-mode="hoi_viec" onclick="chonCheDo('hoi_viec')">
+        <i class="fas fa-question-circle"></i> Hỏi việc
+        <small>Xem kết quả 1 việc đang diễn ra</small>
+      </button>
+      <button type="button" class="kymon-mode-btn" data-mode="chon_gio_hanh_dong" onclick="chonCheDo('chon_gio_hanh_dong')">
+        <i class="fas fa-clock"></i> Chọn giờ hành động
+        <small>Chọn giờ + hướng tốt cho 1 việc sắp làm</small>
+      </button>
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-6">
+        <label class="form-label">Chủ đề</label>
+        <select id="input-topic" class="form-select" onchange="doiChuDe()"></select>
+      </div>
+      <div class="col-md-6" id="thoi-diem-wrap">
+        <label class="form-label" id="thoi-diem-label">Thời điểm hành động (bắt buộc)</label>
+        <input type="datetime-local" id="input-thoi-diem" class="form-control">
+        <div class="form-text" id="thoi-diem-hint"></div>
+      </div>
+      <div class="col-12 d-none" id="scan-gio-wrap">
+        <div class="kymon-scan-box">
+          <div class="fw-semibold mb-1"><i class="fas fa-magnifying-glass-chart"></i> Chưa biết chọn giờ nào? Để hệ thống quét giúp</div>
+          <div class="row g-2">
+            <div class="col-md-5"><label class="form-label small mb-0">Từ</label><input type="datetime-local" id="scan-tu" class="form-control form-control-sm"></div>
+            <div class="col-md-5"><label class="form-label small mb-0">Đến</label><input type="datetime-local" id="scan-den" class="form-control form-control-sm"></div>
+            <div class="col-md-2 d-flex align-items-end"><button type="button" class="btn btn-outline-secondary btn-sm w-100" id="btn-scan-gio" onclick="quetGio()">Quét giờ</button></div>
+          </div>
+          <div class="form-text">Tối đa 8 ngày. Kết quả là thứ tự ưu tiên theo quy tắc chọn giờ cổ điển (không phải dự đoán kết quả) — chọn 1 giờ rồi bấm LẬP BÀN để luận chi tiết.</div>
+          <div id="scan-gio-result" class="mt-2"></div>
+        </div>
+      </div>
+      <div class="col-12">
+        <label class="form-label">Câu hỏi cần luận</label>
+        <textarea id="input-question" class="form-control" rows="3" placeholder="Nhập câu hỏi chi tiết"></textarea>
+        <div class="form-text" id="sample-question-hint"></div>
+      </div>
+      <div class="col-12 d-none" id="canh-tranh-wrap">
+        <div class="kymon-scan-box">
+          <div class="fw-semibold mb-1"><i class="fas fa-people-arrows"></i> Hai bên đang so tài (bắt buộc cho chủ đề này)</div>
+          <div class="row g-2">
+            <div class="col-md-5"><label class="form-label small mb-0" for="input-ben-cua-toi">Bên của bạn / bên bạn muốn dự đoán</label><input type="text" id="input-ben-cua-toi" class="form-control form-control-sm" maxlength="60" placeholder="vd Tây Ban Nha"></div>
+            <div class="col-md-5"><label class="form-label small mb-0" for="input-doi-phuong">Đối thủ</label><input type="text" id="input-doi-phuong" class="form-control form-control-sm" maxlength="60" placeholder="vd Anh"></div>
+            <div class="col-md-2"><label class="form-label small mb-0" for="input-vai-tro">Bên của bạn là</label>
+              <select id="input-vai-tro" class="form-select form-select-sm"><option value="">Chọn…</option><option value="chu">Chủ nhà</option><option value="khach">Khách</option><option value="khong_ap_dung">Không áp dụng</option></select></div>
+          </div>
+          <div class="form-text">Cần để luận đúng bên được hỏi (thắng/thua tính theo bên của bạn). Không có sân nhà/sân khách thì chọn "Không áp dụng".</div>
+        </div>
+      </div>
+      <div class="col-12" id="nguoi-hoi-wrap">
+        <div class="kymon-scan-box">
+          <div class="fw-semibold mb-1"><i class="fas fa-user-clock"></i> Thông tin bổ sung (tùy chọn) — giúp bài luận sát hơn</div>
+          <div class="row g-2">
+            <div class="col-md-6"><label class="form-label small mb-0" for="input-nam-sinh">Năm sinh của bạn (dương lịch)</label><input type="number" id="input-nam-sinh" class="form-control form-control-sm" min="1900" max="2030" placeholder="vd 1985"></div>
+            <div class="col-md-6"><label class="form-label small mb-0" for="input-nam-sinh-dp">Năm sinh của người liên quan (nếu hỏi về người khác)</label><input type="number" id="input-nam-sinh-dp" class="form-control form-control-sm" min="1900" max="2030" placeholder="vd 1990"></div>
+          </div>
+          <div class="form-text">Chỉ dùng để đối chiếu "niên mệnh" trên bàn. Không bắt buộc. Người sinh trước Tết/Lập Xuân có thể lệch một năm.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kymon-disambiguation-note d-none" id="disambiguation-note"></div>
+
+    <div class="kymon-chua-nang-cap-banner d-none" id="chua-nang-cap-note">
+      <i class="fas fa-circle-info"></i>
+      <span>Chủ đề này hiện dùng bản luận giải rút gọn (chưa áp dụng đầy đủ khung dụng thần chuyên đề) — chúng tôi đang tiếp tục hoàn thiện, kết quả có thể chưa sâu bằng các chủ đề khác.</span>
+    </div>
+
+    <div class="kymon-disclaimer-block d-none" id="disclaimer-block">
+      <p id="disclaimer-text"></p>
+      <div class="form-check">
+        <input type="checkbox" class="form-check-input" id="disclaimer-checkbox" onchange="capNhatNutLapBan()">
+        <label class="form-check-label" for="disclaimer-checkbox">Tôi đã đọc và hiểu lưu ý trên</label>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-kymon mt-3" id="btn-cast" onclick="lapBan()">
+      <i class="fas fa-compass"></i> LẬP BÀN
+    </button>
+  </section>
+
+  <section class="kymon-card kymon-intro-card">
+    <h2><i class="fas fa-circle-info"></i> Kỳ Môn Độn Giáp là gì?</h2>
+    <p><strong>Kỳ Môn Độn Giáp</strong> là một trong ba môn Tam Thức cổ (cùng Thái Ất và Lục Nhâm), lập <strong>bàn 9 cung</strong> theo đúng thời điểm
+      để xem xu hướng của một việc đang hỏi hoặc chọn giờ và hướng thuận lợi cho một việc sắp làm.</p>
+    <p>Mỗi bàn được lập từ Tứ Trụ của thời điểm hỏi, xác định cục Dương độn hoặc Âm độn theo tiết khí, rồi sắp Địa bàn, Thiên bàn (Cửu Tinh),
+      Nhân bàn (Bát Môn) và Thần bàn (Bát Thần) lên 9 cung. Mỗi chủ đề (kiện tụng, thi cử, tìm người, sức khỏe, hôn nhân, sự nghiệp, tài vận...)
+      có <strong>dụng thần</strong> riêng — yếu tố trên bàn đại diện cho việc đang hỏi — được hệ thống tính sẵn, không để AI tự chọn.</p>
+    <p>Bàn, dụng thần và các yếu tố cổ điển (Không Vong, Mã Tinh, Phục/Phản Ngâm, cách cục...) đều do chương trình tính; AI chỉ viết bài luận
+      diễn giải bám đúng dữ liệu đó và được kiểm tra tự động. Kết quả là <strong>xu hướng tham khảo</strong>, không phải lời hứa chắc chắn, và
+      hệ thống hiện tập trung dự trắc sự việc theo thời điểm, chưa hỗ trợ mệnh lý trọn đời.</p>
+    <p class="mb-0"><a href="/kymon/gioi-thieu">Xem đầy đủ câu hỏi thường gặp về Kỳ Môn Độn Giáp →</a></p>
+  </section>
+
+  <section class="kymon-card d-none" id="result-section">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <h2 class="mb-0" style="font-size:1.15rem;"><i class="fas fa-th"></i> Bàn Kỳ Môn 9 cung</h2>
+    </div>
+    <div id="bat-mon-treo10-banner" class="kymon-treo10-banner d-none">
+      <i class="fas fa-triangle-exclamation"></i> Vị trí Bát Môn trong bàn này đang được đội ngũ kỹ thuật tiếp tục hoàn thiện để đảm bảo chính xác tuyệt đối — các thông tin khác vẫn dùng được bình thường.
+    </div>
+    <div id="chua-nang-cap-banner" class="kymon-chua-nang-cap-banner d-none">
+      <i class="fas fa-circle-info"></i>
+      <span>Bài luận cho chủ đề này đang dùng bản rút gọn, chưa áp dụng đầy đủ khung dụng thần chuyên đề — đang được tiếp tục hoàn thiện.</span>
+    </div>
+    <div id="board-root"></div>
+
+    <div class="kymon-image-actions">
+      <select id="kymon-bat-than-style" class="form-select form-select-sm" style="width:auto;display:inline-block;" aria-label="Chọn bộ Bát Thần" onchange="doiBatThanStyle(this.value)">
+        <option value="">Bát Thần: Bạch Hổ / Huyền Vũ</option>
+        <option value="chu_tuoc_cau_tran">Bát Thần: Câu Trần / Chu Tước</option>
+      </select>
+      <button type="button" class="btn btn-outline-secondary btn-sm" onclick="saveKymonImage('kymon-board-card')">
+        <i class="fas fa-camera"></i> Lưu ảnh bàn
+      </button>
+      <button type="button" class="btn btn-outline-secondary btn-sm" onclick="copyKymonImage(this, 'kymon-board-card')">
+        <i class="fas fa-copy"></i> Copy ảnh
+      </button>
+    </div>
+
+    <div class="kymon-actions">
+      <button type="button" class="btn btn-outline-secondary" onclick="resetForm()"><i class="fas fa-redo"></i> Lập bàn khác</button>
+    </div>
+    <div class="mt-3">
+<div class="tc-wait-notice alert alert-info" role="alert" id="tc-wait-notice">
+  <i class="fas fa-clock" aria-hidden="true"></i>
+  Quá trình luận giải có thể mất <strong>vài phút</strong>.
+  <span class="tc-wait-notice-detail">Bạn có thể <strong>đóng trình duyệt và quay lại sau</strong> —
+  kết quả sẽ được lưu lại, xem tại trang <a href="https://thienco.net/account"><strong>Tài khoản của tôi</strong></a>.</span>
+  <a href="https://thienco.net/account" class="btn btn-sm btn-outline-primary tc-wait-notice-btn">
+    <i class="fas fa-user" aria-hidden="true"></i> Xem kết quả tại Tài khoản
+  </a>
+</div>
+<style>
+.tc-wait-notice {
+  font-size: 13.5px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  max-height: 300px;
+  overflow: hidden;
+  transition: opacity 0.5s ease, max-height 0.5s ease, padding 0.5s ease, margin 0.5s ease, border-width 0.5s ease;
+}
+.tc-wait-notice-btn { white-space: nowrap; margin-left: auto; }
+.tc-wait-notice.tc-wait-notice-autohidden {
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0; padding-bottom: 0;
+  margin: 0;
+  border-width: 0;
+  pointer-events: none;
+}
+@media (max-width: 480px) {
+  .tc-wait-notice { font-size: 12.5px; padding: 8px 10px; gap: 6px; }
+  /* Ẩn phần mô tả chi tiết trên mobile hẹp — nút "Xem kết quả tại Tài khoản" đã đủ dẫn
+     đúng hành động, giữ lại chỉ giảm ~60% chiều cao banner (đo thực tế trước/sau). */
+  .tc-wait-notice-detail { display: none; }
+  .tc-wait-notice-btn { margin-left: 0; width: 100%; justify-content: center; display: inline-flex; }
+}
+</style>
+<script>
+(function () {
+  var el = document.getElementById('tc-wait-notice');
+  if (!el) return;
+
+  function isActuallyVisible() {
+    var rect = el.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return false;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    if (rect.bottom <= 0 || rect.top >= vh || rect.right <= 0 || rect.left >= vw) return false;
+    var cx = Math.min(Math.max(rect.left + rect.width / 2, 0), vw - 1);
+    var cy = Math.min(Math.max(rect.top + rect.height / 2, 0), vh - 1);
+    var topEl = document.elementFromPoint(cx, cy);
+    return !!topEl && (topEl === el || el.contains(topEl));
+  }
+
+  var pollId = setInterval(function () {
+    if (!isActuallyVisible()) return;
+    clearInterval(pollId);
+    setTimeout(function () {
+      el.classList.add('tc-wait-notice-autohidden');
+    }, 15000);
+  }, 400);
+})();
+</script></div>
+    <div id="debate-choice" class="mt-3"></div>
+    <div id="debate-status" class="mt-3"></div>
+
+    <div class="kymon-chat-card" id="kymon-chat-card" style="display:none;">
+      <div class="kymon-chat-header">
+        <div class="kymon-chat-avatar">GCL</div>
+        <div class="kymon-chat-title">
+          <h3>Chat với Thầy Gia Cát Lượng</h3>
+          <p>Hỏi thêm về bàn này (tên gọi lấy cảm hứng từ nhân vật lịch sử, không phải nhân vật thật) — chỉ hỏi đúng chủ đề đã chọn, hỏi sai chủ đề hệ thống sẽ không trả lời và không hoàn phí.</p>
+        </div>
+        <button type="button" class="kymon-chat-toggle" id="kymon-chat-toggle" aria-label="Thu gọn/mở rộng khung chat">
+          <i class="fas fa-chevron-up"></i>
+        </button>
+      </div>
+      <p class="kymon-chat-disabled-note" id="kymon-chat-disabled-note" style="display:none;"></p>
+      <div class="kymon-chat-xu-row" id="kymon-chat-xu-row">
+        <span><i class="fas fa-coins"></i> Số dư: <strong id="kymon-chat-xu-balance">0</strong> xu — mỗi câu hỏi <strong id="kymon-chat-xu-price">0</strong> xu</span>
+        <a href="/nap-xu" class="kymon-chat-xu-topup"><i class="fas fa-plus"></i> Nạp xu</a>
+      </div>
+      <div class="kymon-chat-body" id="kymon-chat-body"></div>
+      <div class="kymon-chat-error-box" id="kymon-chat-error-box" style="display:none;"></div>
+      <div class="kymon-chat-input-row" id="kymon-chat-input-row">
+        <textarea class="kymon-chat-input" id="kymon-chat-input" rows="1" maxlength="1000"
+          placeholder="Hỏi thêm về bàn này..."></textarea>
+        <button type="button" class="kymon-chat-send-btn" id="kymon-chat-send-btn" disabled aria-label="Gửi">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+      <p class="kymon-chat-hint">Enter để gửi, Shift+Enter để xuống dòng — chỉ hỏi trong phạm vi bàn này.</p>
+      <p class="kymon-chat-hint" id="kymon-chat-window-note"></p>
+    </div>
+
+    <div class="kymon-chat-fab" id="kymon-chat-fab">
+      <button type="button" class="kymon-chat-fab-main" id="kymon-chat-fab-main" aria-label="Cuộn tới chat với Thầy Gia Cát Lượng">
+        <i class="fas fa-comments"></i>
+        <span class="kymon-chat-fab-label">Chat với Thầy Gia Cát Lượng</span>
+      </button>
+      <button type="button" class="kymon-chat-fab-close" id="kymon-chat-fab-close" aria-label="Ẩn nút chat nổi">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <section class="kymon-essay-panel mt-3 d-none" id="essay-panel">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">Luận giải</h2>
+        <button type="button" class="btn btn-outline-secondary btn-sm" onclick="copyKymonEssay()">
+          <i class="fas fa-copy"></i> Copy bài
+        </button>
+      </div>
+      <div class="essay-toolbar essay-toolbar-top mb-2"><div class="tts-attach-point-top"></div></div>
+      <div class="kymon-essay" id="kymon-result-essay"></div>
+      <div class="essay-toolbar essay-toolbar-bottom mt-2"><div class="tts-attach-point"></div></div>
+      <div class="kymon-rating-row" id="kymon-rating-row"></div>
+      <div class="kymon-share-panel d-none mt-3" id="kymon-share-panel"></div>
+      
+      <div class="ai-disclaimer" data-disclaimer-app="kymon" data-tts-ignore="true">
+        <strong>TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM:</strong> Kết quả luận giải này được truy xuất tự động từ hệ thống Trí tuệ Nhân tạo (AI). Đây là bản luận giải sơ bộ (khung dụng thần chuyên đề đang tiếp tục hoàn thiện), chỉ mang tính tham khảo, không đại diện cho thực tế tuyệt đối. Quyền ra quyết định và rủi ro đi kèm hoàn toàn thuộc về người dùng.
+      </div>
+    </section>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-brand">
+            <a href="/" class="site-footer-logo"><i class="fas fa-yin-yang"></i> THIÊN CƠ</a>
+            <p class="site-footer-tagline">Thiên Cơ - Hệ Thống Huyền Học ứng dụng AI</p>
+        </div>
+        <nav class="site-footer-nav" aria-label="Liên kết chân trang">
+            <div class="site-footer-col">
+                <h3>Thiên Cơ Hub</h3>
+                <ul>
+                    <li><a href="/sitemap">Sơ đồ trang</a></li>
+                    <li><a href="/sitemap.xml">Sitemap XML</a></li>
+                    <li><a href="https://khamthientuhoa.com/" target="_blank" rel="noopener noreferrer">Khâm Thiên Tứ Hóa</a></li>
+                </ul>
+            </div>
+            <div class="site-footer-col site-footer-col-wide">
+                <h3>Kho Sách Quý</h3>
+                <ul class="site-footer-ksq">
+                    <li><a href="https://tuvi.khosachquy.com/" target="_blank" rel="noopener noreferrer">Tử Vi Đẩu Số</a></li>
+                    <li><a href="https://battu.khosachquy.com/" target="_blank" rel="noopener noreferrer">Bát Tự Tứ Trụ</a></li>
+                    <li><a href="https://kinhdich.khosachquy.com/" target="_blank" rel="noopener noreferrer">Kinh Dịch</a></li>
+                    <li><a href="https://phongthuy.khosachquy.com/" target="_blank" rel="noopener noreferrer">Phong Thủy</a></li>
+                    <li><a href="https://yhoc.khosachquy.com/" target="_blank" rel="noopener noreferrer">Y Học Cổ Truyền</a></li>
+                    <li><a href="https://tamthuc.khosachquy.com/" target="_blank" rel="noopener noreferrer">Tam Thức Kỳ Môn</a></li>
+                </ul>
+            </div>
+            <div class="site-footer-col site-footer-col-wide">
+                <h3>Cộng đồng</h3>
+                <div id="site-footer-communities" class="site-footer-communities">
+                    <span class="site-footer-communities-loading">Đang tải…</span>
+                </div>
+            </div>
+        </nav>
+        <p class="site-footer-copy">&copy; 2026 Thiên Cơ Hub · <a href="https://thienco.net/">thienco.net</a></p>
+    </div>
+</footer>
+
+
+<script src="/static/js/tts_player.js?v=20261206giong"></script>
+
+<script src="/static/js/kymon.js?v=20261208trunut"></script>
+<script>
+  (function () { var el = document.getElementById("kymon-bat-than-style"); if (el && typeof layBatThanStyle === "function") el.value = layBatThanStyle(); })();
+</script>
+<script src="/static/js/kymon_chat.js?v=1"></script>
+
+<script src="/static/js/question_limit.js?v=1"></script>
+<script src="/static/js/footer_communities.js?v=1"></script>
+<script src="/static/js/disclaimer_collapse.js?v=3"></script>
+<script>
+/* Device fingerprint nhe: UUID localStorage + cookie — bat farm nhieu nick tren CUNG trinh duyet.
+   Khong dung de khoa chi vi chung WiFi (khac may = khac id). */
+(function () {
+  try {
+    var key = 'tc_device_id';
+    var id = localStorage.getItem(key);
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : (Date.now().toString(16) + '-' + Math.random().toString(16).slice(2));
+      localStorage.setItem(key, id);
+    }
+    document.cookie = key + '=' + encodeURIComponent(id)
+      + ';path=/;max-age=31536000;SameSite=Lax';
+    window.__tcDeviceId = id;
+  } catch (e) {}
+})();
+</script>
+<!-- Device fingerprint manh (FingerprintJS OSS v3, MIT, tu host) — chong farm nhieu nick tren cung
+     1 thiet bi vat ly. Sinh visitorId (canvas/WebGL/fonts/timezone...) va luu vao cookie tc_fp de
+     backend doc luc dang ky (xem app/multi_account_guard.py). Best-effort: neu that bai thi bo qua.
+     Gui kem confidence.score (0..1, tc_fp_conf) — thap thuong la webview/it entropy (Zalo/FB in-app,
+     de "trung gia" giua nhieu may khac nhau), dung de HA MUC hanh dong khi trung fingerprint. -->
+<script src="/static/js/fingerprintjs.umd.min.js"></script>
+<script>
+(function () {
+  try {
+    if (!(window.FingerprintJS && FingerprintJS.load)) return;
+    FingerprintJS.load().then(function (fp) { return fp.get(); }).then(function (r) {
+      var vid = r && r.visitorId;
+      if (!vid) return;
+      document.cookie = "tc_fp=" + encodeURIComponent(vid) + ";path=/;max-age=31536000;SameSite=Lax";
+      window.__tcFp = vid;
+      var score = r && r.confidence && typeof r.confidence.score === "number" ? r.confidence.score : null;
+      if (score != null) {
+        document.cookie = "tc_fp_conf=" + encodeURIComponent(score.toFixed(2)) + ";path=/;max-age=31536000;SameSite=Lax";
+      }
+    }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<!-- Hipeter — site vệ tinh, config từ CMS (Cloudflare-safe) -->
+<script>
+  window.HIPETER_API = "https://cms.khosachquy.com/api/public/hipeter/config";
+  window.HIPETER_SITE = location.hostname;
+</script>
+<script src="https://cms.khosachquy.com/static/hipeter-loader.v1.js?v=20260802o" defer></script>
+<!-- Theme giao dien theo mua/su kien (chi thi nguoi dung 2026-09-06) — tu goi API cong khai de
+     biet co theme dang active hay khong, KHONG anh huong render neu loi/khong co theme nao dang
+     chay (xem app/static/js/seasonal_theme.js). -->
+<script defer src="/static/js/seasonal_theme.js?v=44"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"bd424f6813cc4ca79bb7b815627e2372","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
