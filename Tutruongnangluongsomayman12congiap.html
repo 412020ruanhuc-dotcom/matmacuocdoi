@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NĂNG LƯỢNG SỐ 12 CON GIÁP - ĐA TỈ LỆ (MẬT MÃ CUỘC ĐỜI)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-page: #111111;
+            --bg-panel: #1c1c1e;
+            --bg-card: #26262a;
+            --border-subtle: #38383d;
+            --gold: #facc15;
+            --gold-hover: #eab308;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --blue: #2563eb;
+            --blue-hover: #1d4ed8;
+            --green: #16a34a;
+            --green-hover: #15803d;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Roboto Condensed', Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 16px 12px 32px;
+        }
+
+        /* Vùng hiển thị ảnh xem trước tự co giãn trên mọi kích thước màn hình */
+        .preview-wrapper {
+            width: 100%;
+            max-width: 960px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .preview-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            max-width: 720px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .preview-badge {
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            color: var(--gold);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .preview-stage {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #preview-canvas {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: min(70vh, 640px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+            border-radius: 4px;
+            background: #000000;
+        }
+
+        /* Bảng điều khiển responsive */
+        .admin-controls {
+            width: 100%;
+            max-width: 720px;
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
+        }
+
+        .panel-title {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .panel-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: #d4d4d8;
+            background: #27272a;
+            padding: 4px 9px;
+            border-radius: 6px;
+        }
+
+        .section-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 6px;
+        }
+
+        /* Bộ chọn tỉ lệ đa nền tảng */
+        .ratio-group {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .ratio-btn {
+            appearance: none;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-main);
+            border-radius: 9px;
+            padding: 8px 4px;
+            cursor: pointer;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            transition: all 0.15s ease;
+        }
+
+        .ratio-btn strong {
+            font-size: 14px;
+            line-height: 1.1;
+        }
+
+        .ratio-btn span {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .ratio-btn:hover {
+            border-color: var(--gold);
+        }
+
+        .ratio-btn.active {
+            background: var(--gold);
+            color: #000000;
+            border-color: var(--gold);
+        }
+
+        .ratio-btn.active span {
+            color: #27272a;
+            font-weight: 700;
+        }
+
+        /* Tùy chọn bố cục và chất lượng xuất */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .safezone-wrap {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            background: #27272a;
+            border: 1px solid #3f3f46;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: #fde68a;
+            cursor: pointer;
+        }
+
+        .safezone-wrap.visible {
+            display: flex;
+        }
+
+        .safezone-wrap input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--gold);
+            cursor: pointer;
+        }
+
+        /* Form nhập liệu */
+        .fields-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .field {
+            margin-bottom: 10px;
+        }
+
+        .field input[type="text"],
+        .field select,
+        .options-grid select {
+            width: 100%;
+            background: #141416;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 9px 10px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .field input[type="text"]:focus,
+        .field select:focus,
+        .options-grid select:focus {
+            border-color: var(--gold);
+        }
+
+        #input-title {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        #input-footer {
+            color: #fca5a5;
+            font-size: 13px;
+        }
+
+        /* Hàng nút thao tác */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin: 14px 0 18px;
+        }
+
+        .btn {
+            appearance: none;
+            border: none;
+            border-radius: 9px;
+            padding: 11px 10px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-align: center;
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .btn-blue {
+            background: var(--blue);
+            color: #ffffff;
+        }
+
+        .btn-blue:hover {
+            background: var(--blue-hover);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #000000;
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-hover);
+        }
+
+        .btn-green {
+            background: var(--green);
+            color: #ffffff;
+        }
+
+        .btn-green:hover {
+            background: var(--green-hover);
+        }
+
+        /* Khối chỉnh sửa 12 con giáp */
+        .zodiac-edit-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #e4e4e7;
+            padding-top: 12px;
+            margin: 0 0 10px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .zodiac-edit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 8px;
+            max-height: 240px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .edit-card {
+            background: #141416;
+            border: 1px solid #2e2e33;
+            border-radius: 8px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .edit-card-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .edit-card input {
+            width: 100%;
+            background: #232327;
+            border: 1px solid #3f3f46;
+            border-radius: 5px;
+            padding: 5px 7px;
+            font-size: 12px;
+            color: #ffffff;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .edit-card input.num-input {
+            color: var(--gold);
+            font-weight: 700;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        .edit-card input:focus {
+            border-color: var(--gold);
+        }
+
+        .mobile-hint {
+            margin: 10px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Modal hiển thị ảnh để nhấn giữ lưu trên iPhone/Zalo/Facebook */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 9999;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            max-width: 520px;
+            width: 100%;
+            background: #18181b;
+            border: 1px solid #3f3f46;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            max-height: 92vh;
+        }
+
+        .modal-box img {
+            max-width: 100%;
+            max-height: 68vh;
+            width: auto;
+            height: auto;
+            border-radius: 6px;
+            display: block;
+        }
+
+        .modal-note {
+            margin: 0;
+            font-size: 13px;
+            color: #fde68a;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* Responsive màn hình nhỏ (điện thoại) */
+        @media (max-width: 640px) {
+            body {
+                padding: 10px 8px 24px;
+            }
+
+            .admin-controls {
+                padding: 12px;
+            }
+
+            .ratio-group {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .options-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .options-grid > div:last-child {
+                grid-column: 1 / -1;
+            }
+
+            .fields-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Tránh iPhone tự phóng to màn hình khi chạm ô nhập */
+            .field input[type="text"],
+            .field select,
+            .options-grid select,
+            .edit-card input {
+                font-size: 16px;
+            }
+
+            .zodiac-edit-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-height: 280px;
+            }
+
+            #preview-canvas {
+                max-height: 64vh;
+            }
+        }
+
+        /* Hỗ trợ in trực tiếp từ trình duyệt (Ctrl + P) chuẩn, không lệch */
+        @media print {
+            @page {
+                margin: 8mm;
+            }
+
+            html, body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                min-height: auto !important;
+            }
+
+            .admin-controls,
+            .preview-meta,
+            .modal-backdrop {
+                display: none !important;
+            }
+
+            .preview-wrapper {
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+
+            #preview-canvas {
+                max-width: 100% !important;
+                max-height: 96vh !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- VÙNG HIỂN THỊ ẢNH XEM TRƯỚC -->
+    <div class="preview-wrapper">
+        <div class="preview-meta">
+            <span>Xem trước trực tiếp (bản tải về khớp đúng từng điểm ảnh)</span>
+            <span class="preview-badge" id="ratio-badge">1:1 • 1080×1080 • 4×3</span>
+        </div>
+        <div class="preview-stage">
+            <canvas id="preview-canvas" aria-label="Bản xem trước Năng lượng số 12 con giáp"></canvas>
+        </div>
+    </div>
+
+    <!-- BẢNG ĐIỀU KHIỂN -->
+    <div class="admin-controls">
+        <div class="panel-header">
+            <h2 class="panel-title">⚙️ Cấu Hình Xuất Ảnh Đa Nền Tảng</h2>
+            <span class="panel-tag">Canvas Chuẩn • Không Lệch Chữ</span>
+        </div>
+
+        <span class="section-label">Chọn tỉ lệ khung hình</span>
+        <div class="ratio-group" id="ratio-group">
+            <button type="button" class="ratio-btn active" data-ratio="1:1">
+                <strong>1:1</strong>
+                <span>FB / Zalo vuông</span>
+            </button>
+            <button type="button" class="ratio-btn" data-ratio="4:5">
+                <strong>4:5</strong>
+                <span>Feed dọc FB/IG</span>
+            </button>
+            <button type="button" class="ratio-btn" data-ratio="3:4">
+                <strong>3:4</strong>
+                <span>Ảnh dọc / In ấn</span>
+            </button>
+            <button type="button" class="ratio-btn" data-ratio="9:16">
+                <strong>9:16</strong>
+                <span>TikTok / Reels</span>
+            </button>
+            <button type="button" class="ratio-btn" data-ratio="16:9">
+                <strong>16:9</strong>
+                <span>YouTube / Ngang</span>
+            </button>
+        </div>
+
+        <label class="safezone-wrap" id="safezone-wrap">
+            <input type="checkbox" id="input-safezone" checked>
+            <span>Chừa lề trên/dưới cho Reels / TikTok (tránh bị chữ mô tả che khuất)</span>
+        </label>
+
+        <div class="options-grid">
+            <div>
+                <label class="section-label" for="select-grid">Bố cục lưới</label>
+                <select id="select-grid">
+                    <option value="auto">Tự động theo tỉ lệ</option>
+                    <option value="4x3">4 cột × 3 hàng</option>
+                    <option value="3x4">3 cột × 4 hàng</option>
+                    <option value="2x6">2 cột × 6 hàng</option>
+                    <option value="6x2">6 cột × 2 hàng</option>
+                </select>
+            </div>
+            <div>
+                <label class="section-label" for="select-format">Định dạng file</label>
+                <select id="select-format">
+                    <option value="png">PNG (nét nhất, in ấn)</option>
+                    <option value="jpg">JPG (nhẹ, gửi nhanh)</option>
+                </select>
+            </div>
+            <div>
+                <label class="section-label" for="select-scale">Độ phân giải xuất</label>
+                <select id="select-scale">
+                    <option value="1">Chuẩn MXH (1080p)</option>
+                    <option value="2">Siêu nét / In ấn (2x)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="fields-grid">
+            <div class="field">
+                <label class="section-label" for="input-title">Tiêu đề chính</label>
+                <input type="text" id="input-title" value="NĂNG LƯỢNG SỐ 12 CON GIÁP">
+            </div>
+            <div class="field">
+                <label class="section-label" for="input-date">Thời gian hiển thị (Dương &amp; Âm)</label>
+                <input type="text" id="input-date" value="Thứ Hai - 30/11/2026 (22/10 Âm lịch)">
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="section-label" for="input-footer">Dòng chữ chân trang</label>
+            <input type="text" id="input-footer" value="MẬT MÃ CUỘC ĐỜI - NĂNG LƯỢNG SỐ THAM KHẢO - TỰ CHỊU TRÁCH NHIỆM">
+        </div>
+
+        <div class="actions-grid">
+            <button type="button" class="btn btn-blue" id="btn-random">🎲 Tạo Số Ngẫu Nhiên</button>
+            <button type="button" class="btn btn-gold" id="btn-download">📥 Tải Ảnh Về Máy</button>
+            <button type="button" class="btn btn-green" id="btn-open-modal">📱 Mở Ảnh Để Nhấn Giữ Lưu</button>
+        </div>
+
+        <h3 class="zodiac-edit-title">✏️ Chỉnh Sửa Nhanh Từng Con Giáp</h3>
+        <div class="zodiac-edit-grid" id="zodiac-edit-grid"></div>
+
+        <p class="mobile-hint">
+            Mẹo: Khi mở link trên điện thoại trong Zalo/Facebook, nếu nút Tải Ảnh bị chặn, hãy bấm <strong>Mở Ảnh Để Nhấn Giữ Lưu</strong> rồi giữ tay vào ảnh để lưu vào thư viện. Khi in trực tiếp từ máy tính (Ctrl + P), trang sẽ tự ẩn bảng điều khiển.
+        </p>
+    </div>
+
+    <!-- MODAL LƯU ẢNH CHO ĐIỆN THOẠI -->
+    <div class="modal-backdrop" id="save-modal">
+        <div class="modal-box">
+            <img id="modal-image" alt="Ảnh Năng lượng số 12 con giáp">
+            <p class="modal-note">Nhấn giữ vào ảnh (hoặc chuột phải trên máy tính) rồi chọn <strong>Lưu hình ảnh</strong>.</p>
+            <button type="button" class="btn btn-gold" id="btn-close-modal" style="width: 100%;">Đóng</button>
+        </div>
+    </div>
+
+    <script>
+        const RATIOS = {
+            '1:1':  { w: 1080, h: 1080, defaultGrid: '4x3' },
+            '4:5':  { w: 1080, h: 1350, defaultGrid: '3x4' },
+            '3:4':  { w: 1080, h: 1440, defaultGrid: '3x4' },
+            '9:16': { w: 1080, h: 1920, defaultGrid: '2x6' },
+            '16:9': { w: 1920, h: 1080, defaultGrid: '4x3' }
+        };
+
+        const ZODIAC_DATA = [
+            { name: 'TÝ',   advice: 'Cầu tài đắc tài',   numbers: '12 - 45 - 89' },
+            { name: 'SỬU',  advice: 'Gia đạo an yên',    numbers: '03 - 37 - 64' },
+            { name: 'DẦN',  advice: 'Tránh xa tranh cãi', numbers: '18 - 41 - 72' },
+            { name: 'MÃO',  advice: 'Quý nhân hỗ trợ',   numbers: '09 - 28 - 85' },
+            { name: 'THÌN', advice: 'Vạn sự hanh thông', numbers: '15 - 56 - 93' },
+            { name: 'TỴ',   advice: 'Tiền tài gõ cửa',   numbers: '02 - 31 - 67' },
+            { name: 'NGỌ',  advice: 'Gặp nhiều may mắn', numbers: '11 - 49 - 80' },
+            { name: 'MÙI',  advice: 'Sức khỏe dồi dào',  numbers: '06 - 34 - 78' },
+            { name: 'THÂN', advice: 'Nhận tin vui lớn',  numbers: '14 - 52 - 91' },
+            { name: 'DẬU',  advice: 'Tài lộc khởi sắc',  numbers: '05 - 23 - 69' },
+            { name: 'TUẤT', advice: 'Đề phòng hao tài',  numbers: '17 - 58 - 82' },
+            { name: 'HỢI',  advice: 'Vạn sự như ý',      numbers: '08 - 25 - 71' }
+        ];
+
+        const FONT_OSWALD = "'Oswald', 'Arial Narrow', Arial, sans-serif";
+        const FONT_ROBOTO = "'Roboto Condensed', 'Arial Narrow', Arial, sans-serif";
+
+        let currentRatio = '1:1';
+        let modalObjectUrl = null;
+        let renderRafId = null;
+
+        const previewCanvas = document.getElementById('preview-canvas');
+        const ratioBadge = document.getElementById('ratio-badge');
+        const safezoneWrap = document.getElementById('safezone-wrap');
+        const inputSafezone = document.getElementById('input-safezone');
+        const selectGrid = document.getElementById('select-grid');
+        const selectFormat = document.getElementById('select-format');
+        const selectScale = document.getElementById('select-scale');
+        const inputTitle = document.getElementById('input-title');
+        const inputDate = document.getElementById('input-date');
+        const inputFooter = document.getElementById('input-footer');
+        const editGridEl = document.getElementById('zodiac-edit-grid');
+        const saveModal = document.getElementById('save-modal');
+        const modalImage = document.getElementById('modal-image');
+
+        function buildEditForms() {
+            editGridEl.innerHTML = '';
+            ZODIAC_DATA.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'edit-card';
+
+                const label = document.createElement('span');
+                label.className = 'edit-card-title';
+                label.textContent = 'Tuổi ' + item.name;
+
+                const advInput = document.createElement('input');
+                advInput.type = 'text';
+                advInput.id = 'edit-adv-' + idx;
+                advInput.value = item.advice;
+                advInput.placeholder = 'Lời nhắc năng lượng';
+                advInput.addEventListener('input', scheduleRender);
+
+                const numInput = document.createElement('input');
+                numInput.type = 'text';
+                numInput.id = 'edit-num-' + idx;
+                numInput.className = 'num-input';
+                numInput.value = item.numbers;
+                numInput.placeholder = 'Bộ số';
+                numInput.addEventListener('input', scheduleRender);
+
+                card.appendChild(label);
+                card.appendChild(advInput);
+                card.appendChild(numInput);
+                editGridEl.appendChild(card);
+            });
+        }
+
+        function getActiveGrid() {
+            const selected = selectGrid.value;
+            const gridKey = selected === 'auto' ? RATIOS[currentRatio].defaultGrid : selected;
+            const [cols, rows] = gridKey.split('x').map(Number);
+            return { cols, rows, gridKey };
+        }
+
+        function getFormState() {
+            const items = ZODIAC_DATA.map((item, idx) => ({
+                name: item.name,
+                advice: (document.getElementById('edit-adv-' + idx)?.value || '').trim(),
+                numbers: (document.getElementById('edit-num-' + idx)?.value || '').trim()
+            }));
+
+            return {
+                ratioKey: currentRatio,
+                ratio: RATIOS[currentRatio],
+                grid: getActiveGrid(),
+                safeZone: currentRatio === '9:16' && inputSafezone.checked,
+                title: (inputTitle.value || '').trim().toUpperCase(),
+                subtitle: (inputDate.value || '').trim(),
+                footer: (inputFooter.value || '').trim().toUpperCase(),
+                items
+            };
+        }
+
+        /* Vẽ hình chữ nhật bo góc tương thích cả Safari/Android đời cũ */
+        function traceRoundRect(ctx, x, y, w, h, r) {
+            const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.arcTo(x + w, y, x + w, y + h, radius);
+            ctx.arcTo(x + w, y + h, x, y + h, radius);
+            ctx.arcTo(x, y + h, x, y, radius);
+            ctx.arcTo(x, y, x + w, y, radius);
+            ctx.closePath();
+        }
+
+        /* Đo kích thước chữ tự động vừa khít maxWidth */
+        function fitFontSize(ctx, text, startSize, minSize, weight, family, maxWidth) {
+            let size = startSize;
+            ctx.font = `${weight} ${size}px ${family}`;
+            if (!maxWidth || maxWidth <= 0) return size;
+            while (size > minSize && ctx.measureText(text).width > maxWidth) {
+                size -= 1;
+                ctx.font = `${weight} ${size}px ${family}`;
+            }
+            return size;
+        }
+
+        /* Vẽ chữ căn giữa chính xác theo khung điểm ảnh thực của glyph (actualBoundingBox) */
+        function drawExactCenteredText(ctx, text, cx, cy, options) {
+            if (!text) return 0;
+            const {
+                fontSize,
+                minFontSize = 12,
+                weight = '700',
+                family = FONT_ROBOTO,
+                maxWidth = 0,
+                fillStyle = '#000000',
+                refText = null,
+                shadow = null
+            } = options;
+
+            const finalSize = fitFontSize(ctx, text, fontSize, minFontSize, weight, family, maxWidth);
+            ctx.font = `${weight} ${finalSize}px ${family}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+
+            const metrics = ctx.measureText(text);
+            const yMetrics = refText ? ctx.measureText(refText) : metrics;
+
+            let drawY = cy;
+            if (
+                typeof yMetrics.actualBoundingBoxAscent === 'number' &&
+                typeof yMetrics.actualBoundingBoxDescent === 'number' &&
+                (yMetrics.actualBoundingBoxAscent + yMetrics.actualBoundingBoxDescent) > 0
+            ) {
+                drawY = cy + (yMetrics.actualBoundingBoxAscent - yMetrics.actualBoundingBoxDescent) / 2;
+            } else {
+                ctx.textBaseline = 'middle';
+            }
+
+            let drawX = cx;
+            if (
+                typeof metrics.actualBoundingBoxLeft === 'number' &&
+                typeof metrics.actualBoundingBoxRight === 'number' &&
+                (metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight) > 0 &&
+                Math.abs(metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) < finalSize * 0.6
+            ) {
+                drawX = cx + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+            }
+
+            ctx.save();
+            if (shadow) {
+                ctx.shadowColor = shadow.color;
+                ctx.shadowBlur = shadow.blur || 0;
+                ctx.shadowOffsetX = shadow.offsetX || 0;
+                ctx.shadowOffsetY = shadow.offsetY || 0;
+            }
+            ctx.fillStyle = fillStyle;
+            ctx.fillText(text, drawX, drawY);
+            ctx.restore();
+
+            return finalSize;
+        }
+
+        /* Tách văn bản thành 2 dòng cân đối để không bị rơi 1 từ lẻ */
+        function splitBalancedTwoLines(ctx, text) {
+            const words = text.trim().split(/\s+/);
+            if (words.length <= 1) return [text.trim()];
+            let bestLines = [words[0], words.slice(1).join(' ')];
+            let bestMax = Infinity;
+            for (let i = 1; i < words.length; i++) {
+                const l1 = words.slice(0, i).join(' ');
+                const l2 = words.slice(i).join(' ');
+                const maxW = Math.max(ctx.measureText(l1).width, ctx.measureText(l2).width);
+                if (maxW < bestMax) {
+                    bestMax = maxW;
+                    bestLines = [l1, l2];
+                }
+            }
+            return bestLines;
+        }
+
+        function wrapGreedy(ctx, text, maxWidth) {
+            const words = text.trim().split(/\s+/);
+            if (words.length <= 1) return [text.trim()];
+            const lines = [];
+            let cur = words[0];
+            for (let i = 1; i < words.length; i++) {
+                const test = cur + ' ' + words[i];
+                if (ctx.measureText(test).width <= maxWidth) {
+                    cur = test;
+                } else {
+                    lines.push(cur);
+                    cur = words[i];
+                }
+            }
+            lines.push(cur);
+            return lines;
+        }
+
+        /* Vẽ dòng lời nhắc (ưu tiên 1 dòng, nếu dài tự tách 2 dòng cân đối trong vùng cho phép) */
+        function drawAdviceBlock(ctx, text, cx, cy, maxWidth, maxHeight, baseSize) {
+            if (!text) return;
+            const upper = text.toUpperCase();
+            const minSize = Math.max(11, Math.round(baseSize * 0.58));
+
+            ctx.font = `700 ${baseSize}px ${FONT_ROBOTO}`;
+            if (ctx.measureText(upper).width <= maxWidth) {
+                drawExactCenteredText(ctx, upper, cx, cy, {
+                    fontSize: baseSize,
+                    minFontSize: minSize,
+                    weight: '700',
+                    family: FONT_ROBOTO,
+                    maxWidth,
+                    fillStyle: '#222222',
+                    refText: 'H'
+                });
+                return;
+            }
+
+            // Thử giảm nhẹ xuống 82% để giữ 1 dòng cho gọn
+            const compactSize = Math.round(baseSize * 0.82);
+            ctx.font = `700 ${compactSize}px ${FONT_ROBOTO}`;
+            if (ctx.measureText(upper).width <= maxWidth) {
+                drawExactCenteredText(ctx, upper, cx, cy, {
+                    fontSize: compactSize,
+                    minFontSize: minSize,
+                    weight: '700',
+                    family: FONT_ROBOTO,
+                    maxWidth,
+                    fillStyle: '#222222',
+                    refText: 'H'
+                });
+                return;
+            }
+
+            // Tách 2 dòng cân đối (hoặc nhiều hơn nếu nội dung rất dài)
+            let size = Math.max(minSize, Math.round(baseSize * 0.9));
+            let lines = [];
+            while (size >= minSize) {
+                ctx.font = `700 ${size}px ${FONT_ROBOTO}`;
+                const two = splitBalancedTwoLines(ctx, upper);
+                const maxLineW = Math.max(...two.map(l => ctx.measureText(l).width));
+                if (maxLineW <= maxWidth) {
+                    lines = two;
+                    break;
+                }
+                const greedy = wrapGreedy(ctx, upper, maxWidth);
+                if (greedy.length * size * 1.18 <= maxHeight) {
+                    lines = greedy;
+                }
+                size -= 1;
+            }
+
+            if (lines.length === 0) {
+                ctx.font = `700 ${minSize}px ${FONT_ROBOTO}`;
+                lines = wrapGreedy(ctx, upper, maxWidth);
+                size = minSize;
+            }
+
+            const lineStep = size * 1.18;
+            const totalH = (lines.length - 1) * lineStep;
+            const startY = cy - totalH / 2;
+
+            lines.forEach((line, i) => {
+                drawExactCenteredText(ctx, line, cx, startY + i * lineStep, {
+                    fontSize: size,
+                    minFontSize: 10,
+                    weight: '700',
+                    family: FONT_ROBOTO,
+                    maxWidth,
+                    fillStyle: '#222222',
+                    refText: 'H'
+                });
+            });
+        }
+
+        /* Hàm vẽ toàn bộ poster bằng Canvas 2D thuần */
+        function drawPoster(canvas, state, scale = 1) {
+            const W = state.ratio.w;
+            const H = state.ratio.h;
+            const minSide = Math.min(W, H);
+
+            canvas.width = Math.round(W * scale);
+            canvas.height = Math.round(H * scale);
+
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(scale, 0, 0, scale, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+
+            // 1. Nền vàng ánh kim chéo giống mẫu gốc
+            const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+            bgGrad.addColorStop(0.0, '#fceabb');
+            bgGrad.addColorStop(0.25, '#fccd4d');
+            bgGrad.addColorStop(0.5, '#f8b500');
+            bgGrad.addColorStop(0.75, '#fccd4d');
+            bgGrad.addColorStop(1.0, '#fceabb');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            // 2. Viền ngoài vàng đồng
+            const borderW = Math.round(minSide * 0.011);
+            ctx.strokeStyle = '#b8860b';
+            ctx.lineWidth = borderW;
+            ctx.strokeRect(borderW / 2, borderW / 2, W - borderW, H - borderW);
+
+            // 3. Tính toán vùng an toàn linh hoạt theo từng tỉ lệ
+            const padX = state.safeZone ? Math.round(W * 0.05) : Math.round(W * 0.032);
+            const padTop = state.safeZone ? Math.round(H * 0.075) : Math.round(H * 0.03);
+            const padBottom = state.safeZone ? Math.round(H * 0.14) : Math.round(H * 0.026);
+
+            const innerX = borderW + padX;
+            const innerY = borderW + padTop;
+            const innerW = W - borderW * 2 - padX * 2;
+            const innerH = H - borderW * 2 - padTop - padBottom;
+
+            const headerH = Math.round(Math.max(150, Math.min(innerH * (W < H ? 0.145 : 0.18), 230)));
+            const footerH = Math.round(Math.max(42, Math.min(innerH * 0.055, 68)));
+            const sectionGap = Math.round(Math.max(16, Math.min(innerH * 0.022, 28)));
+
+            // 4. Hộp Header vàng đen phong cách Hoàng Gia
+            const headerRadius = Math.round(minSide * 0.012);
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+            ctx.shadowBlur = Math.round(minSide * 0.022);
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = Math.round(minSide * 0.007);
+            traceRoundRect(ctx, innerX, innerY, innerW, headerH, headerRadius);
+            ctx.fillStyle = '#000000';
+            ctx.fill();
+            ctx.restore();
+
+            traceRoundRect(ctx, innerX, innerY, innerW, headerH, headerRadius);
+            ctx.strokeStyle = '#ffd700';
+            ctx.lineWidth = Math.max(3, Math.round(minSide * 0.0038));
+            ctx.stroke();
+
+            // Căn giữa dọc chính xác cho Tiêu đề + Ngày tháng bên trong Header
+            const headerMaxW = innerW * 0.92;
+            const targetTitleSize = Math.round(Math.min(headerH * 0.44, innerW * 0.088));
+            const targetSubSize = Math.round(Math.min(headerH * 0.21, innerW * 0.044));
+
+            if (state.title && state.subtitle) {
+                const titleSize = fitFontSize(ctx, state.title, targetTitleSize, 18, '700', FONT_OSWALD, headerMaxW);
+                const tMetrics = ctx.measureText(state.title);
+                const titleH = (tMetrics.actualBoundingBoxAscent + tMetrics.actualBoundingBoxDescent) || (titleSize * 0.85);
+
+                const subSize = fitFontSize(ctx, state.subtitle, targetSubSize, 14, '700', FONT_ROBOTO, headerMaxW);
+                const sMetrics = ctx.measureText(state.subtitle);
+                const subH = (sMetrics.actualBoundingBoxAscent + sMetrics.actualBoundingBoxDescent) || (subSize * 0.85);
+
+                const textGap = Math.round(headerH * 0.1);
+                const totalTextH = titleH + textGap + subH;
+                const topStart = innerY + (headerH - totalTextH) / 2;
+
+                drawExactCenteredText(ctx, state.title, innerX + innerW / 2, topStart + titleH / 2, {
+                    fontSize: titleSize,
+                    minFontSize: 18,
+                    weight: '700',
+                    family: FONT_OSWALD,
+                    maxWidth: headerMaxW,
+                    fillStyle: '#ffd700',
+                    shadow: { color: 'rgba(0,0,0,0.55)', blur: 8, offsetY: 3 }
+                });
+
+                drawExactCenteredText(ctx, state.subtitle, innerX + innerW / 2, topStart + titleH + textGap + subH / 2, {
+                    fontSize: subSize,
+                    minFontSize: 14,
+                    weight: '700',
+                    family: FONT_ROBOTO,
+                    maxWidth: headerMaxW,
+                    fillStyle: '#ffffff'
+                });
+            } else if (state.title) {
+                drawExactCenteredText(ctx, state.title, innerX + innerW / 2, innerY + headerH / 2, {
+                    fontSize: targetTitleSize,
+                    minFontSize: 18,
+                    weight: '700',
+                    family: FONT_OSWALD,
+                    maxWidth: headerMaxW,
+                    fillStyle: '#ffd700'
+                });
+            }
+
+            // 5. Lưới 12 con giáp
+            const gridY = innerY + headerH + sectionGap;
+            const gridH = innerH - headerH - footerH - sectionGap * 2;
+            const { cols, rows } = state.grid;
+            const gap = Math.round(Math.max(10, Math.min(minSide * 0.014, 20)));
+            const cardW = (innerW - gap * (cols - 1)) / cols;
+            const cardH = (gridH - gap * (rows - 1)) / rows;
+            const cardRadius = Math.round(Math.min(cardW, cardH) * 0.075);
+
+            state.items.forEach((item, idx) => {
+                const col = idx % cols;
+                const row = Math.floor(idx / cols);
+                const cx = innerX + col * (cardW + gap);
+                const cy = gridY + row * (cardH + gap);
+                const centerX = cx + cardW / 2;
+
+                // Nền thẻ kính mờ nhẹ (không dùng backdrop-filter để tránh lỗi xuất ảnh)
+                traceRoundRect(ctx, cx, cy, cardW, cardH, cardRadius);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(184, 134, 11, 0.5)';
+                ctx.lineWidth = Math.max(2, Math.round(Math.min(cardW, cardH) * 0.011));
+                ctx.stroke();
+
+                const usableW = cardW * 0.88;
+
+                // Tên tuổi (khóa cùng đường baseline ngang bằng refText 'H')
+                const nameSize = Math.round(Math.min(cardW * 0.175, cardH * 0.195, 52));
+                drawExactCenteredText(ctx, 'TUỔI ' + item.name, centerX, cy + cardH * 0.205, {
+                    fontSize: nameSize,
+                    minFontSize: 14,
+                    weight: '700',
+                    family: FONT_ROBOTO,
+                    maxWidth: usableW,
+                    fillStyle: '#4b0000',
+                    refText: 'H'
+                });
+
+                // Lời nhắc năng lượng (tự co giãn & ngắt 2 dòng cân đối nếu dài)
+                const advSize = Math.round(Math.min(cardW * 0.105, cardH * 0.125, 30));
+                drawAdviceBlock(
+                    ctx,
+                    item.advice,
+                    centerX,
+                    cy + cardH * 0.455,
+                    usableW,
+                    cardH * 0.25,
+                    advSize
+                );
+
+                // Ô nền trắng chứa dãy số (loại bỏ inset box-shadow gây vệt xám)
+                const pillW = cardW * 0.89;
+                const pillH = Math.min(cardH * 0.29, cardW * 0.27, 82);
+                const pillX = cx + (cardW - pillW) / 2;
+                const pillY = cy + cardH * 0.75 - pillH / 2;
+                const pillRadius = Math.round(pillH * 0.16);
+
+                traceRoundRect(ctx, pillX, pillY, pillW, pillH, pillRadius);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(184, 134, 11, 0.24)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Dãy số năng lượng căn giữa tuyệt đối cả ngang & dọc trong ô trắng
+                const numSize = Math.round(Math.min(pillH * 0.68, pillW * 0.22));
+                drawExactCenteredText(ctx, item.numbers, pillX + pillW / 2, pillY + pillH / 2, {
+                    fontSize: numSize,
+                    minFontSize: 12,
+                    weight: '700',
+                    family: FONT_OSWALD,
+                    maxWidth: pillW * 0.9,
+                    fillStyle: '#8b0000'
+                });
+            });
+
+            // 6. Chân trang
+            if (state.footer) {
+                const footerCenterY = gridY + gridH + sectionGap + footerH / 2;
+                const footerSize = Math.round(Math.min(footerH * 0.56, innerW * 0.029));
+                drawExactCenteredText(ctx, state.footer, innerX + innerW / 2, footerCenterY, {
+                    fontSize: footerSize,
+                    minFontSize: 12,
+                    weight: '700',
+                    family: FONT_ROBOTO,
+                    maxWidth: innerW * 0.98,
+                    fillStyle: '#4b0000'
+                });
+            }
+        }
+
+        function renderPreview() {
+            const state = getFormState();
+            drawPoster(previewCanvas, state, 1);
+            previewCanvas.style.aspectRatio = `${state.ratio.w} / ${state.ratio.h}`;
+            ratioBadge.textContent = `${state.ratioKey} • ${state.ratio.w}×${state.ratio.h} • ${state.grid.cols}×${state.grid.rows}`;
+        }
+
+        function scheduleRender() {
+            if (renderRafId) cancelAnimationFrame(renderRafId);
+            renderRafId = requestAnimationFrame(() => {
+                renderRafId = null;
+                renderPreview();
+            });
+        }
+
+        function makeSafeFilename(state, ext) {
+            const ratioSlug = state.ratioKey.replace(':', 'x');
+            const dateSlug = (state.subtitle || 'ngay')
+                .replace(/[\\/:*?"<>|]/g, '-')
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-')
+                .replace(/^-|-$/g, '');
+            return `nang-luong-so-${ratioSlug}-${dateSlug}.${ext}`;
+        }
+
+        async function ensureFontsReady() {
+            try {
+                await Promise.all([
+                    document.fonts.load(`700 40px ${FONT_OSWALD}`),
+                    document.fonts.load(`700 32px ${FONT_ROBOTO}`)
+                ]);
+                await document.fonts.ready;
+            } catch (err) {
+                console.warn('Không thể chờ tải phông chữ:', err);
+            }
+        }
+
+        async function renderExportBlob() {
+            await ensureFontsReady();
+            const state = getFormState();
+            const scale = Number(selectScale.value) || 1;
+            const ext = selectFormat.value === 'jpg' ? 'jpg' : 'png';
+            const mime = ext === 'jpg' ? 'image/jpeg' : 'image/png';
+            const quality = ext === 'jpg' ? 0.94 : undefined;
+
+            const offCanvas = document.createElement('canvas');
+            drawPoster(offCanvas, state, scale);
+
+            const blob = await new Promise((resolve, reject) => {
+                offCanvas.toBlob(b => (b ? resolve(b) : reject(new Error('Không tạo được ảnh'))), mime, quality);
+            });
+
+            return { blob, filename: makeSafeFilename(state, ext) };
+        }
+
+        async function downloadImage() {
+            const btn = document.getElementById('btn-download');
+            const oldText = btn.textContent;
+            btn.textContent = 'Đang xuất ảnh...';
+            btn.disabled = true;
+
+            try {
+                const { blob, filename } = await renderExportBlob();
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = url;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 4000);
+            } catch (err) {
+                console.error(err);
+                alert('Không tải tự động được trên trình duyệt này. Bạn hãy bấm nút "Mở Ảnh Để Nhấn Giữ Lưu" nhé.');
+            } finally {
+                btn.textContent = oldText;
+                btn.disabled = false;
+            }
+        }
+
+        async function openSaveModal() {
+            const btn = document.getElementById('btn-open-modal');
+            const oldText = btn.textContent;
+            btn.textContent = 'Đang tạo ảnh...';
+            btn.disabled = true;
+
+            try {
+                const { blob } = await renderExportBlob();
+                if (modalObjectUrl) URL.revokeObjectURL(modalObjectUrl);
+                modalObjectUrl = URL.createObjectURL(blob);
+                modalImage.src = modalObjectUrl;
+                saveModal.classList.add('open');
+            } catch (err) {
+                console.error(err);
+                alert('Có lỗi khi tạo ảnh xem trước.');
+            } finally {
+                btn.textContent = oldText;
+                btn.disabled = false;
+            }
+        }
+
+        function closeSaveModal() {
+            saveModal.classList.remove('open');
+            modalImage.removeAttribute('src');
+            if (modalObjectUrl) {
+                URL.revokeObjectURL(modalObjectUrl);
+                modalObjectUrl = null;
+            }
+        }
+
+        function randomTwoDigit() {
+            return String(Math.floor(Math.random() * 99) + 1).padStart(2, '0');
+        }
+
+        function randomizeAllNumbers() {
+            for (let i = 0; i < ZODIAC_DATA.length; i++) {
+                const n1 = randomTwoDigit();
+                let n2 = randomTwoDigit();
+                while (n2 === n1) n2 = randomTwoDigit();
+                let n3 = randomTwoDigit();
+                while (n3 === n1 || n3 === n2) n3 = randomTwoDigit();
+
+                const fresh = `${n1} - ${n2} - ${n3}`;
+                const input = document.getElementById('edit-num-' + i);
+                if (input) input.value = fresh;
+            }
+            scheduleRender();
+        }
+
+        // Gắn sự kiện điều khiển
+        document.querySelectorAll('.ratio-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.ratio-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentRatio = btn.dataset.ratio;
+                safezoneWrap.classList.toggle('visible', currentRatio === '9:16');
+                scheduleRender();
+            });
+        });
+
+        selectGrid.addEventListener('change', scheduleRender);
+        inputSafezone.addEventListener('change', scheduleRender);
+        inputTitle.addEventListener('input', scheduleRender);
+        inputDate.addEventListener('input', scheduleRender);
+        inputFooter.addEventListener('input', scheduleRender);
+        document.getElementById('btn-random').addEventListener('click', randomizeAllNumbers);
+        document.getElementById('btn-download').addEventListener('click', downloadImage);
+        document.getElementById('btn-open-modal').addEventListener('click', openSaveModal);
+        document.getElementById('btn-close-modal').addEventListener('click', closeSaveModal);
+        saveModal.addEventListener('click', e => {
+            if (e.target === saveModal) closeSaveModal();
+        });
+
+        if (document.fonts && document.fonts.addEventListener) {
+            document.fonts.addEventListener('loadingdone', scheduleRender);
+        }
+
+        // Khởi chạy
+        buildEditForms();
+        renderPreview();
+        ensureFontsReady().then(renderPreview);
+    </script>
+</body>
+</html>
