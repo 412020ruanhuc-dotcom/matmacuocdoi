@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 Con Giáp Được Lộc Nhất Năm Đinh Mùi 2027 - Mật Mã Cuộc Đời</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body {
+    background-color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 12px;
+  }
+
+  /* Khung chuẩn 9:16 để quay video dọc */
+  #video-frame {
+    width: 450px;
+    height: 800px;
+    background: radial-gradient(circle at center, #ffffff 30%, #f0f5ff 85%, #e0eaff 100%);
+    border: 4px solid #003399;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 18px;
+    box-shadow: 0 18px 40px rgba(0, 25, 80, 0.25);
+  }
+
+  /* LỚP NỀN CHÌM: BÀN ĐỒ NGŨ HÀNH & TIA SÁNG XOAY LIÊN TỤC */
+  .sacred-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 680px;
+    height: 680px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.22;
+  }
+
+  .rotate-cw {
+    transform-origin: 340px 340px;
+    animation: spinCW 36s linear infinite;
+  }
+  .rotate-ccw {
+    transform-origin: 340px 340px;
+    animation: spinCCW 54s linear infinite;
+  }
+  .pulse-rays {
+    transform-origin: 340px 340px;
+    animation: pulseGlow 4s ease-in-out infinite alternate;
+  }
+
+  @keyframes spinCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinCCW {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes pulseGlow {
+    0% { opacity: 0.45; transform: scale(0.96); }
+    100% { opacity: 0.95; transform: scale(1.04); }
+  }
+
+  /* CÁC LỚP NỘI DUNG NỔI LÊN TRÊN NỀN XOAY */
+  .layer-front {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Đầu trang thương hiệu */
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #cc0000;
+    padding-bottom: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 6px 6px 0 0;
+  }
+  .brand-title { font-size: 20px; font-weight: 900; color: #cc0000; letter-spacing: 0.5px; }
+  .brand-sub { font-size: 13px; font-weight: 800; color: #003399; margin-top: 2px; }
+  .year-pill {
+    background: #cc0000;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 6px 10px;
+    border-radius: 6px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  /* Thanh chỉ mục 4 con giáp trên cùng */
+  .zodiac-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .z-tab {
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid #003399;
+    color: #003399;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 6px 2px;
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.35s ease;
+  }
+  .z-tab.active {
+    background: #cc0000;
+    border-color: #cc0000;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(204, 0, 0, 0.35);
+  }
+
+  /* Sân khấu chính ở giữa - chuyển mượt mà không giật */
+  .main-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 8px 0;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .main-stage.fading {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  .section-badge {
+    background: #003399;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .main-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: #cc0000;
+    line-height: 1.18;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 0 #ffffff;
+  }
+
+  .sub-highlight {
+    font-size: 18px;
+    font-weight: 900;
+    color: #003399;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #003399;
+    padding: 5px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+
+  /* Khung nội dung lớn dễ đọc */
+  .content-box {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.93);
+    border-top: 4px solid #003399;
+    border-bottom: 4px solid #003399;
+    border-radius: 10px;
+    padding: 16px 14px;
+    box-shadow: 0 8px 24px rgba(0, 51, 153, 0.12);
+    text-align: left;
+  }
+  .content-box ul {
+    list-style: none;
+  }
+  .content-box li {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.42;
+    margin-bottom: 10px;
+    padding-left: 22px;
+    position: relative;
+  }
+  .content-box li:last-child { margin-bottom: 0; }
+  .content-box li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #cc0000;
+    font-size: 18px;
+  }
+  .content-box li strong {
+    color: #003399;
+  }
+  .content-box li span.red-note {
+    color: #cc0000;
+  }
+
+  /* Hộp lưu ý sao hạn / chốt dưới cùng */
+  .alert-box {
+    width: 100%;
+    margin-top: 12px;
+    background: rgba(255, 245, 245, 0.95);
+    border: 2px solid #cc0000;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  .alert-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #cc0000;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .alert-text {
+    font-size: 17px;
+    font-weight: 800;
+    color: #003399;
+    line-height: 1.35;
+  }
+
+  /* Chân trang */
+  .footer-bar {
+    border-top: 3px solid #003399;
+    padding-top: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: #003399;
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .footer-bar span { color: #cc0000; }
+
+  .progress-wrap {
+    width: 100%;
+    height: 6px;
+    background: #dbeafe;
+    margin-top: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #cc0000;
+    transition: width 0.4s linear;
+  }
+
+  /* Bảng điều khiển bên ngoài khung quay */
+  .controls {
+    margin-top: 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 600px;
+  }
+  button {
+    padding: 10px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #fff;
+    background: #003399;
+  }
+  button.btn-red { background: #cc0000; }
+  button.btn-dark { background: #334155; }
+  button:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<div id="video-frame">
+  <!-- LỚP NỀN BÀN ĐỒ NGŨ HÀNH & TIA SÁNG XOAY LIÊN TỤC -->
+  <svg class="sacred-bg" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#cc0000" stop-opacity="0.45"/>
+        <stop offset="45%" stop-color="#003399" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- Hào quang tâm phát sáng -->
+    <circle cx="340" cy="340" r="320" fill="url(#coreGlow)" class="pulse-rays"/>
+
+    <!-- Các tia sáng năng lượng tỏa ra từ tâm -->
+    <g class="rotate-cw">
+      <g stroke="#cc0000" stroke-width="1.5" stroke-dasharray="8 6">
+        <line x1="340" y1="20" x2="340" y2="660"/>
+        <line x1="20" y1="340" x2="660" y2="340"/>
+        <line x1="114" y1="114" x2="566" y2="566"/>
+        <line x1="566" y1="114" x2="114" y2="566"/>
+        <line x1="180" y1="63" x2="500" y2="617"/>
+        <line x1="63" y1="180" x2="617" y2="500"/>
+        <line x1="500" y1="63" x2="180" y2="617"/>
+        <line x1="617" y1="180" x2="63" y2="500"/>
+      </g>
+
+      <!-- Vòng ngoài cùng: La Kinh 24 Sơn Hướng & 12 Địa Chi -->
+      <circle cx="340" cy="340" r="315" fill="none" stroke="#003399" stroke-width="4"/>
+      <circle cx="340" cy="340" r="280" fill="none" stroke="#003399" stroke-width="2.5"/>
+      <circle cx="340" cy="340" r="235" fill="none" stroke="#cc0000" stroke-width="3"/>
+
+      <!-- 12 điểm Địa Chi trên vòng tròn -->
+      <g fill="#003399" font-size="18" font-weight="900" text-anchor="middle">
+        <text x="340" y="52">TÝ</text>
+        <text x="485" y="92">SỬU</text>
+        <text x="590" y="198">DẦN</text>
+        <text x="630" y="346">MÃO</text>
+        <text x="590" y="492">THÌN</text>
+        <text x="485" y="598">TỴ</text>
+        <text x="340" y="638">NGỌ</text>
+        <text x="195" y="598">MÙI</text>
+        <text x="90" y="492">THÂN</text>
+        <text x="50" y="346">DẬU</text>
+        <text x="90" y="198">TUẤT</text>
+        <text x="195" y="92">HỢI</text>
+      </g>
+    </g>
+
+    <!-- Vòng Ngũ Hành Tương Sinh & Bát Quái xoay ngược chiều tạo chiều sâu -->
+    <g class="rotate-ccw">
+      <circle cx="340" cy="340" r="190" fill="none" stroke="#003399" stroke-width="3" stroke-dasharray="14 8"/>
+      <circle cx="340" cy="340" r="135" fill="none" stroke="#cc0000" stroke-width="2.5"/>
+
+      <!-- Ngôi sao 5 cánh Ngũ Hành Tương Khắc & Ngũ giác Tương Sinh -->
+      <polygon points="340,150 520,281 451,493 229,493 160,281" fill="none" stroke="#003399" stroke-width="3"/>
+      <polygon points="340,150 451,493 160,281 520,281 229,493" fill="none" stroke="#cc0000" stroke-width="2.5"/>
+
+      <!-- 5 hành tại 5 đỉnh -->
+      <g font-size="22" font-weight="900" text-anchor="middle">
+        <circle cx="340" cy="150" r="26" fill="#ffffff" stroke="#cc0000" stroke-width="3"/>
+        <text x="340" y="158" fill="#cc0000">HỎA</text>
+
+        <circle cx="520" cy="281" r="26" fill="#ffffff" stroke="#003399" stroke-width="3"/>
+        <text x="520" y="289" fill="#003399">THỔ</text>
+
+        <circle cx="451" cy="493" r="26" fill="#ffffff" stroke="#cc0000" stroke-width="3"/>
+        <text x="451" y="501" fill="#cc0000">KIM</text>
+
+        <circle cx="229" cy="493" r="26" fill="#ffffff" stroke="#003399" stroke-width="3"/>
+        <text x="229" y="501" fill="#003399">THỦY</text>
+
+        <circle cx="160" cy="281" r="26" fill="#ffffff" stroke="#cc0000" stroke-width="3"/>
+        <text x="160" y="289" fill="#cc0000">MỘC</text>
+      </g>
+
+      <!-- Vòng Thái Cực trung tâm -->
+      <circle cx="340" cy="340" r="56" fill="#ffffff" stroke="#003399" stroke-width="4"/>
+      <path d="M 340,284 A 28,28 0 0,1 340,340 A 28,28 0 0,0 340,396 A 56,56 0 0,1 340,284 Z" fill="#003399"/>
+      <circle cx="340" cy="312" r="9" fill="#ffffff"/>
+      <circle cx="340" cy="368" r="9" fill="#cc0000"/>
+    </g>
+  </svg>
+
+  <!-- PHẦN ĐẦU TRANG -->
+  <div class="layer-front">
+    <div class="header-bar">
+      <div>
+        <div class="brand-title">MẬT MÃ CUỘC ĐỜI</div>
+        <div class="brand-sub">matmacuocdoi.vn • Zalo: 0789414153</div>
+      </div>
+      <div class="year-pill">ĐINH MÙI<br>2027</div>
+    </div>
+
+    <div class="zodiac-tabs">
+      <div class="z-tab" id="tab-1">1. NGỌ</div>
+      <div class="z-tab" id="tab-2">2. THÂN</div>
+      <div class="z-tab" id="tab-3">3. DẬU</div>
+      <div class="z-tab" id="tab-4">4. MÃO</div>
+    </div>
+  </div>
+
+  <!-- SÂN KHẤU NỘI DUNG CHÍNH -->
+  <div class="layer-front main-stage" id="main-stage">
+    <div class="section-badge" id="sec-badge">TỬ VI TÀI LỘC NĂM 2027</div>
+    <div class="main-title" id="main-title">4 CON GIÁP ĐƯỢC LỘC NHẤT ĐINH MÙI</div>
+    <div class="sub-highlight" id="sub-highlight">Ngọ • Thân • Dậu • Mão</div>
+
+    <div class="content-box" id="content-box">
+      <ul>
+        <li><strong>Quy luật vận khí:</strong> Trường khí năm Đinh Mùi 2027 nâng đỡ và tương tác với từng con giáp khác nhau.</li>
+        <li><strong>Nguyên tắc đón lộc:</strong> Năm thuận là năm khi chăm chỉ làm việc, đi đúng hướng sẽ <span class="red-note">dễ gặt hái thành quả rõ rệt</span>.</li>
+        <li><strong>Nội dung chi tiết:</strong> Nhận diện nguồn tài lộc, năm sinh may mắn và 3 bí quyết giữ lộc bền vững cho từng tuổi.</li>
+      </ul>
+    </div>
+
+    <div class="alert-box" id="alert-box">
+      <div class="alert-title" id="alert-title">LỜI NHẮC TỪ MẬT MÃ CUỘC ĐỜI</div>
+      <div class="alert-text" id="alert-text">Đón lộc phải đi đôi với giữ lộc và quản trị rủi ro theo từng năm sinh.</div>
+    </div>
+  </div>
+
+  <!-- CHÂN TRANG -->
+  <div class="layer-front">
+    <div class="footer-bar">
+      <div>Chuyên Gia: <span>NGUYỄN TUẤN ANH</span></div>
+      <div id="slide-counter">Trang 1 / 11</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NÚT ĐIỀU KHIỂN NGOÀI KHUNG QUAY -->
+<div class="controls">
+  <button class="btn-red" onclick="startAuto(11000)">▶ CHẠY 2 PHÚT (120s)</button>
+  <button onclick="startAuto(16500)">▶ CHẠY 3 PHÚT (180s)</button>
+  <button class="btn-dark" onclick="prevSlide()">◀ LÙI TRANG</button>
+  <button class="btn-dark" onclick="nextSlide()">TIẾN TRANG ▶</button>
+  <button class="btn-dark" onclick="resetShow()">↺ TỪ ĐẦU</button>
+</div>
+
+<script>
+const presentationData = [
+  {
+    tab: 0,
+    badge: "PHẦN I • TỔNG QUAN VẬN KHÍ 2027",
+    title: "4 CON GIÁP ĐƯỢC LỘC NHẤT ĐINH MÙI",
+    sub: "1. Ngọ  •  2. Thân  •  3. Dậu  •  4. Mão",
+    bullets: [
+      "<strong>Vì sao người dư dả, người thiếu hụt?</strong> Do trường khí năm Đinh Mùi 2027 nâng đỡ và tương tác với mỗi con giáp hoàn toàn khác nhau.",
+      "<strong>Hiểu đúng về chữ Lộc:</strong> Được lộc không phải ngồi không tiền tự chảy về, mà là <span class='red-note'>bỏ công sức đúng hướng sẽ thấy thành quả rõ rệt</span>.",
+      "<strong>Trọng tâm chia sẻ:</strong> Phân tích rõ nguồn tài lộc, năm sinh vượng lộc và 3 việc cần làm để giữ tiền bền vững."
+    ],
+    alertTitle: "LƯU Ý QUAN TRỌNG",
+    alertText: "Luận giải theo con giáp là bức tranh tổng quan; tài chính chi tiết còn tùy thuộc lá số riêng từng người."
+  },
+  {
+    tab: 1,
+    badge: "PHẦN II • ĐỨNG ĐẦU BẢNG TÀI LỘC",
+    title: "1. TUỔI NGỌ – NÂNG ĐỠ NHIỀU NHẤT",
+    sub: "1954 • 1966 • 1978 • 1990 • 2002",
+    bullets: [
+      "<strong>Cục diện Lục Hợp:</strong> Ngọ và Mùi tạo thế Nhị Hợp cực đẹp; năm 2027 lại <span class='red-note'>không phạm Tam Tai, không phạm Thái Tuế</span>.",
+      "<strong>Nguồn lộc chính:</strong> Đến từ làm ăn chung, sự hợp tác, đối tác hoặc người quen giới thiệu khách hàng.",
+      "<strong>Thời điểm vàng:</strong> 2027 là <span class='red-note'>năm thuận cuối cùng</span> trước khi tuổi Ngọ bước vào 3 năm Tam Tai từ 2028."
+    ],
+    alertTitle: "VÍ DỤ THỰC TẾ",
+    alertText: "Tuổi Mậu Ngọ (1978) ấp ủ mở xưởng riêng nên triển khai ngay trong năm 2027, tránh trì hoãn sang 2028."
+  },
+  {
+    tab: 1,
+    badge: "PHẦN II • BÍ QUYẾT GIỮ LỘC TUỔI NGỌ",
+    title: "3 VIỆC TUỔI NGỌ CẦN LÀM NĂM 2027",
+    sub: "Làm dứt điểm • Minh bạch • Tích lũy",
+    bullets: [
+      "<strong>Thứ nhất:</strong> Những việc lớn đã tính toán kỹ hãy <span class='red-note'>giải quyết dứt điểm ngay trong năm 2027</span>, không kéo dài sang năm sau.",
+      "<strong>Thứ hai:</strong> Hợp tác làm ăn phải minh bạch giấy tờ, tiền bạc; tuyệt đối không làm qua lời hứa miệng.",
+      "<strong>Thứ ba:</strong> Khi có lời phải trích ngay một khoản tích lũy dự phòng để vững vàng bước sang năm 2028."
+    ],
+    alertTitle: "LƯU Ý SAO THÁI BẠCH (1966 & 2002)",
+    alertText: "Bính Ngọ (1966) và Nhâm Ngọ (2002) gặp sao Thái Bạch: nếu cho vay mượn phải chừa lại khoản chắc chắn phòng thân."
+  },
+  {
+    tab: 2,
+    badge: "PHẦN III • TƯƠNG SINH NÂNG ĐỠ",
+    title: "2. TUỔI THÂN – THỔ SINH KIM VƯỢNG LỘC",
+    sub: "1956 • 1968 • 1980 • 1992 • 2004",
+    bullets: [
+      "<strong>Ngũ hành tương sinh:</strong> Địa chi Mùi (Thổ) sinh địa chi Thân (Kim) — bản mệnh được năm 2027 nâng đỡ mạnh mẽ.",
+      "<strong>Chu kỳ vận hạn:</strong> Đã thoát Tam Tai từ 2024 và tới 2034 mới gặp lại, mở ra giai đoạn vàng để tích lũy tài sản.",
+      "<strong>Nguồn lộc chính:</strong> Đến từ <span class='red-note'>người đi trước, cấp trên, bậc tiền bối</span> hoặc người thân chỉ lối, trao cơ hội."
+    ],
+    alertTitle: "GÓC NHÌN THỰC TẾ",
+    alertText: "Như tuổi Canh Thân (1980): khi cấp trên tin tưởng giao thêm mảng việc mới, hãy mạnh dạn đón nhận để tăng thu nhập."
+  },
+  {
+    tab: 2,
+    badge: "PHẦN III • BÍ QUYẾT GIỮ LỘC TUỔI THÂN",
+    title: "3 VIỆC TUỔI THÂN CẦN LÀM NĂM 2027",
+    sub: "Đón cơ hội • Tách quỹ • Nâng tay nghề",
+    bullets: [
+      "<strong>Thứ nhất:</strong> Khi được tin tưởng giao việc, giao cơ hội thì mạnh dạn đón nhận và nỗ lực làm tới nơi tới chốn.",
+      "<strong>Thứ hai:</strong> Khoản tiền dư mỗi tháng <span class='red-note'>tách sang một quỹ tích lũy riêng</span>, không nhập chung tiền chi tiêu hàng ngày.",
+      "<strong>Thứ ba:</strong> Tranh thủ năm thuận để học thêm một nghề mới hoặc trau dồi kỹ năng chuyên môn vững chắc."
+    ],
+    alertTitle: "LƯU Ý SAO LA HẦU (1968 & 2004)",
+    alertText: "Mậu Thân (1968) và Giáp Thân (2004) gặp sao La Hầu: đọc thật kỹ mọi giấy tờ, hợp đồng trước khi đặt bút ký."
+  },
+  {
+    tab: 3,
+    badge: "PHẦN IV • DÒNG TIỀN ỔN ĐỊNH",
+    title: "3. TUỔI DẬU – TIỀN TỚI ĐỀU TAY",
+    sub: "1957 • 1969 • 1981 • 1993 • 2005",
+    bullets: [
+      "<strong>Vận khí êm ả:</strong> Mùi (Thổ) sinh Dậu (Kim), đồng thời không phạm Tam Tai, không phạm Thái Tuế tới tận năm 2031.",
+      "<strong>Nguồn lộc chính:</strong> Không phải trúng lớn đột ngột mà là <span class='red-note'>dòng tiền về đều tay từ nghề cũ</span> và tệp khách quen.",
+      "<strong>Sức mạnh tích tiểu thành đại:</strong> Khách cũ quay lại đều đặn và giới thiệu thêm khách mới giúp lợi nhuận tăng trưởng rõ rệt."
+    ],
+    alertTitle: "TÓM LẠI CHO TUỔI DẬU",
+    alertText: "Tiền tới đều tay thì mình cũng cần giữ cho đều, tránh để tiền vừa về túi đã vội thất thoát ra ngoài."
+  },
+  {
+    tab: 3,
+    badge: "PHẦN IV • BÍ QUYẾT GIỮ LỘC TUỔI DẬU",
+    title: "3 VIỆC TUỔI DẬU CẦN LÀM NĂM 2027",
+    sub: "Giữ khách quen • Chia nhỏ tiền • Ghi sổ thu chi",
+    bullets: [
+      "<strong>Thứ nhất:</strong> Chăm sóc tệp khách hàng cũ thật chu đáo, tận tâm vì đó là mạch nguồn tài lộc chính của năm.",
+      "<strong>Thứ hai:</strong> Khi có tiền dư, <span class='red-note'>chia nhỏ ra nhiều phần tích lũy khác nhau</span> cho an toàn, không dồn hết vào một chỗ.",
+      "<strong>Thứ ba:</strong> Duy trì thói quen ghi chép sổ thu chi hàng tháng để kiểm soát dòng tiền chặt chẽ."
+    ],
+    alertTitle: "LƯU Ý SAO THÁI BẠCH (1957 & 1993)",
+    alertText: "Đinh Dậu (1957) và Quý Dậu (1993) gặp sao Thái Bạch: ai hỏi vay mượn hãy khéo léo hẹn về bàn bạc lại với gia đình."
+  },
+  {
+    tab: 4,
+    badge: "PHẦN V • QUÝ NHÂN TAM HỢP",
+    title: "4. TUỔI MÃO – LỘC TỪ CON NGƯỜI",
+    sub: "1963 • 1975 • 1987 • 1999",
+    bullets: [
+      "<strong>Tam Hợp Hợi – Mão – Mùi:</strong> Gặp năm Đinh Mùi giúp tuổi Mão <span class='red-note'>rất dễ gặp quý nhân nâng đỡ</span>, hỗ trợ kịp thời.",
+      "<strong>Lưu ý cuối Tam Tai:</strong> 2027 là năm cuối Tam Tai, vận hạn đã nhẹ đi nhiều nhưng chưa dứt hẳn nên không được chủ quan.",
+      "<strong>Lộc đến từ chữ Tín:</strong> Sự chân thành, tử tế trong những năm khó khăn giúp quý nhân cũ nhớ tới và trao cơ hội."
+    ],
+    alertTitle: "GIẢI ĐÁP CHO TUỔI HỢI",
+    alertText: "Tuổi Hợi cũng thuộc Tam Hợp và có quý nhân giúp, nhưng do Thổ khắc Thủy nên độ thuận tiền bạc xếp sau tuổi Mão."
+  },
+  {
+    tab: 4,
+    badge: "PHẦN V • BÍ QUYẾT GIỮ LỘC TUỔI MÃO",
+    title: "3 VIỆC TUỔI MÃO CẦN LÀM NĂM 2027",
+    sub: "Sòng phẳng • Dọn nợ cũ • Không bảo lãnh",
+    bullets: [
+      "<strong>Thứ nhất:</strong> Trân trọng người giúp đỡ mình; chuyện tiền bạc phải <span class='red-note'>tuyệt đối sòng phẳng, rõ ràng</span> để giữ trọn tình nghĩa.",
+      "<strong>Thứ hai:</strong> Đang là năm cuối Tam Tai, ưu tiên thu xếp dọn sạch các khoản nợ cũ trước rồi mới mở mang việc mới.",
+      "<strong>Thứ ba:</strong> Tuyệt đối không vì cả nể tình cảm mà đứng ra bảo lãnh tài chính hay vay mượn hộ bất kỳ ai."
+    ],
+    alertTitle: "LƯU Ý SAO THÁI BẠCH (ẤT MÃO 1975)",
+    alertText: "Chị em Ất Mão (1975) gặp sao Thái Bạch: với khoản đầu tư hay chi tiêu chưa chắc chắn thì không vội xuất tiền."
+  },
+  {
+    tab: 0,
+    badge: "PHẦN VI • TỔNG KẾT 4 CÂU CHỐT DỄ NHỚ",
+    title: "CHÌA KHÓA ĐÓN LỘC NĂM 2027",
+    sub: "Ghi nhớ nhanh cho từng con giáp",
+    bullets: [
+      "<strong>Tuổi Ngọ:</strong> Năm thuận cuối trước Tam Tai — việc lớn đã tính kỹ hãy <span class='red-note'>giải quyết xong ngay trong 2027</span>.",
+      "<strong>Tuổi Thân:</strong> Được người nâng đỡ — nhận việc năm nay phải <span class='red-note'>đi cho thật chắc chắn</span>.",
+      "<strong>Tuổi Dậu:</strong> Tiền tới đều tay — <span class='red-note'>chăm khách cũ và giữ tiền cho thật đều</span>.",
+      "<strong>Tuổi Mão:</strong> Lộc đến từ người — <span class='red-note'>giữ được chữ tín và lòng người</span> là giữ được lộc."
+    ],
+    alertTitle: "GIAO LƯU CÙNG MẬT MÃ CUỘC ĐỜI",
+    alertText: "Hãy để lại năm sinh bên dưới bình luận! Số tới sẽ chia sẻ các tuổi đẹp xông đất đầu năm Đinh Mùi 2027."
+  },
+  {
+    tab: 0,
+    badge: "KẾT THÚC CHƯƠNG TRÌNH",
+    title: "KÍNH CHÚC NĂM MỚI ĐINH MÙI 2027",
+    sub: "Làm ăn thuận lợi • Tiền vào đều tay",
+    bullets: [
+      "<strong>Gia đạo bình an:</strong> Kính chúc cô chú, anh chị cùng toàn thể gia đình bước sang năm mới vạn sự hanh thông.",
+      "<strong>Tra cứu miễn phí:</strong> Truy cập website chính thức <span class='red-note'>matmacuocdoi.vn</span> hoặc nhắn Zalo <span class='red-note'>0789414153</span>.",
+      "<strong>Chuyên Gia Tử Vi & Năng Lượng Số:</strong> Nguyễn Tuấn Anh trân trọng cảm ơn và hẹn gặp lại quý vị!"
+    ],
+    alertTitle: "MẬT MÃ CUỘC ĐỜI",
+    alertText: "Bấm Theo Dõi kênh để không bỏ lỡ chuỗi video Tử Vi & Xông Đất Đinh Mùi 2027!"
+  }
+];
+
+let currentIdx = 0;
+let autoTimer = null;
+
+function renderSlide(idx, smooth = true) {
+  const stage = document.getElementById('main-stage');
+  const item = presentationData[idx];
+
+  const updateDOM = () => {
+    document.getElementById('sec-badge').innerText = item.badge;
+    document.getElementById('main-title').innerText = item.title;
+    document.getElementById('sub-highlight').innerText = item.sub;
+
+    const ulHtml = '<ul>' + item.bullets.map(b => `<li>${b}</li>`).join('') + '</ul>';
+    document.getElementById('content-box').innerHTML = ulHtml;
+
+    document.getElementById('alert-title').innerText = item.alertTitle;
+    document.getElementById('alert-text').innerText = item.alertText;
+    document.getElementById('slide-counter').innerText = `Trang ${idx + 1} / ${presentationData.length}`;
+
+    // Sáng tab con giáp tương ứng
+    document.querySelectorAll('.z-tab').forEach(t => t.classList.remove('active'));
+    if (item.tab > 0) {
+      const activeTab = document.getElementById(`tab-${item.tab}`);
+      if (activeTab) activeTab.classList.add('active');
+    }
+
+    // Thanh tiến trình
+    const pct = ((idx + 1) / presentationData.length) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+
+    stage.classList.remove('fading');
+  };
+
+  if (smooth) {
+    stage.classList.add('fading');
+    setTimeout(updateDOM, 260);
+  } else {
+    updateDOM();
+  }
+}
+
+function startAuto(msPerSlide) {
+  if (autoTimer) clearInterval(autoTimer);
+  currentIdx = 0;
+  renderSlide(0, false);
+
+  autoTimer = setInterval(() => {
+    currentIdx++;
+    if (currentIdx < presentationData.length) {
+      renderSlide(currentIdx, true);
+    } else {
+      clearInterval(autoTimer);
+    }
+  }, msPerSlide);
+}
+
+function nextSlide() {
+  if (autoTimer) clearInterval(autoTimer);
+  if (currentIdx < presentationData.length - 1) {
+    currentIdx++;
+    renderSlide(currentIdx, true);
+  }
+}
+
+function prevSlide() {
+  if (autoTimer) clearInterval(autoTimer);
+  if (currentIdx > 0) {
+    currentIdx--;
+    renderSlide(currentIdx, true);
+  }
+}
+
+function resetShow() {
+  if (autoTimer) clearInterval(autoTimer);
+  currentIdx = 0;
+  renderSlide(0, false);
+}
+
+// Khởi tạo trang 1
+renderSlide(0, false);
+</script>
+</body>
+</html>
