@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tử Vi 12 Con Giáp 20/12/2026 - Mật Mã Cuộc Đời</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { background-color: #cbd5e1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+
+  /* Khung chuẩn 9:16 để quay video dọc */
+  #video-frame {
+    width: 450px;
+    height: 800px;
+    background: #ffffff;
+    border: 4px solid #003399;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  }
+
+  /* Thanh thương hiệu trên cùng */
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #cc0000;
+    padding-bottom: 10px;
+  }
+  .brand-title { font-size: 20px; font-weight: 900; color: #cc0000; letter-spacing: 0.5px; }
+  .brand-sub { font-size: 13px; font-weight: 700; color: #003399; margin-top: 2px; }
+
+  /* Vòng tròn 12 con giáp mini góc phải */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 26px);
+    grid-template-rows: repeat(3, 20px);
+    gap: 2px;
+    background: #003399;
+    padding: 2px;
+    border-radius: 4px;
+  }
+  .z-cell {
+    background: #ffffff;
+    font-size: 9px;
+    font-weight: 800;
+    color: #003399;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s;
+  }
+  .z-cell.active {
+    background: #cc0000;
+    color: #ffffff;
+    transform: scale(1.15);
+    box-shadow: 0 0 6px rgba(204,0,0,0.8);
+    z-index: 2;
+  }
+
+  /* Thanh thông tin ngày cố định */
+  .date-banner {
+    background: #f0f4ff;
+    border: 2px solid #003399;
+    border-radius: 8px;
+    padding: 8px 12px;
+    text-align: center;
+    margin-top: 10px;
+  }
+  .date-main { font-size: 17px; font-weight: 900; color: #003399; }
+  .date-sub { font-size: 14px; font-weight: 800; color: #cc0000; margin-top: 2px; }
+
+  /* Khu vực sân khấu chính */
+  .main-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 0;
+    animation: slideUp 0.45s ease-out;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .step-tag {
+    font-size: 15px;
+    font-weight: 800;
+    color: #003399;
+    background: #e0e7ff;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .zodiac-icon {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid #003399;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 62px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(0, 51, 153, 0.15);
+  }
+
+  .zodiac-title {
+    font-size: 36px;
+    font-weight: 900;
+    color: #003399;
+    text-transform: uppercase;
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+
+  /* Nhãn đánh giá mức độ */
+  .status-badge {
+    font-size: 20px;
+    font-weight: 900;
+    padding: 6px 22px;
+    border-radius: 8px;
+    color: #ffffff;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .st-rat-thuan { background: #cc0000; }
+  .st-thuan { background: #003399; }
+  .st-binh-thuong { background: #1d4ed8; }
+  .st-nen-giu { background: #b91c1c; }
+  .st-than-trong { background: #991b1b; border: 2px solid #003399; }
+  .st-intro { background: #cc0000; }
+
+  .desc-card {
+    background: #f8fafc;
+    border-left: 6px solid #003399;
+    border-right: 6px solid #003399;
+    padding: 16px 14px;
+    border-radius: 8px;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .desc-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.38;
+  }
+
+  .good-hours {
+    width: 100%;
+    background: #fff5f5;
+    border: 2px solid #cc0000;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .gh-label { font-size: 14px; font-weight: 900; color: #cc0000; text-transform: uppercase; }
+  .gh-value { font-size: 19px; font-weight: 900; color: #003399; margin-top: 3px; }
+
+  /* Chân trang */
+  .footer-bar {
+    border-top: 3px solid #003399;
+    padding-top: 8px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #003399;
+  }
+  .footer-bar span { color: #cc0000; }
+
+  /* Thanh tiến trình chạy dưới đáy */
+  .progress-wrap {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    margin-top: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #cc0000;
+    transition: width 0.3s linear;
+  }
+
+  /* Nút bấm bên ngoài khung quay */
+  .controls { margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  button {
+    padding: 11px 20px;
+    font-size: 15px;
+    font-weight: 800;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: #fff;
+    background: #003399;
+  }
+  button.btn-play { background: #cc0000; }
+  button:hover { opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<div id="video-frame">
+  <div>
+    <div class="header-bar">
+      <div>
+        <div class="brand-title">MẬT MÃ CUỘC ĐỜI</div>
+        <div class="brand-sub">matmacuocdoi.vn • Zalo: 0789414153</div>
+      </div>
+      <div class="mini-grid" id="mini-grid">
+        <div class="z-cell" data-idx="1">TÝ</div>
+        <div class="z-cell" data-idx="2">SỬU</div>
+        <div class="z-cell" data-idx="3">DẦN</div>
+        <div class="z-cell" data-idx="4">MÃO</div>
+        <div class="z-cell" data-idx="5">THÌN</div>
+        <div class="z-cell" data-idx="6">TỴ</div>
+        <div class="z-cell" data-idx="7">NGỌ</div>
+        <div class="z-cell" data-idx="8">MÙI</div>
+        <div class="z-cell" data-idx="9">THÂN</div>
+        <div class="z-cell" data-idx="10">DẬU</div>
+        <div class="z-cell" data-idx="11">TUẤT</div>
+        <div class="z-cell" data-idx="12">HỢI</div>
+      </div>
+    </div>
+
+    <div class="date-banner">
+      <div class="date-main">CHỦ NHẬT • 20/12/2026 (12/11 ÂM LỊCH)</div>
+      <div class="date-sub">Ngày Mậu Thìn • Tháng Canh Tý • Năm Bính Ngọ</div>
+    </div>
+  </div>
+
+  <div class="main-stage" id="main-stage">
+    <div class="step-tag" id="step-tag">TỔNG QUAN NGÀY</div>
+    <div class="zodiac-icon" id="zodiac-icon">📅</div>
+    <div class="zodiac-title" id="zodiac-title">TỬ VI 12 CON GIÁP</div>
+    <div class="status-badge st-intro" id="status-badge">NGÀY MẬU THÌN</div>
+    <div class="desc-card">
+      <div class="desc-text" id="desc-text">Tuổi hợp ngày: Tý, Thân, Dậu.<br>Tuổi xung ngày nên thận trọng: Tuất.</div>
+    </div>
+    <div class="good-hours">
+      <div class="gh-label" id="gh-label">LƯU Ý CHUNG</div>
+      <div class="gh-value" id="gh-value">Xem chi tiết giờ tốt từng tuổi ngay sau đây</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="footer-bar">
+      Chuyên Gia: <span>NGUYỄN TUẤN ANH</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn-play" onclick="startShow(4000)">▶ CHẠY CHUẨN (52 GIÂY)</button>
+  <button onclick="startShow(3200)">⚡ CHẠY NHANH (42 GIÂY)</button>
+  <button onclick="resetShow()">↺ ĐẶT LẠI</button>
+</div>
+
+<script>
+const slides = [
+  {
+    idx: 0,
+    tag: "TỔNG QUAN NGÀY 20/12/2026",
+    icon: "📅",
+    title: "TỬ VI 12 CON GIÁP",
+    status: "NGÀY MẬU THÌN",
+    statusClass: "st-intro",
+    desc: "Tuổi hợp ngày: Tý, Thân, Dậu.\nTuổi xung ngày nên thận trọng: Tuất.",
+    ghLabel: "12/11 ÂM LỊCH • NĂM BÍNH NGỌ",
+    ghValue: "Điểm nhanh vận trình & giờ tốt từng tuổi"
+  },
+  {
+    idx: 1,
+    tag: "CON GIÁP 1 / 12",
+    icon: "🐭",
+    title: "TUỔI TÝ (CHUỘT)",
+    status: "THUẬN",
+    statusClass: "st-thuan",
+    desc: "Tam hợp với ngày. Thuận cho việc cần phối hợp: làm việc nhóm, ký kết, gặp đối tác, đi cùng người khác.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Thìn (7h–9h) • Thân (15h–17h) • Dần (3h–5h)"
+  },
+  {
+    idx: 2,
+    tag: "CON GIÁP 2 / 12",
+    icon: "🐮",
+    title: "TUỔI SỬU (TRÂU)",
+    status: "NÊN GIỮ",
+    statusClass: "st-nen-giu",
+    desc: "Lục phá với ngày. Kế hoạch dễ thay đổi phút chót. Chuẩn bị sẵn phương án dự phòng.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Tỵ (9h–11h) • Dậu (17h–19h) • Dần (3h–5h)"
+  },
+  {
+    idx: 3,
+    tag: "CON GIÁP 3 / 12",
+    icon: "🐯",
+    title: "TUỔI DẦN (HỔ)",
+    status: "BÌNH THƯỜNG",
+    statusClass: "st-binh-thuong",
+    desc: "Ngày Mậu Thìn không xung, không hợp với tuổi Dần. Mọi việc diễn ra ổn định theo nhịp thường ngày.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Dần (3h–5h) • Thìn (7h–9h) • Dậu (17h–19h)"
+  },
+  {
+    idx: 4,
+    tag: "CON GIÁP 4 / 12",
+    icon: "🐱",
+    title: "TUỔI MÃO (MÈO)",
+    status: "NÊN GIỮ",
+    statusClass: "st-nen-giu",
+    desc: "Lục hại với ngày. Dễ gặp phiền phức nhỏ từ người khác. Đừng vội tin lời hứa, việc quan trọng cần xác nhận lại.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Hợi (21h–23h) • Dần (3h–5h) • Tỵ (9h–11h)"
+  },
+  {
+    idx: 5,
+    tag: "CON GIÁP 5 / 12",
+    icon: "🐲",
+    title: "TUỔI THÌN (RỒNG)",
+    status: "BÌNH THƯỜNG",
+    statusClass: "st-binh-thuong",
+    desc: "Trùng ngày tuổi với ngày. Dân gian xem là ngày nên làm việc quen tay, tránh quyết định vội vàng.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Thân (15h–17h) • Dậu (17h–19h) • Dần (3h–5h)"
+  },
+  {
+    idx: 6,
+    tag: "CON GIÁP 6 / 12",
+    icon: "🐍",
+    title: "TUỔI TỴ (RẮN)",
+    status: "BÌNH THƯỜNG",
+    statusClass: "st-binh-thuong",
+    desc: "Ngày Mậu Thìn không xung, không hợp với tuổi Tỵ. Giữ nhịp độ làm việc đều đặn, chủ động kế hoạch cá nhân.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Dậu (17h–19h) • Thìn (7h–9h) • Tỵ (9h–11h)"
+  },
+  {
+    idx: 7,
+    tag: "CON GIÁP 7 / 12",
+    icon: "🐴",
+    title: "TUỔI NGỌ (NGỰA)",
+    status: "BÌNH THƯỜNG",
+    statusClass: "st-binh-thuong",
+    desc: "Ngày Mậu Thìn không xung, không hợp với tuổi Ngọ. Phù hợp giải quyết công việc thường nhật và sắp xếp dự định.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Dần (3h–5h) • Thìn (7h–9h) • Tỵ (9h–11h)"
+  },
+  {
+    idx: 8,
+    tag: "CON GIÁP 8 / 12",
+    icon: "🐐",
+    title: "TUỔI MÙI (DÊ)",
+    status: "BÌNH THƯỜNG",
+    statusClass: "st-binh-thuong",
+    desc: "Ngày Mậu Thìn không xung, không hợp với tuổi Mùi. Thuận lợi cho các việc đã lên lịch sẵn.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Hợi (21h–23h) • Dần (3h–5h) • Thìn (7h–9h)"
+  },
+  {
+    idx: 9,
+    tag: "CON GIÁP 9 / 12",
+    icon: "🐵",
+    title: "TUỔI THÂN (KHỈ)",
+    status: "RẤT THUẬN",
+    statusClass: "st-rat-thuan",
+    desc: "Tam hợp với ngày. Thuận cho việc cần phối hợp: làm việc nhóm, ký kết, gặp đối tác, đi cùng người khác.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Thìn (7h–9h) • Thân (15h–17h) • Dậu (17h–19h)"
+  },
+  {
+    idx: 10,
+    tag: "CON GIÁP 10 / 12",
+    icon: "🐔",
+    title: "TUỔI DẬU (GÀ)",
+    status: "RẤT THUẬN",
+    statusClass: "st-rat-thuan",
+    desc: "Lục hợp với ngày. Rất thuận lợi cho tuổi Dậu: dễ được giúp đỡ, hợp gặp gỡ, thương lượng, bắt đầu việc mới.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Thìn (7h–9h) • Tỵ (9h–11h) • Dần (3h–5h)"
+  },
+  {
+    idx: 11,
+    tag: "CON GIÁP 11 / 12",
+    icon: "🐶",
+    title: "TUỔI TUẤT (CHÓ)",
+    status: "THẬN TRỌNG",
+    statusClass: "st-than-trong",
+    desc: "Lục xung với ngày. Chủ yếu cần giữ bình tĩnh, mềm mỏng trong giao tiếp và tránh tranh cãi.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Dần (3h–5h) • Tỵ (9h–11h) • Thân (15h–17h)"
+  },
+  {
+    idx: 12,
+    tag: "CON GIÁP 12 / 12",
+    icon: "🐷",
+    title: "TUỔI HỢI (LỢN)",
+    status: "NÊN GIỮ",
+    statusClass: "st-nen-giu",
+    desc: "Hành Thổ của ngày khắc hành Thủy của tuổi Hợi — dễ thấy mệt, áp lực hơn thường lệ. Nên nghỉ ngơi hợp lý.",
+    ghLabel: "GIỜ TỐT TRONG NGÀY",
+    ghValue: "Thìn (7h–9h) • Dậu (17h–19h) • Hợi (21h–23h)"
+  }
+];
+
+let currentStep = 0;
+let slideTimer = null;
+
+function renderSlide(step) {
+  const data = slides[step];
+  const stage = document.getElementById('main-stage');
+
+  stage.style.animation = 'none';
+  stage.offsetHeight;
+  stage.style.animation = 'slideUp 0.45s ease-out';
+
+  document.getElementById('step-tag').innerText = data.tag;
+  document.getElementById('zodiac-icon').innerText = data.icon;
+  document.getElementById('zodiac-title').innerText = data.title;
+
+  const badge = document.getElementById('status-badge');
+  badge.innerText = data.status;
+  badge.className = `status-badge ${data.statusClass}`;
+
+  document.getElementById('desc-text').innerText = data.desc;
+  document.getElementById('gh-label').innerText = data.ghLabel;
+  document.getElementById('gh-value').innerText = data.ghValue;
+
+  // Sáng đèn ô con giáp tương ứng góc phải
+  document.querySelectorAll('.z-cell').forEach(el => el.classList.remove('active'));
+  if (data.idx > 0) {
+    const cell = document.querySelector(`.z-cell[data-idx="${data.idx}"]`);
+    if (cell) cell.classList.add('active');
+  }
+
+  // Cập nhật thanh tiến trình
+  const pct = ((step + 1) / slides.length) * 100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+}
+
+function startShow(durationMs) {
+  if (slideTimer) clearInterval(slideTimer);
+  currentStep = 0;
+  renderSlide(0);
+
+  slideTimer = setInterval(() => {
+    currentStep++;
+    if (currentStep < slides.length) {
+      renderSlide(currentStep);
+    } else {
+      clearInterval(slideTimer);
+    }
+  }, durationMs);
+}
+
+function resetShow() {
+  if (slideTimer) clearInterval(slideTimer);
+  currentStep = 0;
+  renderSlide(0);
+}
+
+renderSlide(0);
+</script>
+</body>
+</html>
