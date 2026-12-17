@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mật Mã Cuộc Đời - Bảng Làm Việc</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+  body { background: #f4f5f7; padding: 15px; color: #222; }
+  .wrap { max-width: 1050px; margin: 0 auto; }
+  
+  /* KHUNG BANNER TRÊN CÙNG */
+  .banner { background: #fff; border: 2px solid #d32f2f; border-radius: 16px; overflow: hidden; margin-bottom: 20px; text-align: center; }
+  .banner img { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+  .banner-text { padding: 30px 15px; background: #fff8f8; }
+  .banner-text h1 { color: #b71c1c; font-size: 24px; margin-bottom: 5px; }
+
+  /* CHIA 2 CỘT TRÁI PHẢI */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 768px) { .cols { grid-template-columns: 1fr; } }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+
+  /* HỘP GIỐNG MẪU CỦA BÁC */
+  .box { background: #fff; border-radius: 40px; border: 1.5px solid #d32f2f; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+  .box.open { border-radius: 18px; }
+  .box-head { display: flex; align-items: center; padding: 10px 18px; cursor: pointer; }
+  .num { width: 38px; height: 38px; border-radius: 50%; background: #d32f2f; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; margin-right: 14px; flex-shrink: 0; }
+  .info { flex: 1; font-weight: bold; font-size: 15px; color: #b71c1c; }
+  .sub { font-size: 12px; color: #555; font-weight: normal; margin-top: 2px; }
+  
+  /* 5 ĐƯỜNG LINK BÊN TRONG */
+  .links { display: none; padding: 10px 18px 15px; border-top: 1px dashed #ddd; background: #fafafa; }
+  .box.open .links { display: block; }
+  .links a { display: block; text-decoration: none; color: #222; background: #fff; border: 1px solid #ccc; padding: 9px 14px; border-radius: 10px; margin-top: 7px; font-size: 14px; font-weight: bold; }
+  .links a:hover { border-color: #d32f2f; color: #d32f2f; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 1. BANNER: Bác tải ảnh lên đặt tên là banner.jpg là tự hiện -->
+  <div class="banner">
+    <img src="banner.jpg" onerror="this.style.display='none'; document.getElementById('b-txt').style.display='block';">
+    <div id="b-txt" class="banner-text" style="display:none;">
+      <h1>MẬT MÃ CUỘC ĐỜI - BẢNG QUẢN LÝ CÔNG VIỆC</h1>
+      <p>Bấm vào từng hộp để mở danh sách đường link làm việc</p>
+    </div>
+  </div>
+
+  <!-- 2. HAI CỘT HIỂN THỊ -->
+  <div class="cols">
+    <div class="col" id="col-trai"></div>
+    <div class="col" id="col-phai"></div>
+  </div>
+</div>
+
+<script>
+  /* =================================================================
+     3. BÁC CHỈ CẦN SỬA TÊN MỤC VÀ DÁN LINK VÀO DƯỚI ĐÂY
+     (Mỗi hộp có 5 link, bác thay chữ # bằng đường link của bác)
+  ================================================================= */
+  const duLieu = {
+    1: { ten: "01. CÔNG CỤ AI", link: [ ["Google Gemini", "https://google.com"], ["Perplexity AI", "https://perplexity.ai"], ["Link 3", "#"], ["Link 4", "#"], ["Link 5", "#"] ] },
+    2: { ten: "02. KÊNH YOUTUBE", link: [ ["YouTube Trang Chủ", "https://youtube.com"], ["Quản Lý Kênh", "https://youtube.com"], ["Link 3", "#"], ["Link 4", "#"], ["Link 5", "#"] ] },
+    3: { ten: "03. FACEBOOK & ZALO", link: [ ["Facebook", "https://facebook.com"], ["Zalo Web", "https://zalo.me"], ["Link 3", "#"], ["Link 4", "#"], ["Link 5", "#"] ] },
+    4: { ten: "04. TIKTOK CỦA BÁC", link: [ ["TikTok Kênh 1", "https://tiktok.com"], ["TikTok Kênh 2", "https://tiktok.com"], ["Link 3", "#"], ["Link 4", "#"], ["Link 5", "#"] ] },
+    5: { ten: "05. QUẢN TRỊ GITHUB", link: [ ["Trang Chủ GitHub", "https://github.com"], ["Web Mật Mã Cuộc Đời", "#"], ["Link 3", "#"], ["Link 4", "#"], ["Link 5", "#"] ] }
+    // Các hộp từ 06 đến 20 máy tự tạo sẵn, bác muốn sửa hộp nào chỉ cần viết thêm giống hệt dòng trên
+  };
+
+  for (let i = 1; i <= 20; i++) {
+    let muc = duLieu[i] || { ten: (i < 10 ? "0"+i : i) + ". NHÓM LINK LÀM VIỆC", link: [ ["Link 1", "#"], ["Link 2", "#"], ["Link 3", "#"], ["Link 4", "#"], ["Link 5", "#"] ] };
+    let htmlLink = muc.link.map(l => `<a href="${l[1]}" target="_blank">➔ ${l[0]}</a>`).join("");
+    let hop = `<div class="box">
+      <div class="box-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="num">${i < 10 ? "0"+i : i}</div>
+        <div class="info">${muc.ten}<div class="sub">Bấm để mở 5 đường link bên trong ▼</div></div>
+      </div>
+      <div class="links">${htmlLink}</div>
+    </div>`;
+    document.getElementById(i <= 10 ? "col-trai" : "col-phai").innerHTML += hop;
+  }
+</script>
+</body>
+</html>
