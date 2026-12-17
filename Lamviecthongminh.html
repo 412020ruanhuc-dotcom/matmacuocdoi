@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Làm Việc - Mật Mã Cuộc Đời</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f5f7; color: #222222; padding: 25px 15px 60px 15px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* 1. KHUNG BANNER TO GẤP RƯỠI (CAO 360PX - RẤT BỀ THẾ) */
+        .banner-box {
+            width: 100%;
+            background-color: #ffffff;
+            border: 2px solid #d32f2f;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .banner-box img {
+            width: 100%;
+            height: 360px; /* To gấp rưỡi bản cũ */
+            object-fit: cover;
+            display: block;
+        }
+        .banner-placeholder {
+            min-height: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+        }
+        .banner-placeholder h1 { color: #b71c1c; font-size: 34px; letter-spacing: 1.5px; margin-bottom: 12px; text-transform: uppercase; }
+        .banner-placeholder p { color: #555555; font-size: 18px; }
+
+        /* 2. THANH NÚT BẤM THU GỌN / MỞ RỘNG TOÀN BỘ HỆ THỐNG */
+        .toggle-system-bar {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .btn-toggle-all {
+            background-color: #ffffff;
+            color: #b71c1c;
+            border: 2px solid #d32f2f;
+            padding: 13px 34px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(211, 47, 47, 0.12);
+            transition: all 0.25s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn-toggle-all:hover {
+            background-color: #d32f2f;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* 3. KHU VỰC 20 HỘP (MẶC ĐỊNH GIẤU ĐI CHO GỌN) */
+        .system-content {
+            display: none; /* Giấu hết đi khi chưa bấm mở */
+            animation: fadeIn 0.35s ease;
+        }
+        .system-content.show {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .grid-2-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) {
+            .grid-2-columns { grid-template-columns: 1fr; }
+            .banner-box img { height: 220px; }
+            .banner-placeholder { min-height: 220px; }
+            .banner-placeholder h1 { font-size: 24px; }
+        }
+        .column { display: flex; flex-direction: column; gap: 14px; }
+
+        /* THIẾT KẾ TỪNG HỘP ĐẸP NHƯ MẪU */
+        .card-wrapper { background-color: #ffffff; border-radius: 50px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: all 0.25s ease; overflow: hidden; }
+        .card-wrapper.active { border-radius: 22px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
+        .border-red { border: 1.5px solid #d32f2f; }
+        .border-dark { border: 1.5px solid #333333; }
+        .border-blue { border: 1.5px solid #1976d2; }
+
+        .card-header { display: flex; align-items: center; padding: 12px 20px; cursor: pointer; user-select: none; background-color: #ffffff; }
+        .card-header:hover { background-color: #fafafa; }
+        .card-badge { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 17px; color: #ffffff; margin-right: 16px; flex-shrink: 0; }
+        .bg-red { background-color: #d32f2f; }
+        .bg-dark { background-color: #222222; }
+        .bg-blue { background-color: #1976d2; }
+
+        .card-info { flex-grow: 1; }
+        .card-title { font-size: 16px; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; }
+        .text-red { color: #b71c1c; }
+        .text-dark { color: #111111; }
+        .text-blue { color: #0d47a1; }
+        .card-subtitle { font-size: 13px; color: #555555; text-transform: uppercase; }
+        .arrow-icon { font-size: 14px; color: #777777; transition: transform 0.25s ease; margin-left: 10px; }
+        .card-wrapper.active .arrow-icon { transform: rotate(180deg); }
+
+        /* 5 ĐƯỜNG LINK BÊN TRONG */
+        .links-panel { display: none; padding: 8px 20px 18px 20px; background-color: #fcfcfc; border-top: 1px dashed #e0e0e0; }
+        .card-wrapper.active .links-panel { display: block; }
+        .link-item { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #222222; background-color: #ffffff; border: 1px solid #dddddd; padding: 10px 16px; border-radius: 12px; margin-top: 8px; font-size: 15px; font-weight: 500; transition: all 0.2s; }
+        .link-item:hover { border-color: #d32f2f; background-color: #fff8f8; color: #b71c1c; transform: translateX(4px); }
+        .link-item span.go-btn { font-size: 12px; font-weight: bold; color: #d32f2f; background: #ffebee; padding: 4px 10px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- KHUNG BANNER TO GẤP RƯỠI -->
+    <div class="banner-box">
+        <img src="banner.jpg" alt="Banner Mật Mã Cuộc Đời" onerror="this.style.display='none'; document.getElementById('default-banner').style.display='flex';">
+        <div id="default-banner" class="banner-placeholder" style="display:none;">
+            <h1>HỆ THỐNG LÀM VIỆC - MẬT MÃ CUỘC ĐỜI</h1>
+            <p>BẢNG QUẢN LÝ LIÊN KẾT CÔNG VIỆC CÁ NHÂN</p>
+        </div>
+    </div>
+
+    <!-- NÚT MỞ / THU GỌN TOÀN BỘ DANH SÁCH -->
+    <div class="toggle-system-bar">
+        <button class="btn-toggle-all" id="btnToggleSystem" onclick="toggleSystem()">
+            📂 MỞ HỆ THỐNG LÀM VIỆC (20 NHÓM - 100 LINK) ▼
+        </button>
+    </div>
+
+    <!-- KHU VỰC GIẤU KÍN KHI THU GỌN -->
+    <div class="system-content" id="systemContent">
+        <div class="grid-2-columns">
+            <div class="column" id="left-column"></div>
+            <div class="column" id="right-column"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const danhSachCotTrai = [
+        { soThuTu: "01", mauSac: "red", tieuDe: "CÔNG CỤ AI & TRỢ LÝ", moTa: "TỔNG HỢP CÁC TRANG AI HAY DÙNG",
+          cacLink: [ ["1. Google Gemini", "https://google.com"], ["2. Perplexity AI", "https://perplexity.ai"], ["3. Link dự phòng 3", "#"], ["4. Link dự phòng 4", "#"], ["5. Link dự phòng 5", "#"] ] },
+        { soThuTu: "02", mauSac: "dark", tieuDe: "KÊNH YOUTUBE MẬT MÃ CUỘC ĐỜI", moTa: "QUẢN LÝ VIDEO & BÀI GIẢNG",
+          cacLink: [ ["1. Trang chủ YouTube", "https://youtube.com"], ["2. Quản lý kênh Studio", "https://youtube.com"], ["3. Danh sách phát Mậu Thân", "#"], ["4. Link dự phòng 4", "#"], ["5. Link dự phòng 5", "#"] ] },
+        { soThuTu: "03", mauSac: "blue", tieuDe: "CỘNG ĐỒNG FACEBOOK & ZALO", moTa: "GIAO LƯU & CHĂM SÓC KHÁCH HÀNG",
+          cacLink: [ ["1. Facebook Cá Nhân / Fanpage", "https://facebook.com"], ["2. Zalo Web Máy Tính", "https://zalo.me"], ["3. Link dự phòng 3", "#"], ["4. Link dự phòng 4", "#"], ["5. Link dự phòng 5", "#"] ] },
+        { soThuTu: "04", mauSac: "red", tieuDe: "QUẢN TRỊ WEBSITE & GITHUB", moTa: "KHO MÃ NGUỒN & TÊN MIỀN",
+          cacLink: [ ["1. Trang chủ GitHub", "https://github.com"], ["2. Website Mật Mã Cuộc Đời", "https://matmacuocdoi.vn"], ["3. Công cụ rút gọn link", "#"], ["4. Link dự phòng 4", "#"], ["5. Link dự phòng 5", "#"] ] },
+        { soThuTu: "05", mauSac: "dark", tieuDe: "KÊNH TIKTOK (KÊNH 1 & 2)", moTa: "QUẢN LÝ VIDEO NGẮN & CHỈNH SỬA",
+          cacLink: [ ["1. Trang chủ TikTok", "https://tiktok.com"], ["2. Kênh TikTok 1", "#"], ["3. Kênh TikTok 2", "#"], ["4. Link dự phòng 4", "#"], ["5. Link dự phòng 5", "#"] ] },
+        { soThuTu: "06", mauSac: "blue", tieuDe: "TRA CỨU TỬ VI & LỊCH VẠN NIÊN", moTa: "CÔNG CỤ XEM NGÀY GIỜ & LÁ SỐ",
+          cacLink: [ ["1. Link tra cứu 1", "#"], ["2. Link tra cứu 2", "#"], ["3. Link tra cứu 3", "#"], ["4. Link tra cứu 4", "#"], ["5. Link tra cứu 5", "#"] ] },
+        { soThuTu: "07", mauSac: "red", tieuDe: "NĂNG LƯỢNG SỐ & SIM", moTa: "CÔNG CỤ ĐO NĂNG LƯỢNG & TRA QUẺ",
+          cacLink: [ ["1. Link công cụ 1", "#"], ["2. Link công cụ 2", "#"], ["3. Link công cụ 3", "#"], ["4. Link công cụ 4", "#"], ["5. Link công cụ 5", "#"] ] },
+        { soThuTu: "08", mauSac: "dark", tieuDe: "BẤT ĐỘNG SẢN O2LAND", moTa: "CÙNG NHAU ĐỔI VỊ THẾ",
+          cacLink: [ ["1. Link dự án 1", "#"], ["2. Link dự án 2", "#"], ["3. Link dự án 3", "#"], ["4. Link dự án 4", "#"], ["5. Link dự án 5", "#"] ] },
+        { soThuTu: "09", mauSac: "blue", tieuDe: "TÀI LIỆU & SÁCH CỔ", moTa: "KHO LƯU TRỮ TÀI LIỆU NGHIÊN CỨU",
+          cacLink: [ ["1. Google Drive tài liệu", "https://google.com"], ["2. Link sách 2", "#"], ["3. Link sách 3", "#"], ["4. Link sách 4", "#"], ["5. Link sách 5", "#"] ] },
+        { soThuTu: "10", mauSac: "red", tieuDe: "NHÓM LINK DỰ PHÒNG 10", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] }
+    ];
+    const danhSachCotPhai = [
+        { soThuTu: "11", mauSac: "blue", tieuDe: "NHÓM LINK LÀM VIỆC 11", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] },
+        { soThuTu: "12", mauSac: "red", tieuDe: "NHÓM LINK LÀM VIỆC 12", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] },
+        { soThuTu: "13", mauSac: "dark", tieuDe: "NHÓM LINK LÀM VIỆC 13", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] },
+        { soThuTu: "14", mauSac: "blue", tieuDe: "NHÓM LINK LÀM VIỆC 14", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] },
+        { soThuTu: "15", mauSac: "red", tieuDe: "NHÓM LINK LÀM VIỆC 15", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] },
+        { soThuTu: "16", mauSac: "dark", tieuDe: "NHÓM LINK LÀM VIỆC 16", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] },
+        { soThuTu: "17", mauSac: "blue", tieuDe: "NHÓM LINK LÀM VIỆC 17", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] },
+        { soThuTu: "18", mauSac: "red", tieuDe: "NHÓM LINK LÀM VIỆC 18", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] },
+        { soThuTu: "19", mauSac: "dark", tieuDe: "NHÓM LINK LÀM VIỆC 19", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] },
+        { soThuTu: "20", mauSac: "blue", tieuDe: "NHÓM LINK LÀM VIỆC 20", moTa: "BÁC TỰ ĐẶT TÊN MỤC NÀY",
+          cacLink: [ ["1. Link 1", "#"], ["2. Link 2", "#"], ["3. Link 3", "#"], ["4. Link 4", "#"], ["5. Link 5", "#"] ] }
+    ];
+
+    function renderColumn(dataList, containerId) {
+        const container = document.getElementById(containerId);
+        dataList.forEach(item => {
+            const card = document.createElement('div');
+            card.className = `card-wrapper border-${item.mauSac}`;
+
+            let linksHtml = '';
+            item.cacLink.forEach(link => {
+                linksHtml += `
+                    <a href="${link[1]}" target="_blank" class="link-item">
+                        <span>${link[0]}</span>
+                        <span class="go-btn">MỞ TRANG ↗</span>
+                    </a>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="card-header" onclick="this.parentElement.classList.toggle('active')">
+                    <div class="card-badge bg-${item.mauSac}">${item.soThuTu}</div>
+                    <div class="card-info">
+                        <div class="card-title text-${item.mauSac}">${item.tieuDe}</div>
+                        <div class="card-subtitle">${item.moTa}</div>
+                    </div>
+                    <div class="arrow-icon">▼</div>
+                </div>
+                <div class="links-panel">
+                    ${linksHtml}
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function toggleSystem() {
+        const content = document.getElementById('systemContent');
+        const btn = document.getElementById('btnToggleSystem');
+        content.classList.toggle('show');
+        if (content.classList.contains('show')) {
+            btn.innerHTML = '🔼 THU GỌN HỆ THỐNG (CHỈ HIỆN BANNER)';
+        } else {
+            btn.innerHTML = '📂 MỞ HỆ THỐNG LÀM VIỆC (20 NHÓM - 100 LINK) ▼';
+        }
+    }
+
+    renderColumn(danhSachCotTrai, 'left-column');
+    renderColumn(danhSachCotPhai, 'right-column');
+</script>
+</body>
+</html>
