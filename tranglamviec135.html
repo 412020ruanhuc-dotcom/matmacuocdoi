@@ -68,7 +68,7 @@
   };
 
   for (let i = 1; i <= 20; i++) {
-    let muc = duLieu[i] || { ten: (i < 10 ? "0"+i : i) + ". NHÓM LINK LÀM VIỆC", link: [ ["Link 1", "#"], ["Link 2", "#"], ["Link 3", "#"], ["Link 4", "#"], ["Link 5", "#"] ] };
+    let muc = duLieu[i] || { ten: (i < 10 ? "0"+i : i) + ". NHÓM LINK LÀM VIỆC", https://www.google.com/: [ ["https://share.google/aimode/hCekeS630OfBOHZe9", "#"], ["Link 2", "#"], ["Link 3", "#"], ["Link 4", "#"], ["Link 5", "#"] ] };
     let htmlLink = muc.link.map(l => `<a href="${l[1]}" target="_blank">➔ ${l[0]}</a>`).join("");
     let hop = `<div class="box">
       <div class="box-head" onclick="this.parentElement.classList.toggle('open')">
