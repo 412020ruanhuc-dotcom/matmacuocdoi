@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MẬT MÃ CUỘC ĐỜI</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f0f2f5;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .card-custom {
+            background: #ffffff;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .btn-action:active {
+            transform: scale(0.96);
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 2px 14px;
+            background: #fee2e2;
+            color: #b91c1c;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .check-icon {
+            color: #b91c1c;
+            margin-right: 8px;
+            font-weight: 900;
+        }
+
+        .zalo-icon-svg {
+            width: 28px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+
+        .desc-italic-bold {
+            color: #000000 !important;
+            font-weight: 900 !important;
+            font-style: italic;
+        }
+
+        .community-card {
+            transition: all 0.2s;
+            border-left-width: 8px;
+            cursor: pointer;
+        }
+
+        .community-card:active {
+            transform: scale(0.97);
+            background-color: #f9fafb;
+        }
+
+        .value-item {
+            border-left-width: 5px;
+            padding-left: 1rem;
+        }
+
+        .mission-box {
+            background-color: #c82333;
+            color: white;
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(200, 35, 51, 0.3);
+        }
+
+        /* Nút màu đỏ đậm chuẩn giao diện mẫu */
+        .btn-red-submit {
+            background-color: #b91c1c;
+            color: white;
+            transition: all 0.2s;
+        }
+        .btn-red-submit:hover {
+            background-color: #991b1b;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen py-6 px-4 flex justify-center">
+
+<div class="max-w-md w-full space-y-4">
+
+    <!-- GIỚI THIỆU -->
+    <div class="card-custom p-6 border-t-[6px] border-red-700">
+        <div class="text-center mb-4">
+            <span class="section-tag">Giới thiệu</span>
+            <h1 class="font-black text-2xl text-gray-800 leading-tight uppercase">MẬT MÃ CUỘC ĐỜI</h1>
+            <p class="font-black text-xl text-red-700 uppercase tracking-tight mt-1">TỬ VI - NĂNG LƯỢNG SỐ</p>
+        </div>
+
+        <div class="space-y-4 text-[1.05rem] mt-6">
+            <div class="flex items-start">
+                <span class="check-icon">✔</span>
+                <p class="font-black text-gray-900 italic">
+                    Bạn không thiếu may mắn. Bạn chỉ đang chưa hiểu đúng <strong>“mật mã”</strong> của chính mình.
+                </p>
+            </div>
+            <div class="flex items-start">
+                <span class="check-icon">✔</span>
+                <p class="font-black text-gray-900 italic">
+                    Khi hiểu rõ bản mệnh và dòng năng lượng các con số xung quanh, bạn có thể <strong>chủ động nắm bắt cơ hội – tránh sai lầm – định hình lại vận trình.</strong>
+                </p>
+            </div>
+            <div class="flex items-start">
+                <span class="check-icon">✔</span>
+                <p class="font-black text-gray-900 italic">
+                    <strong>MẬT MÃ CUỘC ĐỜI</strong> là thương hiệu chuyên sâu, kết hợp giữa Tử Vi Chính Thống và Năng Lượng Số, giúp bạn <strong>hiểu đúng – điều chỉnh đúng – hành động đúng thời điểm.</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CỘNG ĐỒNG -->
+    <div class="pt-4 space-y-3 text-center">
+        <h2 class="font-black text-black uppercase text-xl mb-4">CỘNG ĐỒNG & GIAO LƯU</h2>
+
+        <!-- YOUTUBE -->
+        <a href="https://youtube.com/@matmacuocdoi" class="card-custom p-4 flex items-center border-l-[8px] border-red-600 community-card">
+            <div class="w-12 flex justify-center text-red-600">
+                <i class="fa-brands fa-youtube text-3xl"></i>
+            </div>
+            <div class="ml-4 text-left">
+                <p class="font-black text-[15px] uppercase text-red-700 leading-none mb-1">YOUTUBE</p>
+                <p class="text-[11px] text-gray-500 font-bold uppercase">Video bài giảng & Kiến thức tử vi</p>
+            </div>
+        </a>
+
+        <!-- BĐS O2LAND -->
+        <a href="https://o2land.vn" class="card-custom p-4 flex items-center border-l-[8px] border-red-600 community-card">
+            <div class="w-12 flex justify-center text-red-600">
+                <i class="fa-brands fa-BĐS.O2LAND text-3xl"></i>
+            </div>
+            <div class="ml-4 text-left">
+                <p class="font-black text-[15px] uppercase text-red-700 leading-none mb-1">BẤT ĐỘNG SẢN O2LAND</p>
+                <p class="text-[11px] text-gray-500 font-bold uppercase">Cùng Nhau Đổi Vị Thế</p>
+            </div>
+        </a>
+
+        <!-- TIKTOK 1 -->
+        <a href="https://tiktok.com/@matmacuocdoivn" class="card-custom p-4 flex items-center border-l-[8px] border-black community-card">
+            <div class="w-12 flex justify-center text-black">
+                <i class="fa-brands fa-tiktok text-3xl"></i>
+            </div>
+            <div class="ml-4 text-left">
+                <p class="font-black text-[16px] uppercase text-black leading-none">TIKTOK (KÊNH 1)</p>
+            </div>
+        </a>
+
+        <!-- TIKTOK 2 -->
+        <a href="https://tiktok.com/@matmacuocdoituvi" class="card-custom p-4 flex items-center border-l-[8px] border-gray-800 community-card">
+            <div class="w-12 flex justify-center text-gray-800">
+                <i class="fa-brands fa-tiktok text-3xl"></i>
+            </div>
+            <div class="ml-4 text-left">
+                <p class="font-black text-[16px] uppercase text-gray-800 leading-none">TIKTOK (KÊNH 2)</p>
+            </div>
+        </a>
+
+        <!-- ZALO -->
+        <a href="https://zalo.me/g/iljgbe719" class="card-custom p-4 flex items-center border-l-[8px] border-blue-500 community-card">
+            <div class="w-12 flex justify-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" class="w-10 h-10" alt="Zalo">
+            </div>
+            <div class="ml-4 text-left">
+                <p class="font-black text-[15px] uppercase text-blue-700 leading-none mb-1">NHÓM ZALO CỘNG ĐỒNG</p>
+                <p class="text-[11px] text-gray-500 font-bold uppercase">Giao lưu & Luận giải miễn phí</p>
+            </div>
+        </a>
+
+        <!-- FACEBOOK -->
+        <a href="https://www.facebook.com/groups/1109080170054834" class="card-custom p-4 flex items-center border-l-[8px] border-blue-800 community-card">
+            <div class="w-12 flex justify-center text-blue-800">
+                <i class="fa-brands fa-facebook text-3xl"></i>
+            </div>
+            <div class="ml-4 text-left">
+                <p class="font-black text-[15px] uppercase text-blue-800 leading-none mb-1">CỘNG ĐỒNG FACEBOOK</p>
+                <p class="text-[11px] text-gray-500 font-bold uppercase">Cập nhật tin tức & Giải đáp</p>
+            </div>
+        </a>
+
+        <!-- NÚT TRA CỨU SAO HẠN (ẢNH 1: HIỂN THỊ GỌN GÀNG) -->
+        <div id="_mm_btn_sh" class="card-custom p-4 flex items-center border-l-[8px] border-red-700 community-card">
+            <div class="w-12 flex justify-center text-red-700">
+                <i class="fa-solid fa-star text-3xl"></i>
+            </div>
+            <div class="ml-4 text-left">
+                <p class="font-black text-[15px] uppercase text-red-700 leading-none mb-1">TRA CỨU SAO HẠN</p>
+                <p class="text-[11px] text-gray-500 font-bold uppercase">Bấm để mở công cụ tra cứu</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- VÙNG HIỂN THỊ SAO HẠN (ĐÃ MÃ HÓA) -->
+    <div id="_mm_sh_root"></div>
+
+    <!-- ĐỘI NGŨ CHUYÊN GIA -->
+    <div class="pt-4">
+        <h2 class="text-center font-black text-black uppercase text-xl mb-4">ĐỘI NGŨ CHUYÊN GIA</h2>
+
+        <!-- NGUYỄN TUẤN ANH -->
+        <div class="card-custom">
+            <div class="bg-[#c82333] py-4 text-center">
+                <h3 class="text-white font-black text-xl tracking-wider uppercase">NGUYỄN TUẤN ANH</h3>
+                <p class="text-red-100 text-[10px] font-bold uppercase tracking-widest">TỬ VI - PHONG THỦY</p>
+            </div>
+            <div class="p-4 space-y-3">
+                <a href="https://zalo.me/0789414153" class="btn-action bg-blue-600 text-white shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" class="zalo-icon-svg" alt="Zalo">
+                    <span class="font-bold uppercase">ZALO: 0789.414.153</span>
+                </a>
+                <a href="https://www.facebook.com/thymozin" class="btn-action bg-[#2d4373] text-white">
+                    <i class="fa-brands fa-facebook text-xl"></i> FACEBOOK CÁ NHÂN
+                </a>
+            </div>
+        </div>
+
+        <!-- KIM NGUYÊN BẢO -->
+        <div class="card-custom mt-4">
+            <div class="bg-[#1e40af] py-4 text-center">
+                <h3 class="text-white font-black text-xl tracking-wider uppercase">KIM NGUYÊN BẢO</h3>
+                <p class="text-blue-100 text-[10px] font-bold uppercase tracking-widest">NĂNG LƯỢNG SỐ</p>
+            </div>
+            <div class="p-4 space-y-3">
+                <a href="https://zalo.me/0849328628" class="btn-action bg-blue-600 text-white shadow-lg">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" class="zalo-icon-svg" alt="Zalo">
+                    <span class="font-bold uppercase">ZALO: 0849.328.628</span>
+                </a>
+                <a href="https://www.facebook.com/Kimnguyenbao414135" class="btn-action bg-[#17338a] text-white">
+                    <i class="fa-brands fa-facebook text-xl"></i> FACEBOOK CÁ NHÂN
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SỨ MỆNH -->
+    <div class="mission-box">
+        <h2 class="font-black text-lg uppercase tracking-widest mb-2">SỨ MỆNH CỦA CHÚNG TÔI</h2>
+        <p class="font-black text-xl italic leading-tight">“Vận mệnh có thể dự đoán, nhưng cải vận nằm trong tầm tay.”</p>
+    </div>
+
+    <!-- GIÁ TRỊ CỐT LÕI -->
+    <div class="card-custom p-6">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-black text-red-800 uppercase">GIÁ TRỊ CỐT LÕI</h2>
+        </div>
+        <div class="space-y-8">
+            <div class="value-item border-red-700">
+                <div class="flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-star text-red-700"></i>
+                    <h3 class="font-black text-red-800 text-lg uppercase">TỬ VI VẬN MỆNH CHUYÊN SÂU</h3>
+                </div>
+                <p class="desc-italic-bold text-[0.95rem] leading-relaxed">
+                    Phân tích 12 con giáp theo năm – tháng – thời vận. Giải mã biến động cuộc đời, định hướng sự nghiệp – tài lộc – tình duyên – gia đạo.
+                </p>
+            </div>
+            <div class="value-item border-blue-700">
+                <div class="flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-bolt text-blue-700"></i>
+                    <h3 class="font-black text-blue-900 text-lg uppercase">NĂNG LƯỢNG SỐ & GIẢI PHÁP</h3>
+                </div>
+                <p class="desc-italic-bold text-[0.95rem] leading-relaxed">
+                    Luận giải các con số gắn liền với bạn: Số điện thoại, CCCD, tài khoản, biển số xe, số nhà… Giúp bổ trợ bản mệnh – kích hoạt cung tốt – giảm điểm khuyết.
+                </p>
+            </div>
+            <div class="value-item border-yellow-600">
+                <div class="flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-gem text-yellow-600"></i>
+                    <h3 class="font-black text-yellow-700 text-lg uppercase">THIẾT KẾ SỐ THEO BẢN MỆNH</h3>
+                </div>
+                <p class="desc-italic-bold text-[0.95rem] leading-relaxed">
+                    Xây dựng bộ số cá nhân hóa giúp gia tăng tài lộc – ổn định năng lượng – phát triển bền vững.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="text-center py-8 bg-[#1a1c2e] rounded-[30px] mt-8 shadow-xl">
+        <p class="text-xl text-yellow-400 font-black uppercase italic mb-1">THAY TƯ DUY ĐỔI VẬN MỆNH</p>
+        <p class="text-gray-500 text-[9px] font-bold uppercase tracking-[0.4em]">© 2026 MẬT MÃ CUỘC ĐỜI</p>
+    </div>
+
+</div>
+
+<script>
+/* MMCD Protected Module - Unauthorized copying or hosting on other domains is prohibited */
+(function(){
+  'use strict';
+  var _d=[114,102,121,114,102,104,122,116,104,105,116,110,51,123,115],
+      _s=[40,82,82,72,73,100,55,53,55,59,100,88,77,100,81,84,72,80,38],
+      _l1=[113,116,104,102,113,109,116,120,121],
+      _l2=[54,55,60,51,53,51,53,51,54],
+      _pr=[107,110,113,106,63],
+      _c=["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"],
+      _o=[33,70,49,68,59,23,12,57,51,35,61,79,77,16,62,58,48,6,3,11,69,14,65,39,30,20,24,26,72,34,66,60,63,18,22,55,0,76,9,67,10,38,43,21,27,71,56,5,41,75,52,42,8,29,53,25,15,17,31,46,64,7,54,28,47,19,1,13,78,36,50,74,32,2,37,40,73,80,44,4,45],
+      _w='Q8O0bmcgY+G7pSBUcmEgY+G7qXUgU2FvIEjhuqFuIG7DoHkgdGh14buZYyBi4bqjbiBxdXnhu4FuIE3huqxUIE3DgyBDVeG7mEMgxJDhu5xJIChtYXRtYWN1b2Nkb2kudm4pLiBLaMO0bmcgxJHGsOG7o2MgcGjDqXAgc2FvIGNow6lwIHNhbmcgdHJhbmcgd2ViIGtow6FjIQ==';
+  function _dc(a){var r='';for(var i=0;i<a.length;i++)r+=String.fromCharCode(a[i]-5);return r;}
+  function _u8(b){
+    if(typeof TextDecoder!=='undefined')return new TextDecoder('utf-8').decode(new Uint8Array(b));
+    var out='',i=0,len=b.length;
+    while(i<len){
+      var c=b[i++];
+      if(c<128)out+=String.fromCharCode(c);
+      else if(c>191&&c<224)out+=String.fromCharCode(((c&31)<<6)|(b[i++]&63));
+      else if(c>223&&c<240)out+=String.fromCharCode(((c&15)<<12)|((b[i++]&63)<<6)|(b[i++]&63));
+      else{var cp=(((c&7)<<18)|((b[i++]&63)<<12)|((b[i++]&63)<<6)|(b[i++]&63))-65536;out+=String.fromCharCode(55296+(cp>>10),56320+(cp&1023));}
+    }
+    return out;
+  }
+  function _ok(){
+    try{
+      var h=(window.location.hostname||'').toLowerCase(),
+          p=(window.location.protocol||'').toLowerCase(),
+          dm=_dc(_d);
+      if(h===dm||h==='www.'+dm||h.slice(-(dm.length+1))==='.'+dm)return true;
+      if(p===_dc(_pr)||h===_dc(_l1)||h===_dc(_l2)||h==='')return true;
+      return false;
+    }catch(e){return false;}
+  }
+  function _blk(){
+    var b=atob(_w),a=[];for(var i=0;i<b.length;i++)a.push(b.charCodeAt(i));
+    alert(_u8(a));
+  }
+  document.addEventListener('keydown',function(e){
+    var k=(e.key||'').toLowerCase();
+    if(e.keyCode===123||((e.ctrlKey||e.metaKey)&&(k==='u'||k==='s'))||((e.ctrlKey||e.metaKey)&&e.shiftKey&&(k==='i'||k==='j'||k==='c'))){
+      e.preventDefault();return false;
+    }
+  });
+  function _init(){
+    var tr=document.getElementById('_mm_btn_sh'),
+        rt=document.getElementById('_mm_sh_root');
+    if(!tr||!rt)return;
+    if(!_ok()){
+      tr.addEventListener('click',_blk);
+      return;
+    }
+    var b64='';for(var i=0;i<_o.length;i++)b64+=_c[_o[i]];
+    var bin=atob(b64),ks=_dc(_d)+_dc(_s),kl=ks.length,st=167,out=[];
+    for(var j=0;j<bin.length;j++){
+      var kv=ks.charCodeAt(j%kl),
+          mk=(kv^((j*31+st)&255))&255;
+      out.push((bin.charCodeAt(j)^mk)&255);
+      st=(st+kv+(j&255)+17)&255;
+    }
+    var code=_u8(out);
+    (new Function('_0xR','_0xT','_0xG','_0xU',code))(rt,tr,_ok,_u8);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_init);
+  else _init();
+})();
+</script>
+
+</body>
+</html>
