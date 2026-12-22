@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng Tra Tuổi – Cung Sanh Hôn Nhân – Cung Trạch | Mật Mã Cuộc Đời</title>
+    <!-- Tải Tailwind CSS để tối ưu bố cục đáp ứng mượt trên cả Điện thoại và Máy tính -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải bộ font Inter và Noto Serif (hỗ trợ đầy đủ 100% dấu kép Tiếng Việt cho cả chữ thẳng và chữ nghiêng) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* Thiết lập phông chữ chuẩn Tiếng Việt và màu nền chủ đạo */
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 12px;
+            background-color: #f0f2f5;
+            color: #1f2937;
+        }
+
+        /* Khung bao trang chính */
+        .container-app {
+            max-width: 1020px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Bảng tra cứu chuẩn đúng màu sắc 2 bảng mẫu */
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 10px;
+            border: 1px solid #9ca3af;
+        }
+        table.bang-tra {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        table.bang-tra th,
+        table.bang-tra td {
+            border: 1px solid #9ca3af;
+            padding: 7px 4px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 0.94rem;
+        }
+        table.bang-tra thead th {
+            background-color: #0b63e5;
+            color: #ffffff;
+            font-weight: 700;
+        }
+        table.bang-tra thead th.col-sanh-head {
+            background-color: #fff380;
+            color: #111827;
+        }
+        .bg-chi {
+            font-weight: 800;
+            font-size: 1.05rem;
+            background-color: #ffffff;
+            color: #111827;
+        }
+        .col-mang {
+            background-color: #e5e7eb;
+            color: #1f2937;
+            font-weight: 500;
+        }
+        .col-nu {
+            background-color: #ffe8f6;
+            color: #86198f;
+            font-weight: 500;
+        }
+        .col-nam {
+            background-color: #8ec5ff;
+            color: #0c2d57;
+            font-weight: 500;
+        }
+        .vung-gop {
+            display: block;
+            line-height: 1.75;
+        }
+
+        /* Nút bấm Cung Sanh trong bảng */
+        .btn-cung-sanh {
+            background: none;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+            display: block;
+            width: 100%;
+            text-align: center;
+            font-size: 0.95rem;
+            text-decoration: underline;
+            line-height: 1.75;
+            padding: 0;
+            color: #b45309;
+            transition: all 0.15s ease;
+            border-radius: 4px;
+        }
+        .btn-cung-sanh:hover {
+            background-color: #fef3c7;
+            color: #991b1b;
+            transform: scale(1.03);
+        }
+
+        /* Nút thanh 8 Cung nhanh */
+        .quick-cung-btn {
+            background-color: #eff6ff;
+            border: 1px solid #93c5fd;
+            color: #1d4ed8;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
+        }
+        .quick-cung-btn:hover,
+        .quick-cung-btn.active {
+            background-color: #1565c0;
+            color: #ffffff;
+            border-color: #1565c0;
+        }
+
+        /* Tầng 1: Danh sách 8 hướng hôn nhân của cung */
+        .vung-danh-sach-cung {
+            display: none;
+            margin-top: 26px;
+            padding: 20px;
+            border: 2px solid #1565c0;
+            background-color: #f8fbff;
+            border-radius: 14px;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .dong-hon-nhan {
+            font-size: 1.08rem;
+            margin: 10px 0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .dong-hon-nhan:hover {
+            border-color: #93c5fd;
+            background-color: #f0f7ff;
+        }
+        .dong-hon-nhan.is-selected {
+            border: 2px solid #eab308;
+            background-color: #fefce8;
+        }
+        .nut-bam-que {
+            background: none;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 1.05rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .nut-bam-que:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Tầng 2: Vùng hiển thị bài thơ chi tiết (ĐÃ SỬA CHUẨN FONT TIẾNG VIỆT KHÔNG LỖI DẤU) */
+        .vung-bai-tho-chi-tiet {
+            display: none;
+            margin-top: 22px;
+            padding: 22px;
+            border: 2px solid #eab308;
+            background-color: #fffdf5;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(234, 179, 8, 0.14);
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .noi-dung-tho {
+            /* Sử dụng Noto Serif chuyên hỗ trợ 100% dấu kép Tiếng Việt, loại bỏ hoàn toàn Georgia */
+            font-family: 'Noto Serif', 'Times New Roman', 'Inter', Arial, serif;
+            font-size: 1.38rem;
+            line-height: 1.95;
+            color: #1f2937;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 0.01em;
+            white-space: pre-line;
+            padding: 18px 22px;
+            background-color: #ffffff;
+            border-left: 5px solid #eab308;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 18px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .noi-dung-tho.chu-thang {
+            font-style: normal;
+        }
+
+        /* Nút quay về bảng tra đầu trang */
+        .nut-quay-ve-link {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1565c0;
+            font-weight: 700;
+            text-decoration: underline;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+        .nut-quay-ve-link:hover {
+            background-color: #1565c0;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        /* Nút nổi quay về bảng tra khi cuộn trang xuống sâu */
+        #floating-top-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 900;
+            display: none;
+            background-color: #1565c0;
+            color: #ffffff;
+            border: 2px solid #ffd700;
+            border-radius: 999px;
+            padding: 10px 18px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        #floating-top-btn:hover {
+            background-color: #0d47a1;
+        }
+
+        /* Thông báo Toast thay cho alert() */
+        #toast-msg {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            z-index: 1000;
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+        #toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 6px; }
+            .container-app { padding: 12px; }
+            .noi-dung-tho { font-size: 1.18rem; padding: 14px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-app" id="top-bang-tra">
+
+    <!-- TIÊU ĐỀ & PHỤ ĐỀ -->
+    <div class="text-center mb-3">
+        <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900 uppercase tracking-tight">
+            BẢNG TRA TUỔI – CUNG SANH – CUNG TRẠCH
+        </h1>
+        <p class="text-base sm:text-lg font-bold text-gray-800 mt-1 leading-snug">
+            Cung Sanh chỉ ứng dụng cho hôn nhân /<br>
+            Trạch Cung, tên gọi là Phi cung ứng dụng cho phong thuỷ nhà ở
+        </p>
+        <p class="text-sm text-gray-600 mt-1">
+            Tìm năm sinh, chọn cung Nam và Nữ, tra cứu kết quả bên dưới trang
+        </p>
+    </div>
+
+    <!-- THÔNG TIN LIÊN HỆ MẬT MÃ CUỘC ĐỜI -->
+    <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-1 text-sm mb-4 py-2 px-3 bg-slate-50 rounded-xl border border-slate-200">
+        <div>
+            <span class="text-[#1565c0] font-bold">📞 Zalo hỗ trợ:</span>
+            <a href="https://zalo.me/0849328628" target="_blank" class="text-[#1565c0] font-bold hover:underline ml-1">0849.328.628</a>
+            <span class="text-[#1565c0] mx-1">|</span>
+            <a href="https://zalo.me/0789414153" target="_blank" class="text-[#1565c0] font-bold hover:underline">0789.41.41.53</a>
+        </div>
+        <div>
+            <span class="text-[#b30000] font-bold">🌐 Website:</span>
+            <a href="https://matmacuocdoi.vn" target="_blank" class="text-[#b30000] font-bold underline ml-1">matmacuocdoi.vn</a>
+        </div>
+    </div>
+
+    <!-- BỘ TRA CỨU NHANH TỰ ĐỘNG THEO NĂM SINH VỢ CHỒNG -->
+    <div class="mb-5 p-4 rounded-xl bg-gradient-to-r from-blue-50 via-amber-50 to-pink-50 border-2 border-amber-300 shadow-sm">
+        <div class="text-center font-extrabold text-base sm:text-lg text-[#8b1e18] mb-3">
+            🔍 TRA CỨU NHANH CUNG SANH HÔN NHÂN THEO NĂM SINH ÂM LỊCH
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+            <div>
+                <label for="nam-sinh-chong" class="block text-sm font-bold text-blue-900 mb-1">
+                    👨 Năm sinh Nam (Chồng):
+                </label>
+                <input
+                    id="nam-sinh-chong"
+                    type="number"
+                    min="1900"
+                    max="2099"
+                    placeholder="VD: 1984"
+                    list="goi-y-nam-sinh"
+                    class="w-full px-3 py-2.5 rounded-lg border-2 border-blue-300 bg-white text-base font-bold text-gray-900 focus:outline-none focus:border-blue-600"
+                >
+            </div>
+            <div>
+                <label for="nam-sinh-vo" class="block text-sm font-bold text-pink-900 mb-1">
+                    👩 Năm sinh Nữ (Vợ):
+                </label>
+                <input
+                    id="nam-sinh-vo"
+                    type="number"
+                    min="1900"
+                    max="2099"
+                    placeholder="VD: 1989"
+                    list="goi-y-nam-sinh"
+                    class="w-full px-3 py-2.5 rounded-lg border-2 border-pink-300 bg-white text-base font-bold text-gray-900 focus:outline-none focus:border-pink-600"
+                >
+            </div>
+            <div class="flex gap-2">
+                <button
+                    onclick="traCuuNhanhVoChong()"
+                    class="flex-1 py-2.5 px-4 rounded-lg bg-[#1565c0] hover:bg-[#0d47a1] text-white font-extrabold text-base cursor-pointer shadow transition"
+                >
+                    Tra Kết Quả ⬇
+                </button>
+                <button
+                    onclick="xoaTraNhanh()"
+                    title="Nhập lại"
+                    class="py-2.5 px-3 rounded-lg bg-white hover:bg-gray-100 text-gray-700 border border-gray-300 font-bold text-sm cursor-pointer transition"
+                >
+                    Làm mới
+                </button>
+            </div>
+        </div>
+        <datalist id="goi-y-nam-sinh"></datalist>
+
+        <!-- Tóm tắt kết quả tra nhanh -->
+        <div id="tom-tat-tra-nhanh" class="hidden mt-4 p-3.5 rounded-xl bg-white border border-amber-400 text-sm sm:text-base"></div>
+    </div>
+
+    <!-- THANH 8 CUNG TRUY CẬP NHANH -->
+    <div class="mb-4">
+        <div class="text-center text-xs sm:text-sm font-bold text-gray-600 mb-2 uppercase tracking-wide">
+            Hoặc bấm nhanh vào 1 trong 8 Cung Sanh của Nam giới bên dưới:
+        </div>
+        <div class="flex flex-wrap justify-center gap-2" id="thanh-8-cung">
+            <button class="quick-cung-btn" data-cung="CAN_KIM" onclick="chuyenDenCung('CAN_KIM')">1. Cung Càn</button>
+            <button class="quick-cung-btn" data-cung="KHAM" onclick="chuyenDenCung('KHAM')">2. Cung Khảm</button>
+            <button class="quick-cung-btn" data-cung="CAN_THO" onclick="chuyenDenCung('CAN_THO')">3. Cung Cấn</button>
+            <button class="quick-cung-btn" data-cung="CHAN" onclick="chuyenDenCung('CHAN')">4. Cung Chấn</button>
+            <button class="quick-cung-btn" data-cung="TON" onclick="chuyenDenCung('TON')">5. Cung Tốn</button>
+            <button class="quick-cung-btn" data-cung="LY" onclick="chuyenDenCung('LY')">6. Cung Ly</button>
+            <button class="quick-cung-btn" data-cung="KHON" onclick="chuyenDenCung('KHON')">7. Cung Khôn</button>
+            <button class="quick-cung-btn" data-cung="DOAI" onclick="chuyenDenCung('DOAI')">8. Cung Đoài</button>
+        </div>
+    </div>
+
+    <!-- BẢNG CHÍNH ĐẦU TRANG: CHUẨN 100% THEO 2 ẢNH GỐC -->
+    <div class="table-wrap" id="khung-bang-chinh">
+        <table class="bang-tra">
+            <colgroup>
+                <col style="width: 17%;">
+                <col style="width: 11%;">
+                <col style="width: 10%;">
+                <col style="width: 19%;">
+                <col style="width: 11%;">
+                <col style="width: 16%;">
+                <col style="width: 16%;">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th rowspan="2">NĂM SINH</th>
+                    <th rowspan="2">CAN</th>
+                    <th rowspan="2">CHI</th>
+                    <th rowspan="2" class="col-sanh-head">CUNG SANH<br>Hôn nhân<br><span style="color:#d97706;">Click ⬇</span></th>
+                    <th rowspan="2">MẠNG</th>
+                    <th colspan="2">CUNG TRẠCH<br>Nhà ở</th>
+                </tr>
+                <tr>
+                    <th>NỮ</th>
+                    <th>NAM</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- 1. TÝ -->
+                <tr>
+                    <td><span class="vung-gop">1984<br>1996<br>2008<br>1960<br>1972</span></td>
+                    <td><span class="vung-gop">Giáp<br>Bính<br>Mậu<br>Canh<br>Nhâm</span></td>
+                    <td class="bg-chi">TÝ</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CHAN')">Chấn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_THO')">Cấn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_KIM')">Càn (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_KIM')">Càn (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CHAN')">Chấn (Mộc)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Kim<br>Thủy<br>Hỏa<br>Thổ<br>Mộc</span></td>
+                    <td class="col-nu"><span class="vung-gop">Cấn (Thổ)<br>Khôn (Thổ)<br>Cấn (Thổ)<br>Khôn (Thổ)<br>Cấn (Thổ)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Đoài (Kim)<br>Tốn (Mộc)<br>Đoài (Kim)<br>Tốn (Mộc)<br>Khảm (Thủy)</span></td>
+                </tr>
+
+                <!-- 2. SỬU -->
+                <tr>
+                    <td><span class="vung-gop">1985<br>1997<br>2009<br>1961<br>1973</span></td>
+                    <td><span class="vung-gop">Ất<br>Đinh<br>Kỷ<br>Tân<br>Quý</span></td>
+                    <td class="bg-chi">SỬU</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('TON')">Tốn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('LY')">LY (Hỏa)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('DOAI')">Đoài (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('DOAI')">Đoài (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('TON')">Tốn (Mộc)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Kim<br>Thủy<br>Hỏa<br>Thổ<br>Mộc</span></td>
+                    <td class="col-nu"><span class="vung-gop">Ly (Hỏa)<br>Càn (Kim)<br>Ly (Hỏa)<br>Chấn (Mộc)<br>Càn (Kim)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Càn (Kim)<br>Ly (Hỏa)<br>Càn (Kim)<br>Chấn (Mộc)<br>Ly (Hỏa)</span></td>
+                </tr>
+
+                <!-- 3. DẦN -->
+                <tr>
+                    <td><span class="vung-gop">1974<br>1986<br>1998<br>1950 - 2010<br>1962</span></td>
+                    <td><span class="vung-gop">Giáp<br>Bính<br>Mậu<br>Canh<br>Nhâm</span></td>
+                    <td class="bg-chi">DẦN</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_THO')">Cấn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHAM')">Khảm (Thủy)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHAM')">Khảm (Thủy)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_THO')">Cấn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_THO')">Cấn (Thổ)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Thủy<br>Hỏa<br>Thổ<br>Mộc<br>Kim</span></td>
+                    <td class="col-nu"><span class="vung-gop">Đoài (Kim)<br>Khảm (Thủy)<br>Tốn (Mộc)<br>Khảm (Thủy)<br>Tốn (Mộc)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Cấn (Thổ)<br>Khôn (Thổ)<br>Cấn (Thổ)<br>Khôn (Thổ)<br>Khôn (Thổ)</span></td>
+                </tr>
+
+                <!-- 4. MÃO -->
+                <tr>
+                    <td><span class="vung-gop">1975<br>1987<br>1999<br>1951<br>1963</span></td>
+                    <td><span class="vung-gop">Ất<br>Đinh<br>Kỷ<br>Tân<br>Quý</span></td>
+                    <td class="bg-chi">MÃO</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('LY')">LY (Hỏa)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_KIM')">Càn (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHON')">Khôn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('LY')">LY (Hỏa)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('LY')">LY (Hỏa)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Thủy<br>Hỏa<br>Thổ<br>Mộc<br>Kim</span></td>
+                    <td class="col-nu"><span class="vung-gop">Cấn (Thổ)<br>Khôn (Thổ)<br>Cấn (Thổ)<br>Khảm (Thủy)<br>Cấn (Thổ)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Đoài (Kim)<br>Tốn (Mộc)<br>Khảm (Thủy)<br>Tốn (Mộc)<br>Khảm (Thủy)</span></td>
+                </tr>
+
+                <!-- 5. THÌN -->
+                <tr>
+                    <td><span class="vung-gop">1964<br>1976<br>1988<br>2000<br>1952</span></td>
+                    <td><span class="vung-gop">Giáp<br>Bính<br>Mậu<br>Canh<br>Nhâm</span></td>
+                    <td class="bg-chi">THÌN</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('TON')">Tốn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHAM')">Khảm (Thủy)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('DOAI')">Đoài (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CHAN')">Chấn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHAM')">Khảm (Thủy)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Hỏa<br>Thổ<br>Mộc<br>Kim<br>Thủy</span></td>
+                    <td class="col-nu"><span class="vung-gop">Càn (Kim)<br>Ly (Hỏa)<br>Chấn (Mộc)<br>Ly (Hỏa)<br>Chấn (Mộc)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Ly (Hỏa)<br>Càn (Kim)<br>Chấn (Mộc)<br>Càn (Kim)<br>Chấn (Mộc)</span></td>
+                </tr>
+
+                <!-- 6. TỴ -->
+                <tr>
+                    <td><span class="vung-gop">1965<br>1977<br>1989<br>2001<br>1953 - 2013</span></td>
+                    <td><span class="vung-gop">Ất<br>Đinh<br>Kỷ<br>Tân<br>Quý</span></td>
+                    <td class="bg-chi">TỴ</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('DOAI')">Đoài (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHON')">Khôn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_THO')">Cấn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('TON')">Tốn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHON')">Khôn (Thổ)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Hỏa<br>Thổ<br>Mộc<br>Kim<br>Thủy</span></td>
+                    <td class="col-nu"><span class="vung-gop">Đoài (Kim)<br>Khảm (Thủy)<br>Tốn (Mộc)<br>Đoài (Kim)<br>Tốn (Mộc)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Cấn (Thổ)<br>Khôn (Thổ)<br>Khôn (Thổ)<br>Cấn (Thổ)<br>Khôn (Thổ)</span></td>
+                </tr>
+
+                <!-- 7. NGỌ -->
+                <tr>
+                    <td><span class="vung-gop">1954<br>1966<br>1978<br>1990<br>1942 - 2002</span></td>
+                    <td><span class="vung-gop">Giáp<br>Bính<br>Mậu<br>Canh<br>Nhâm</span></td>
+                    <td class="bg-chi">NGỌ</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('LY')">LY (Hỏa)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_KIM')">Càn (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CHAN')">Chấn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('LY')">LY (Hỏa)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('LY')">LY (Hỏa)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Kim<br>Thủy<br>Hỏa<br>Thổ<br>Mộc</span></td>
+                    <td class="col-nu"><span class="vung-gop">Cấn (Thổ)<br>Cấn (Thổ)<br>Khôn (Thổ)<br>Cấn (Thổ)<br>Khôn (Thổ)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Khảm (Thủy)<br>Đoài (Kim)<br>Tốn (Mộc)<br>Khảm (Thủy)<br>Tốn (Mộc)</span></td>
+                </tr>
+
+                <!-- 8. MÙI -->
+                <tr>
+                    <td><span class="vung-gop">1955<br>1967<br>1979<br>1991<br>1943 - 2003</span></td>
+                    <td><span class="vung-gop">Ất<br>Đinh<br>Kỷ<br>Tân<br>Quý</span></td>
+                    <td class="bg-chi">MÙI</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHAM')">Khảm (Thủy)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('DOAI')">Đoài (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('TON')">Tốn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHAM')">Khảm (Thủy)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_KIM')">Càn (Kim)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Kim<br>Thủy<br>Hỏa<br>Thổ<br>Mộc</span></td>
+                    <td class="col-nu"><span class="vung-gop">Càn (Kim)<br>Ly (Hỏa)<br>Chấn (Mộc)<br>Càn (Kim)<br>Chấn (Mộc)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Ly (Hỏa)<br>Càn (Kim)<br>Chấn (Mộc)<br>Ly (Hỏa)<br>Chấn (Mộc)</span></td>
+                </tr>
+
+                <!-- 9. THÂN -->
+                <tr>
+                    <td><span class="vung-gop">1944 - 2004<br>1956<br>1968<br>1980<br>1992</span></td>
+                    <td><span class="vung-gop">Giáp<br>Bính<br>Mậu<br>Canh<br>Nhâm</span></td>
+                    <td class="bg-chi">THÂN</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHON')">Khôn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHON')">Khôn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_THO')">Cấn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHON')">Khôn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHON')">Khôn (Thổ)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Thủy<br>Hỏa<br>Thổ<br>Mộc<br>Kim</span></td>
+                    <td class="col-nu"><span class="vung-gop">Tốn (Mộc)<br>Đoài (Kim)<br>Khảm (Thủy)<br>Tốn (Mộc)<br>Đoài (Kim)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Khôn (Thổ)<br>Cấn (Thổ)<br>Khôn (Thổ)<br>Khôn (Thổ)<br>Cấn (Thổ)</span></td>
+                </tr>
+
+                <!-- 10. DẬU -->
+                <tr>
+                    <td><span class="vung-gop">1945 - 2005<br>1957<br>1969<br>1981<br>1993</span></td>
+                    <td><span class="vung-gop">Ất<br>Đinh<br>Kỷ<br>Tân<br>Quý</span></td>
+                    <td class="bg-chi">DẬU</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CHAN')">Chấn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CHAN')">Chấn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('LY')">LY (Hỏa)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_KIM')">Càn (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CHAN')">Chấn (Mộc)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Thủy<br>Hỏa<br>Thổ<br>Mộc<br>Kim</span></td>
+                    <td class="col-nu"><span class="vung-gop">Khôn (Thổ)<br>Cấn (Thổ)<br>Khôn (Thổ)<br>Cấn (Thổ)<br>Cấn (Thổ)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Tốn (Mộc)<br>Đoài (Kim)<br>Tốn (Mộc)<br>Khảm (Thủy)<br>Đoài (Kim)</span></td>
+                </tr>
+
+                <!-- 11. TUẤT -->
+                <tr>
+                    <td><span class="vung-gop">1994<br>1946 - 2006<br>1958<br>1970<br>1982</span></td>
+                    <td><span class="vung-gop">Giáp<br>Bính<br>Mậu<br>Canh<br>Nhâm</span></td>
+                    <td class="bg-chi">TUẤT</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_KIM')">Càn (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('TON')">Tốn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('TON')">Tốn (Mộc)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHAM')">Khảm (Thủy)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('DOAI')">Đoài (Kim)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Hỏa<br>Thổ<br>Mộc<br>Kim<br>Thủy</span></td>
+                    <td class="col-nu"><span class="vung-gop">Ly (Hỏa)<br>Càn (Kim)<br>Ly (Hỏa)<br>Chấn (Mộc)<br>Càn (Kim)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Càn (Kim)<br>Ly (Hỏa)<br>Đoài (Kim)<br>Chấn (Mộc)<br>Ly (Hỏa)</span></td>
+                </tr>
+
+                <!-- 12. HỢI -->
+                <tr>
+                    <td><span class="vung-gop">1995<br>1947 - 2007<br>1959<br>1971<br>1983</span></td>
+                    <td><span class="vung-gop">Ất<br>Đinh<br>Kỷ<br>Tân<br>Quý</span></td>
+                    <td class="bg-chi">HỢI</td>
+                    <td>
+                        <span class="vung-gop">
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('DOAI')">Đoài (Kim)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_THO')">Cấn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_THO')">Cấn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('KHON')">Khôn (Thổ)</button>
+                            <button class="btn-cung-sanh" onclick="chuyenDenCung('CAN_THO')">Cấn (Thổ)</button>
+                        </span>
+                    </td>
+                    <td class="col-mang"><span class="vung-gop">Hỏa<br>Thổ<br>Mộc<br>Kim<br>Thủy</span></td>
+                    <td class="col-nu"><span class="vung-gop">Khảm (Thủy)<br>Đoài (Kim)<br>Khảm (Thủy)<br>Tốn (Mộc)<br>Đoài (Kim)</span></td>
+                    <td class="col-nam"><span class="vung-gop">Khôn (Thổ)<br>Cấn (Thổ)<br>Khôn (Thổ)<br>Khôn (Thổ)<br>Cấn (Thổ)</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TẦNG 1: DANH SÁCH 8 CẶP HÔN NHÂN CỦA CUNG NAM ĐƯỢC CHỌN -->
+    <!-- ============================================================ -->
+    <section id="vung-danh-sach" class="vung-danh-sach-cung">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-blue-200 pb-3 mb-3">
+            <h2 id="ten-cung-duoc-chon" class="text-xl sm:text-2xl font-extrabold text-[#1565c0] m-0"></h2>
+            <button class="nut-quay-ve-link" onclick="dongToanBo()">:: trở lên bảng tra cung ⬆</button>
+        </div>
+
+        <p class="text-sm text-gray-600 italic mb-4">
+            (Bấm trực tiếp vào chữ <span class="font-bold underline">có màu gạch chân</span> bên dưới để xem trọn bài thơ luận giải quẻ hôn nhân)
+        </p>
+
+        <div id="khoi-danh-sach-links"></div>
+
+        <!-- Nút quay lên bảng tra ở đáy Tầng 1 -->
+        <div class="mt-5 pt-4 border-t border-dashed border-gray-300 flex flex-wrap justify-between items-center gap-3">
+            <button class="nut-quay-ve-link" onclick="dongToanBo()">:: trở lên bảng tra cung ⬆</button>
+            <span class="text-xs text-gray-500">Mật Mã Cuộc Đời • Đầy đủ 64 quẻ Cung Sanh Hôn Nhân</span>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- TẦNG 2: BÀI THƠ LUẬN GIẢI CHI TIẾT CỦA QUẺ ĐƯỢC CHỌN -->
+    <!-- ============================================================ -->
+    <section id="vung-tho-chi-tiet" class="vung-bai-tho-chi-tiet">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-yellow-400 pb-3 mb-4">
+            <h3 id="tieu-de-que-chi-tiet" class="text-lg sm:text-xl font-extrabold text-[#b30000] m-0"></h3>
+            <div class="flex items-center gap-2">
+                <button
+                    id="btn-doi-kieu-chu"
+                    onclick="doiKieuChuTho()"
+                    title="Chuyển đổi chữ Nghiêng / Chữ Đứng"
+                    class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 cursor-pointer transition"
+                >
+                    Aa Chữ đứng
+                </button>
+                <span id="nhan-danh-gia-que" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold"></span>
+            </div>
+        </div>
+
+        <!-- Nội dung bài thơ cổ (Đã sửa chuẩn font Noto Serif Tiếng Việt sắc nét, không vỡ dấu) -->
+        <div id="noi-dung-tho-chi-tiet" class="noi-dung-tho"></div>
+
+        <!-- Bộ nút điều hướng đầy đủ dưới đáy bài thơ -->
+        <div class="pt-4 border-t border-dashed border-amber-300 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-2">
+                <button onclick="xemQueLanCan(-1)" class="px-3.5 py-2 rounded-lg bg-white hover:bg-amber-50 border border-amber-400 text-amber-900 font-bold text-sm cursor-pointer transition">
+                    ⬅ Quẻ trước
+                </button>
+                <button onclick="xemQueLanCan(1)" class="px-3.5 py-2 rounded-lg bg-white hover:bg-amber-50 border border-amber-400 text-amber-900 font-bold text-sm cursor-pointer transition">
+                    Quẻ tiếp ➡
+                </button>
+                <button onclick="quayLaiDanhSach()" class="px-3.5 py-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-[#1565c0] border border-gray-300 font-bold text-sm cursor-pointer transition">
+                    ↩ Quay lại danh sách 8 quẻ của cung
+                </button>
+            </div>
+            <div>
+                <button class="nut-quay-ve-link" onclick="dongToanBo()">:: trở lên bảng tra cung ⬆</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- PHẦN GHI CHÚ HỌC THUẬT -->
+    <!-- ============================================================ -->
+    <section class="mt-7 p-5 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-base leading-relaxed text-gray-700">
+        <h3 class="text-base sm:text-lg font-extrabold text-[#1565c0] uppercase mb-2">
+            📌 Lưu Ý Quan Trọng Khi Tra Cung Sanh Hôn Nhân Vợ Chồng
+        </h3>
+        <ul class="list-disc pl-5 space-y-2">
+            <li>
+                <strong>Quy luật Lục Thập Hoa Giáp (chu kỳ 60 năm):</strong> Cung Sanh dựa theo Lục Thập Hoa Giáp, từ Giáp Tý đến Quý Hợi cứ tuần tự lặp lại giống nhau, <strong>không phân biệt Thượng – Trung – Hạ nguyên</strong>. Ví dụ: người tuổi Giáp Tý sinh năm <strong>1924</strong> (Trung nguyên) cũng giống như người sinh năm <strong>1984</strong> (Hạ nguyên), đều có Cung Sanh là <strong>Chấn</strong>.
+            </li>
+            <li>
+                <strong>Cung Sanh chỉ ứng dụng cho hôn nhân</strong> (xem hòa hợp vợ chồng).
+            </li>
+            <li>
+                <strong>Trạch Cung (Phi Cung) ứng dụng cho phong thủy nhà ở:</strong> Nam và Nữ có Trạch Cung khác nhau và thay đổi theo các vận Thượng – Trung – Hạ nguyên. Ví dụ: tuổi Mậu Ngọ sinh năm <strong>1978</strong>, Nam có Trạch Cung là <strong>Tốn</strong>, nhưng Nữ lại có Trạch Cung là <strong>Khôn</strong>.
+            </li>
+            <li>
+                <strong>Góc nhìn tổng thể:</strong> Để xem vợ chồng hòa hợp, lý luận phong thủy kết hợp nhiều yếu tố: Tuổi hợp, Ngũ hành tương sinh và Cung Sanh (hay còn gọi là Cung Sinh).
+            </li>
+        </ul>
+    </section>
+
+</div>
+
+<!-- Nút nổi quay nhanh về đầu bảng tra -->
+<button id="floating-top-btn" onclick="dongToanBo()">⬆ Trở lên bảng tra cung</button>
+
+<!-- Hộp thông báo Toast -->
+<div id="toast-msg"></div>
+
+<script>
+    /* =========================================================================
+       1. DỮ LIỆU ĐẦY ĐỦ 64 QUẺ THƠ CUNG SANH HÔN NHÂN (8 CUNG x 8 CUNG)
+          Chuẩn hóa 100% Unicode dựng sẵn (NFC) - Sắc nét trên mọi trình duyệt
+       ========================================================================= */
+    const MAU_CUNG = {
+        'Sinh Khí':   { mau: '#0066cc', loai: 'Tốt (Đại Cát)',      bg: '#dbeafe', text: '#1e40af' },
+        'Thiên Y':    { mau: '#0d7a3f', loai: 'Tốt (Thượng Cát)',   bg: '#dcfce7', text: '#166534' },
+        'Diên Niên':  { mau: '#b45309', loai: 'Tốt (Thứ Cát)',      bg: '#fef3c7', text: '#92400e' },
+        'Phục Vị':    { mau: '#c27803', loai: 'Bình Hòa (Tiểu Cát)', bg: '#ffedd5', text: '#9a3412' },
+        'Họa Hại':    { mau: '#e02424', loai: 'Xấu (Tiểu Hung)',    bg: '#fee2e2', text: '#991b1b' },
+        'Lục Sát':    { mau: '#dc2626', loai: 'Xấu (Thứ Hung)',     bg: '#fee2e2', text: '#991b1b' },
+        'Ngũ Quỷ':    { mau: '#b91c1c', loai: 'Rất Xấu (Đại Hung)', bg: '#fecaca', text: '#7f1d1d' },
+        'Tuyệt Mệnh': { mau: '#991b1b', loai: 'Đại Kỵ (Tuyệt Mệnh)', bg: '#fca5a5', text: '#7f1d1d' }
+    };
+
+    const banDoPhongThuy = {
+        CAN_KIM: {
+            ten: "1. Cung Càn",
+            tenNgan: "Càn (Kim)",
+            cacQue: [
+                {
+                    nu: "CAN_KIM",
+                    nhan: "Nam cung Càn kết hôn Nữ cung CÀN",
+                    bien: "Phục Vị",
+                    tho: "Lưỡng Càn phục vị tốt vừa thôi\nSợ lúc tuổi già chẳng đủ đôi\nCon cháu trung bình không bạo phát\nRuộng vườn nhà cửa lập hai nơi.\nBậc trung được số giàu sang tuổi già\nVợ chồng bạch thủ thành gia\nTrung niên gầy dựng cửa nhà yên vui."
+                },
+                {
+                    nu: "KHAM",
+                    nhan: "Nam cung Càn kết hôn Nữ cung KHẢM",
+                    bien: "Lục Sát",
+                    tho: "Luồng thủy triều nguyên phước đức sinh\nChăn nuôi Lục Sát nghiệp không thành\nDâu hiền rể thảo nên khoa cử\nThôn ấp ngợi khen lộc sẵn thành.\nLục Sát phạm ắt phu thê buồn thảm\nKim cải dở dang nửa đời\nDuyên nợ đổi đời tương tư ly tán."
+                },
+                {
+                    nu: "CAN_THO",
+                    nhan: "Nam cung Càn kết hôn Nữ cung CẤN",
+                    bien: "Thiên Y",
+                    tho: "Cung vị trường sinh được hợp hòa\nGiàu sang nhờ cậy ở tay bà\nChứa nhiều phúc đức cho con cháu\nSung sướng cùng nhau đến tuổi già.\nMay mắn cuộc đời vượng tài phấn chấn\nTình yêu lửa đượm hương nồng\nRể thảo, dâu hiền an nhàn hậu vận."
+                },
+                {
+                    nu: "CHAN",
+                    nhan: "Nam cung Càn kết hôn Nữ cung CHẤN",
+                    bien: "Ngũ Quỷ",
+                    tho: "Khẩu thiệt giao tranh có đấu tranh\nVợ chồng Ngũ Quỷ họa tương sinh\nCửa nhà ruộng đất rồi tiêu sạch\nTử biệt sinh ly khó tạo thành.\nTrước sau bất tường nợ duyên lận đận\nTâm ý chồng vợ không hòa\nKhiến nên sinh kế quanh năm túng quẩn."
+                },
+                {
+                    nu: "TON",
+                    nhan: "Nam cung Càn kết hôn Nữ cung TỐN",
+                    bien: "Họa Hại",
+                    tho: "Càn Tốn hai cung khắc rõ ràng\nCưỡng cầu kết hợp thế sao an\nNếu không Họa Hại liên miên đến\nCũng sẽ chia ly người một đàng.\nTrước hợp sau lìa vô cùng khốn đốn\nCon cái trưởng thành cút côi\nHình ngục oan khiên vợ chồng thương tổn."
+                },
+                {
+                    nu: "DOAI",
+                    nhan: "Nam cung Càn kết hôn Nữ cung ĐOÀI",
+                    bien: "Sinh Khí",
+                    tho: "Vàng thoi, vàng khối lại sinh vàng\nPhúc lộc diên niên tuổi thọ khang\nCon cháu nên danh hưng tổ nghiệp\nCàn, Đoài phối hợp chắc giàu sang.\nÊm ấm gia đạo trong ngoài yên vui\nNợ duyên gắn bó trọn đời\nThê vinh tử quý số người giàu sang."
+                },
+                {
+                    nu: "LY",
+                    nhan: "Nam cung Càn kết hôn Nữ cung LY",
+                    bien: "Tuyệt Mệnh",
+                    tho: "Càn, Ly tuyệt mạng ở sao yên\nSinh nở nguy nan lắm lụy phiền\nTử biệt sinh ly như đợi sẵn\nKhó nghèo đắc thọ, phú quy thiên.\nNợ duyên cầm chắc sầu bi khóc thầm\nÁi ân lỡ nhịp sắc cầm\nMới hay căn kiếp số phần hẩm hiu."
+                },
+                {
+                    nu: "KHON",
+                    nhan: "Nam cung Càn kết hôn Nữ cung KHÔN",
+                    bien: "Diên Niên",
+                    tho: "Thiên địa Càn Khôn hợp một nhà\nVận hành sanh khí phát tam đa\nNhiều tài, nhiều lộc, nhiều con cái\nPhát đạt giàu sang thẳng đến già.\nĐược số phước đức trường tồn ấm no\nTài lộc như nước tràn vô\nCửa nhà đồ sộ quy mô ruộng vườn."
+                }
+            ]
+        },
+
+        KHAM: {
+            ten: "2. Cung Khảm",
+            tenNgan: "Khảm (Thủy)",
+            cacQue: [
+                {
+                    nu: "KHAM",
+                    nhan: "Nam cung Khảm kết hôn Nữ cung KHẢM",
+                    bien: "Phục Vị",
+                    tho: "Lưỡng Khảm trùng cung cũng tạm nhàn\nCưới nhau sớm phải chịu trùng tang\nNếu bằng biệt lập xa cha mẹ\nCháu con rồi sau cũng có đàn.\nBình thường cuộc sống nợ duyên êm ấm\nGia đạo tiền định an bài\nMột đời keo sơn áo cơm no ấm."
+                },
+                {
+                    nu: "LY",
+                    nhan: "Nam cung Khảm kết hôn Nữ cung LY",
+                    bien: "Diên Niên",
+                    tho: "Khảm, Ly thủy hỏa chớ nên gần\nPhước đức dẫu nhiều cũng cách phân\nNếu số xa quê mà gặp gỡ\nCũng cho là tạm sống thanh bần.\nẤm êm bỗng chốc tai ách buộc ràng\nSố phần chồng vợ đeo mang\nSuốt đời khổ hận sầu than đêm ngày."
+                },
+                {
+                    nu: "CAN_THO",
+                    nhan: "Nam cung Khảm kết hôn Nữ cung CẤN",
+                    bien: "Ngũ Quỷ",
+                    tho: "Cấn, Khảm hình tương số định rồi\nLấy nhau chỉ để lụy nhau thôi\nCửa nhà xơ xác thân cơ cực\nNgũ Quỷ đeo theo cứ báo đời.\nGiàu có mấy lần rồi cũng phá sản\nDuyên nợ ắt phải lỡ làng\nCon cái lớn lên đàng điếm du đãng."
+                },
+                {
+                    nu: "KHON",
+                    nhan: "Nam cung Khảm kết hôn Nữ cung KHÔN",
+                    bien: "Tuyệt Mệnh",
+                    tho: "Khảm, Khôn Tuyệt Mệnh biết làm sao\nDẫu bị oan gia tự thuở nào\nKết hợp cũng thành sinh tử biệt\nCháu con nối bước xuống âm tào.\nLo âu mắc phải dồn dập ốm đau\nTiền bạc hết, biệt ly sầu\nKhông chồng thì vợ cũng vào cõi âm."
+                },
+                {
+                    nu: "CHAN",
+                    nhan: "Nam cung Khảm kết hôn Nữ cung CHẤN",
+                    bien: "Thiên Y",
+                    tho: "Nước gặp gió to dậy sóng lên\nThiên Y Chấn, Khảm số làm nên\nCháu con đông đúc tài miên thạch\nHòe quế y quan rực trước thềm.\nQuan lộc uy quyền đời sống sung mãn\nThê vinh tử quý rõ ràng\nDuyên nợ vợ chồng da mồi tóc bạc."
+                },
+                {
+                    nu: "DOAI",
+                    nhan: "Nam cung Khảm kết hôn Nữ cung ĐOÀI",
+                    bien: "Họa Hại",
+                    tho: "Thủy, Kim phối ngẫu hợp tương sinh\nTrường thọ diên niên số đã dành\nCháu con hiền hiếu nên danh phận\nVườn, ruộng, chăn nuôi bại hóa thành.\nThủy chung như nhứt ai bì phong lưu\nVợ chồng có số sang giàu\nHưởng của phụ ấm trước sau an nhàn."
+                },
+                {
+                    nu: "TON",
+                    nhan: "Nam cung Khảm kết hôn Nữ cung TỐN",
+                    bien: "Sinh Khí",
+                    tho: "Khảm, Tốn nên duyên phước lớn thay\nThiên Y, quan lộc hưởng lâu dài\nCửa nhà khang lệ, chăn nuôi vượng\nCon cái thông minh đủ trí tài.\nMạng thọ duyên bền sống vui yên ổn\nSố không sang nhưng no lành\nGia đạo hòa thuận con cái giỏi."
+                },
+                {
+                    nu: "CAN_KIM",
+                    nhan: "Nam cung Khảm kết hôn Nữ cung CÀN",
+                    bien: "Lục Sát",
+                    tho: "Đăng hỏa Khảm, Càn số nghịch sinh\nLương duyên phú quý sớm nên danh\nCó điều trai phải nhường cung vợ\nNể mặt nhau cho mọi sự lành.\nTang thương từ thuở hai đàng hiệp hôn\nBuồn cho duyên nợ long đong\nBất hòa tâm lý vợ chồng đảo điên."
+                }
+            ]
+        },
+
+        CAN_THO: {
+            ten: "3. Cung Cấn",
+            tenNgan: "Cấn (Thổ)",
+            cacQue: [
+                {
+                    nu: "CAN_THO",
+                    nhan: "Nam cung Cấn kết hôn Nữ cung CẤN",
+                    bien: "Phục Vị",
+                    tho: "Duyên hòa lưỡng Cấn thật gian nan\nMột khúc tương tư mấy nhịp đàn\nNghèo khổ gần nhau, giàu cách trở\nXa quê hòa hiệp số thanh nhàn.\nSố được vui hưởng thê hòa phu thuận\nPhong lưu nhàn hạ bậc trung\nMột đời ái tình nợ duyên an phận."
+                },
+                {
+                    nu: "TON",
+                    nhan: "Nam cung Cấn kết hôn Nữ cung TỐN",
+                    bien: "Tuyệt Mệnh",
+                    tho: "Hai cung Tuyệt Mệnh chớ nên gần\nCưỡng ép rồi sau họa hại thân\nBịnh hoạn liên miên tiền của sạch\nChồng bên núi Sở vợ sông Tần.\nCăn phần khó tránh tang tóc tổn thương\nTrong hai chắc mất một người\nTử biệt đừng mong tìm phương chạy trốn."
+                },
+                {
+                    nu: "CHAN",
+                    nhan: "Nam cung Cấn kết hôn Nữ cung CHẤN",
+                    bien: "Lục Sát",
+                    tho: "Lục Sát tương hình kết lứa đôi\nCông danh sự nghiệp nước mây trời\nMẹ cha, con cháu đều suy bại\nKhốn khổ bi ai suốt cuộc đời.\nSản nghiệp sẵn sàng lần hồi tẩu tán\nPhu phụ tâm lý nghịch thường\nTrước sau hạnh phúc gia đình hư nát."
+                },
+                {
+                    nu: "LY",
+                    nhan: "Nam cung Cấn kết hôn Nữ cung LY",
+                    bien: "Họa Hại",
+                    tho: "Cấn, Ly phước đức vốn tương sinh\nPhối hợp hòa vui sự nghiệp thành\nNhà cửa khang trang, vườn đất rộng\nCháu con hiền hiếu lập nên danh.\nBất tường tai ách sầu bi gia đình\nYêu đương một tấm chân tình\nCũng chưa dễ được đôi mình sánh đôi."
+                },
+                {
+                    nu: "KHON",
+                    nhan: "Nam cung Cấn kết hôn Nữ cung KHÔN",
+                    bien: "Sinh Khí",
+                    tho: "Cây khô gặp lửa gọi tương sinh\nSớm gặp bại suy, muộn mới thành\nSinh Khí tuy nhiều nhưng phải chậm\nCháu con rồi cũng có uy danh.\nSống đời loan phụng phước tồn hậu lai\nQuan lộc có hưởng hoạch tài\nNhà cao cửa rộng quyền uy vô cùng."
+                },
+                {
+                    nu: "DOAI",
+                    nhan: "Nam cung Cấn kết hôn Nữ cung ĐOÀI",
+                    bien: "Diên Niên",
+                    tho: "Cấn, Đoài số thấy được Diên Niên\nChồng mộc vợ kim khắc ưu phiền\nGiàu có ắt là cam hiếm muộn\nGặp nhau xa xứ mới là yên.\nĐẹp duyên cá nước tiền tài hưng vượng\nSố này thời vận đáng mừng\nNhiều con, nhiều của bậc trung thanh nhàn."
+                },
+                {
+                    nu: "CAN_KIM",
+                    nhan: "Nam cung Cấn kết hôn Nữ cung CÀN",
+                    bien: "Thiên Y",
+                    tho: "Thủy năng dưỡng mộc vợ nuôi chồng\nBởi mệnh cung cao bà hiếp ông\nCon cháu đầy nhà nhờ phước đức\nRể hiền, dâu thảo rạng gia phong.\nPhu thê dẫu có nghèo nàn không lo\nTrung niên được của trời cho\nHậu vận sung mãn quy mô ruộng vườn."
+                },
+                {
+                    nu: "KHAM",
+                    nhan: "Nam cung Cấn kết hôn Nữ cung KHẢM",
+                    bien: "Ngũ Quỷ",
+                    tho: "Cấn, Khảm giao hòa sự khó hòa\nBiến hình Ngũ Quỷ họa không xa\nTuy sinh mà khắc vì phương vị\nCháu con suy vi hại thất gia.\nDuyên nợ nửa đời chuốc nhiều ảm đạm\nSố ắt dời đổi hai lần\nNếu không thì phải lâm vòng hoạn nạn."
+                }
+            ]
+        },
+
+        CHAN: {
+            ten: "4. Cung Chấn",
+            tenNgan: "Chấn (Mộc)",
+            cacQue: [
+                {
+                    nu: "CHAN",
+                    nhan: "Nam cung Chấn kết hôn Nữ cung CHẤN",
+                    bien: "Phục Vị",
+                    tho: "Rừng cao gió mạnh vụt ào ào\nHoa trái tơi bời cành lá hao\nLập nghiệp gian nan mới đạt chí\nPhước lành cũng được hưởng về sau.\nTrong tình duyên nợ, tiền hậu như nhứt\nCó số no ấm cả đời\nGia đạo yên vui trên hòa dưới thuận."
+                },
+                {
+                    nu: "KHAM",
+                    nhan: "Nam cung Chấn kết hôn Nữ cung KHẢM",
+                    bien: "Thiên Y",
+                    tho: "Chấn, Khảm Thiên Y ấy lộc trời\nCậy nhờ nước tưới lá hoa tươi\nCháu con thông tuệ đề khoa bảng\nLộc hưởng vinh sang phúc để đời.\nTrăm tuổi phu thê tình nghĩa nồng thắm\nVinh hiển thụ hưởng vững bền\nRể thảo dâu hiền cả nhà êm ấm."
+                },
+                {
+                    nu: "TON",
+                    nhan: "Nam cung Chấn kết hôn Nữ cung TỐN",
+                    bien: "Diên Niên",
+                    tho: "Mộc, hỏa tương sinh nhưng nghịch thường\nCung chồng kém vợ phải chịu nhường\nDầu cho cách trở rồi sau hợp\nCon cháu Diên Niên phước thọ trường.\nTrung niên hậu vận sang giàu hưởng trọn\nCuộc tình bền vững mặn nồng\nSanh trai đầu lòng trưởng thành quan lớn."
+                },
+                {
+                    nu: "KHON",
+                    nhan: "Nam cung Chấn kết hôn Nữ cung KHÔN",
+                    bien: "Họa Hại",
+                    tho: "Chấn, Khôn Họa Hại khó hòa duyên\nMộc, thổ tương hiềm lắm lụy phiền\nNhà cửa, ruộng vườn có cũng hết\nCháu con đau ốm khổ liên miên.\nNợ duyên khốn đốn dập dồn oan khiên\nTrong ngoài thất thế đảo điên\nTai ương bịnh tật dính liền bên lưng."
+                },
+                {
+                    nu: "LY",
+                    nhan: "Nam cung Chấn kết hôn Nữ cung LY",
+                    bien: "Sinh Khí",
+                    tho: "Chấn, Ly Sinh Khí được giao hòa\nPhát đạt giàu sang rạng thất gia\nCon cháu lâu bền danh vọng lớn\nTương lai thơm nức tiếng tăm nhà.\nHiệp hôn quan hệ trọn đời thủy chung\nMạng phú quý, cháu con hùng\nLớn lên số ắt phước hồng quyền uy."
+                },
+                {
+                    nu: "CAN_KIM",
+                    nhan: "Nam cung Chấn kết hôn Nữ cung CÀN",
+                    bien: "Lục Sát",
+                    tho: "Chấn, Càn Lục Sát họa đeo dày\nChồng vợ bất hòa lắm đắng cay\nNếu được giàu sang thì cách trở\nGần nhau lệ đổ suốt canh dài.\nCó số phu thê âm thầm tủi hận\nGia đạo lục đục bất hòa\nĐời sống cơ hàn, con cái lận đận."
+                },
+                {
+                    nu: "DOAI",
+                    nhan: "Nam cung Chấn kết hôn Nữ cung ĐOÀI",
+                    bien: "Tuyệt Mệnh",
+                    tho: "Chấn, Đoài tuyệt mạng khó gần nhau\nMộc khắc kim thường biết nói sao\nNếu đã lỡ mà đeo khổ lụy\nCháu con hoạn nạn lại xa nhau.\nDuyên nợ trước sau thiệt thòi lứa đôi\nVợ chồng không ở trọn đời\nCháu con bất lợi, cút côi lụy phiền."
+                },
+                {
+                    nu: "CAN_THO",
+                    nhan: "Nam cung Chấn kết hôn Nữ cung CẤN",
+                    bien: "Ngũ Quỷ",
+                    tho: "Chấn, Cấn kết duyên Ngũ Quỷ sinh\nCửa nhà sự nghiệp lập sao thành\nCháu con bịnh tật, tài hao tán\nChồng vợ khổ sầu lệ trắng canh.\nGia đình xáo trộn điêu tàn lửa hương\nNửa chừng xuân mộng thê lương\nUyên ương bỏ gánh cang thường từ đây."
+                }
+            ]
+        },
+
+        TON: {
+            ten: "5. Cung Tốn",
+            tenNgan: "Tốn (Mộc)",
+            cacQue: [
+                {
+                    nu: "TON",
+                    nhan: "Nam cung Tốn kết hôn Nữ cung TỐN",
+                    bien: "Phục Vị",
+                    tho: "Hai Tốn yêu nhau hóa hại nhau\nGần nhau thì chịu số thương đau\nCửa nhà thiếu hụt con đau bịnh\nGần khó xa ra mới được giàu.\nBình thường đời sống, thân danh tốt\nBa sinh duyên đẹp tình nồng\nSự nghiệp tử tôn tấn tài vượng lộc."
+                },
+                {
+                    nu: "CHAN",
+                    nhan: "Nam cung Tốn kết hôn Nữ cung CHẤN",
+                    bien: "Diên Niên",
+                    tho: "Phước đức cũng nhờ ở tổ tông\nTốn, Chấn phối hợp đẹp mây rồng\nCửa nhà thịnh vượng con cháu quý\nĐại phú do thiên tiểu phú cần.\nĐược số phú quý trọn đời an phận\nTiền bạc điền sản thặng dư\nDuyên nợ vợ chồng trăm năm viên mãn."
+                },
+                {
+                    nu: "KHON",
+                    nhan: "Nam cung Tốn kết hôn Nữ cung KHÔN",
+                    bien: "Ngũ Quỷ",
+                    tho: "Ngũ Quỷ hình tượng ám ảnh hoài\nRốt rồi nam bắc cũng chia tay\nNếu còn vương vấn dây con cái\nCũng phải bôn ba đến xứ ngoài.\nSanh cơ khốn đốn bôn chôn cũng hoài\nNợ duyên vốn đã an bài\nTrung niên ắt phải đổi thay cuộc tình."
+                },
+                {
+                    nu: "KHAM",
+                    nhan: "Nam cung Tốn kết hôn Nữ cung KHẢM",
+                    bien: "Sinh Khí",
+                    tho: "Sinh Khí xa xa thấy rạng rồi\nVợ chồng duyên số tự nơi trời\nCửa nhà rạng rỡ công danh đẹp\nCon cháu vinh sang nối nghiệp đời.\nTiền định phu thê hiệp vầy duyên thắm\nTài lộc phát vượng huy hoàng\nCon cái lớn lên sống đời nhung gấm."
+                },
+                {
+                    nu: "CAN_KIM",
+                    nhan: "Nam cung Tốn kết hôn Nữ cung CÀN",
+                    bien: "Họa Hại",
+                    tho: "Tốn, Càn thủy hỏa khó yên thân\nHọa Hại thường sinh biết mấy lần\nNhà cửa lạnh lùng tiền của hết\nCháu con thôi cũng chịu cơ bần.\nYêu đương tác hợp buồn than đêm ngày\nTriền miên tai ách không hay\nNợ duyên sầu muộn đắng cay cuộc đời."
+                },
+                {
+                    nu: "LY",
+                    nhan: "Nam cung Tốn kết hôn Nữ cung LY",
+                    bien: "Thiên Y",
+                    tho: "Tốn, Ly phối ngẫu vốn tương hòa\nCưới hỏi ba năm rạng cửa nhà\nCon cháu học hành đều đỗ đạt\nRạng danh nhờ lập nghiệp phương xa.\nMạng trường, thân thế ai bì được đâu\nUy quyền tiền bạc bền lâu\nNợ duyên hạnh hưởng sang giàu trăm năm."
+                },
+                {
+                    nu: "CAN_THO",
+                    nhan: "Nam cung Tốn kết hôn Nữ cung CẤN",
+                    bien: "Tuyệt Mệnh",
+                    tho: "Số ghi Tuyệt Mệnh khó nên duyên\nĐeo đẳng càng sinh nỗi lụy phiền\nBuồn khổ lại thêm nhiều hoạn nạn\nCon cháu vất vả có đâu yên.\nChưa chung gối chăn ái tình thỏa mãn\nSố góa lẻ mạng khó toàn\nDuyên nợ đôi đàng rã rời ân hận."
+                },
+                {
+                    nu: "DOAI",
+                    nhan: "Nam cung Tốn kết hôn Nữ cung ĐOÀI",
+                    bien: "Lục Sát",
+                    tho: "Số sao cay đắng cực thân mình\nLục Sát tương xung phạm khắc hình\nNhà cửa, ruộng vườn, tiền của sạch\nCháu con cơ cực, lắm lênh đênh.\nHiệp hôn đã thấy đeo đai khổ phiền\nCửa nhà sa sút ngửa nghiêng\nGây điều đổi nợ thay duyên phũ phàng."
+                }
+            ]
+        },
+
+        LY: {
+            ten: "6. Cung Ly",
+            tenNgan: "Ly (Hỏa)",
+            cacQue: [
+                {
+                    nu: "LY",
+                    nhan: "Nam cung Ly kết hôn Nữ cung LY",
+                    bien: "Phục Vị",
+                    tho: "Lưỡng Ly chưa hợp thấy mòi suy\nHai hỏa gặp nhau tắt có khi\nNghèo khó bên nhau, giàu tử biệt\nVợ chồng đôi ngả, con phân ly.\nÁi tình, hương lửa trọn đời thủy chung\nTiền bạc giàu có bậc trung\nThân, danh hậu vận lẫy lừng tiếng thơm."
+                },
+                {
+                    nu: "CAN_KIM",
+                    nhan: "Nam cung Ly kết hôn Nữ cung CÀN",
+                    bien: "Tuyệt Mệnh",
+                    tho: "Ly, Càn thủy hỏa chớ nên gần\nPhận mỏng thà cam chịu rẽ phân\nNếu được cùng nhau đầu tóc bạc\nCháu con nghèo khó mạng cơ hàn.\nNợ duyên gãy gánh giữa đàng thảm thương\nCho hay cái số đoạn trường\nLụy phiền ly tán bất tường phu thê."
+                },
+                {
+                    nu: "KHAM",
+                    nhan: "Nam cung Ly kết hôn Nữ cung KHẢM",
+                    bien: "Diên Niên",
+                    tho: "Chung thủy triều nguyên phước đức sanh\nĐường hoàng hoa lệ đẹp gia đình\nCháu con hiển đạt nên danh phận\nĐại phú do thiên, tiểu phú cần.\nĐược số hiển đạt phu vinh thê ấm\nTình yêu hương lửa mặn nồng\nTương lai con cái trưởng thành khoa bảng."
+                },
+                {
+                    nu: "CAN_THO",
+                    nhan: "Nam cung Ly kết hôn Nữ cung CẤN",
+                    bien: "Họa Hại",
+                    tho: "Hai người khắc phá khó nên duyên\nHọa Hại buồn thương lắm lụy phiền\nBịnh hoạn triền miên tiền của sạch\nCháu con nghèo khó lại không hiền.\nTiền hậu phu thê thủy chung bất nhứt\nSống đời tật ách đeo mang\nVợ chồng đa đoan thiệt thòi thân phận."
+                },
+                {
+                    nu: "CHAN",
+                    nhan: "Nam cung Ly kết hôn Nữ cung CHẤN",
+                    bien: "Sinh Khí",
+                    tho: "Sanh khí một vầng ánh sáng tươi\nĐẹp duyên cầm sắt số do trời\nCửa nhà cao rộng con hiền hiếu\nLộc thọ vinh sang phước hưởng đời.\nÝ hợp tâm đầu làm nên gia thất\nTrọn đời nhàn hạ phong lưu\nTrung niên, hậu vận thành công mọi bề."
+                },
+                {
+                    nu: "TON",
+                    nhan: "Nam cung Ly kết hôn Nữ cung TỐN",
+                    bien: "Thiên Y",
+                    tho: "Trai Ly gái Tốn số trời dành\nSớm muộn rồi đây cũng rạng danh\nCon cháu nhờ ơn cha mẹ để\nVinh sang phước lộc thuở ngày xanh.\nCăn mạng nợ duyên trời cho yên ổn\nCả đời ấm cúng giàu sang\nCon cái gái trai vẹn toàn căn bổn."
+                },
+                {
+                    nu: "KHON",
+                    nhan: "Nam cung Ly kết hôn Nữ cung KHÔN",
+                    bien: "Lục Sát",
+                    tho: "Một dải ngân hà đã trải ra\nVì phương Lục Sát khó giao hòa\nChăn nuôi, vườn ruộng không nên nghiệp\nGặp gỡ xa quê tạm gọi là.\nKiết hung luân chuyển dập dồn âu lo\nTrai sa đọa, gái lẳng lơ\nTrước sau rồi cũng hững hờ nợ duyên."
+                },
+                {
+                    nu: "DOAI",
+                    nhan: "Nam cung Ly kết hôn Nữ cung ĐOÀI",
+                    bien: "Ngũ Quỷ",
+                    tho: "Hai ngôi Ngũ Quỷ khắc xung hình\nGặp gỡ sau, sao cũng phát sinh\nTang tóc mẹ cha sầu tử tức\nMỗi người một ngả hận ly tình.\nTiền bạc bạo phát nhưng hoài công lao\nNửa đời căn kiếp ba đào\nCửa nhà điền sản tiêu hao không còn."
+                }
+            ]
+        },
+
+        KHON: {
+            ten: "7. Cung Khôn",
+            tenNgan: "Khôn (Thổ)",
+            cacQue: [
+                {
+                    nu: "KHON",
+                    nhan: "Nam cung Khôn kết hôn Nữ cung KHÔN",
+                    bien: "Phục Vị",
+                    tho: "Tai nạn liên miên, khổ dập dồn\nNếu tình duyên kết Khôn với Khôn\nCông danh sự nghiệp mòn con mắt\nKẻ ở, người đi cách nước non.\nKeo sơn gắn bó cháu con vẹn toàn\nTrung niên mấy lượt thăng trầm\nHậu vận phú quý trăm phần phong lưu."
+                },
+                {
+                    nu: "CAN_KIM",
+                    nhan: "Nam cung Khôn kết hôn Nữ cung CÀN",
+                    bien: "Diên Niên",
+                    tho: "Diên Niên ấy phước lộc miên trường\nCon cháu lâu dài hưởng thọ xương\nDựng nghiệp chuyên cần lại tính thiện\nTrai hiền, rể hiếu rạng gia tiên.\nHay duyên phải nợ tiền căn định phần\nBổn mạng lại có quý nhân\nĐược số phú quý vinh thân an nhàn."
+                },
+                {
+                    nu: "KHAM",
+                    nhan: "Nam cung Khôn kết hôn Nữ cung KHẢM",
+                    bien: "Tuyệt Mệnh",
+                    tho: "Khảm, Khôn số khắc khó nên duyên\nNếu giàu thì yểu, khó nghèo yên\nCháu con vất vả thân đa bịnh\nGia đạo suy vi lắm lụy phiền.\nCăn phần duyên nợ chuốc lấy sầu thảm\nSố phải dở dang nửa đời\nChồng vợ hai người đổi dời ly tán."
+                },
+                {
+                    nu: "CAN_THO",
+                    nhan: "Nam cung Khôn kết hôn Nữ cung CẤN",
+                    bien: "Sinh Khí",
+                    tho: "Phải chịu gian nan, cực buổi đầu\nBa năm nghĩ cũng chẳng bao lâu\nSau này phước lộc trời cho đó\nNhà cửa vinh quang lọ phải cầu.\nSinh cơ mọi bề thời hưng phấn chấn\nGia đạo trước sau hòa thuận\nThừa thãi trong ngoài ruộng vườn điền sản."
+                },
+                {
+                    nu: "CHAN",
+                    nhan: "Nam cung Khôn kết hôn Nữ cung CHẤN",
+                    bien: "Họa Hại",
+                    tho: "Họa Hại trùng trùng kéo tới đây\nChấn, Khôn khó hợp nợ duyên này\nSống lâu thêm khổ, sầu ly biệt\nCon cháu vô can bị vạ lây.\nKhông hình ngục thì cũng bị bịnh tật\nDuyên nợ lắm vấp buồn khổ\nĐời sống lầm than, sinh cơ chật vật."
+                },
+                {
+                    nu: "LY",
+                    nhan: "Nam cung Khôn kết hôn Nữ cung LY",
+                    bien: "Lục Sát",
+                    tho: "Lục Sát hình xung khó kết thành\nNgân hà trắng xóa nước mênh mông\nTha phương gặp gỡ còn nhàn hạ\nMột xứ giao hòa, họa hại sinh.\nDuyên nợ ắt chịu sầu bi tháng ngày\nĐa truân họa lụy nạn tai\nCăn định lục hại tương lai mơ hồ."
+                },
+                {
+                    nu: "DOAI",
+                    nhan: "Nam cung Khôn kết hôn Nữ cung ĐOÀI",
+                    bien: "Thiên Y",
+                    tho: "Thiên Y kim, thổ lộc trời ban\nPhước thọ miên trường con cháu sang\nRuộng vườn, nhà cửa đầy mỹ lệ\nTrăm năm vui hưởng chữ bình an.\nMạng cường hưởng thọ, tài lộc bền lâu."
+                },
+                {
+                    nu: "TON",
+                    nhan: "Nam cung Khôn kết hôn Nữ cung TỐN",
+                    bien: "Ngũ Quỷ",
+                    tho: "Hồi ở xa nhau, thương nhớ nhau\nGần nhau không cãi cũng sinh đau\nTrong nhà Ngũ Quỷ năm phương dậy\nKết cuộc nhà xiêu, gió thổi nhào.\nCuộc đời vật chất số cực thiếu thốn\nDuyên nợ lận đận nghịch thường\nCon cái bất hòa lớn lên cùng khốn."
+                }
+            ]
+        },
+
+        DOAI: {
+            ten: "8. Cung Đoài",
+            tenNgan: "Đoài (Kim)",
+            cacQue: [
+                {
+                    nu: "DOAI",
+                    nhan: "Nam cung Đoài kết hôn Nữ cung ĐOÀI",
+                    bien: "Phục Vị",
+                    tho: "Nhật lạc non Đoài sương sắp rơi\nGặp nhau rồi cũng cách đôi nơi\nNếu không khăn trắng trùm lên tóc\nThì khổ triền miên cả cuộc đời.\nBình thường thì cũng tiền tài bậc trung\nGia đình thân mạng thung dung\nTrưởng thành con cháu đẹp lòng mẹ cha."
+                },
+                {
+                    nu: "CAN_KIM",
+                    nhan: "Nam cung Đoài kết hôn Nữ cung CÀN",
+                    bien: "Sinh Khí",
+                    tho: "Đoài, Càn phước đức lớn vô cùng\nKim thủy tương sinh được ở chung\nCon cháu sau này thành đại nghiệp\nTrai hiền, gái hiếu vẹn cang tùng.\nHôn nhân bền vững lộc quan vượng tài\nSanh cơ vốn một lời hai\nLầu cao cửa rộng gái trai ngoan hiền."
+                },
+                {
+                    nu: "KHAM",
+                    nhan: "Nam cung Đoài kết hôn Nữ cung KHẢM",
+                    bien: "Họa Hại",
+                    tho: "Đoài, Khảm Họa Hại mà tương sinh\nGặp nhau xa xứ chắc nên danh\nDẫu không phú quý, vinh hoa lớn\nCũng hưởng an khang, con cháu vinh.\nTai ương tật ách dồn dập thê thảm\nNửa đời thân phận sanh ly\nPhu thê lâm vòng trái ngang lãnh đạm."
+                },
+                {
+                    nu: "CAN_THO",
+                    nhan: "Nam cung Đoài kết hôn Nữ cung CẤN",
+                    bien: "Diên Niên",
+                    tho: "Cháu quý, con vinh, phước đức nhân\nDiên Niên ấy phước tự trời ban\nĐầu xanh yêu kính như đầu bạc\nKhông được giàu to cũng được sang.\nPhụ ấm sẵn dành bề tài lợi tấn\nGia đạo thê tử êm ấm\nDuyên nợ trọn đời lửa hương nồng thắm."
+                },
+                {
+                    nu: "CHAN",
+                    nhan: "Nam cung Đoài kết hôn Nữ cung CHẤN",
+                    bien: "Tuyệt Mệnh",
+                    tho: "Mộc khắc kim thường quá rõ ràng\nChấn, Đoài tương hợp khó bình an\nNếu không nghèo khổ, nhiều đau bịnh\nẮt cũng chia ly người một đàng.\nChăn gối ái tình khó yên thân phận\nBốn bề lụy phiền, duyên nợ lìa tan\nCầm bằng căn kiếp đa truân lận đận."
+                },
+                {
+                    nu: "TON",
+                    nhan: "Nam cung Đoài kết hôn Nữ cung TỐN",
+                    bien: "Lục Sát",
+                    tho: "Trái số nên không trọn nợ duyên\nHình xung Lục Sát ở sao yên\nCông danh, tài lộc cầu không được\nTử biệt sinh ly con cháu phiền.\nXáo trộn gia đình sanh cơ khốn đốn\nCon cái lớn nhỏ bất tường\nTình nghĩa lạt phai lăng loàn hỗn độn."
+                },
+                {
+                    nu: "LY",
+                    nhan: "Nam cung Đoài kết hôn Nữ cung LY",
+                    bien: "Ngũ Quỷ",
+                    tho: "Mẹ cha tang tóc cháu con buồn\nNgũ Quỷ phạm thì giọt lệ tuôn\nĐa sinh bịnh tật, đa tai nạn\nVui ở, buồn bay, mỏng cánh chuồn.\nCố công cho mấy ra gì kiếp sanh\nNợ duyên như sợi chỉ mành\nThân danh sự nghiệp bất thành không sai."
+                },
+                {
+                    nu: "KHON",
+                    nhan: "Nam cung Đoài kết hôn Nữ cung KHÔN",
+                    bien: "Thiên Y",
+                    tho: "Trời dành cung số được Thiên Y\nHợp mặt đủ đầy có thiếu chi\nNhà cửa đường hoàng, vườn ruộng tốt\nCháu con vinh hiển mấy ai bì.\nMột đàn thê tử vuông tròn giàu sang\nGia đình sau trước huy hoàng\nTrung niên hậu vận rõ ràng nghiệp danh."
+                }
+            ]
+        }
+    };
+
+    /* =========================================================================
+       2. BẢNG 60 HOA GIÁP CHUẨN ĐÚNG THEO 2 ẢNH GỐC (HỖ TRỢ MỌI NĂM THEO CHU KỲ 60 NĂM)
+       ========================================================================= */
+    const CAN_LIST = ["Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"];
+    const CHI_LIST = ["Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"];
+
+    const HOA_GIAP_DATA = {
+        "Giáp Tý":   { cung: "CHAN",    mang: "Kim",  trachNu: "Cấn (Thổ)",   trachNam: "Đoài (Kim)" },
+        "Bính Tý":   { cung: "CAN_THO", mang: "Thủy", trachNu: "Khôn (Thổ)",  trachNam: "Tốn (Mộc)" },
+        "Mậu Tý":    { cung: "CAN_KIM", mang: "Hỏa",  trachNu: "Cấn (Thổ)",   trachNam: "Đoài (Kim)" },
+        "Canh Tý":   { cung: "CAN_KIM", mang: "Thổ",  trachNu: "Khôn (Thổ)",  trachNam: "Tốn (Mộc)" },
+        "Nhâm Tý":   { cung: "CHAN",    mang: "Mộc",  trachNu: "Cấn (Thổ)",   trachNam: "Khảm (Thủy)" },
+
+        "Ất Sửu":    { cung: "TON",     mang: "Kim",  trachNu: "Ly (Hỏa)",    trachNam: "Càn (Kim)" },
+        "Đinh Sửu":  { cung: "LY",      mang: "Thủy", trachNu: "Càn (Kim)",   trachNam: "Ly (Hỏa)" },
+        "Kỷ Sửu":    { cung: "DOAI",    mang: "Hỏa",  trachNu: "Ly (Hỏa)",    trachNam: "Càn (Kim)" },
+        "Tân Sửu":   { cung: "DOAI",    mang: "Thổ",  trachNu: "Chấn (Mộc)",  trachNam: "Chấn (Mộc)" },
+        "Quý Sửu":   { cung: "TON",     mang: "Mộc",  trachNu: "Càn (Kim)",   trachNam: "Ly (Hỏa)" },
+
+        "Giáp Dần":  { cung: "CAN_THO", mang: "Thủy", trachNu: "Đoài (Kim)",  trachNam: "Cấn (Thổ)" },
+        "Bính Dần":  { cung: "KHAM",    mang: "Hỏa",  trachNu: "Khảm (Thủy)", trachNam: "Khôn (Thổ)" },
+        "Mậu Dần":   { cung: "KHAM",    mang: "Thổ",  trachNu: "Tốn (Mộc)",   trachNam: "Cấn (Thổ)" },
+        "Canh Dần":  { cung: "CAN_THO", mang: "Mộc",  trachNu: "Khảm (Thủy)", trachNam: "Khôn (Thổ)" },
+        "Nhâm Dần":  { cung: "CAN_THO", mang: "Kim",  trachNu: "Tốn (Mộc)",   trachNam: "Khôn (Thổ)" },
+
+        "Ất Mão":    { cung: "LY",      mang: "Thủy", trachNu: "Cấn (Thổ)",   trachNam: "Đoài (Kim)" },
+        "Đinh Mão":  { cung: "CAN_KIM", mang: "Hỏa",  trachNu: "Khôn (Thổ)",  trachNam: "Tốn (Mộc)" },
+        "Kỷ Mão":    { cung: "KHON",    mang: "Thổ",  trachNu: "Cấn (Thổ)",   trachNam: "Khảm (Thủy)" },
+        "Tân Mão":   { cung: "LY",      mang: "Mộc",  trachNu: "Khảm (Thủy)", trachNam: "Tốn (Mộc)" },
+        "Quý Mão":   { cung: "LY",      mang: "Kim",  trachNu: "Cấn (Thổ)",   trachNam: "Khảm (Thủy)" },
+
+        "Giáp Thìn": { cung: "TON",     mang: "Hỏa",  trachNu: "Càn (Kim)",   trachNam: "Ly (Hỏa)" },
+        "Bính Thìn": { cung: "KHAM",    mang: "Thổ",  trachNu: "Ly (Hỏa)",    trachNam: "Càn (Kim)" },
+        "Mậu Thìn":  { cung: "DOAI",    mang: "Mộc",  trachNu: "Chấn (Mộc)",  trachNam: "Chấn (Mộc)" },
+        "Canh Thìn": { cung: "CHAN",    mang: "Kim",  trachNu: "Ly (Hỏa)",    trachNam: "Càn (Kim)" },
+        "Nhâm Thìn": { cung: "KHAM",    mang: "Thủy", trachNu: "Chấn (Mộc)",  trachNam: "Chấn (Mộc)" },
+
+        "Ất Tỵ":     { cung: "DOAI",    mang: "Hỏa",  trachNu: "Đoài (Kim)",  trachNam: "Cấn (Thổ)" },
+        "Đinh Tỵ":   { cung: "KHON",    mang: "Thổ",  trachNu: "Khảm (Thủy)", trachNam: "Khôn (Thổ)" },
+        "Kỷ Tỵ":     { cung: "CAN_THO", mang: "Mộc",  trachNu: "Tốn (Mộc)",   trachNam: "Khôn (Thổ)" },
+        "Tân Tỵ":    { cung: "TON",     mang: "Kim",  trachNu: "Đoài (Kim)",  trachNam: "Cấn (Thổ)" },
+        "Quý Tỵ":    { cung: "KHON",    mang: "Thủy", trachNu: "Tốn (Mộc)",   trachNam: "Khôn (Thổ)" },
+
+        "Giáp Ngọ":  { cung: "LY",      mang: "Kim",  trachNu: "Cấn (Thổ)",   trachNam: "Khảm (Thủy)" },
+        "Bính Ngọ":  { cung: "CAN_KIM", mang: "Thủy", trachNu: "Cấn (Thổ)",   trachNam: "Đoài (Kim)" },
+        "Mậu Ngọ":   { cung: "CHAN",    mang: "Hỏa",  trachNu: "Khôn (Thổ)",  trachNam: "Tốn (Mộc)" },
+        "Canh Ngọ":  { cung: "LY",      mang: "Thổ",  trachNu: "Cấn (Thổ)",   trachNam: "Khảm (Thủy)" },
+        "Nhâm Ngọ":  { cung: "LY",      mang: "Mộc",  trachNu: "Khôn (Thổ)",  trachNam: "Tốn (Mộc)" },
+
+        "Ất Mùi":    { cung: "KHAM",    mang: "Kim",  trachNu: "Càn (Kim)",   trachNam: "Ly (Hỏa)" },
+        "Đinh Mùi":  { cung: "DOAI",    mang: "Thủy", trachNu: "Ly (Hỏa)",    trachNam: "Càn (Kim)" },
+        "Kỷ Mùi":    { cung: "TON",     mang: "Hỏa",  trachNu: "Chấn (Mộc)",  trachNam: "Chấn (Mộc)" },
+        "Tân Mùi":   { cung: "KHAM",    mang: "Thổ",  trachNu: "Càn (Kim)",   trachNam: "Ly (Hỏa)" },
+        "Quý Mùi":   { cung: "CAN_KIM", mang: "Mộc",  trachNu: "Chấn (Mộc)",  trachNam: "Chấn (Mộc)" },
+
+        "Giáp Thân": { cung: "KHON",    mang: "Thủy", trachNu: "Tốn (Mộc)",   trachNam: "Khôn (Thổ)" },
+        "Bính Thân": { cung: "KHON",    mang: "Hỏa",  trachNu: "Đoài (Kim)",  trachNam: "Cấn (Thổ)" },
+        "Mậu Thân":  { cung: "CAN_THO", mang: "Thổ",  trachNu: "Khảm (Thủy)", trachNam: "Khôn (Thổ)" },
+        "Canh Thân": { cung: "KHON",    mang: "Mộc",  trachNu: "Tốn (Mộc)",   trachNam: "Khôn (Thổ)" },
+        "Nhâm Thân": { cung: "KHON",    mang: "Kim",  trachNu: "Đoài (Kim)",  trachNam: "Cấn (Thổ)" },
+
+        "Ất Dậu":    { cung: "CHAN",    mang: "Thủy", trachNu: "Khôn (Thổ)",  trachNam: "Tốn (Mộc)" },
+        "Đinh Dậu":  { cung: "CHAN",    mang: "Hỏa",  trachNu: "Cấn (Thổ)",   trachNam: "Đoài (Kim)" },
+        "Kỷ Dậu":    { cung: "LY",      mang: "Thổ",  trachNu: "Khôn (Thổ)",  trachNam: "Tốn (Mộc)" },
+        "Tân Dậu":   { cung: "CAN_KIM", mang: "Mộc",  trachNu: "Cấn (Thổ)",   trachNam: "Khảm (Thủy)" },
+        "Quý Dậu":   { cung: "CHAN",    mang: "Kim",  trachNu: "Cấn (Thổ)",   trachNam: "Đoài (Kim)" },
+
+        "Giáp Tuất": { cung: "CAN_KIM", mang: "Hỏa",  trachNu: "Ly (Hỏa)",    trachNam: "Càn (Kim)" },
+        "Bính Tuất": { cung: "TON",     mang: "Thổ",  trachNu: "Càn (Kim)",   trachNam: "Ly (Hỏa)" },
+        "Mậu Tuất":  { cung: "TON",     mang: "Mộc",  trachNu: "Ly (Hỏa)",    trachNam: "Đoài (Kim)" },
+        "Canh Tuất": { cung: "KHAM",    mang: "Kim",  trachNu: "Chấn (Mộc)",  trachNam: "Chấn (Mộc)" },
+        "Nhâm Tuất": { cung: "DOAI",    mang: "Thủy", trachNu: "Càn (Kim)",   trachNam: "Ly (Hỏa)" },
+
+        "Ất Hợi":    { cung: "DOAI",    mang: "Hỏa",  trachNu: "Khảm (Thủy)", trachNam: "Khôn (Thổ)" },
+        "Đinh Hợi":  { cung: "CAN_THO", mang: "Thổ",  trachNu: "Đoài (Kim)",  trachNam: "Cấn (Thổ)" },
+        "Kỷ Hợi":    { cung: "CAN_THO", mang: "Mộc",  trachNu: "Khảm (Thủy)", trachNam: "Khôn (Thổ)" },
+        "Tân Hợi":   { cung: "KHON",    mang: "Kim",  trachNu: "Tốn (Mộc)",   trachNam: "Khôn (Thổ)" },
+        "Quý Hợi":   { cung: "CAN_THO", mang: "Thủy", trachNu: "Đoài (Kim)",  trachNam: "Cấn (Thổ)" }
+    };
+
+    /* =========================================================================
+       3. LOGIC ĐIỀU HƯỚNG 2 TẦNG & TRA CỨU TỰ ĐỘNG
+       ========================================================================= */
+    let cungHienTai = '';
+    let queIndexHienTai = -1;
+    let dangChuThang = false;
+
+    /* Hiển thị thông báo gọn gàng (tuyệt đối không dùng alert) */
+    function hienThongBao(noiDung) {
+        const toast = document.getElementById('toast-msg');
+        toast.textContent = noiDung;
+        toast.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    /* Chuyển đổi giữa chữ nghiêng (mặc định) và chữ đứng cho bài thơ */
+    function doiKieuChuTho() {
+        dangChuThang = !dangChuThang;
+        const boxTho = document.getElementById('noi-dung-tho-chi-tiet');
+        const btn = document.getElementById('btn-doi-kieu-chu');
+        boxTho.classList.toggle('chu-thang', dangChuThang);
+        btn.textContent = dangChuThang ? 'Aa Chữ nghiêng' : 'Aa Chữ đứng';
+    }
+
+    /* Chuyển đổi năm sinh sang thông tin Hoa Giáp & Cung Sanh */
+    function layThongTinTuNamSinh(nam) {
+        const can = CAN_LIST[nam % 10];
+        const chi = CHI_LIST[nam % 12];
+        const tenCanChi = `${can} ${chi}`;
+        const info = HOA_GIAP_DATA[tenCanChi];
+        if (!info) return null;
+        return {
+            nam,
+            tenCanChi,
+            maCung: info.cung,
+            tenCungNgan: banDoPhongThuy[info.cung].tenNgan,
+            mang: info.mang,
+            trachNu: info.trachNu,
+            trachNam: info.trachNam
+        };
+    }
+
+    /* Đánh dấu nút đang chọn trên thanh 8 cung nhanh */
+    function capNhatTrangThaiThanhCung(maCung) {
+        document.querySelectorAll('.quick-cung-btn').forEach((btn) => {
+            btn.classList.toggle('active', btn.dataset.cung === maCung);
+        });
+    }
+
+    /* TẦNG 1: Click từ bảng chính hoặc thanh 8 cung -> Mở danh sách 8 quẻ của cung Nam */
+    function chuyenDenCung(maCung, tuDongCuon = true) {
+        try {
+            const duLieu = banDoPhongThuy[maCung];
+            if (!duLieu) {
+                hienThongBao("Không tìm thấy dữ liệu cung đã chọn!");
+                return;
+            }
+
+            cungHienTai = maCung;
+            queIndexHienTai = -1;
+            capNhatTrangThaiThanhCung(maCung);
+
+            document.getElementById('ten-cung-duoc-chon').innerText = (duLieu.ten + " – " + duLieu.tenNgan).normalize('NFC');
+
+            let htmlDanhSach = '';
+            duLieu.cacQue.forEach((que, index) => {
+                const styleInfo = MAU_CUNG[que.bien] || { mau: '#1565c0', loai: '', bg: '#eee', text: '#333' };
+                htmlDanhSach += `
+                    <div class="dong-hon-nhan" id="dong-que-${index}">
+                        <div>
+                            <strong>${que.nhan.normalize('NFC')}</strong>
+                            (<button class="nut-bam-que" style="color: ${styleInfo.mau};" onclick="xemChiTietTho(${index})">${que.bien.normalize('NFC')}</button>)
+                        </div>
+                        <button
+                            onclick="xemChiTietTho(${index})"
+                            style="background-color:${styleInfo.bg}; color:${styleInfo.text}; border:none; padding:4px 10px; border-radius:999px; font-size:0.82rem; font-weight:700; cursor:pointer;"
+                        >
+                            ${styleInfo.loai.normalize('NFC')} ➔
+                        </button>
+                    </div>
+                `;
+            });
+
+            document.getElementById('khoi-danh-sach-links').innerHTML = htmlDanhSach;
+            document.getElementById('vung-danh-sach').style.display = 'block';
+            document.getElementById('vung-tho-chi-tiet').style.display = 'none';
+
+            if (tuDongCuon) {
+                document.getElementById('vung-danh-sach').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        } catch (err) {
+            hienThongBao("Đã có lỗi khi mở danh sách cung, vui lòng thử lại.");
+        }
+    }
+
+    /* TẦNG 2: Click vào chữ màu gạch chân -> Hiện bài thơ chi tiết nằm ngay bên dưới */
+    function xemChiTietTho(index, tuDongCuon = true) {
+        try {
+            if (!cungHienTai || !banDoPhongThuy[cungHienTai]) return;
+            const dsQue = banDoPhongThuy[cungHienTai].cacQue;
+            if (index < 0 || index >= dsQue.length) return;
+
+            queIndexHienTai = index;
+            const que = dsQue[index];
+            const styleInfo = MAU_CUNG[que.bien] || { mau: '#1565c0', loai: '', bg: '#eee', text: '#333' };
+
+            /* Đánh dấu dòng đang xem ở Tầng 1 */
+            document.querySelectorAll('.dong-hon-nhan').forEach((el, idx) => {
+                el.classList.toggle('is-selected', idx === index);
+            });
+
+            document.getElementById('tieu-de-que-chi-tiet').innerHTML =
+                `${que.nhan.normalize('NFC')} (<span style="color: ${styleInfo.mau};">${que.bien.normalize('NFC')}</span>)`;
+
+            const badge = document.getElementById('nhan-danh-gia-que');
+            badge.textContent = styleInfo.loai.normalize('NFC');
+            badge.style.backgroundColor = styleInfo.bg;
+            badge.style.color = styleInfo.text;
+
+            /* Đảm bảo toàn bộ nội dung thơ ở dạng Unicode dựng sẵn (NFC) để hiển thị dấu sắc nét 100% */
+            document.getElementById('noi-dung-tho-chi-tiet').innerText = que.tho.normalize('NFC');
+            document.getElementById('vung-tho-chi-tiet').style.display = 'block';
+
+            if (tuDongCuon) {
+                document.getElementById('vung-tho-chi-tiet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        } catch (err) {
+            hienThongBao("Không thể hiển thị bài thơ chi tiết.");
+        }
+    }
+
+    /* Chuyển nhanh Quẻ trước / Quẻ sau trong cùng cung Nam */
+    function xemQueLanCan(buoc) {
+        if (!cungHienTai) return;
+        const tong = banDoPhongThuy[cungHienTai].cacQue.length;
+        const idxMoi = (queIndexHienTai + buoc + tong) % tong;
+        xemChiTietTho(idxMoi, false);
+    }
+
+    /* Nút quay lại danh sách 8 quẻ ở Tầng 1 */
+    function quayLaiDanhSach() {
+        document.getElementById('vung-tho-chi-tiet').style.display = 'none';
+        document.getElementById('vung-danh-sach').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* Nút quay về bảng tra đầu trang (đóng gọn 2 tầng & cuộn mượt về bảng tra) */
+    function dongToanBo() {
+        document.getElementById('vung-danh-sach').style.display = 'none';
+        document.getElementById('vung-tho-chi-tiet').style.display = 'none';
+        capNhatTrangThaiThanhCung('');
+        cungHienTai = '';
+        queIndexHienTai = -1;
+        document.getElementById('top-bang-tra').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* TRA CỨU NHANH TỰ ĐỘNG THEO NĂM SINH NAM & NỮ -> NHẢY THẲNG RA QUẺ + BÀI THƠ */
+    function traCuuNhanhVoChong() {
+        try {
+            const namChong = parseInt(document.getElementById('nam-sinh-chong').value, 10);
+            const namVo = parseInt(document.getElementById('nam-sinh-vo').value, 10);
+
+            if (isNaN(namChong) || namChong < 1900 || namChong > 2099) {
+                hienThongBao("Vui lòng nhập Năm sinh Âm lịch của Nam hợp lệ (từ 1900 đến 2099).");
+                document.getElementById('nam-sinh-chong').focus();
+                return;
+            }
+            if (isNaN(namVo) || namVo < 1900 || namVo > 2099) {
+                hienThongBao("Vui lòng nhập Năm sinh Âm lịch của Nữ hợp lệ (từ 1900 đến 2099).");
+                document.getElementById('nam-sinh-vo').focus();
+                return;
+            }
+
+            const ttChong = layThongTinTuNamSinh(namChong);
+            const ttVo = layThongTinTuNamSinh(namVo);
+
+            if (!ttChong || !ttVo) {
+                hienThongBao("Không xác định được dữ liệu Lục Thập Hoa Giáp cho năm sinh này.");
+                return;
+            }
+
+            chuyenDenCung(ttChong.maCung, false);
+            const dsQue = banDoPhongThuy[ttChong.maCung].cacQue;
+            const idxMatch = dsQue.findIndex((q) => q.nu === ttVo.maCung);
+
+            if (idxMatch === -1) {
+                hienThongBao("Không tìm thấy cặp quẻ tương ứng.");
+                return;
+            }
+
+            const queMatch = dsQue[idxMatch];
+            const styleInfo = MAU_CUNG[queMatch.bien];
+
+            const boxTomTat = document.getElementById('tom-tat-tra-nhanh');
+            boxTomTat.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+                    <div class="p-3 rounded-lg bg-blue-50 border border-blue-200">
+                        <div class="font-extrabold text-blue-900">👨 Nam: ${ttChong.nam} (${ttChong.tenCanChi})</div>
+                        <div>• Mạng: <strong>${ttChong.mang}</strong> &nbsp;|&nbsp; Cung Sanh: <strong class="text-amber-700">${ttChong.tenCungNgan}</strong></div>
+                        <div class="text-xs text-gray-600 mt-0.5">• Cung Trạch (Nhà ở): ${ttChong.trachNam}</div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-pink-50 border border-pink-200">
+                        <div class="font-extrabold text-pink-900">👩 Nữ: ${ttVo.nam} (${ttVo.tenCanChi})</div>
+                        <div>• Mạng: <strong>${ttVo.mang}</strong> &nbsp;|&nbsp; Cung Sanh: <strong class="text-amber-700">${ttVo.tenCungNgan}</strong></div>
+                        <div class="text-xs text-gray-600 mt-0.5">• Cung Trạch (Nhà ở): ${ttVo.trachNu}</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-200">
+                    <div>
+                        Kết quả phối Cung Sanh: <strong style="color:${styleInfo.mau}; font-size:1.08em;">${queMatch.bien}</strong>
+                        <span style="background:${styleInfo.bg}; color:${styleInfo.text}; padding:2px 10px; border-radius:999px; font-weight:700; font-size:0.85em; margin-left:6px;">${styleInfo.loai}</span>
+                    </div>
+                    <button onclick="document.getElementById('vung-tho-chi-tiet').scrollIntoView({behavior:'smooth'})" class="text-[#1565c0] font-bold underline cursor-pointer bg-transparent border-0">
+                        Xem bài thơ chi tiết bên dưới ⬇
+                    </button>
+                </div>
+            `;
+            boxTomTat.classList.remove('hidden');
+
+            xemChiTietTho(idxMatch, true);
+        } catch (err) {
+            hienThongBao("Có lỗi khi tra cứu nhanh, vui lòng kiểm tra lại năm sinh.");
+        }
+    }
+
+    function xoaTraNhanh() {
+        document.getElementById('nam-sinh-chong').value = '';
+        document.getElementById('nam-sinh-vo').value = '';
+        document.getElementById('tom-tat-tra-nhanh').classList.add('hidden');
+        document.getElementById('tom-tat-tra-nhanh').innerHTML = '';
+        dongToanBo();
+        hienThongBao("Đã làm mới bảng tra cứu.");
+    }
+
+    /* Khởi tạo danh sách gợi ý năm sinh (1940 - 2025) & theo dõi nút nổi quay về đầu trang */
+    window.onload = function () {
+        const datalist = document.getElementById('goi-y-nam-sinh');
+        let opts = '';
+        for (let y = 1940; y <= 2025; y++) {
+            const info = layThongTinTuNamSinh(y);
+            if (info) {
+                opts += `<option value="${y}">${y} – ${info.tenCanChi} (${info.tenCungNgan})</option>`;
+            }
+        }
+        datalist.innerHTML = opts;
+
+        ['nam-sinh-chong', 'nam-sinh-vo'].forEach((id) => {
+            document.getElementById(id).addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') traCuuNhanhVoChong();
+            });
+        });
+
+        const floatBtn = document.getElementById('floating-top-btn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 420) {
+                floatBtn.style.display = 'block';
+            } else {
+                floatBtn.style.display = 'none';
+            }
+        });
+    };
+</script>
+</body>
+</html>
