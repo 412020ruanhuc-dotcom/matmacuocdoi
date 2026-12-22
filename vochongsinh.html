@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tra Cứu So Sánh Cung Sanh & Cung Phi - Mật Mã Cuộc Đời</title>
+<style>
+  body { font-family: Arial, sans-serif; background-color: #f4f7f6; color: #1a202c; margin: 0; padding: 15px; }
+  .box { max-width: 1100px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  h1 { text-align: center; color: #0f5132; font-size: 22px; margin-top: 0; border-bottom: 2px solid #d1e7dd; padding-bottom: 12px; }
+  .sub { text-align: center; font-size: 15px; color: #475569; margin-bottom: 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 15px; }
+  .col { flex: 1; min-width: 280px; border-radius: 8px; padding: 15px; background: #f8fafc; }
+  label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 16px; }
+  select { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #94a3b8; border-radius: 6px; background: #ffffff; margin-bottom: 12px; }
+  button { width: 100%; padding: 14px; font-size: 17px; font-weight: bold; color: #ffffff; border: none; border-radius: 6px; cursor: pointer; }
+  .result { margin-top: 15px; padding: 15px; border-radius: 8px; display: none; }
+  .title-res { font-size: 17px; font-weight: bold; margin-bottom: 10px; line-height: 1.5; }
+  .badge { display: inline-block; padding: 6px 12px; border-radius: 5px; font-weight: bold; font-size: 15px; margin-bottom: 12px; }
+  .tot { background-color: #d1e7dd; color: #0f5132; border: 1px solid #a3cfbb; }
+  .xau { background-color: #f8d7da; color: #842029; border: 1px solid #f1aeb5; }
+  .poem { font-size: 16px; line-height: 1.7; color: #1e293b; background: #ffffff; padding: 14px; border-left: 4px solid #198754; border-radius: 4px; white-space: pre-line; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>TRA CỨU SO SÁNH CUNG SANH & CUNG PHI (60 HOA GIÁP)</h1>
+  <div class="sub">Website: matmacuocdoi.vn | Đối chiếu song song Cung Sanh (Hôn nhân) và Cung Phi (Nhà ở, Phong thủy)</div>
+  <div class="row">
+    <div class="col" style="border: 1px solid #bbf7d0;">
+      <h2 style="color:#0f5132; font-size:18px; margin-top:0; text-align:center;">1. TRA CUNG SANH (HÔN NHÂN)</h2>
+      <label style="color:#0f5132;" for="tuoiChong">Tuổi Âm Lịch Người Chồng:</label>
+      <select id="tuoiChong"></select>
+      <label style="color:#0f5132;" for="tuoiVo">Tuổi Âm Lịch Người Vợ:</label>
+      <select id="tuoiVo"></select>
+      <button style="background-color:#198754;" onclick="traCuuCungSanh()">XEM CUNG SANH & THƠ LUẬN GIẢI</button>
+      <div id="ketQua" class="result" style="background-color:#f0fdf4; border:1px solid #bbf7d0;">
+        <div id="thongTinCung" class="title-res" style="color:#0f5132;"></div>
+        <div id="loaiCung" class="badge"></div>
+        <div id="noiDungTho" class="poem"></div>
+      </div>
+    </div>
+    <div class="col" style="border: 1px solid #bae6fd;">
+      <h2 style="color:#0369a1; font-size:18px; margin-top:0; text-align:center;">2. TRA CUNG PHI (CUNG TRẠCH)</h2>
+      <label style="color:#0369a1;" for="tuoiChongPhi">Tuổi Âm Lịch Nam (Chồng):</label>
+      <select id="tuoiChongPhi"></select>
+      <label style="color:#0369a1;" for="tuoiVoPhi">Tuổi Âm Lịch Nữ (Vợ):</label>
+      <select id="tuoiVoPhi"></select>
+      <button style="background-color:#0284c7;" onclick="traCuuCungPhi()">XEM CUNG PHI & PHỐI HỢP</button>
+      <div id="ketQuaPhi" class="result" style="background-color:#f0f9ff; border:1px solid #bae6fd;">
+        <div id="thongTinCungPhi" class="title-res" style="color:#0369a1;"></div>
+        <div id="loaiCungPhi" class="badge"></div>
+        <div id="noiDungThoPhi" class="poem" style="border-left-color:#0284c7;"></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:25px;">
+    <h2 style="text-align:center; color:#0f5132; font-size:19px;">BẢNG TRA ĐỐI CHIẾU 60 HOA GIÁP (CUNG SANH & CUNG PHI)</h2>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; font-size:15px; text-align:center;">
+        <thead>
+          <tr style="background-color:#0f5132; color:#ffffff;">
+            <th style="padding:10px; border:1px solid #cbd5e1;">Tuổi Âm Lịch (Năm Sinh)</th>
+            <th style="padding:10px; border:1px solid #cbd5e1;">Mạng Ngũ Hành</th>
+            <th style="padding:10px; border:1px solid #cbd5e1; background:#15803d;">Cung Sanh (Nam & Nữ)</th>
+            <th style="padding:10px; border:1px solid #cbd5e1; background:#0369a1;">Cung Phi Nam</th>
+            <th style="padding:10px; border:1px solid #cbd5e1; background:#0284c7;">Cung Phi Nữ</th>
+          </tr>
+        </thead>
+        <tbody id="thanBang"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const bangDuLieu60 = [
+  { tuoi: "Giáp Tý (1924, 1984)", mang: "Kim", sanh: "Chấn (Mộc)", phiNam: "Tốn", phiNu: "Khôn" },
+  { tuoi: "Ất Sửu (1925, 1985)", mang: "Kim", sanh: "Tốn (Mộc)", phiNam: "Chấn", phiNu: "Chấn" },
+  { tuoi: "Bính Dần (1926, 1986)", mang: "Hỏa", sanh: "Khảm (Thủy)", phiNam: "Khôn", phiNu: "Khảm" },
+  { tuoi: "Đinh Mão (1927, 1987)", mang: "Hỏa", sanh: "Càn (Kim)", phiNam: "Tốn", phiNu: "Khôn" },
+  { tuoi: "Mậu Thìn (1928, 1988)", mang: "Mộc", sanh: "Đoài (Kim)", phiNam: "Chấn", phiNu: "Chấn" },
+  { tuoi: "Kỷ Tỵ (1929, 1989)", mang: "Mộc", sanh: "Cấn (Thổ)", phiNam: "Khôn", phiNu: "Tốn" },
+  { tuoi: "Canh Ngọ (1930, 1990)", mang: "Thổ", sanh: "Ly (Hỏa)", phiNam: "Khảm", phiNu: "Cấn" },
+  { tuoi: "Tân Mùi (1931, 1991)", mang: "Thổ", sanh: "Khảm (Thủy)", phiNam: "Ly", phiNu: "Càn" },
+  { tuoi: "Nhâm Thân (1932, 1992)", mang: "Kim", sanh: "Khôn (Thổ)", phiNam: "Cấn", phiNu: "Đoài" },
+  { tuoi: "Quý Dậu (1933, 1993)", mang: "Kim", sanh: "Chấn (Mộc)", phiNam: "Đoài", phiNu: "Cấn" },
+  { tuoi: "Giáp Tuất (1934, 1994)", mang: "Hỏa", sanh: "Càn (Kim)", phiNam: "Càn", phiNu: "Ly" },
+  { tuoi: "Ất Hợi (1935, 1995)", mang: "Hỏa", sanh: "Đoài (Kim)", phiNam: "Khôn", phiNu: "Khảm" },
+  { tuoi: "Bính Tý (1936, 1996)", mang: "Thủy", sanh: "Cấn (Thổ)", phiNam: "Tốn", phiNu: "Khôn" },
+  { tuoi: "Đinh Sửu (1937, 1997)", mang: "Thủy", sanh: "Ly (Hỏa)", phiNam: "Ly", phiNu: "Càn" },
+  { tuoi: "Mậu Dần (1938, 1998)", mang: "Thổ", sanh: "Khảm (Thủy)", phiNam: "Tốn", phiNu: "Tốn" },
+  { tuoi: "Kỷ Mão (1939, 1999)", mang: "Thổ", sanh: "Khôn (Thổ)", phiNam: "Khảm", phiNu: "Cấn" },
+  { tuoi: "Canh Thìn (1940, 2000)", mang: "Kim", sanh: "Chấn (Mộc)", phiNam: "Càn", phiNu: "Ly" },
+  { tuoi: "Tân Tỵ (1941, 2001)", mang: "Kim", sanh: "Tốn (Mộc)", phiNam: "Đoài", phiNu: "Khảm" },
+  { tuoi: "Nhâm Ngọ (1942, 2002)", mang: "Mộc", sanh: "Ly (Hỏa)", phiNam: "Tốn", phiNu: "Khôn" },
+  { tuoi: "Quý Mùi (1943, 2003)", mang: "Mộc", sanh: "Càn (Kim)", phiNam: "Chấn", phiNu: "Càn" },
+  { tuoi: "Giáp Thân (1944, 2004)", mang: "Thủy", sanh: "Khôn (Thổ)", phiNam: "Khôn", phiNu: "Tốn" },
+  { tuoi: "Ất Dậu (1945, 2005)", mang: "Thủy", sanh: "Chấn (Mộc)", phiNam: "Tốn", phiNu: "Khôn" },
+  { tuoi: "Bính Tuất (1946, 2006)", mang: "Thổ", sanh: "Tốn (Mộc)", phiNam: "Ly", phiNu: "Càn" },
+  { tuoi: "Đinh Hợi (1947, 2007)", mang: "Thổ", sanh: "Cấn (Thổ)", phiNam: "Cấn", phiNu: "Đoài" },
+  { tuoi: "Mậu Tý (1948, 2008)", mang: "Hỏa", sanh: "Càn (Kim)", phiNam: "Đoài", phiNu: "Cấn" },
+  { tuoi: "Kỷ Sửu (1949, 2009)", mang: "Hỏa", sanh: "Đoài (Kim)", phiNam: "Càn", phiNu: "Ly" },
+  { tuoi: "Canh Dần (1950, 2010)", mang: "Mộc", sanh: "Cấn (Thổ)", phiNam: "Khôn", phiNu: "Khảm" },
+  { tuoi: "Tân Mão (1951, 2011)", mang: "Mộc", sanh: "Ly (Hỏa)", phiNam: "Tốn", phiNu: "Khảm" },
+  { tuoi: "Nhâm Thìn (1952, 2012)", mang: "Thủy", sanh: "Khảm (Thủy)", phiNam: "Chấn", phiNu: "Chấn" },
+  { tuoi: "Quý Tỵ (1953, 2013)", mang: "Thủy", sanh: "Khôn (Thổ)", phiNam: "Khôn", phiNu: "Tốn" },
+  { tuoi: "Giáp Ngọ (1954, 2014)", mang: "Kim", sanh: "Ly (Hỏa)", phiNam: "Khảm", phiNu: "Cấn" },
+  { tuoi: "Ất Mùi (1955, 2015)", mang: "Kim", sanh: "Khảm (Thủy)", phiNam: "Ly", phiNu: "Càn" },
+  { tuoi: "Bính Thân (1956, 2016)", mang: "Hỏa", sanh: "Khôn (Thổ)", phiNam: "Cấn", phiNu: "Đoài" },
+  { tuoi: "Đinh Dậu (1957, 2017)", mang: "Hỏa", sanh: "Chấn (Mộc)", phiNam: "Đoài", phiNu: "Cấn" },
+  { tuoi: "Mậu Tuất (1958, 2018)", mang: "Mộc", sanh: "Tốn (Mộc)", phiNam: "Đoài", phiNu: "Ly" },
+  { tuoi: "Kỷ Hợi (1959, 2019)", mang: "Mộc", sanh: "Cấn (Thổ)", phiNam: "Khôn", phiNu: "Khảm" },
+  { tuoi: "Canh Tý (1960, 2020)", mang: "Thổ", sanh: "Càn (Kim)", phiNam: "Tốn", phiNu: "Khôn" },
+  { tuoi: "Tân Sửu (1961, 2021)", mang: "Thổ", sanh: "Đoài (Kim)", phiNam: "Chấn", phiNu: "Chấn" },
+  { tuoi: "Nhâm Dần (1962, 2022)", mang: "Kim", sanh: "Cấn (Thổ)", phiNam: "Khôn", phiNu: "Tốn" },
+  { tuoi: "Quý Mão (1963, 2023)", mang: "Kim", sanh: "Ly (Hỏa)", phiNam: "Khảm", phiNu: "Cấn" },
+  { tuoi: "Giáp Thìn (1964, 2024)", mang: "Hỏa", sanh: "Tốn (Mộc)", phiNam: "Ly", phiNu: "Càn" },
+  { tuoi: "Ất Tỵ (1965, 2025)", mang: "Hỏa", sanh: "Đoài (Kim)", phiNam: "Càn", phiNu: "Đoài" },
+  { tuoi: "Bính Ngọ (1966, 2026)", mang: "Thủy", sanh: "Càn (Kim)", phiNam: "Đoài", phiNu: "Càn" },
+  { tuoi: "Đinh Mùi (1967, 2027)", mang: "Thủy", sanh: "Đoài (Kim)", phiNam: "Càn", phiNu: "Ly" },
+  { tuoi: "Mậu Thân (1968, 2028)", mang: "Thổ", sanh: "Cấn (Thổ)", phiNam: "Khôn", phiNu: "Khảm" },
+  { tuoi: "Kỷ Dậu (1969, 2029)", mang: "Thổ", sanh: "Ly (Hỏa)", phiNam: "Tốn", phiNu: "Khôn" },
+  { tuoi: "Canh Tuất (1970, 2030)", mang: "Kim", sanh: "Khảm (Thủy)", phiNam: "Chấn", phiNu: "Chấn" },
+  { tuoi: "Tân Hợi (1971, 2031)", mang: "Kim", sanh: "Khôn (Thổ)", phiNam: "Khôn", phiNu: "Tốn" },
+  { tuoi: "Nhâm Tý (1972, 2032)", mang: "Mộc", sanh: "Chấn (Mộc)", phiNam: "Khảm", phiNu: "Cấn" },
+  { tuoi: "Quý Sửu (1973, 2033)", mang: "Mộc", sanh: "Tốn (Mộc)", phiNam: "Ly", phiNu: "Càn" },
+  { tuoi: "Giáp Dần (1974, 2034)", mang: "Thủy", sanh: "Cấn (Thổ)", phiNam: "Cấn", phiNu: "Đoài" },
+  { tuoi: "Ất Mão (1975, 2035)", mang: "Thủy", sanh: "Ly (Hỏa)", phiNam: "Đoài", phiNu: "Cấn" },
+  { tuoi: "Bính Thìn (1976, 2036)", mang: "Thổ", sanh: "Khảm (Thủy)", phiNam: "Càn", phiNu: "Ly" },
+  { tuoi: "Đinh Tỵ (1977, 2037)", mang: "Thổ", sanh: "Khôn (Thổ)", phiNam: "Khôn", phiNu: "Khảm" },
+  { tuoi: "Mậu Ngọ (1978, 2038)", mang: "Hỏa", sanh: "Chấn (Mộc)", phiNam: "Tốn", phiNu: "Khôn" },
+  { tuoi: "Kỷ Mùi (1979, 2039)", mang: "Hỏa", sanh: "Tốn (Mộc)", phiNam: "Chấn", phiNu: "Chấn" },
+  { tuoi: "Canh Thân (1980, 2040)", mang: "Mộc", sanh: "Khôn (Thổ)", phiNam: "Khôn", phiNu: "Tốn" },
+  { tuoi: "Tân Dậu (1981, 2041)", mang: "Mộc", sanh: "Càn (Kim)", phiNam: "Khảm", phiNu: "Cấn" },
+  { tuoi: "Nhâm Tuất (1982, 2042)", mang: "Thủy", sanh: "Đoài (Kim)", phiNam: "Ly", phiNu: "Càn" },
+  { tuoi: "Quý Hợi (1983, 2043)", mang: "Thủy", sanh: "Cấn (Thổ)", phiNam: "Cấn", phiNu: "Đoài" }
+];
+
+const thoPhoiHon = {
+  "Càn-Càn": { ten: "Phục Vị", loai: "tot", tho: "Lưỡng Càn phục vị tốt vừa thôi\nSợ lúc tuổi già chẳng đủ đôi\nCon cháu trung bình không bao phát\nRuộng vườn nhà cửa lập hai nơi.\nBậc trung được số giàu sang tuổi già\nVợ chồng bạch thủ thanh gia\nTrung niên gầy dựng cửa nhà yên vui." },
+  "Càn-Khảm": { ten: "Lục Sát", loai: "xau", tho: "Luồng thủy triều nguyên phước đức sinh\nChăn nuôi Lục Sát nghiệp không thành\nDâu hiền rể thảo nên khoa cử\nThôn ấp ngợi khen lộc sẵn thành.\nLục Sát phạm ắt phu thê buồn thảm\nKim cải dở dang nửa đời\nDuyên nợ đổi đời tương tư ly tán." },
+  "Càn-Cấn": { ten: "Thiên Y", loai: "tot", tho: "Cung vị trường sinh được hợp hòa\nGiàu sang nhờ cậy ở tay bà\nChứa nhiều phúc đức cho con cháu\nSung sướng cùng nhau đến tuổi già.\nMay mắn cuộc đời vượng tài phấn chấn\nTình yêu lửa đượm hương nồng\nRể thảo, dâu hiền an nhàn hậu vận." },
+  "Càn-Chấn": { ten: "Ngũ Quỷ", loai: "xau", tho: "Khẩu thiệt giao tranh có đấu tranh\nVợ chồng Ngũ Quỷ họa tương sinh\nCửa nhà ruộng đất rồi tiêu sạch\nTử biệt sinh ly khó tạo thành.\nTrước sau bất tường nợ duyên lận đận\nTâm ý chồng vợ không hòa\nKhiến nên sinh kế quanh năm túng quẩn." },
+  "Càn-Tốn": { ten: "Họa Hại", loai: "xau", tho: "Càn Tốn hai cung khắc rõ ràng\nCưỡng cầu kết hợp thế sao an\nNếu không họa hại liên miên đến\nCũng sẽ chia ly người một đi.\nTrước hợp sau lìa vô cùng khốn đốn\nCon cái trưởng thành cút côi\nHình ngục oan khiến vợ chồng thương tổn." },
+  "Càn-Đoài": { ten: "Sinh Khí", loai: "tot", tho: "Vàng thoi, vàng khối lại sinh vàng\nPhúc lộc diên niên tuổi thọ khang\nCon cháu nên danh hưng tổ nghiệp\nCàn, Đoài phối hợp chắc giàu sang.\nÊm ấm gia đạo trong ngoài yên vui\nNợ duyên gắn bó trọn đời\nThê vinh tứ quí số người giàu sang." },
+  "Càn-Ly": { ten: "Tuyệt Mệnh", loai: "xau", tho: "Càn, Ly tuyệt mạng ở sao yên\nSinh nở nguy nan lắm lụy phiền\nTử biệt sinh ly như đợi sẵn\nKhó nghèo, đắc thọ, phú quy thiên.\nNợ duyên cầm chắc sầu bi khóc thầm\nÁi ân lỡ nhịp sắc cầm\nMới hay căn kiếp số phần hẩm hiu." },
+  "Càn-Khôn": { ten: "Diên Niên", loai: "tot", tho: "Thiên địa càn khôn hợp một nhà\nVân hành san khí phát tam đa\nNhiều tài, nhiều lộc, nhiều con cái\nPhát đạt giàu sang thẳng đến già.\nĐược số phước đức trường tồn ấm no\nTài lộc như nước tràn vô\nCửa nhà đồ sộ quy mô ruộng vườn." },
+  "Khảm-Khảm": { ten: "Phục Vị", loai: "tot", tho: "Lưỡng Khảm trùng cung cũng tạm nhàn\nCưới nhau sớm phải chịu trùng tang\nNếu bằng biệt lập xa cha mẹ\nCháu con rồi sau cũng có đàn.\nBình thường cuộc sống nợ duyên êm ấm\nGia đạo tiền định an bài\nMột đời keo sơn áo cơm no ấm." },
+  "Khảm-Ly": { ten: "Diên Niên", loai: "tot", tho: "Khảm, Ly thủy hỏa chớ nên gần\nPhước đức dẫu nhiều cũng cách phân\nNếu số xa quê mà gặp gỡ\nCũng cho là tạm sống thanh bần.\nẤm êm bỗng chốc tai ách buộc ràng\nSố phần chồng vợ đeo mang\nSuốt đời khổ hận sầu than đêm ngày." },
+  "Khảm-Cấn": { ten: "Ngũ Quỷ", loai: "xau", tho: "Cấn, Khảm hình tương số định rồi\nLấy nhau chỉ để lụy nhau thôi\nCửa nhà xơ xác thân cơ cực\nNgũ Quỷ đeo theo cứ báo đời.\nGiàu có mấy lần rồi cũng phá sản\nDuyên nợ ắt phải lỡ làng\nCon cái lớn lên đàn điểm du đãng." },
+  "Khảm-Khôn": { ten: "Tuyệt Mệnh", loai: "xau", tho: "Khảm, Khôn Tuyệt Mệnh biết làm sao\nDẫu bị oan gia tự thuở nào\nKết hợp cũng thành sinh tử biệt\nCháu con nối bước xuống âm tào.\nLo âu mắc phải dồn dập ốm đau\nTiền bạc hết, biệt ly sầu\nKhông chồng thì vợ cũng vào cõi âm." },
+  "Khảm-Chấn": { ten: "Thiên Y", loai: "tot", tho: "Nước gặp gió to dậy sóng lên\nThiên y Chấn, Khảm số làm nên\nCháu con đông đúc tài miên thạch\nHoè quế y quan rực trước thềm.\nQuan lộc uy quyền đời sống sung mãn\nThế vinh tử quý rõ ràng\nDuyên nợ vợ chồng da mồi tóc bạc." },
+  "Khảm-Đoài": { ten: "Họa Hại", loai: "xau", tho: "Thủy, Kim phối ngẫu hợp tương sinh\nTrường thọ diên niên số đã dành\nCháu con hiền hiếu nên danh phận\nVườn, ruộng, chăn nuôi bại hóa thành.\nThủy chung như nhứt ai bì phong lưu\nVợ chồng có số sang giàu\nHưởng của phụ ẩm trước sau an nhàn." },
+  "Khảm-Tốn": { ten: "Sinh Khí", loai: "tot", tho: "Khảm, Tốn nên duyên phước lớn thay\nThiên y, quan lộc hưởng lâu dài\nCửa nhà khang lệ, chăn nuôi vượng\nCon cái thông minh đủ trí tài.\nMạng thọ duyên bền sống vui yên ổn\nSố không sang nhưng no lành\nGia đạo hòa thuận con cái giỏi." },
+  "Khảm-Càn": { ten: "Lục Sát", loai: "xau", tho: "Đăng hỏa Khảm, Càn số nghịch sinh\nLương duyên phú quý sớm nên danh\nCó điều trai phải nhường cung vợ\nNể mặt nhau cho mọi sự lành.\nTang thương từ thuở hai đàn hiệp hôn\nBuồn cho duyên nợ long đong\nBất hòa tâm lý vợ chồng đảo điên." },
+
+  "Cấn-Cấn": { ten: "Phục Vị", loai: "tot", tho: "Duyên hòa lưỡng Cấn thật gian nan\nMột khúc tương tư mấy nhịp đàn\nNghèo khổ gần nhau, giàu cách trở\nXa quê hòa hiệp số thanh nhàn.\nSố được vui hưởng thê hòa phu thuận\nPhong lưu nhàn hạ bậc trung\nMột đời ái tình nợ duyên an phận." },
+  "Cấn-Tốn": { ten: "Tuyệt Mệnh", loai: "xau", tho: "Hai cung Tuyệt Mệnh chớ nên gần\nCưỡng ép rồi sau họa hại thân\nBịnh hoạn liên miên tiền của sạch\nChồng bên núi Sở vợ sông Tần.\nCăn phần khó tránh tang tóc tổn thương\nTrong hai chắc mất một người\nTử biệt đừng mong tìm phương chạy trốn." },
+  "Cấn-Chấn": { ten: "Lục Sát", loai: "xau", tho: "Lục Sát tương hình kết lứa đôi\nCông danh sự nghiệp nước mây trời\nMẹ cha, con cháu đều suy bại\nKhốn khổ bi ai suốt cuộc đời.\nSản nghiệp sẵn sàng lần hồi tẩu tán\nPhu phụ tâm lý nghịch thường\nTrước sau hạnh phúc gia đình hư nát." },
+  "Cấn-Ly": { ten: "Họa Hại", loai: "xau", tho: "Cấn, Ly phước đức vốn tương sinh\nPhối hợp hòa vui sự nghiệp thành\nNhà cửa khang trang, vườn đất rộng\nCháu con hiền hiếu lập nên danh.\nBất tường tai ách sầu bi gia đình\nYêu đương một tấm chân tình\nCũng chưa được đôi mình sánh đôi." },
+  "Cấn-Khôn": { ten: "Sinh Khí", loai: "tot", tho: "Cây khô gặp lửa gọi tương sinh\nSớm gặp bại suy, muộn mới thành\nSinh khí tuy nhiều nhưng phải chậm\nCháu con rồi cũng có uy danh.\nSống đời loan phụng phước tồn hậu lai\nQuan lộc có hưởng hoạch tài\nNhà cao cửa rộng quyền uy vô cùng." },
+  "Cấn-Đoài": { ten: "Diên Niên", loai: "tot", tho: "Cấn, Đoài số thấy được diên niên\nChồng mộc vợ kim khắc ưu phiền\nGiàu có ắt là cam hiếm muộn\nGặp nhau xa xứ mới là yên.\nĐẹp duyên cá nước tiền tài hưng vượng\nSố này thời vận đáng mừng\nNhiều con, nhiều của bậc trung thanh nhàn." },
+  "Cấn-Càn": { ten: "Thiên Y", loai: "tot", tho: "Thủy năng dưỡng mộc vợ nuôi chồng\nBởi mệnh cùng cao bà hiếp ông\nCon cháu đầy nhà nhờ phước đức\nRể hiền, dâu thảo rạng gia phong.\nPhu thê dẫu có nghèo nàn không lo\nTrung niên được của trời cho\nHậu vận sung mãn quy mô ruộng vườn." },
+  "Cấn-Khảm": { ten: "Ngũ Quỷ", loai: "xau", tho: "Cấn, Khảm giao hòa sự khó hòa\nBiến hình Ngũ Quỷ họa không xa\nTuy sinh mà khắc vì phương vị\nCháu con suy vì hại thất gia.\nDuyên nợ nửa đời chuốc nhiều ảm đạm\nSố ắt dời đổi hai lần\nNếu không thì phải lâm vòng hoạn nạn." },
+  "Chấn-Chấn": { ten: "Phục Vị", loai: "tot", tho: "Rừng cao gió mạnh vụt ào ào\nHoa trái tơi bời cành lá hao\nLập nghiệp gian nan mới đạt chí\nPhước lành cũng được hưởng về sau.\nTrong tình duyên nợ, tiền hậu như nhứt\nCó số no ấm cả đời\nGia đạo yên vui trên hòa dưới thuận." },
+  "Chấn-Khảm": { ten: "Thiên Y", loai: "tot", tho: "Chấn, Khảm thiên y ấy lộc trời\nCậy nhờ nước tưới lá hoa tươi\nCháu con thông tuệ đề khoa bảng\nLộc hưởng vinh sang phúc để đời.\nTrăm tuổi phu thê tình nghĩa nồng thấm\nVinh hiển thụ hưởng vững bền\nRể thảo dâu hiền cả nhà êm ấm." },
+  "Chấn-Tốn": { ten: "Diên Niên", loai: "tot", tho: "Mộc, hỏa tương sinh nhưng nghịch thường\nCung chồng kém vợ phải chịu nhường\nDầu cho cách trở rồi sau hợp\nCon cháu diên niên phước thọ trường.\nTrung niên hậu vận sang giàu hưởng trọn\nCuộc tình bền vững mặn nồng\nSanh trai đầu lòng trưởng thành quan lớn." },
+  "Chấn-Khôn": { ten: "Họa Hại", loai: "xau", tho: "Chấn, Khôn họa hại khó hòa duyên\nMộc, thổ tương hiềm lắm lụy phiền\nNhà cửa, ruộng vườn có cũng hết\nCháu con đau ốm khổ liên miên.\nNợ duyên khốn đốn dập dồn oan thiên\nTrong ngoài thất thế đảo điên\nTai ương bịnh tật dính liền bên lưng." },
+  "Chấn-Ly": { ten: "Sinh Khí", loai: "tot", tho: "Chấn, Ly sinh khí được giao hòa\nPhát đạt giàu sang rạng thất gia\nCon cháu lâu bền danh vọng lớn\nTương lai thơm nức tiếng tăm nhà.\nHiệp hôn quan hệ trọn đời thủy chung\nMạng phú quý, cháu con hùng\nLớn lên số ắt phước hồng quyền uy." },
+  "Chấn-Càn": { ten: "Lục Sát", loai: "xau", tho: "Chấn, Càn Lục Sát họa đeo dày\nChồng vợ bất hòa lắm đắng cay\nNếu được giàu sang thì cách trở\nGần nhau lệ đổ suốt canh dài.\nCó số phu thê âm thầm tủi hận\nGia đạo lục đục bất hòa\nĐời sống cơ hàn, con cái lận đận." },
+  "Chấn-Đoài": { ten: "Tuyệt Mệnh", loai: "xau", tho: "Chấn, Đoài tuyệt mạng khó gần nhau\nMộc khắc kim thường biết nói sao\nNếu đã lỡ mà đeo khổ lụy\nCháu con hoạn nạn lại xa nhau.\nDuyên nợ trước sau thiệt thòi lứa đôi\nVợ chồng không ở trọn đời\nCháu con bất lợi, cút côi lụy phiền." },
+  "Chấn-Cấn": { ten: "Ngũ Quỷ", loai: "xau", tho: "Chấn, Cấn kết duyên Ngũ Quỷ sinh\nCửa nhà sự nghiệp lập sao thành\nCháu con bịnh tật, tài hao tán\nChồng vợ khổ sầu lệ trắng canh.\nGia đình xáo trộn điêu tàn lửa hương\nNửa chừng xuân mộng thê lương\nUyên ương bỏ gánh cang thường từ đây." },
+
+  "Tốn-Tốn": { ten: "Phục Vị", loai: "tot", tho: "Hai Tốn yêu nhau hóa hại nhau\nGần nhau thì chịu số thương đau\nCửa nhà thiếu hụt con đau bịnh\nGần khó xa ra mới được giàu.\nBình thường đời sống, thân danh tốt\nBa sinh duyên đẹp tình nồng\nSự nghiệp tử tôn tấn tài vượng lộc." },
+  "Tốn-Chấn": { ten: "Diên Niên", loai: "tot", tho: "Phước đức cũng nhờ ở tổ tông\nTốn, Chấn phối hợp đẹp mây rồng\nCửa nhà thịnh vượng con cháu quý\nĐại phú do thiên tiểu phú cần.\nĐược số phú quí trọn đời an phận\nTiền bạc điền sản thặng dư\nDuyên nợ vợ chồng trăm năm viên mãn." },
+  "Tốn-Khôn": { ten: "Ngũ Quỷ", loai: "xau", tho: "Ngũ Quỷ hình tượng ám ảnh hoài\nRốt rồi nam bắc cũng chia tay\nNếu còn vương vấn dây con cái\nCũng phải bôn ba đến xứ ngoài.\nSanh cơ khốn đốn bôn chôn cũng hoài\nNợ duyên vốn đã an bài\nTrung niên ắt phải đổi thay cuộc tình." },
+  "Tốn-Khảm": { ten: "Sinh Khí", loai: "tot", tho: "Sinh khí xa xa thấy rạng rồi\nVợ chồng duyên số tự nơi trời\nCửa nhà rạng rỡ công danh đẹp\nCon cháu vinh sang nối nghiệp đời.\nTiền định phu thê hiệp vầy duyên thắm\nTài lộc phát vượng huy hoàng\nCon cái lớn lên sống đời nhung gấm." },
+  "Tốn-Càn": { ten: "Họa Hại", loai: "xau", tho: "Tốn, Càn thủy hỏa khó yên thân\nHọa hại thường sinh biết mấy lần\nNhà cửa lạnh lùng tiền của hết\nCháu con thôi cũng chịu cơ bần.\nYêu đương tác hợp buồn than đêm ngày\nTriền miên tai ách không hay\nNợ duyên sầu muộn đắng cay cuộc đời." },
+  "Tốn-Ly": { ten: "Thiên Y", loai: "tot", tho: "Tốn, Ly phối ngẫu vốn tương hòa\nCưới hỏi ba năm rạng cửa nhà\nCon cháu học hành đều đỗ đạt\nRạng danh nhờ lập nghiệp phương xa.\nMạng trường, thân thế ai bì được đâu\nUy quyền tiền bạc bền lâu\nNợ duyên hạnh hưởng sang giàu trăm năm." },
+  "Tốn-Cấn": { ten: "Tuyệt Mệnh", loai: "xau", tho: "Số ghi Tuyệt Mệnh khó nên duyên\nĐeo đẳng càng sinh nỗi lụy phiền\nBuồn khổ lại thêm nhiều hoạn nạn\nCon cháu vất vả có đâu yên.\nChưa chung gối chăn ái tình thỏa mãn\nSố góa lẻ mạng khó toàn\nDuyên nợ đôi đàng rã rời ân hận." },
+  "Tốn-Đoài": { ten: "Lục Sát", loai: "xau", tho: "Số sao cay đắng cực thân mình\nLục Sát tương xung phạm khắc hình\nNhà cửa, ruộng vườn, tiền của sạch\nCháu con cơ cực, lắm lênh đênh.\nHiệp hôn đã thấy đeo đai khổ phiền\nCửa nhà sa sút ngửa nghiêng\nGây điều đổi nợ thay duyên phũ phàng." },
+  "Ly-Ly": { ten: "Phục Vị", loai: "tot", tho: "Lưỡng Ly chưa hợp thấy mòi suy\nHai hỏa gặp nhau tắt có khi\nNghèo khó bên nhau, giàu tử biệt\nVợ chồng đôi ngả, con phân ly.\nÁi tình, hương lửa trọn đời thủy chung\nTiền bạc giàu có bậc trung\nThân, danh hậu vận lẫy lừng tiếng thơm." },
+  "Ly-Càn": { ten: "Tuyệt Mệnh", loai: "xau", tho: "Ly, Càn thủy hỏa chớ nên gần\nPhận mỏng thà cam chịu rẽ phân\nNếu được cùng nhau đầu tóc bạc\nCháu con nghèo khó mạng cơ hàn.\nNợ duyên gãy gánh giữa đàng thảm thương\nCho hay cái số đoạn trường\nLụy phiền ly tán bất tường phu thê." },
+  "Ly-Khảm": { ten: "Diên Niên", loai: "tot", tho: "Chung thủy triều nguyên phước đức sanh\nĐường hoàng hoa lệ đẹp gia đình\nCháu con hiển đạt nên danh phận\nĐại phú do thiên, tiểu phú cần.\nĐược số hiển đạt phu vinh thê ấm\nTình yêu hương lửa mặn nồng\nTương lai con cái trưởng thành khoa bảng." },
+  "Ly-Cấn": { ten: "Họa Hại", loai: "xau", tho: "Hai người khắc phá khó nên duyên\nHọa hại buồn thương lắm lụy phiền\nBịnh hoạn triền miên tiền của sạch\nCháu con nghèo khó lại không hiền.\nTiền hậu phu thê thủy chung bất nhứt\nSống đời tật ách đeo mang\nVợ chồng đa đoan thiệt thòi thân phận." },
+  "Ly-Chấn": { ten: "Sinh Khí", loai: "tot", tho: "Sanh khí một vầng ánh sáng tươi\nĐẹp duyên cầm sắt số do trời\nCửa nhà cao rộng con hiền hiếu\nLộc thọ vinh sang phước hưởng đời.\nÝ hợp tâm đầu làm nên gia thất\nTrọn đời nhàn hạ phong lưu\nTrung niên, hậu vận thành công mọi bề." },
+  "Ly-Tốn": { ten: "Thiên Y", loai: "tot", tho: "Trai Ly gái Tốn số trời dành\nSớm muộn rồi đây cũng rạng danh\nCon cháu nhờ ơn cha mẹ để\nVinh sang phước lộc thuở ngày xanh.\nCăn mạng nợ duyên trời cho yên ổn\nCả đời ấm cúng giàu sang\nCon cái gái trai vẹn toàn căn bổn." },
+  "Ly-Khôn": { ten: "Lục Sát", loai: "xau", tho: "Một giải ngân hà đã trải ra\nVì phương Lục Sát khó giao hòa\nChăn nuôi, vườn ruộng không nên nghiệp\nGặp gỡ xa quê tạm gọi là.\nKiết hung luân chuyển dập dồn âu lo\nTrai sa đọa, gái lẳng lơ\nTrước sau rồi cũng hững hờ nợ duyên." },
+  "Ly-Đoài": { ten: "Ngũ Quỷ", loai: "xau", tho: "Hai ngôi Ngũ Quỷ khắc xung hình\nGặp gỡ sau, sao cũng phát sinh\nTang tóc mẹ cha sầu tử tức\nMỗi người một ngả hận ly tình.\nTiền bạc bạo phát nhưng hoài công lao\nNửa đời căn kiếp ba đào\nCửa nhà điền sản tiêu hao không còn." },
+
+  "Khôn-Khôn": { ten: "Phục Vị", loai: "tot", tho: "Tai nạn liên miên, khổ dập dồn\nNếu tình duyên kết Khôn với Khôn\nCông danh sự nghiệp mòn con mắt\nKẻ ở, người đi cách nước non.\nKeo sơn gắn bó cháu con vẹn toàn\nTrung niên mấy lượt thăng trầm\nHậu vận phú quý trăm phần phong lưu." },
+  "Khôn-Càn": { ten: "Diên Niên", loai: "tot", tho: "Diên niên ấy phước lộc miên trường\nCon cháu lâu dài hướng thọ xương\nDựng nghiệp chuyên cần lại tính thiện\nTrai hiền, rể hiếu rạng gia tiên.\nHay duyên phải nợ tiền căn định phần\nBổn mạng lại có quý nhân\nĐược số phú quý vinh thân an nhàn." },
+  "Khôn-Khảm": { ten: "Tuyệt Mệnh", loai: "xau", tho: "Khảm, Khôn số khắc khó nên duyên\nNếu giàu thì yểu, khó nghèo yên\nCháu con vất vả thân đa bịnh\nGia đạo suy vì lắm lụy phiền.\nCăn phần duyên nợ chuốc lấy sầu thảm\nSố phải dở dang nửa đời\nChồng vợ hai người đổi dời ly tán." },
+  "Khôn-Cấn": { ten: "Sinh Khí", loai: "tot", tho: "Phải chịu gian nan, cực buổi đầu\nBa năm nghĩ cũng chẳng bao lâu\nSau này phước lộc trời cho đó\nNhà cửa vinh quang lọ phải cầu.\nSinh cơ mọi bề thời hưng phấn chấn\nGia đạo trước sau hòa thuận\nThừa thãi trong ngoài ruộng vườn điền sản." },
+  "Khôn-Chấn": { ten: "Họa Hại", loai: "xau", tho: "Họa hại trùng trùng kéo tới đây\nChấn, Khôn khó hợp nợ duyên này\nSống lâu thêm khổ, sầu ly biệt\nCon cháu vô can bị vạ lây.\nKhông hình ngục thì cũng bị bịnh tật\nDuyên nợ lắm vấp buồn khổ\nĐời sống lầm thang, sinh cơ chật vật." },
+  "Khôn-Ly": { ten: "Lục Sát", loai: "xau", tho: "Lục Sát hình xung khó kết thành\nNgân hà trắng xóa nước mênh mông\nTha phương gặp gỡ còn nhàn hạ\nMột xứ giao hòa, họa hại sinh.\nDuyên nợ ắt chịu sầu bi tháng ngày\nĐa truân hộ huy nạn tai\nCăn định lục hại tương lai mơ hồ." },
+  "Khôn-Đoài": { ten: "Thiên Y", loai: "tot", tho: "Thiên y kim, thổ lộc trời ban\nPhước thọ miên trường con cháu sang\nRuộng vườn, nhà cửa đầy mỹ lệ\nTrăm năm vui hưởng chữ bình an.\nMạng cường hưởng thọ, tài lộc bền lâu" },
+  "Khôn-Tốn": { ten: "Ngũ Quỷ", loai: "xau", tho: "Hồi ở xa nhau, thương nhớ nhau\nGần nhau không cãi cũng sinh đau\nTrong nhà Ngũ Quỷ năm phương dậy\nKết cuộc nhà xiêu, gió thổi nhào.\nCuộc đời vật chất số cực thiếu thốn\nDuyên nợ lận đận nghịch thường\nCon cái bất hòa lớn lên cùng khốn." },
+  "Đoài-Đoài": { ten: "Phục Vị", loai: "tot", tho: "Nhật lạc non Đoài sương sắp rơi\nGặp nhau rồi cũng cách đôi nơi\nNếu không khăn trắng trùm lên tóc\nThì khổ triền miên cả cuộc đời.\nBình thường thì cũng tiền tài bậc trung\nGia đình thân mạng thung dung\nTrưởng thành con cháu đẹp lòng mẹ cha." },
+  "Đoài-Càn": { ten: "Sinh Khí", loai: "tot", tho: "Đoài, Càn phước đức lớn vô cùng\nKim thủy tương sinh được ở chung\nCon cháu sau này thành đại nghiệp\nTrai hiền, gái hiếu vẹn can tùng.\nHôn nhân bền vững lộc quan vượng tài\nSanh cơ vốn một lời hai\nLầu cao cửa rộng gái trai ngoan hiền." },
+  "Đoài-Khảm": { ten: "Họa Hại", loai: "xau", tho: "Đoài, Khảm họa hại mà tương sinh\nGặp nhau xa xứ chắc nên danh\nDẫu không phú quý, vinh hoa lớn\nCũng hưởng an khang, con cháu vinh.\nTai ương tật ách dồn dập thê thảm\nNửa đời thân phận sanh ly\nPhu thê lâm vòng trái ngang lãnh đạm." },
+  "Đoài-Cấn": { ten: "Diên Niên", loai: "tot", tho: "Cháu quí, con vinh, phước đức nhân\nDiên niên ấy phước tự trời ban\nĐầu xanh yêu kính như đầu bạc\nKhông được giàu to cũng được sang.\nPhụ ấm sẵn dành bề tài lợi tấn\nGia đạo thê tử êm ấm\nDuyên nợ trọn đời lửa hương nồng thắm." },
+  "Đoài-Chấn": { ten: "Tuyệt Mệnh", loai: "xau", tho: "Mộc khắc kim thường quá rõ ràng\nChấn, Đoài tương hợp khó bình an\nNếu không nghèo khổ, nhiều đau bịnh\nẮt cũng chia ly người một đàng.\nChăn gối ái tình khó yên thân phận\nBỗn lụy phiền, duyên nợ lìa tan\nCầm bằng căn kiếp đa truân lận đận." },
+  "Đoài-Tốn": { ten: "Lục Sát", loai: "xau", tho: "Trái số nên không trọn nợ duyên\nHình xung Lục Sát ở sao yên\nCông danh, tài lộc cầu không được\nTử biệt sinh ly con cháu phiền.\nXáo trộn gia đình sanh cơ khốn đốn\nCon cái lớn nhỏ bất tường\nTình nghĩa lạt phai lăng loàn hỗn độn." },
+  "Đoài-Ly": { ten: "Ngũ Quỷ", loai: "xau", tho: "Mẹ cha tang tóc cháu con buồn\nNgũ Quỷ phạm thì giọt lệ tuôn\nĐa sinh bịnh tật, đa tai nạn\nVui ở, buồn bay, mỏng cánh chuồn.\nCố công cho mấy ra gì kiếp sanh\nNợ duyên như sợi chỉ mành\nThân danh sự nghiệp bất thành không sai." },
+  "Đoài-Khôn": { ten: "Thiên Y", loai: "tot", tho: "Trời dành cung số được thiên y\nHợp mặt đủ đầy có thiếu chi\nNhà cửa đường hoàng, vườn ruộng tốt\nCháu con vinh hiển mấy ai bì.\nMột đàn thê tử vuông tròn giàu sang\nGia đình sau trước huy hoàng\nTrung niên hậu vận rõ ràng nghiệp danh." }
+};
+
+const selChong = document.getElementById("tuoiChong");
+const selVo = document.getElementById("tuoiVo");
+const selChongPhi = document.getElementById("tuoiChongPhi");
+const selVoPhi = document.getElementById("tuoiVoPhi");
+const thanBang = document.getElementById("thanBang");
+
+bangDuLieu60.forEach((item, index) => {
+  selChong.add(new Option(item.tuoi + " - Sanh: " + item.sanh, index));
+  selVo.add(new Option(item.tuoi + " - Sanh: " + item.sanh, index));
+  selChongPhi.add(new Option(item.tuoi + " - Phi Nam: " + item.phiNam, index));
+  selVoPhi.add(new Option(item.tuoi + " - Phi Nữ: " + item.phiNu, index));
+
+  const bg = index % 2 === 0 ? "#ffffff" : "#f8fafc";
+  thanBang.innerHTML += "<tr style='background:" + bg + ";'>" +
+    "<td style='padding:8px; border:1px solid #cbd5e1; font-weight:bold;'>" + item.tuoi + "</td>" +
+    "<td style='padding:8px; border:1px solid #cbd5e1;'>" + item.mang + "</td>" +
+    "<td style='padding:8px; border:1px solid #cbd5e1; color:#0f5132; font-weight:bold;'>" + item.sanh + "</td>" +
+    "<td style='padding:8px; border:1px solid #cbd5e1; color:#0369a1; font-weight:bold;'>" + item.phiNam + "</td>" +
+    "<td style='padding:8px; border:1px solid #cbd5e1; color:#0284c7; font-weight:bold;'>" + item.phiNu + "</td>" +
+  "</tr>";
+});
+
+function traCuuCungSanh() {
+  const chong = bangDuLieu60[selChong.value];
+  const vo = bangDuLieu60[selVo.value];
+  const tenCungChong = chong.sanh.split(" ")[0];
+  const tenCungVo = vo.sanh.split(" ")[0];
+  const kq = thoPhoiHon[tenCungChong + "-" + tenCungVo];
+
+  document.getElementById("thongTinCung").innerHTML =
+    "Chồng: " + chong.tuoi + " (Cung Sanh: " + chong.sanh + ", Mạng: " + chong.mang + ")<br>" +
+    "Vợ: " + vo.tuoi + " (Cung Sanh: " + vo.sanh + ", Mạng: " + vo.mang + ")";
+
+  const badge = document.getElementById("loaiCung");
+  badge.innerText = "Cung Sanh Hôn Nhân: " + kq.ten + (kq.loai === "tot" ? " (TỐT)" : " (XẤU)");
+  badge.className = "badge " + kq.loai;
+
+  document.getElementById("noiDungTho").innerText = kq.tho;
+  document.getElementById("ketQua").style.display = "block";
+}
+
+function traCuuCungPhi() {
+  const chong = bangDuLieu60[selChongPhi.value];
+  const vo = bangDuLieu60[selVoPhi.value];
+  const kq = thoPhoiHon[chong.phiNam + "-" + vo.phiNu];
+
+  document.getElementById("thongTinCungPhi").innerHTML =
+    "Nam: " + chong.tuoi + " (Cung Phi: " + chong.phiNam + ")<br>" +
+    "Nữ: " + vo.tuoi + " (Cung Phi: " + vo.phiNu + ")";
+
+  const badge = document.getElementById("loaiCungPhi");
+  badge.innerText = "Cung Phi Trạch Mệnh: " + kq.ten + (kq.loai === "tot" ? " (TỐT)" : " (XẤU)");
+  badge.className = "badge " + kq.loai;
+
+  document.getElementById("noiDungThoPhi").innerText = kq.tho;
+  document.getElementById("ketQuaPhi").style.display = "block";
+}
+</script>
+</body>
+</html>
