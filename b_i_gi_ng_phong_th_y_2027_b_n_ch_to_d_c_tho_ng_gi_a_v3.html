@@ -1,0 +1,2632 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MẬT MÃ CUỘ ĐỜI-TỬ VI PHONG THỦY NĂNG LƯỢNG SỐ(v3)</title>
+
+  <!-- Google Fonts: Inter & Noto Serif chuẩn hiển thị tiếng Việt sắc nét -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Thư viện html2pdf.js để xuất file PDF chuẩn khổ A4 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Noto Serif"', 'Georgia', 'serif'],
+          },
+          colors: {
+            imperial: {
+              red: '#8C1D18',
+              redDark: '#64110D',
+              gold: '#B67D24',
+              goldLight: '#F9F2E3',
+              jade: '#0D5E46',
+              jadeLight: '#EAF7F2',
+              parchment: '#F4F1EA',
+              ink: '#1C1917',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #EBE7DE;
+      color: #1C1917;
+      overflow-x: hidden;
+    }
+
+    .font-heading {
+      font-family: 'Noto Serif', Georgia, serif;
+    }
+
+    .avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* =====================================================================
+       HỆ THỐNG CỠ CHỮ TO RÕ ĐẶC BIỆT (CHỈ ÁP DỤNG TRONG VÙNG BÀI GIẢNG)
+       Mặc định bật sẵn chế độ "To" (scale-lg) để đọc & giảng cực kỳ thoáng mắt
+       ===================================================================== */
+    #lecture-document {
+      --fs-body: 16px;
+      --fs-card: 15px;
+      --fs-small: 13.5px;
+      --fs-h2: 24px;
+      --fs-h3: 18px;
+      --fs-table: 14.5px;
+    }
+
+    #lecture-document.scale-md {
+      --fs-body: 15px;
+      --fs-card: 13.5px;
+      --fs-small: 12.5px;
+      --fs-h2: 22px;
+      --fs-h3: 16.5px;
+      --fs-table: 13.5px;
+    }
+
+    #lecture-document.scale-lg {
+      --fs-body: 17px;
+      --fs-card: 15.5px;
+      --fs-small: 14px;
+      --fs-h2: 26px;
+      --fs-h3: 19px;
+      --fs-table: 15px;
+    }
+
+    #lecture-document.scale-xl {
+      --fs-body: 19.5px;
+      --fs-card: 17.5px;
+      --fs-small: 15.5px;
+      --fs-h2: 29px;
+      --fs-h3: 21px;
+      --fs-table: 16.5px;
+    }
+
+    .txt-body  { font-size: var(--fs-body);  line-height: 1.65; }
+    .txt-card  { font-size: var(--fs-card);  line-height: 1.55; }
+    .txt-small { font-size: var(--fs-small); line-height: 1.5; }
+    .txt-h2    { font-size: var(--fs-h2);    line-height: 1.3; }
+    .txt-h3    { font-size: var(--fs-h3);    line-height: 1.35; }
+    .txt-table { font-size: var(--fs-table); line-height: 1.55; }
+
+    /* =====================================================================
+       VÙNG ĐIỀU KHIỂN CỐ ĐỊNH HAI BÊN TRÁI & PHẢI — KHOẢNG GIỮA THOÁNG 100%
+       ===================================================================== */
+    .side-rail {
+      position: fixed;
+      top: 10px;
+      bottom: 10px;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .side-rail-left {
+      left: 10px;
+      width: 192px;
+    }
+
+    .side-rail-right {
+      right: 10px;
+      width: 122px;
+    }
+
+    .rail-scroll {
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(217, 119, 6, 0.45) transparent;
+    }
+
+    .rail-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .rail-scroll::-webkit-scrollbar-thumb {
+      background: rgba(217, 119, 6, 0.45);
+      border-radius: 999px;
+    }
+
+    /* Khoảng giữa thông thoáng thẳng từ đỉnh màn hình xuống đáy */
+    #main-container {
+      padding-top: 12px;
+      padding-bottom: 24px;
+      padding-left: 212px;
+      padding-right: 142px;
+      transition: padding 0.25s ease;
+    }
+
+    body.rails-collapsed .side-rail-left {
+      transform: translateX(-210px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.rails-collapsed .side-rail-right {
+      transform: translateX(145px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    body.rails-collapsed #main-container {
+      padding-left: 38px;
+      padding-right: 38px;
+    }
+
+    .edge-reopen-tab {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    body.rails-collapsed .edge-reopen-tab {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 1023px) {
+      #main-container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .side-rail-left {
+        transform: translateX(-220px);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .side-rail-right {
+        transform: translateX(150px);
+        opacity: 0;
+        pointer-events: none;
+      }
+      body.mobile-left-open .side-rail-left {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      body.mobile-right-open .side-rail-right {
+        transform: translateX(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .edge-reopen-tab {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    /* Mục lục & Nút cỡ chữ bên trái */
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6.5px 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #e7e5e4;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fef3c7;
+    }
+
+    .nav-item.nav-active {
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.88), rgba(140, 29, 24, 0.92));
+      color: #ffffff;
+      border-color: rgba(251, 191, 36, 0.5);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .font-btn {
+      padding: 5px 4px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 11.5px;
+      color: #d6d3d1;
+      background: rgba(41, 37, 36, 0.8);
+      border: 1px solid rgba(120, 113, 108, 0.4);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .font-btn:hover {
+      background: rgba(245, 158, 11, 0.25);
+      color: #fef3c7;
+    }
+
+    .font-btn.active {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #fcd34d;
+    }
+
+    /* Nút bút kẻ vẽ bên phải */
+    .pen-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 3px;
+      border-radius: 10px;
+      color: #e7e5e4;
+      background: rgba(41, 37, 36, 0.75);
+      border: 1px solid rgba(120, 113, 108, 0.35);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .pen-tile:hover {
+      background: rgba(245, 158, 11, 0.24);
+      color: #fef3c7;
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .pen-tile.active {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      border-color: #fcd34d;
+      box-shadow: 0 2px 10px rgba(217, 119, 6, 0.45);
+    }
+
+    /* Lớp Canvas bút kẻ vẽ bám toàn bộ chiều cao trang */
+    #lecture-stage {
+      position: relative;
+    }
+
+    #draw-canvas,
+    #laser-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 30;
+    }
+
+    #draw-canvas.pass-through {
+      pointer-events: none;
+    }
+
+    #draw-canvas.drawing-active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #draw-canvas.eraser-active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: cell;
+    }
+
+    #laser-canvas {
+      pointer-events: none;
+      z-index: 35;
+    }
+
+    /* Tương tác 24 sơn trên La Kinh */
+    .lakinh-wedge {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .lakinh-wedge:hover {
+      filter: brightness(1.07);
+    }
+
+    .lakinh-wedge.selected-wedge {
+      stroke: #1c1917 !important;
+      stroke-width: 2.8px !important;
+      filter: drop-shadow(0 0 6px rgba(180, 125, 36, 0.85));
+    }
+
+    /* Chế độ in / lưu PDF chuẩn khổ A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 12mm 10mm;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #main-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+
+      #lecture-document {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+
+      #laser-canvas {
+        display: none !important;
+      }
+
+      body.hide-ink-on-print #draw-canvas {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- TAI MỞ THANH ĐIỀU KHIỂN KHI ĐANG THU GỌN HOẶC XEM TRÊN MOBILE -->
+  <button
+    type="button"
+    onclick="reopenLeftRail()"
+    class="no-print edge-reopen-tab left-1 px-1.5 py-4 rounded-r-xl bg-stone-900/95 text-amber-300 border border-l-0 border-amber-500/50 shadow-xl cursor-pointer hover:bg-stone-800 flex flex-col items-center gap-1"
+    title="Mở bảng Mục lục, Cỡ chữ & Xuất file bên trái"
+  >
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+    <span class="text-[10px] font-bold [writing-mode:vertical-rl]">MENU</span>
+  </button>
+
+  <button
+    type="button"
+    onclick="reopenRightRail()"
+    class="no-print edge-reopen-tab right-1 px-1.5 py-4 rounded-l-xl bg-stone-900/95 text-amber-300 border border-r-0 border-amber-500/50 shadow-xl cursor-pointer hover:bg-stone-800 flex flex-col items-center gap-1"
+    title="Mở bảng Bút kẻ vẽ bên phải"
+  >
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+    <span class="text-[10px] font-bold [writing-mode:vertical-rl]">BÚT VẼ</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- VÙNG ĐIỀU KHIỂN BÊN TRÁI: CỠ CHỮ TO/NHỎ + MỤC LỤC + XUẤT PDF / HTML   -->
+  <!-- ===================================================================== -->
+  <aside id="rail-left" aria-label="Điều hướng, cỡ chữ và xuất file" class="no-print side-rail side-rail-left">
+    <div class="h-full bg-stone-900/95 backdrop-blur-md border border-amber-600/45 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-stone-100">
+      <!-- Đầu cột trái -->
+      <div class="px-3 py-2.5 bg-gradient-to-r from-imperial-redDark to-stone-900 border-b border-amber-500/35 flex items-center justify-between gap-1.5 shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-500 to-red-800 flex items-center justify-center border border-amber-300/40 shrink-0">
+            <svg class="w-4 h-4 text-amber-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+            </svg>
+          </div>
+          <div class="truncate">
+            <p class="text-[9.5px] uppercase tracking-wider text-amber-400 font-bold leading-none">Đinh Mùi 2027 • v3</p>
+            <p class="text-[12px] font-bold text-white truncate mt-0.5">Bản Chữ To Rõ</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="toggleCollapseRails()"
+          class="p-1 rounded-lg bg-stone-800/80 hover:bg-amber-600/40 text-amber-200 cursor-pointer shrink-0"
+          title="Thu gọn 2 bên"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thân cột trái -->
+      <div class="rail-scroll flex-1 px-2.5 py-2.5 flex flex-col justify-between gap-3">
+        <div class="space-y-3">
+          <!-- Bộ nút phóng to / thu nhỏ chữ tức thì -->
+          <div class="p-2 rounded-xl bg-stone-800/90 border border-amber-500/30">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-amber-400 mb-1.5 text-center">Cỡ Chữ Bài Giảng</p>
+            <div class="grid grid-cols-3 gap-1">
+              <button type="button" data-scale="scale-md" onclick="setFontScale('scale-md')" class="font-btn" title="Cỡ chữ vừa">A</button>
+              <button type="button" data-scale="scale-lg" onclick="setFontScale('scale-lg')" class="font-btn active" title="Cỡ chữ to rõ (Mặc định)">A+</button>
+              <button type="button" data-scale="scale-xl" onclick="setFontScale('scale-xl')" class="font-btn" title="Cỡ chữ cực to dễ nhìn từ xa">A++</button>
+            </div>
+          </div>
+
+          <!-- Mục lục chuyển phần nhanh -->
+          <div>
+            <p class="px-1.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-400">Mục Lục Giảng Bài</p>
+            <nav id="side-nav" class="flex flex-col gap-1">
+              <a href="#dau-trang" data-sec="dau-trang" class="nav-item">
+                <span class="w-4 h-4 rounded bg-stone-800 text-[10px] font-bold flex items-center justify-center shrink-0">★</span>
+                <span class="truncate">Tổng Quan 2027</span>
+              </a>
+              <a href="#phan-1" data-sec="phan-1" class="nav-item nav-active">
+                <span class="w-4 h-4 rounded bg-stone-800 text-[10px] font-bold flex items-center justify-center shrink-0">1</span>
+                <span class="truncate">La Kinh 24 Sơn</span>
+              </a>
+              <a href="#phan-2" data-sec="phan-2" class="nav-item">
+                <span class="w-4 h-4 rounded bg-stone-800 text-[10px] font-bold flex items-center justify-center shrink-0">2</span>
+                <span class="truncate">Độ Số &amp; Tọa–Hướng</span>
+              </a>
+              <a href="#phan-3" data-sec="phan-3" class="nav-item">
+                <span class="w-4 h-4 rounded bg-stone-800 text-[10px] font-bold flex items-center justify-center shrink-0">3</span>
+                <span class="truncate">Mộ Long Biến Vận</span>
+              </a>
+              <a href="#phan-4" data-sec="phan-4" class="nav-item">
+                <span class="w-4 h-4 rounded bg-stone-800 text-[10px] font-bold flex items-center justify-center shrink-0">4</span>
+                <span class="truncate">Tuổi &amp; Mượn Tuổi</span>
+              </a>
+              <a href="#phan-5" data-sec="phan-5" class="nav-item">
+                <span class="w-4 h-4 rounded bg-stone-800 text-[10px] font-bold flex items-center justify-center shrink-0">5</span>
+                <span class="truncate">Hóa Giải 9 Cung</span>
+              </a>
+              <a href="#phan-6" data-sec="phan-6" class="nav-item">
+                <span class="w-4 h-4 rounded bg-stone-800 text-[10px] font-bold flex items-center justify-center shrink-0">6</span>
+                <span class="truncate">Đất Không Được Hướng</span>
+              </a>
+            </nav>
+          </div>
+        </div>
+
+        <!-- Quản lý & Xuất File -->
+        <div class="pt-2.5 border-t border-stone-700/90 space-y-1.5">
+          <p class="px-1 text-[10px] font-bold uppercase tracking-wider text-amber-400">Xuất &amp; Quản Lý File</p>
+
+          <label class="flex items-center gap-2 px-2 py-1.5 rounded-lg bg-stone-800/90 border border-stone-700 text-[11.5px] text-stone-200 cursor-pointer select-none">
+            <input id="chk-include-ink" type="checkbox" checked onchange="syncPrintInkPreference()" class="rounded accent-amber-500 w-3.5 h-3.5 shrink-0" />
+            <span class="leading-tight">Giữ nét bút khi xuất</span>
+          </label>
+
+          <button id="btn-export-pdf" type="button" onclick="exportToPDF()" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-red-700 hover:bg-red-600 active:scale-95 text-white text-xs font-bold shadow cursor-pointer border border-red-500/40">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="M12 18v-6M9 15l3 3 3-3"></path>
+            </svg>
+            <span id="btn-pdf-label">Xuất file PDF</span>
+          </button>
+
+          <button type="button" onclick="printDocument()" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-stone-700 hover:bg-stone-600 active:scale-95 text-stone-100 text-xs font-semibold cursor-pointer border border-stone-600">
+            <span>In / Lưu PDF</span>
+          </button>
+
+          <button type="button" onclick="exportToHTML()" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-95 text-white text-xs font-bold shadow cursor-pointer border border-emerald-500/40">
+            <span>Xuất file HTML</span>
+          </button>
+
+          <button type="button" onclick="copyStandaloneHTML()" class="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/35 active:scale-95 text-amber-200 text-xs font-semibold cursor-pointer border border-amber-500/40">
+            <span>Sao chép HTML</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chân cột trái -->
+      <div class="px-2.5 py-2 border-t border-stone-800 bg-stone-950/60 shrink-0">
+        <button type="button" onclick="toggleCollapseRails()" class="w-full py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 hover:text-amber-200 text-[11px] font-semibold cursor-pointer transition">
+          ⇄ Thu gọn 2 bên
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- VÙNG ĐIỀU KHIỂN BÊN PHẢI: BỘ BÚT KẺ VẼ, MÀU SẮC & THAO TÁC            -->
+  <!-- ===================================================================== -->
+  <aside id="rail-right" aria-label="Công cụ bút kẻ vẽ bài giảng" class="no-print side-rail side-rail-right">
+    <div class="h-full bg-stone-900/95 backdrop-blur-md border border-amber-600/45 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-stone-200">
+      <div class="px-2 py-2 bg-stone-950/80 border-b border-amber-500/35 text-center shrink-0">
+        <div class="flex items-center justify-between gap-1 mb-1">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Bút Giảng</span>
+          <button type="button" onclick="toggleCollapseRails()" class="p-0.5 rounded bg-stone-800 hover:bg-amber-600/40 text-amber-200 cursor-pointer" title="Thu gọn thanh bút">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
+        <div class="px-1.5 py-1 rounded-lg bg-stone-800 border border-stone-700 flex items-center justify-center gap-1.5">
+          <span id="mode-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="mode-text" class="text-[10.5px] font-bold text-amber-100 truncate">Con trỏ</span>
+        </div>
+      </div>
+
+      <div class="rail-scroll flex-1 p-2 space-y-2.5">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-tool="pointer" onclick="setTool('pointer')" class="pen-tile active col-span-2 !flex-row !gap-1.5 !py-1.5" title="Con trỏ cuộn trang & bấm La Kinh (V)">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"></path></svg>
+            <span class="text-[10.5px] font-bold">Con trỏ (Cuộn)</span>
+          </button>
+
+          <button type="button" data-tool="pen" onclick="setTool('pen')" class="pen-tile" title="Bút viết tự do (P)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path></svg>
+            <span class="text-[9.5px] font-semibold">Viết</span>
+          </button>
+
+          <button type="button" data-tool="highlighter" onclick="setTool('highlighter')" class="pen-tile" title="Bút dạ quang tô sáng (H)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l-6 6v3h9l3-3"></path><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path></svg>
+            <span class="text-[9.5px] font-semibold">Tô sáng</span>
+          </button>
+
+          <button type="button" data-tool="arrow" onclick="setTool('arrow')" class="pen-tile" title="Kẻ mũi tên chỉ thẳng (A)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"></line><polyline points="10 5 19 5 19 14"></polyline></svg>
+            <span class="text-[9.5px] font-semibold">Mũi tên</span>
+          </button>
+
+          <button type="button" data-tool="line" onclick="setTool('line')" class="pen-tile" title="Kẻ đường thẳng (L)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="20" x2="20" y2="4"></line></svg>
+            <span class="text-[9.5px] font-semibold">Thẳng</span>
+          </button>
+
+          <button type="button" data-tool="ellipse" onclick="setTool('ellipse')" class="pen-tile" title="Khoanh tròn (O)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"></circle></svg>
+            <span class="text-[9.5px] font-semibold">Khoanh</span>
+          </button>
+
+          <button type="button" data-tool="rect" onclick="setTool('rect')" class="pen-tile" title="Đóng khung (R)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="2"></rect></svg>
+            <span class="text-[9.5px] font-semibold">Khung</span>
+          </button>
+
+          <button type="button" data-tool="laser" onclick="setTool('laser')" class="pen-tile" title="Tia Laser tự tan (K)">
+            <svg class="w-4 h-4 text-rose-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3" fill="currentColor"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg>
+            <span class="text-[9.5px] font-semibold">Laser</span>
+          </button>
+
+          <button type="button" data-tool="eraser" onclick="setTool('eraser')" class="pen-tile" title="Cục tẩy (E)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.4 2.8c.8-.8 2-.8 2.8 0L21 7.6c.8.8.8 2 0 2.8L11.4 20"></path></svg>
+            <span class="text-[9.5px] font-semibold">Tẩy</span>
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-stone-700/90">
+          <p class="text-[9.5px] font-bold uppercase tracking-wider text-amber-400 text-center mb-1.5">Màu Bút</p>
+          <div class="flex flex-wrap items-center justify-center gap-1.5">
+            <button type="button" data-color="#dc2626" title="Đỏ Son" onclick="setColor('#dc2626')" class="color-swatch w-5 h-5 rounded-full bg-red-600 ring-2 ring-white scale-110 transition cursor-pointer"></button>
+            <button type="button" data-color="#d97706" title="Vàng Cam" onclick="setColor('#d97706')" class="color-swatch w-5 h-5 rounded-full bg-amber-500 ring-1 ring-stone-500 hover:scale-110 transition cursor-pointer"></button>
+            <button type="button" data-color="#059669" title="Xanh Ngọc" onclick="setColor('#059669')" class="color-swatch w-5 h-5 rounded-full bg-emerald-600 ring-1 ring-stone-500 hover:scale-110 transition cursor-pointer"></button>
+            <button type="button" data-color="#2563eb" title="Xanh Dương" onclick="setColor('#2563eb')" class="color-swatch w-5 h-5 rounded-full bg-blue-600 ring-1 ring-stone-500 hover:scale-110 transition cursor-pointer"></button>
+            <button type="button" data-color="#18181b" title="Đen Mực" onclick="setColor('#18181b')" class="color-swatch w-5 h-5 rounded-full bg-zinc-900 border border-stone-400 ring-1 ring-stone-500 hover:scale-110 transition cursor-pointer"></button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-stone-700/90">
+          <p class="text-[9.5px] font-bold uppercase tracking-wider text-amber-400 text-center mb-1.5">Cỡ Nét</p>
+          <div class="grid grid-cols-3 gap-1">
+            <button type="button" data-size="3" onclick="setStrokeSize(3)" class="size-btn pen-tile !py-1.5" title="Nét mảnh"><span class="w-4 h-0.5 rounded-full bg-current"></span></button>
+            <button type="button" data-size="5" onclick="setStrokeSize(5)" class="size-btn pen-tile active !py-1.5" title="Nét vừa"><span class="w-4 h-1 rounded-full bg-current"></span></button>
+            <button type="button" data-size="9" onclick="setStrokeSize(9)" class="size-btn pen-tile !py-1.5" title="Nét đậm"><span class="w-4 h-2 rounded-full bg-current"></span></button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-stone-700/90">
+          <p class="text-[9.5px] font-bold uppercase tracking-wider text-amber-400 text-center mb-1.5">Thao Tác</p>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="undoStroke()" class="pen-tile" title="Hoàn tác (Ctrl+Z)">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+              <span class="text-[9px] font-semibold">Lùi</span>
+            </button>
+            <button type="button" onclick="redoStroke()" class="pen-tile" title="Làm lại (Ctrl+Y)">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"></path><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"></path></svg>
+              <span class="text-[9px] font-semibold">Tiến</span>
+            </button>
+            <button id="btn-toggle-ink" type="button" onclick="toggleInkVisibility()" class="pen-tile" title="Ẩn / Hiện nét vẽ">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <span id="lbl-toggle-ink" class="text-[9px] font-semibold">Ẩn nét</span>
+            </button>
+            <button id="btn-clear-ink" type="button" onclick="requestClearCanvas()" class="pen-tile !text-red-400 hover:!bg-red-700/40 hover:!text-white" title="Bấm 2 lần để xóa sạch nét bút">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+              <span class="text-[9px] font-semibold">Xóa hết</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Hộp thông báo trạng thái gọn góc dưới bên trái -->
+  <div id="toast-container" class="no-print fixed bottom-3 left-[212px] z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- KHOẢNG GIỮA THÔNG THOÁNG 100% — CHỮ TO RÕ SẮC NÉT (MẶC ĐỊNH A+)       -->
+  <!-- ===================================================================== -->
+  <main id="main-container" class="max-w-[1480px] mx-auto">
+    <div id="lecture-stage">
+      <canvas id="draw-canvas" class="pass-through"></canvas>
+      <canvas id="laser-canvas"></canvas>
+
+      <article id="lecture-document" class="scale-lg bg-white rounded-2xl shadow-xl border border-stone-300/90 overflow-hidden relative z-10">
+
+        <!-- BÌA ĐẦU BÀI GIẢNG -->
+        <div id="dau-trang" class="scroll-mt-4 bg-gradient-to-br from-imperial-redDark via-imperial-red to-red-900 text-amber-50 px-6 sm:px-9 py-6 sm:py-8 border-b-4 border-imperial-gold">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-300/25 pb-3.5 mb-4">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/45 text-amber-100 text-xs sm:text-sm font-bold tracking-wider uppercase">
+              Bài Giảng Chuẩn Chuyên Gia • Bản Chữ To Dễ Đọc (v3)
+            </span>
+            <span class="text-sm sm:text-base text-amber-100 font-semibold">
+              Năm <strong>Đinh Mùi 2027</strong> • Nạp âm: <strong>Thiên Hà Thủy</strong> • Vận 9
+            </span>
+          </div>
+
+          <h1 class="font-heading text-2xl sm:text-4xl font-extrabold text-white leading-snug">
+            TOÀN TẬP PHONG THỦY XÂY NHÀ, ĐỘNG THỔ &amp; HÓA GIẢI 9 CUNG NĂM ĐINH MÙI 2027
+          </h1>
+          <p class="mt-3 txt-body text-amber-50/95 max-w-5xl">
+            Hệ thống hóa trực quan bằng <strong>hình vẽ &amp; độ số La Kinh chuẩn 24 Sơn</strong> theo nguyên tắc <strong>Thiên Thời – Địa Lợi – Nhân Hòa</strong>: Từ Ngũ Đại Sát Phương, Tọa – Hướng xây mới, Mộ Long Biến Vận, Bảng Tuổi – Mượn Tuổi cho đến Hóa giải 9 Cung Nhà Đang Ở và Kỹ thuật Xử lý khi đất không được hướng.
+          </p>
+
+          <div class="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+            <div class="p-3 rounded-xl bg-black/25 border border-amber-300/30">
+              <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Tiết Lập Xuân 2027</p>
+              <p class="text-base sm:text-lg font-extrabold text-white mt-0.5">04/02/2027 (DL)</p>
+              <p class="text-xs text-amber-100/90">Mốc khởi khí Đinh Mùi</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/25 border border-amber-300/30">
+              <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Niên Tinh Chủ Quản</p>
+              <p class="text-base sm:text-lg font-extrabold text-white mt-0.5">Cửu Tử (9 – Hỏa)</p>
+              <p class="text-xs text-amber-100/90">Nhập Trung Cung (Vận 9)</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/25 border border-amber-300/30">
+              <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Cục Diện Năm 2027</p>
+              <p class="text-base sm:text-lg font-extrabold text-white mt-0.5">5/8 Phương Dính Sát</p>
+              <p class="text-xs text-amber-100/90">Bắt buộc đo chuẩn 24 sơn</p>
+            </div>
+            <div class="p-3 rounded-xl bg-black/25 border border-amber-300/30">
+              <p class="text-xs uppercase tracking-wider text-amber-300 font-bold">Sơn Hướng 10/10</p>
+              <p class="text-base sm:text-lg font-extrabold text-emerald-300 mt-0.5">Càn–Tốn &amp; Hợi–Tỵ</p>
+              <p class="text-xs text-amber-100/90">Sạch Ngũ Sát &amp; Mộ Long</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- THÂN BÀI GIẢNG -->
+        <div class="px-6 sm:px-9 py-8 space-y-12 text-stone-800">
+
+          <!-- ============================================================= -->
+          <!-- PHẦN 1: LA KINH 24 SƠN HƯỚNG & BẢN ĐỒ NGŨ ĐẠI SÁT PHƯƠNG 2027 -->
+          <!-- ============================================================= -->
+          <section id="phan-1" class="scroll-mt-4">
+            <div class="flex items-center gap-3.5 border-b-2 border-imperial-gold/60 pb-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-imperial-red text-amber-100 font-heading text-lg font-bold flex items-center justify-center shrink-0">01</span>
+              <div>
+                <h2 class="font-heading txt-h2 font-bold text-imperial-redDark">
+                  LA KINH 24 SƠN HƯỚNG &amp; BẢN ĐỒ NGŨ ĐẠI SÁT PHƯƠNG NĂM 2027
+                </h2>
+                <p class="txt-card text-stone-600">Vòng tròn La Kinh 360° chia đều 24 sơn — <strong>mỗi sơn rộng đúng 15° (tâm ± 7,5°)</strong>. Bấm trực tiếp từng sơn hoặc nhập độ số để soi Tọa – Hướng.</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border-2 border-stone-300 bg-imperial-parchment/70 p-4 sm:p-6 avoid-break">
+              <!-- Điều khiển góc nhìn & nhập độ -->
+              <div class="no-print flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 mb-5 border-b border-stone-300">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-bold text-stone-800">Góc nhìn La Kinh:</span>
+                  <button id="btn-ori-south" type="button" onclick="setCompassOrientation('south-up')" class="px-3.5 py-2 rounded-xl bg-imperial-red text-white text-sm font-bold shadow cursor-pointer">
+                    Nam ở Trên (Chuẩn La Kinh Cổ Học)
+                  </button>
+                  <button id="btn-ori-north" type="button" onclick="setCompassOrientation('north-up')" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-stone-800 hover:bg-stone-100 text-sm font-semibold cursor-pointer">
+                    Bắc ở Trên (Chuẩn Bản Đồ)
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <label for="degree-input" class="text-sm font-bold text-stone-800 whitespace-nowrap">Nhập độ hướng nhà:</label>
+                  <input id="degree-input" type="number" min="0" max="360" step="0.5" placeholder="VD: 225" class="w-28 px-3 py-2 rounded-xl border border-stone-400 bg-white text-base font-extrabold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <button type="button" onclick="lookupDegree()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow cursor-pointer">
+                    Soi Sơn
+                  </button>
+                </div>
+              </div>
+
+              <!-- La Kinh + Thẻ luận giải chữ to -->
+              <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
+                <div class="xl:col-span-7 flex flex-col items-center">
+                  <div class="w-full max-w-[560px] aspect-square relative">
+                    <svg id="lakinh-svg" viewBox="0 0 600 600" class="w-full h-full drop-shadow-md select-none" role="img" aria-label="Biểu đồ La Kinh 24 Sơn Hướng năm Đinh Mùi 2027"></svg>
+                  </div>
+                  <div class="mt-3.5 flex flex-wrap justify-center gap-2.5 text-xs sm:text-sm font-bold">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-400">
+                      <span class="w-3 h-3 rounded-full bg-emerald-600"></span> Đại Cát (Càn, Hợi, Tốn, Tỵ)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-100 text-teal-950 border border-teal-400">
+                      <span class="w-3 h-3 rounded-full bg-teal-600"></span> Khá (Sơn Khôn 217,5°–232,5°)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-950 border border-amber-400">
+                      <span class="w-3 h-3 rounded-full bg-amber-500"></span> Bán Cát (Nam: Bính–Ngọ–Đinh)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-950 border border-red-400">
+                      <span class="w-3 h-3 rounded-full bg-red-600"></span> Đại Kỵ (Ngũ Đại Sát)
+                    </span>
+                  </div>
+                </div>
+
+                <div class="xl:col-span-5 space-y-4">
+                  <div id="son-inspector-card" class="rounded-2xl bg-white border-2 border-amber-400/90 p-5 shadow-md">
+                    <div class="flex items-start justify-between gap-2 border-b border-stone-200 pb-3 mb-3.5">
+                      <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Bấm trực tiếp 1 sơn trên La Kinh</p>
+                        <h3 id="insp-title" class="font-heading text-xl sm:text-2xl font-bold text-imperial-redDark mt-0.5">Hướng Hợi (Tây Bắc) • Tọa Tỵ</h3>
+                      </div>
+                      <span id="insp-badge" class="px-3 py-1 rounded-full bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shrink-0">ĐẠI CÁT 10/10</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5 mb-3.5 txt-small">
+                      <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                        <span class="text-stone-500 block font-medium">Dải độ số chuẩn:</span>
+                        <strong id="insp-deg" class="text-stone-900 text-base">322,5° – 337,5°</strong>
+                      </div>
+                      <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                        <span class="text-stone-500 block font-medium">Tọa sơn đối xứng:</span>
+                        <strong id="insp-toa" class="text-stone-900 text-base">Tọa Tỵ (142,5°–157,5°)</strong>
+                      </div>
+                      <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                        <span class="text-stone-500 block font-medium">Sao chiếu Mặt tiền:</span>
+                        <strong id="insp-star-dir" class="text-emerald-800 text-base">Nhất Bạch (1 – Thủy)</strong>
+                      </div>
+                      <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                        <span class="text-stone-500 block font-medium">Sao chiếu Lưng (Tọa):</span>
+                        <strong id="insp-star-toa" class="text-emerald-800 text-base">Bát Bạch (8 – Thổ)</strong>
+                      </div>
+                    </div>
+
+                    <div class="space-y-2 txt-card text-stone-800">
+                      <p><strong>Sát phương năm 2027:</strong> <span id="insp-sat">Sạch 100% Ngũ Đại Sát cả Tọa lẫn Hướng.</span></p>
+                      <p><strong>Mộ Long Biến Vận (xét Tọa):</strong> <span id="insp-molong">Tọa Tỵ thuộc Mộc Hồng Phạm (Mộ Mùi – Thủy tỷ hòa) → ĐẠI CÁT.</span></p>
+                      <div id="insp-advice" class="mt-2.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 font-semibold">
+                        Đẹp toàn diện 10/10 cả Huyền Không lẫn Tam Hợp! Đứng đầu danh sách các hướng nên xây mới trong năm Đinh Mùi 2027.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl bg-white border border-stone-300 p-4 txt-small space-y-2">
+                    <h4 class="font-heading font-bold text-base text-red-900 border-b border-stone-200 pb-1.5">Tóm Tắt Ngũ Đại Sát Phương Năm Đinh Mùi 2027</h4>
+                    <div class="flex justify-between gap-2"><span class="font-bold text-red-800">1. Thái Tuế:</span><span class="text-right">Sơn <strong>Mùi</strong> (202,5°–217,5°, Tây Nam)</span></div>
+                    <div class="flex justify-between gap-2"><span class="font-bold text-red-800">2. Tuế Phá:</span><span class="text-right">Sơn <strong>Sửu</strong> (22,5°–37,5°, Đông Bắc)</span></div>
+                    <div class="flex justify-between gap-2"><span class="font-bold text-red-800">3. Tam Sát:</span><span class="text-right">3 sơn <strong>Thân – Dậu – Tuất</strong> (232,5°–307,5°)</span></div>
+                    <div class="flex justify-between gap-2"><span class="font-bold text-red-800">4. Mậu Kỷ Đô Thiên:</span><span class="text-right">2 sơn <strong>Thân – Dậu</strong> (Ngũ Hổ Độn can Đinh)</span></div>
+                    <div class="flex justify-between gap-2"><span class="font-bold text-red-800">5. Ngũ Hoàng Đại Sát:</span><span class="text-right">Chính Bắc <strong>Nhâm – Tý – Quý</strong> (337,5°–22,5°)</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================= -->
+          <!-- PHẦN 2: GIẢI PHẪU ĐỘ SỐ 24 SƠN & CỤC DIỆN TỌA – HƯỚNG 2027    -->
+          <!-- ============================================================= -->
+          <section id="phan-2" class="scroll-mt-4">
+            <div class="flex items-center gap-3.5 border-b-2 border-imperial-gold/60 pb-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-imperial-red text-amber-100 font-heading text-lg font-bold flex items-center justify-center shrink-0">02</span>
+              <div>
+                <h2 class="font-heading txt-h2 font-bold text-imperial-redDark">
+                  GIẢI PHẪU ĐỘ SỐ 24 SƠN &amp; CỤC DIỆN TỌA – HƯỚNG XÂY MỚI 2027
+                </h2>
+                <p class="txt-card text-stone-600">Chứng minh rõ bằng thước độ và sơ đồ nhà: <strong>Cùng một hướng lớn nhưng chỉ lệch vài độ là Cát – Hung đổi chiều hoàn toàn</strong>.</p>
+              </div>
+            </div>
+
+            <!-- HÌNH 2A & 2B -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5 avoid-break">
+              <div class="rounded-2xl border-2 border-emerald-300 bg-white p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="font-heading txt-h3 font-bold text-emerald-950">Hình 2A: Cung Tây Bắc (292,5° – 337,5°)</h3>
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-700 text-white text-xs font-bold shrink-0">Chỉ đẹp 2/3 cung</span>
+                </div>
+                <svg viewBox="0 0 460 222" class="w-full h-auto rounded-xl bg-stone-50 border border-stone-200">
+                  <text x="230" y="21" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1c1917">CÙNG TÂY BẮC (NHẤT BẠCH 1) — PHẢI TÁCH SƠN TUẤT</text>
+                  <rect x="14" y="34" width="138" height="126" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2" />
+                  <text x="83" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#991b1b">SƠN TUẤT</text>
+                  <text x="83" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">292,5° – 307,5°</text>
+                  <rect x="26" y="85" width="114" height="24" rx="6" fill="#dc2626" />
+                  <text x="83" y="101" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">PHẠM TAM SÁT</text>
+                  <text x="83" y="126" text-anchor="middle" font-size="10.8" fill="#7f1d1d">Tọa Tuất hướng Thìn</text>
+                  <text x="83" y="143" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">→ ĐẠI KỴ TỌA SÁT</text>
+
+                  <rect x="161" y="34" width="138" height="126" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2.2" />
+                  <text x="230" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#14532d">SƠN CÀN</text>
+                  <text x="230" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">307,5° – 322,5°</text>
+                  <rect x="173" y="85" width="114" height="24" rx="6" fill="#15803d" />
+                  <text x="230" y="101" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">SẠCH SÁT KHÍ</text>
+                  <text x="230" y="126" text-anchor="middle" font-size="10.8" fill="#14532d">Tọa Càn–Tốn: 10/10</text>
+                  <text x="230" y="143" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">→ ĐẠI CÁT XÂY MỚI</text>
+
+                  <rect x="308" y="34" width="138" height="126" rx="10" fill="#d1fae5" stroke="#047857" stroke-width="2.5" />
+                  <text x="377" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#064e3b">SƠN HỢI</text>
+                  <text x="377" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">322,5° – 337,5°</text>
+                  <rect x="320" y="85" width="114" height="24" rx="6" fill="#047857" />
+                  <text x="377" y="101" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">ĐẸP NHẤT 10/10</text>
+                  <text x="377" y="126" text-anchor="middle" font-size="10.8" fill="#064e3b">Hợi–Tỵ đều 10/10</text>
+                  <text x="377" y="143" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">→ SẠCH CẢ MỘ LONG</text>
+
+                  <line x1="16" y1="182" x2="444" y2="182" stroke="#78716c" stroke-width="2.2" />
+                  <circle cx="16" cy="182" r="4" fill="#dc2626" /><text x="20" y="204" font-size="11" font-weight="700" fill="#44403c">292,5°</text>
+                  <circle cx="156" cy="182" r="4.5" fill="#dc2626" /><text x="156" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">307,5° (Ranh Tam Sát)</text>
+                  <circle cx="304" cy="182" r="4.5" fill="#047857" /><text x="304" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">322,5°</text>
+                  <circle cx="444" cy="182" r="4" fill="#047857" /><text x="440" y="204" text-anchor="end" font-size="11" font-weight="700" fill="#44403c">337,5°</text>
+                </svg>
+                <p class="mt-3 txt-card text-stone-700">
+                  <strong>Điểm chốt:</strong> Trục Tây Bắc – Đông Nam có 6 sơn nhưng chỉ <strong>4 sơn sạch (Càn – Tốn, Hợi – Tỵ)</strong> là Đại Cát; bắt buộc tách riêng cặp <strong>Tuất – Thìn</strong> vì sơn Tuất dính Tam Sát năm Đinh Mùi.
+                </p>
+              </div>
+
+              <div class="rounded-2xl border-2 border-amber-300 bg-white p-5 shadow-sm">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <h3 class="font-heading txt-h3 font-bold text-amber-950">Hình 2B: Cung Tây Nam (202,5° – 247,5°)</h3>
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold shrink-0">Chỉ lọc sơn Khôn</span>
+                </div>
+                <svg viewBox="0 0 460 222" class="w-full h-auto rounded-xl bg-stone-50 border border-stone-200">
+                  <text x="230" y="21" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1c1917">CÙNG TÂY NAM (LỤC BẠCH 6) — ĐO ĐỘ LỌC SƠN KHÔN</text>
+
+                  <rect x="14" y="34" width="138" height="126" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.2" />
+                  <text x="83" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">SƠN MÙI</text>
+                  <text x="83" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">202,5° – 217,5°</text>
+                  <rect x="26" y="85" width="114" height="24" rx="6" fill="#991b1b" />
+                  <text x="83" y="101" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">PHẠM THÁI TUẾ</text>
+                  <text x="83" y="126" text-anchor="middle" font-size="10.8" fill="#7f1d1d">VD: Nhà 215° rơi Mùi</text>
+                  <text x="83" y="143" text-anchor="middle" font-size="11" font-weight="800" fill="#991b1b">→ ĐẠI KỴ ĐỘNG THỔ</text>
+
+                  <rect x="161" y="34" width="138" height="126" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2.5" />
+                  <text x="230" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#134e4a">SƠN KHÔN</text>
+                  <text x="230" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">217,5° – 232,5°</text>
+                  <rect x="173" y="85" width="114" height="24" rx="6" fill="#0f766e" />
+                  <text x="230" y="101" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">XÂY ĐƯỢC (KHÁ)</text>
+                  <text x="230" y="126" text-anchor="middle" font-size="10.8" fill="#134e4a">Tâm chuẩn 222°–228°</text>
+                  <text x="230" y="143" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f766e">→ Tọa Cấn sạch Sát</text>
+
+                  <rect x="308" y="34" width="138" height="126" rx="10" fill="#fecaca" stroke="#7f1d1d" stroke-width="2.2" />
+                  <text x="377" y="57" text-anchor="middle" font-size="14" font-weight="800" fill="#7f1d1d">SƠN THÂN</text>
+                  <text x="377" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">232,5° – 247,5°</text>
+                  <rect x="316" y="85" width="122" height="24" rx="6" fill="#7f1d1d" />
+                  <text x="377" y="101" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">TAM SÁT + ĐÔ THIÊN</text>
+                  <text x="377" y="126" text-anchor="middle" font-size="10.8" fill="#7f1d1d">Tọa Thân hướng Dần</text>
+                  <text x="377" y="143" text-anchor="middle" font-size="10.8" font-weight="800" fill="#991b1b">→ KỴ XÂY &amp; ĐÀO SỬA</text>
+
+                  <line x1="16" y1="182" x2="444" y2="182" stroke="#78716c" stroke-width="2.2" />
+                  <circle cx="83" cy="182" r="4.5" fill="#dc2626" /><text x="83" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">215° (Mùi – Kỵ)</text>
+                  <circle cx="230" cy="182" r="5" fill="#0f766e" /><text x="230" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#0f766e">225° (Khôn – Tốt)</text>
+                  <circle cx="377" cy="182" r="4.5" fill="#7f1d1d" /><text x="377" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#7f1d1d">240° (Thân – Kỵ)</text>
+                </svg>
+                <p class="mt-3 txt-card text-stone-700">
+                  <strong>Điểm chốt:</strong> Nhà Tây Nam bắt buộc đo La Kinh: rơi đúng <strong>tâm sơn Khôn (222°–228°)</strong> với Tọa Cấn thì xây được; rơi vào Mùi (215°) hoặc Thân (240°) là phạm đại sát.
+                </p>
+              </div>
+            </div>
+
+            <!-- HÌNH 2C -->
+            <div class="rounded-2xl border-2 border-red-200 bg-white p-5 shadow-sm mb-6 avoid-break">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h3 class="font-heading txt-h3 font-bold text-red-950">Hình 2C: Giải Phẫu Chính Tây (247,5° – 292,5°) — Chuẩn Độ Số Sơn Dậu 270° ± 7,5°</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-red-800 text-white text-xs font-bold">Mỗi sơn rộng đúng 15°</span>
+              </div>
+              <svg viewBox="0 0 900 138" class="w-full h-auto rounded-xl bg-stone-50 border border-stone-200">
+                <rect x="18" y="18" width="276" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2" />
+                <text x="156" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">SƠN CANH (247,5° – 262,5°)</text>
+                <text x="156" y="63" text-anchor="middle" font-size="11.5" fill="#7c2d12">Gặp Nhị Hắc (2) — Sạch Mậu Kỷ Đô Thiên</text>
+                <text x="156" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">Thận trọng (Chế sát Tĩnh Kim)</text>
+
+                <rect x="312" y="14" width="276" height="84" rx="10" fill="#fecaca" stroke="#991b1b" stroke-width="2.8" />
+                <text x="450" y="40" text-anchor="middle" font-size="14.5" font-weight="800" fill="#7f1d1d">SƠN DẬU (262,5° – 277,5°)</text>
+                <text x="450" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">Tâm Chính Tây 270° ± 7,5°</text>
+                <text x="450" y="81" text-anchor="middle" font-size="11" font-weight="800" fill="#b91c1c">3 SÁT: TAM SÁT + ĐÔ THIÊN + NHỊ HẮC</text>
+
+                <rect x="606" y="18" width="276" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2.2" />
+                <text x="744" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#9a3412">SƠN TÂN (277,5° – 292,5°)</text>
+                <text x="744" y="63" text-anchor="middle" font-size="11.5" fill="#7c2d12">Gặp Nhị Hắc (2) — Sạch Mậu Kỷ Đô Thiên</text>
+                <text x="744" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#c2410c">Thận trọng (Hòa khí &amp; Mượn cung)</text>
+
+                <line x1="18" y1="112" x2="882" y2="112" stroke="#78716c" stroke-width="2.2" />
+                <text x="18" y="130" font-size="11.5" font-weight="700" fill="#44403c">247,5°</text>
+                <text x="304" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">262,5°</text>
+                <text x="450" y="130" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">270° (Chính Dậu)</text>
+                <text x="596" y="130" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">277,5°</text>
+                <text x="882" y="130" text-anchor="end" font-size="11.5" font-weight="700" fill="#44403c">292,5°</text>
+              </svg>
+            </div>
+
+            <!-- HÌNH 3: 4 CỤC DIỆN TỌA - HƯỚNG -->
+            <div class="rounded-2xl border-2 border-stone-300 bg-white p-5 shadow-sm mb-6 avoid-break">
+              <h3 class="font-heading txt-h3 font-bold text-stone-900 mb-1">
+                Hình 3: Minh Họa Trực Quan 4 Cục Diện "Lưng Nhà (Tọa) – Mặt Tiền (Hướng)" Năm 2027
+              </h3>
+              <p class="txt-card text-stone-600 mb-4">Cầm bút mũi tên bên phải chỉ thẳng vào <strong>vị trí Lưng nhà (Tọa sơn)</strong> để học viên hiểu ngay <em>"Tam Sát khả hướng bất khả tọa"</em> và vì sao Hướng Nam là <em>Bán Cát</em>.</p>
+
+              <svg viewBox="0 0 920 272" class="w-full h-auto rounded-xl bg-stone-50 border border-stone-200">
+                <g transform="translate(14, 14)">
+                  <rect width="212" height="242" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+                  <rect x="0" y="0" width="212" height="34" rx="12" fill="#059669" />
+                  <text x="106" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">1. ĐẠI CÁT (CÀN–TỐN / HỢI–TỴ)</text>
+                  <rect x="54" y="78" width="104" height="72" rx="6" fill="#ffffff" stroke="#047857" stroke-width="2.2" />
+                  <polygon points="46,80 106,46 166,80" fill="#10b981" stroke="#047857" stroke-width="1.8" />
+                  <rect x="93" y="116" width="26" height="34" fill="#d1fae5" stroke="#047857" stroke-width="1.5" />
+                  <text x="106" y="69" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">LƯNG (TỌA): SẠCH SÁT</text>
+                  <text x="106" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#065f46">CÁT CẢ TỌA &amp; HƯỚNG</text>
+                  <line x1="106" y1="152" x2="106" y2="180" stroke="#059669" stroke-width="3.2" />
+                  <polygon points="99,173 113,173 106,184" fill="#059669" />
+                  <text x="106" y="203" text-anchor="middle" font-size="11.2" font-weight="800" fill="#065f46">Đón Nhất Bạch (1) / Bát Bạch (8)</text>
+                  <text x="106" y="222" text-anchor="middle" font-size="10.8" fill="#047857">Thuận lợi nhất năm 2027</text>
+                </g>
+
+                <g transform="translate(241, 14)">
+                  <rect width="212" height="242" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.2" />
+                  <rect x="0" y="0" width="212" height="34" rx="12" fill="#d97706" />
+                  <text x="106" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">2. BÁN CÁT (HƯỚNG NAM)</text>
+                  <rect x="20" y="44" width="172" height="26" rx="6" fill="#dc2626" />
+                  <text x="106" y="61" text-anchor="middle" font-size="10.8" font-weight="800" fill="#ffffff">TỌA BẮC: NGŨ HOÀNG (5)</text>
+                  <rect x="54" y="80" width="104" height="70" rx="6" fill="#ffffff" stroke="#b45309" stroke-width="2" />
+                  <rect x="93" y="116" width="26" height="34" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" />
+                  <text x="106" y="103" text-anchor="middle" font-size="10.8" font-weight="800" fill="#92400e">ĐƯỢC MẶT – PHẠM LƯNG</text>
+                  <line x1="106" y1="152" x2="106" y2="180" stroke="#16a34a" stroke-width="3.2" />
+                  <polygon points="99,173 113,173 106,184" fill="#16a34a" />
+                  <text x="106" y="203" text-anchor="middle" font-size="11" font-weight="800" fill="#166534">Nam đón Tứ Lục (Mộc sinh Hỏa)</text>
+                  <text x="106" y="222" text-anchor="middle" font-size="10.8" fill="#92400e">Mượn cung động thổ &amp; chế sát</text>
+                </g>
+
+                <g transform="translate(468, 14)">
+                  <rect width="212" height="242" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2" />
+                  <rect x="0" y="0" width="212" height="34" rx="12" fill="#dc2626" />
+                  <text x="106" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">3. ĐẠI KỴ TỌA TAM SÁT</text>
+                  <rect x="14" y="44" width="184" height="26" rx="6" fill="#7f1d1d" />
+                  <text x="106" y="61" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fde047">LƯNG TỌA: THÂN – DẬU – TUẤT</text>
+                  <rect x="54" y="80" width="104" height="70" rx="6" fill="#ffffff" stroke="#b91c1c" stroke-width="2" />
+                  <rect x="93" y="116" width="26" height="34" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.5" />
+                  <text x="106" y="100" text-anchor="middle" font-size="10.2" font-weight="800" fill="#991b1b">TAM SÁT + ĐÔ THIÊN</text>
+                  <text x="106" y="112" text-anchor="middle" font-size="9.5" fill="#991b1b">+ NHỊ HẮC (TÂY)</text>
+                  <line x1="106" y1="152" x2="106" y2="178" stroke="#dc2626" stroke-width="3.2" />
+                  <polygon points="99,171 113,171 106,182" fill="#dc2626" />
+                  <text x="106" y="203" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991b1b">Hướng Dần – Mão – Thìn</text>
+                  <text x="106" y="222" text-anchor="middle" font-size="10.8" fill="#7f1d1d">Đông thêm Thất Xích (7)</text>
+                </g>
+
+                <g transform="translate(695, 14)">
+                  <rect width="212" height="242" rx="12" fill="#fef2f2" stroke="#991b1b" stroke-width="2.4" />
+                  <rect x="0" y="0" width="212" height="34" rx="12" fill="#991b1b" />
+                  <text x="106" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">4. ĐẠI KỴ HƯỚNG BẮC</text>
+                  <rect x="54" y="54" width="104" height="72" rx="6" fill="#ffffff" stroke="#991b1b" stroke-width="2" />
+                  <rect x="93" y="92" width="26" height="34" fill="#fecaca" stroke="#991b1b" stroke-width="1.5" />
+                  <text x="106" y="80" text-anchor="middle" font-size="10.5" font-weight="800" fill="#7f1d1d">CỬA NẠP NGŨ HOÀNG</text>
+                  <line x1="106" y1="128" x2="106" y2="150" stroke="#991b1b" stroke-width="3.2" />
+                  <polygon points="99,144 113,144 106,154" fill="#991b1b" />
+                  <rect x="14" y="158" width="184" height="26" rx="6" fill="#991b1b" />
+                  <text x="106" y="175" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">NGŨ HOÀNG (5) CHIẾU THẲNG</text>
+                  <text x="106" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#7f1d1d">Tý hại Mùi • Quý khắc Đinh</text>
+                  <text x="106" y="222" text-anchor="middle" font-size="10.8" fill="#7f1d1d">Tránh động thổ Nhâm–Tý–Quý</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Bảng xếp hạng 8 hướng chữ to -->
+            <div class="overflow-x-auto rounded-2xl border border-stone-300 shadow-sm avoid-break">
+              <table class="w-full text-left border-collapse txt-table">
+                <thead>
+                  <tr class="bg-stone-800 text-amber-100">
+                    <th class="py-3.5 px-4 font-bold">Xếp hạng</th>
+                    <th class="py-3.5 px-4 font-bold">Hướng nhà (Mặt tiền)</th>
+                    <th class="py-3.5 px-4 font-bold">Sơn vị &amp; Độ số chuẩn</th>
+                    <th class="py-3.5 px-4 font-bold">Tọa sơn</th>
+                    <th class="py-3.5 px-4 font-bold">Luận giải &amp; Lưu ý thi công</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 bg-white">
+                  <tr class="bg-emerald-50/60">
+                    <td class="py-3.5 px-4 font-extrabold text-emerald-800">ĐẠI CÁT #1</td>
+                    <td class="py-3.5 px-4 font-bold">Tây Bắc (Càn)</td>
+                    <td class="py-3.5 px-4"><strong>Hợi</strong> (322,5°–337,5°)<br /><strong>Càn</strong> (307,5°–322,5°)<br /><span class="text-red-700 font-bold">Bỏ sơn Tuất (Tam Sát)</span></td>
+                    <td class="py-3.5 px-4">Đông Nam<br />(Tỵ, Tốn)</td>
+                    <td class="py-3.5 px-4">Hướng đón <strong>Nhất Bạch (1)</strong> vượng quan vận, quý nhân; Tọa đón <strong>Bát Bạch (8)</strong>. Riêng <strong>Tọa Tỵ hướng Hợi đạt 10/10</strong>. Chuẩn bị chặt hồ sơ, hợp đồng là vạn sự hanh thông.</td>
+                  </tr>
+                  <tr class="bg-emerald-50/40">
+                    <td class="py-3.5 px-4 font-extrabold text-emerald-800">ĐẠI CÁT #2</td>
+                    <td class="py-3.5 px-4 font-bold">Đông Nam (Tốn)</td>
+                    <td class="py-3.5 px-4"><strong>Tốn</strong> (127,5°–142,5°)<br /><strong>Tỵ</strong> (142,5°–157,5°)<br /><span class="text-red-700 font-bold">Bỏ sơn Thìn (Tọa Tuất)</span></td>
+                    <td class="py-3.5 px-4">Tây Bắc<br />(Càn, Hợi)</td>
+                    <td class="py-3.5 px-4"><strong>Đạt 10/10 cả 2 sơn Tốn &amp; Tỵ</strong> (sạch Ngũ Đại Sát lẫn Mộ Long Biến Vận). Tọa Nhất Bạch, Hướng Bát Bạch vượng điền sản bền vững.</td>
+                  </tr>
+                  <tr class="bg-teal-50/40">
+                    <td class="py-3.5 px-4 font-bold text-teal-800">KHÁ (Lọc sơn)</td>
+                    <td class="py-3.5 px-4 font-bold">Tây Nam (Khôn)</td>
+                    <td class="py-3.5 px-4"><strong>Sơn Khôn</strong><br />(217,5°–232,5°)<br /><span class="text-red-700 font-bold">Tránh Mùi &amp; Thân</span></td>
+                    <td class="py-3.5 px-4">Đông Bắc<br />(Sơn Cấn)</td>
+                    <td class="py-3.5 px-4">Đón <strong>Lục Bạch (6)</strong> (Thổ sinh Kim), Tọa Cấn sạch Đại Sát &amp; Mộ Vận. Cần chuẩn thủ tục pháp lý, an toàn giàn giáo và giữ hòa khí chế Tam Bích (3) ở Tọa Cấn.</td>
+                  </tr>
+                  <tr class="bg-amber-50/50">
+                    <td class="py-3.5 px-4 font-bold text-amber-800">BÁN CÁT</td>
+                    <td class="py-3.5 px-4 font-bold">Chính Nam (Ly)</td>
+                    <td class="py-3.5 px-4">Bính – Ngọ – Đinh<br />(157,5°–202,5°)</td>
+                    <td class="py-3.5 px-4">Chính Bắc<br />(Ngũ Hoàng)</td>
+                    <td class="py-3.5 px-4">Mặt tiền đón <strong>Tứ Lục (4)</strong> (Mộc sinh Hỏa) rất đẹp, nhưng lưng tựa Bắc bị <strong>Ngũ Hoàng (5)</strong> chiếu. Phải mượn cung cát động thổ, chế sát Tĩnh Kim và giám sát chặt an toàn lao động.</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3.5 px-4 font-bold text-orange-800">THẬN TRỌNG</td>
+                    <td class="py-3.5 px-4 font-bold">Chính Tây &amp; ĐB</td>
+                    <td class="py-3.5 px-4">Tây: Canh–Dậu–Tân<br />ĐB: Sửu–Cấn–Dần</td>
+                    <td class="py-3.5 px-4">Đông / TN</td>
+                    <td class="py-3.5 px-4"><strong>Chính Tây</strong> vướng Nhị Hắc + Tam Sát (nặng nhất sơn <strong>Dậu 262,5°–277,5°</strong> dính Đô Thiên). <strong>Đông Bắc</strong> vướng Tam Bích thị phi; sơn <strong>Sửu</strong> phạm Tuế Phá, sơn <strong>Dần</strong> phạm Tọa Thân (Tam Sát).</td>
+                  </tr>
+                  <tr class="bg-red-50/60">
+                    <td class="py-3.5 px-4 font-extrabold text-red-800">ĐẠI KỴ</td>
+                    <td class="py-3.5 px-4 font-bold">Chính Đông &amp; Bắc</td>
+                    <td class="py-3.5 px-4">Đông: Giáp–Mão–Ất<br />Bắc: Nhâm–Tý–Quý</td>
+                    <td class="py-3.5 px-4">Tây (3 Sát)<br />Nam</td>
+                    <td class="py-3.5 px-4"><strong>Chính Đông</strong> Hung Kép (mặt Thất Xích, lưng Tọa Tây gánh 3 đại sát). <strong>Chính Bắc</strong> đón thẳng Ngũ Hoàng (5), sơn Tý hại Mùi, sơn Quý khắc Đinh — không bất khả kháng thì nên dời năm.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ============================================================= -->
+          <!-- PHẦN 3: MỘ LONG BIẾN VẬN NĂM ĐINH MÙI 2027                    -->
+          <!-- ============================================================= -->
+          <section id="phan-3" class="scroll-mt-4">
+            <div class="flex items-center gap-3.5 border-b-2 border-imperial-gold/60 pb-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-imperial-red text-amber-100 font-heading text-lg font-bold flex items-center justify-center shrink-0">03</span>
+              <div>
+                <h2 class="font-heading txt-h2 font-bold text-imperial-redDark">
+                  LỚP KIỂM ĐỊNH CHUYÊN SÂU: MỘ LONG BIẾN VẬN NĂM ĐINH MÙI 2027
+                </h2>
+                <p class="txt-card text-stone-600">Theo <em>Hiệp Kỷ Biện Phương Thư</em> (chỉ xét <strong>TỌA SƠN</strong>): Năm Đinh Mùi nạp âm <strong>Thiên Hà Thủy</strong>. Chỉ kỵ <strong>Tuế khắc Mộ vận</strong>; còn Mộ vận khắc Tuế hoặc Tỷ hòa là ĐẠI CÁT!</p>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border-2 border-stone-300 bg-white p-5 sm:p-6 shadow-sm avoid-break">
+              <h3 class="font-heading txt-h3 font-bold text-stone-900 mb-3">
+                Hình 4: Sơ Đồ Ngũ Hành 4 Mộ Khố &amp; Cách Hóa Giải 13 Tọa Sơn Phạm Mộ Long Năm 2027
+              </h3>
+
+              <svg viewBox="0 0 900 315" class="w-full h-auto rounded-xl bg-stone-50 border border-stone-200 mb-4">
+                <rect x="275" y="14" width="350" height="56" rx="12" fill="#0369a1" stroke="#0c4a6e" stroke-width="2.2" />
+                <text x="450" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">THÁI TUẾ ĐINH MÙI 2027</text>
+                <text x="450" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#bae6fd">Nạp âm: THIÊN HÀ THỦY (THỦY) • Khởi Ngũ Tý: Canh Tý</text>
+
+                <line x1="340" y1="70" x2="118" y2="110" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="5,3" />
+                <line x1="412" y1="70" x2="342" y2="110" stroke="#059669" stroke-width="2.6" />
+                <line x1="488" y1="70" x2="562" y2="110" stroke="#0284c7" stroke-width="2.6" />
+                <line x1="560" y1="70" x2="782" y2="110" stroke="#64748b" stroke-width="2.6" />
+
+                <g transform="translate(12, 110)">
+                  <rect width="215" height="192" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2" />
+                  <rect width="215" height="34" rx="12" fill="#dc2626" />
+                  <text x="107" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">MỘ THÌN: GIÁP THÌN (HỎA)</text>
+                  <text x="107" y="53" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b91c1c">TUẾ (Thủy) KHẮC MỘ (Hỏa)</text>
+                  <rect x="14" y="61" width="187" height="24" rx="6" fill="#fee2e2" stroke="#ef4444" />
+                  <text x="107" y="77" text-anchor="middle" font-size="10.8" font-weight="800" fill="#991b1b">PHẠM MỘ LONG SÁT (13 SƠN)</text>
+                  <text x="107" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#44403c">Thủy: Giáp, Dần, Thìn, Tốn,</text>
+                  <text x="107" y="116" text-anchor="middle" font-size="10.2" font-weight="700" fill="#44403c">Tuất, Tý (Khảm), Tân, Thân</text>
+                  <text x="107" y="134" text-anchor="middle" font-size="10.2" font-weight="700" fill="#44403c">Thổ: Sửu, Quý, Khôn, Canh, Mùi</text>
+                  <rect x="10" y="152" width="195" height="28" rx="6" fill="#dcfce7" stroke="#16a34a" />
+                  <text x="107" y="170" text-anchor="middle" font-size="10.6" font-weight="800" fill="#166534">Hóa giải: Ngày Nạp âm MỘC</text>
+                </g>
+
+                <g transform="translate(239, 110)">
+                  <rect width="206" height="192" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+                  <rect width="206" height="34" rx="12" fill="#059669" />
+                  <text x="103" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">MỘ SỬU: TÂN SỬU (THỔ)</text>
+                  <text x="103" y="53" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">MỘ (Thổ) KHẮC TUẾ (Thủy)</text>
+                  <rect x="12" y="61" width="182" height="24" rx="6" fill="#d1fae5" stroke="#10b981" />
+                  <text x="103" y="77" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">ĐẶC BIỆT CÁT (CHỦ KHẮC KHÁCH)</text>
+                  <text x="103" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1917">4 Tọa sơn hành Kim:</text>
+                  <text x="103" y="126" text-anchor="middle" font-size="13" font-weight="800" fill="#047857">CÀN • HỢI • ĐINH</text>
+                  <text x="103" y="143" text-anchor="middle" font-size="10.5" fill="#991b1b">(Dậu bỏ vì Tam Sát)</text>
+                  <rect x="12" y="152" width="182" height="28" rx="6" fill="#059669" />
+                  <text x="103" y="170" text-anchor="middle" font-size="10.6" font-weight="800" fill="#ffffff">Tọa Càn / Hợi đạt 10/10</text>
+                </g>
+
+                <g transform="translate(457, 110)">
+                  <rect width="206" height="192" rx="12" fill="#f0f9ff" stroke="#0284c7" stroke-width="2.2" />
+                  <rect width="206" height="34" rx="12" fill="#0284c7" />
+                  <text x="103" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">MỘ MÙI: ĐINH MÙI (THỦY)</text>
+                  <text x="103" y="53" text-anchor="middle" font-size="11.5" font-weight="800" fill="#075985">TUẾ (Thủy) = MỘ (Thủy)</text>
+                  <rect x="18" y="61" width="170" height="24" rx="6" fill="#e0f2fe" stroke="#38bdf8" />
+                  <text x="103" y="77" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0369a1">TỶ HÒA – SẠCH MỘ VẬN</text>
+                  <text x="103" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1917">3 Tọa sơn hành Mộc:</text>
+                  <text x="103" y="126" text-anchor="middle" font-size="13" font-weight="800" fill="#0369a1">TỴ • CẤN</text>
+                  <text x="103" y="143" text-anchor="middle" font-size="10.5" fill="#991b1b">(Mão lưu ý Thất Xích)</text>
+                  <rect x="12" y="152" width="182" height="28" rx="6" fill="#0284c7" />
+                  <text x="103" y="170" text-anchor="middle" font-size="10.6" font-weight="800" fill="#ffffff">Tọa Tỵ (10/10) • Cấn (Khá)</text>
+                </g>
+
+                <g transform="translate(675, 110)">
+                  <rect width="213" height="192" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="2.2" />
+                  <rect width="213" height="34" rx="12" fill="#475569" />
+                  <text x="106" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">MỘ TUẤT: CANH TUẤT (KIM)</text>
+                  <text x="106" y="53" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">MỘ (Kim) SINH TUẾ (Thủy)</text>
+                  <rect x="18" y="61" width="177" height="24" rx="6" fill="#e2e8f0" stroke="#94a3b8" />
+                  <text x="106" y="77" text-anchor="middle" font-size="10.8" font-weight="800" fill="#334155">BÌNH HÒA – KHÔNG PHẠM</text>
+                  <text x="106" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1917">4 Tọa sơn hành Hỏa:</text>
+                  <text x="106" y="126" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">NGỌ • BÍNH • ẤT</text>
+                  <text x="106" y="143" text-anchor="middle" font-size="10.5" fill="#991b1b">(Nhâm bỏ vì Ngũ Hoàng)</text>
+                  <rect x="12" y="152" width="189" height="28" rx="6" fill="#64748b" />
+                  <text x="106" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">Xét thêm Ngũ Sát &amp; Cửu Tinh</text>
+                </g>
+              </svg>
+
+              <div class="p-4 sm:p-5 rounded-xl bg-emerald-50 border border-emerald-300 txt-card text-emerald-950">
+                <p class="font-bold text-emerald-900 mb-2">CHỐT TINH HOA KHI PHỐI HỢP HUYỀN KHÔNG + NGŨ ĐẠI SÁT + MỘ LONG BIẾN VẬN:</p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li><strong>3 Sơn Hướng Đạt Chuẩn 10/10:</strong> <strong>Tọa Càn hướng Tốn</strong>, <strong>Tọa Hợi hướng Tỵ</strong> (Đông Nam) và <strong>Tọa Tỵ hướng Hợi</strong> (Tây Bắc).</li>
+                  <li><strong>Đạt 9/10:</strong> <strong>Tọa Tốn hướng Càn</strong> (Tây Bắc) — đẹp toàn diện Huyền Không &amp; Ngũ Sát; khi xem ngày động thổ chọn ngày giờ nạp âm <strong>hành Mộc</strong> để thông quan <em>Thủy (Năm) → Mộc (Ngày) → Hỏa (Mộ Thìn)</em> là đạt 10/10.</li>
+                  <li><strong>Nguyên tắc Trạch Nhật:</strong> Khi lập ngày khởi công thực tế cần phối hợp gia giảm thần sát theo đúng việc (<em>Đại/Tiểu Nguyệt Kiến, Bính Đinh Độc Hỏa, Kim Thần Thất Sát, Đả Đầu Hỏa Sát, Quan Phù Sát</em>).</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================= -->
+          <!-- PHẦN 4: PHÂN LOẠI TUỔI XÂY NHÀ & QUY CHUẨN MƯỢN TUỔI 2027     -->
+          <!-- ============================================================= -->
+          <section id="phan-4" class="scroll-mt-4">
+            <div class="flex items-center gap-3.5 border-b-2 border-imperial-gold/60 pb-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-imperial-red text-amber-100 font-heading text-lg font-bold flex items-center justify-center shrink-0">04</span>
+              <div>
+                <h2 class="font-heading txt-h2 font-bold text-imperial-redDark">
+                  PHÂN LOẠI TUỔI XÂY NHÀ &amp; QUY CHUẨN MƯỢN TUỔI NĂM ĐINH MÙI 2027
+                </h2>
+                <p class="txt-card text-stone-600">Kiểm tra trọn bộ 4 hạn: <strong>Tam Tai – Kim Lâu – Hoang Ốc – Thái Tuế</strong> (Tuổi mụ 2027 = 2027 − Năm sinh + 1).</p>
+              </div>
+            </div>
+
+            <!-- Công cụ tra cứu tức thì tuổi 2027 -->
+            <div class="no-print rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 p-5 mb-6 shadow-sm">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div>
+                  <h3 class="font-heading txt-h3 font-bold text-amber-950">Công Cụ Tra Cứu Tức Thì Tuổi Xây Nhà 2027</h3>
+                  <p class="txt-small text-stone-600">Nhập bất kỳ năm sinh nào (VD: 1976, 1984, 1988, 1991...) để soi ngay 4 hạn trước mặt người nghe.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="birth-year-input" type="number" min="1935" max="2012" value="1988" class="w-28 px-3 py-2 rounded-xl border border-amber-500 bg-white text-base font-extrabold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                  <button type="button" onclick="checkAge2027()" class="px-5 py-2.5 rounded-xl bg-imperial-red hover:bg-imperial-redDark text-white text-sm font-bold shadow cursor-pointer">
+                    Kiểm Tra Tuổi
+                  </button>
+                </div>
+              </div>
+              <div id="age-result-box" class="mt-3.5 p-4 rounded-xl bg-white border border-amber-200 txt-card"></div>
+            </div>
+
+            <!-- 3 cột phân nhóm tuổi chữ to rõ -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6 avoid-break">
+              <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-500 p-5 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between border-b border-emerald-200 pb-2.5 mb-3">
+                  <h3 class="font-heading txt-h3 font-bold text-emerald-950">1. Tuổi ĐẠI CÁT (Sạch 4 Hạn)</h3>
+                  <span class="px-2.5 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold shrink-0">SỐ 1</span>
+                </div>
+                <p class="txt-small text-emerald-900 mb-3">Tự xây cực vượng &amp; là <strong>ứng viên số 1 để mượn tuổi</strong>:</p>
+                <div class="space-y-2.5 txt-small flex-1">
+                  <div class="p-3 rounded-xl bg-white border border-emerald-200">
+                    <strong class="text-emerald-900 text-base">1952 (Nhâm Thìn – 76t)</strong>
+                    <p class="text-stone-700">Hoang Ốc: <em>Nhất Cát</em> • Sạch 4 hạn</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-emerald-200">
+                    <strong class="text-emerald-900 text-base">1969 (Kỷ Dậu – 59t)</strong>
+                    <p class="text-stone-700">Hoang Ốc: <em>Nhì Nghi</em> • Vượng tài lộc</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-emerald-200">
+                    <strong class="text-emerald-900 text-base">1976 (Bính Thìn – 52t)</strong>
+                    <p class="text-stone-700">Hoang Ốc: <em>Nhất Cát</em> • Đẹp hàng đầu</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-emerald-200">
+                    <strong class="text-emerald-900 text-base">1988 (Mậu Thìn – 40t)</strong>
+                    <p class="text-stone-700">Hoang Ốc: <em>Tứ Tấn Tài</em> • Vượng tiền tài</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-amber-50 border-2 border-amber-400 p-5 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between border-b border-amber-200 pb-2.5 mb-3">
+                  <h3 class="font-heading txt-h3 font-bold text-amber-950">2. Tuổi XÂY ĐƯỢC (Thái Tuế)</h3>
+                  <span class="px-2.5 py-0.5 rounded bg-amber-600 text-white text-xs font-bold shrink-0">CHỌN NGÀY</span>
+                </div>
+                <p class="txt-small text-stone-700 mb-3">Sạch 3 hạn chính (Tam Tai – Kim Lâu – Hoang Ốc) nhưng phân cấp Thái Tuế:</p>
+                <div class="space-y-2.5 txt-small flex-1">
+                  <div class="p-3 rounded-xl bg-white border border-amber-200">
+                    <strong class="text-emerald-800 text-base">Tốt (Hại Thái Tuế nhẹ):</strong>
+                    <p class="text-stone-700 mt-0.5"><strong>1960 (Canh Tý – 68t)</strong> – Nhì Nghi. Xây tốt hoặc cho mượn tuổi ổn.</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-amber-200">
+                    <strong class="text-amber-800 text-base">Khá (Hình/Phá Thái Tuế):</strong>
+                    <p class="text-stone-700 mt-0.5"><strong>1958, 1970, 1994, 2006 (Tuổi Tuất)</strong>. Tự xây được nhưng chú ý hợp đồng, thợ thuyền.</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-orange-200">
+                    <strong class="text-orange-800 text-base">Cân nhắc (Xung Thái Tuế):</strong>
+                    <p class="text-stone-700 mt-0.5"><strong>1961, 1985, 1997 (Tuổi Sửu)</strong>. Không nên ưu tiên dùng cho mượn tuổi.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-red-50 border-2 border-red-400 p-5 shadow-sm flex flex-col">
+                <div class="flex items-center justify-between border-b border-red-200 pb-2.5 mb-3">
+                  <h3 class="font-heading txt-h3 font-bold text-red-950">3. Tuổi KỴ Đứng Động Thổ</h3>
+                  <span class="px-2.5 py-0.5 rounded bg-red-700 text-white text-xs font-bold shrink-0">MƯỢN TUỔI</span>
+                </div>
+                <p class="txt-small text-stone-700 mb-3">Nên dời năm hoặc làm đúng lễ mượn tuổi nếu rơi vào 1 trong 3 hạn:</p>
+                <div class="space-y-2.5 txt-small flex-1">
+                  <div class="p-3 rounded-xl bg-white border border-red-200">
+                    <strong class="text-red-900 text-base">Phạm Tam Tai (Hợi – Mão – Mùi):</strong>
+                    <p class="text-stone-700 mt-0.5">1963, 1967, 1971, 1975, 1979, 1983, 1987, 1991, 1995, 1999. <em>(Tuổi Mùi thêm Trực Thái Tuế).</em></p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-red-200">
+                    <strong class="text-red-900 text-base">Phạm Kim Lâu (Dư 1, 3, 6, 8):</strong>
+                    <p class="text-stone-700 mt-0.5">1973, 1977, 1980, 1982, 1984, 1986, 1989, 1993, 2000...</p>
+                  </div>
+                  <div class="p-3 rounded-xl bg-white border border-red-200">
+                    <strong class="text-red-900 text-base">Hoang Ốc Xấu (Tam / Ngũ / Lục):</strong>
+                    <p class="text-stone-700 mt-0.5">1972, 1974, 1978, 1981, 1990, 1992, 1996, 1998...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- HÌNH 5: QUY TRÌNH MƯỢN TUỔI 3 BƯỚC -->
+            <div class="rounded-2xl border border-amber-300 bg-imperial-goldLight/60 p-5 avoid-break">
+              <h3 class="font-heading txt-h3 font-bold text-amber-950 mb-3">
+                Hình 5: Quy Trình 3 Bước Mượn Tuổi Chuẩn Cổ Truyền (Đủ Lễ – Đúng Khí)
+              </h3>
+              <svg viewBox="0 0 900 170" class="w-full h-auto rounded-xl bg-white border border-amber-200">
+                <rect x="14" y="16" width="268" height="138" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="2.2" />
+                <circle cx="40" cy="42" r="15" fill="#d97706" />
+                <text x="40" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">1</text>
+                <text x="64" y="47" font-size="12.5" font-weight="800" fill="#92400e">CHỌN NGƯỜI &amp; BÁN ĐẤT</text>
+                <text x="26" y="75" font-size="11.2" fill="#44403c">• Nam giới tuổi 1952, 1969, 1976, 1988.</text>
+                <text x="26" y="95" font-size="11.2" fill="#44403c">• Sạch tang chế, chưa cho ai khác mượn.</text>
+                <text x="26" y="115" font-size="11.2" fill="#44403c">• Không lục xung với địa chi chủ nhà.</text>
+                <text x="26" y="137" font-size="11.2" font-weight="800" fill="#92400e">→ Viết giấy bán đất tượng trưng dâng lễ.</text>
+
+                <line x1="286" y1="85" x2="314" y2="85" stroke="#b45309" stroke-width="3.2" />
+                <polygon points="308,77 320,85 308,93" fill="#b45309" />
+
+                <rect x="322" y="16" width="268" height="138" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.2" />
+                <circle cx="348" cy="42" r="15" fill="#b91c1c" />
+                <text x="348" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">2</text>
+                <text x="372" y="47" font-size="12.5" font-weight="800" fill="#7f1d1d">ĐỘNG THỔ – ĐỔ MÁI – CẤT NÓC</text>
+                <text x="334" y="75" font-size="11.2" fill="#44403c">• Người mượn tuổi khấn vái &amp; bổ nhát cuốc</text>
+                <text x="334" y="93" font-size="11.2" fill="#44403c">  đầu tiên, đặt viên gạch mở móng.</text>
+                <text x="334" y="115" font-size="11.2" font-weight="800" fill="#991b1b">• BẮT BUỘC: Gia chủ lánh mặt khỏi đất</text>
+                <text x="334" y="137" font-size="11.2" font-weight="800" fill="#991b1b">  tối thiểu 50m trong suốt giờ hành lễ.</text>
+
+                <line x1="594" y1="85" x2="622" y2="85" stroke="#047857" stroke-width="3.2" />
+                <polygon points="616,77 628,85 616,93" fill="#047857" />
+
+                <rect x="630" y="16" width="256" height="138" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.2" />
+                <circle cx="656" cy="42" r="15" fill="#059669" />
+                <text x="656" y="47" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">3</text>
+                <text x="680" y="47" font-size="12.5" font-weight="800" fill="#065f46">CHUỘC NHÀ &amp; NHẬP TRẠCH</text>
+                <text x="642" y="75" font-size="11.2" fill="#44403c">• Nhà hoàn thiện, chọn ngày hợp tuổi chủ.</text>
+                <text x="642" y="95" font-size="11.2" fill="#44403c">• Làm giấy chuộc lại nhà (giá tượng trưng</text>
+                <text x="642" y="113" font-size="11.2" fill="#44403c">  cao hơn giá bán) để kết thúc mượn tuổi.</text>
+                <text x="642" y="137" font-size="11.2" font-weight="800" fill="#065f46">→ Gia chủ tự tay làm lễ Nhập Trạch.</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- ============================================================= -->
+          <!-- PHẦN 5: HÓA GIẢI 9 CUNG PHI TINH 2027 CHO NHÀ ĐANG Ở         -->
+          <!-- ============================================================= -->
+          <section id="phan-5" class="scroll-mt-4">
+            <div class="flex items-center gap-3.5 border-b-2 border-imperial-gold/60 pb-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-imperial-red text-amber-100 font-heading text-lg font-bold flex items-center justify-center shrink-0">05</span>
+              <div>
+                <h2 class="font-heading txt-h2 font-bold text-imperial-redDark">
+                  BẢN ĐỒ HÓA GIẢI &amp; KÍCH HOẠT 9 CUNG PHI TINH 2027 (NHÀ ĐANG Ở)
+                </h2>
+                <p class="txt-card text-stone-600">Áp dụng theo <strong>Đại Thái Cực</strong> (cả ngôi nhà chia 9 ô) và <strong>Tiểu Thái Cực</strong> (từng phòng). Trọng tâm: <strong>Cửa chính → Phòng ngủ → Bếp → Ban thờ</strong>.</p>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 rounded-xl bg-red-50 border-l-4 border-red-700 txt-card text-red-950 mb-5 avoid-break">
+              <strong>2 NGUYÊN TẮC AN TOÀN BẮT BUỘC KHI BÀI TRÍ PHONG THỦY NĂM 2027:</strong>
+              <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                <li><strong>Cấm khoan đục, đóng đinh, đập phá</strong> tại 5 khu vực phạm Ngũ Đại Sát (<strong>Chính Bắc, Chính Tây, Tây Nam [Mùi–Thân], Đông Bắc [Sửu], và góc Tuất Tây Bắc</strong>). Treo đồ hóa giải nên đặt tĩnh trên kệ hoặc dùng móc dán cường lực.</li>
+                <li><strong>Chỉ dùng vật phẩm tự nhiên, thanh khiết và Tĩnh khí</strong> (đồng nguyên chất, nước lọc sạch, cây thủy sinh, thảm/đèn ánh sáng dịu) — an toàn sức khỏe và không kích động sát khí.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border-2 border-stone-300 bg-imperial-parchment/80 p-4 sm:p-5 avoid-break">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 class="font-heading txt-h3 font-bold text-stone-900">
+                  Hình 6: Sơ Đồ 9 Cung Lưu Niên Đinh Mùi 2027 &amp; Pháp Khí Chuẩn Chính Tông
+                </h3>
+                <span class="txt-small font-bold text-stone-700">Định hướng: <strong>Nam Trên – Bắc Dưới – Đông Trái – Tây Phải</strong></span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 txt-small">
+                <!-- ĐÔNG NAM -->
+                <div class="rounded-xl bg-emerald-50 border-2 border-emerald-500 p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                      <span class="font-extrabold text-emerald-950">ĐÔNG NAM (Tốn)</span>
+                      <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold shrink-0">8 • Tả Phù</span>
+                    </div>
+                    <p class="font-bold text-emerald-900 mb-1.5">Bát Bạch (Thổ) — Chính Tài</p>
+                    <p class="text-stone-700 mb-3">Vận 9 chuyển thoái khí nhưng vẫn vượng điền sản, tích lũy bền. Tốn Mộc khắc Thổ nhẹ nên tài đến hơi chậm.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-emerald-200 text-emerald-950">
+                    <strong>Hóa giải thông quan:</strong> Dùng <strong>đèn ánh sáng vàng ấm</strong> hoặc sắc đỏ/tím ấm nhẹ (<em>Mộc → Hỏa → Thổ</em>).
+                  </div>
+                </div>
+
+                <!-- CHÍNH NAM -->
+                <div class="rounded-xl bg-amber-50 border-2 border-amber-400 p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                      <span class="font-extrabold text-amber-950">CHÍNH NAM (Ly)</span>
+                      <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-bold shrink-0">4 • Văn Khúc</span>
+                    </div>
+                    <p class="font-bold text-amber-900 mb-1.5">Tứ Lục (Mộc) — Văn Xương</p>
+                    <p class="text-stone-700 mb-3">Mộc sinh Hỏa rất lợi học hành, thi cử, sáng tạo, danh tiếng. Đề phòng nóng nảy nếu nhà gốc vướng sát tinh.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-amber-200 text-amber-950">
+                    <strong>Bài trí chuẩn:</strong> Giữ sạch thoáng, kê bàn học, đặt <strong>Tháp Văn Xương / 4 cành trúc xanh</strong> (tránh đèn đỏ gắt).
+                  </div>
+                </div>
+
+                <!-- TÂY NAM -->
+                <div class="rounded-xl bg-orange-50 border-2 border-red-400 p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                      <span class="font-extrabold text-red-950">TÂY NAM (Khôn)</span>
+                      <span class="px-2 py-0.5 rounded bg-amber-700 text-white text-xs font-bold shrink-0">6 • Vũ Khúc</span>
+                    </div>
+                    <p class="font-bold text-red-800 mb-1.5">Lục Bạch (Kim) • <span class="underline">Cấm khoan đục</span></p>
+                    <p class="text-stone-700 mb-3">Thổ sinh Kim tốt cho uy quyền, thưởng dự án, hoa hồng hợp pháp. Vướng Thái Tuế (Mùi) &amp; Tam Sát (Thân).</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-orange-200 text-stone-800">
+                    <strong>Bài trí chuẩn:</strong> Đặt <strong>gốm sứ / thạch anh vàng</strong> ở vị trí tĩnh; tuyệt đối <strong>không đập phá sửa chữa</strong>.
+                  </div>
+                </div>
+
+                <!-- CHÍNH ĐÔNG -->
+                <div class="rounded-xl bg-rose-50 border-2 border-rose-400 p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                      <span class="font-extrabold text-rose-950">CHÍNH ĐÔNG (Chấn)</span>
+                      <span class="px-2 py-0.5 rounded bg-rose-700 text-white text-xs font-bold shrink-0">7 • Phá Quân</span>
+                    </div>
+                    <p class="font-bold text-rose-900 mb-1.5">Thất Xích (Kim) — Khẩu Thiệt</p>
+                    <p class="text-stone-700 mb-3">Kim khắc Mộc dễ sinh tranh cãi, tiểu nhân, trộm cắp, thương tích kim khí; chú ý sức khỏe trưởng nam.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-rose-200 text-rose-950">
+                    <strong>Hóa giải (Thủy thông quan):</strong> Đặt <strong>bình nước lọc sạch tĩnh</strong> (màu xanh/đen) hoặc <strong>3–4 cành trúc thủy sinh</strong>.
+                  </div>
+                </div>
+
+                <!-- TRUNG CUNG -->
+                <div class="rounded-xl bg-gradient-to-br from-amber-100 to-orange-100 border-2 border-imperial-gold p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                      <span class="font-extrabold text-imperial-redDark">TRUNG CUNG</span>
+                      <span class="px-2 py-0.5 rounded bg-imperial-red text-amber-100 text-xs font-bold shrink-0">9 • Hữu Bật</span>
+                    </div>
+                    <p class="font-bold text-amber-950 mb-1.5">Cửu Tử (Hỏa) — Đương Vận 9</p>
+                    <p class="text-stone-800 mb-3">Chủ hỷ sự, sáng tạo, danh tiếng, minh bạch và cơ hội phát triển mới cho cả gia đình.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white/90 border border-amber-300 text-stone-900">
+                    <strong>Bài trí chuẩn:</strong> Giữ <strong>sạch sẽ, sáng sủa, thoáng đãng</strong>; đèn ấm nhẹ. Tránh quạt xoay mạnh làm tán khí Thái Cực.
+                  </div>
+                </div>
+
+                <!-- CHÍNH TÂY -->
+                <div class="rounded-xl bg-red-100/90 border-2 border-red-700 p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                      <span class="font-extrabold text-red-950">CHÍNH TÂY (Đoài)</span>
+                      <span class="px-2 py-0.5 rounded bg-red-900 text-white text-xs font-bold shrink-0">2 • Cự Môn</span>
+                    </div>
+                    <p class="font-bold text-red-900 mb-1.5">Nhị Hắc + 3 Sát + Đô Thiên • <span class="underline">CẤM ĐỘNG</span></p>
+                    <p class="text-stone-800 mb-3">Hội tụ 3 đại sát nên rất kỵ ồn ào, đào bới; dễ phát bệnh tiêu hóa, thương tích, nóng nảy.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-red-300 text-red-950">
+                    <strong>Hóa giải Tĩnh Kim:</strong> Đặt <strong>Hồ lô đồng mở nắp</strong>, <strong>6 đồng xu Lục Đế</strong>, thảm trắng/ghi. Giữ yên tĩnh, tránh màu đỏ.
+                  </div>
+                </div>
+
+                <!-- ĐÔNG BẮC -->
+                <div class="rounded-xl bg-rose-50 border-2 border-red-400 p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                      <span class="font-extrabold text-red-950">ĐÔNG BẮC (Cấn)</span>
+                      <span class="px-2 py-0.5 rounded bg-red-700 text-white text-xs font-bold shrink-0">3 • Lộc Tốn</span>
+                    </div>
+                    <p class="font-bold text-red-900 mb-1.5">Tam Bích + Tuế Phá (Sửu) • <span class="underline">Cấm đục</span></p>
+                    <p class="text-stone-700 mb-3">Mộc khắc Thổ gây thị phi, tranh chấp, vạ miệng, kiện tụng, bệnh gan mật – tay chân.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-red-200 text-red-950">
+                    <strong>Hóa giải hành Hỏa:</strong> Trải <strong>thảm màu đỏ</strong> hoặc đặt <strong>đèn đỏ tĩnh</strong> (<em>Mộc → Hỏa → Cấn Thổ</em>).
+                  </div>
+                </div>
+
+                <!-- CHÍNH BẮC -->
+                <div class="rounded-xl bg-red-100 border-2 border-red-800 p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                      <span class="font-extrabold text-red-950">CHÍNH BẮC (Khảm)</span>
+                      <span class="px-2 py-0.5 rounded bg-red-900 text-white text-xs font-bold shrink-0">5 • Liêm Trinh</span>
+                    </div>
+                    <p class="font-bold text-red-900 mb-1.5">Ngũ Hoàng Đại Sát • <span class="underline">NGUY HIỂM NHẤT</span></p>
+                    <p class="text-stone-800 mb-3">Đệ nhất hung tinh, dễ phát tai nạn, bệnh nặng, phá tài khi bị rung động, khoan đục hoặc kích đỏ.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-red-300 text-red-950">
+                    <strong>Hóa giải Tĩnh Kim:</strong> <strong>6 đồng xu Lục Đế</strong>, <strong>hồ lô đồng đặc</strong>, thảm xám/trắng hoặc <em>An Nhẫn Thủy</em>. Giữ tĩnh tuyệt đối.
+                  </div>
+                </div>
+
+                <!-- TÂY BẮC -->
+                <div class="rounded-xl bg-emerald-50 border-2 border-emerald-600 p-4 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-1 mb-1.5">
+                      <span class="font-extrabold text-emerald-950">TÂY BẮC (Càn)</span>
+                      <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold shrink-0">1 • Tham Lang</span>
+                    </div>
+                    <p class="font-bold text-emerald-900 mb-1.5">Nhất Bạch (Thủy) — Quan Lộc</p>
+                    <p class="text-stone-700 mb-3">Cung đẹp bậc nhất năm 2027: đại lợi thăng tiến, thi cử, ngoại giao, ký kết hanh thông.</p>
+                  </div>
+                  <div class="p-2.5 rounded-lg bg-white border border-emerald-200 text-emerald-950">
+                    <strong>Kích hoạt (góc Càn–Hợi):</strong> Đặt <strong>vật phẩm kim loại / ấn thăng quan</strong> (<em>Kim sinh Thủy</em>). Tránh khoan góc Tuất.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================= -->
+          <!-- PHẦN 6: GIẢI PHÁP THỰC CHIẾN KHI MẢNH ĐẤT KHÔNG ĐƯỢC HƯỚNG   -->
+          <!-- ============================================================= -->
+          <section id="phan-6" class="scroll-mt-4">
+            <div class="flex items-center gap-3.5 border-b-2 border-imperial-gold/60 pb-3 mb-5">
+              <span class="w-10 h-10 rounded-xl bg-imperial-red text-amber-100 font-heading text-lg font-bold flex items-center justify-center shrink-0">06</span>
+              <div>
+                <h2 class="font-heading txt-h2 font-bold text-imperial-redDark">
+                  GIẢI PHÁP HÓA GIẢI THỰC CHIẾN KHI MẢNH ĐẤT KHÔNG ĐƯỢC HƯỚNG
+                </h2>
+                <p class="txt-card text-stone-600">Đất cố định mặt tiền không xoay được — Chuyên gia phải tách rạch ròi <strong>2 kịch bản</strong> để bốc đúng thuốc.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 avoid-break">
+              <div class="rounded-2xl border-2 border-red-300 bg-white p-5 shadow-sm">
+                <h3 class="font-heading txt-h3 font-bold text-imperial-redDark mb-1">
+                  Hình 7A: "Mượn Cung Cát Động Thổ" (Đất Phạm Sát 2027)
+                </h3>
+                <p class="txt-small text-stone-600 mb-3">Áp dụng khi bắt buộc khởi công năm 2027 trên đất phạm Bắc, Tây, Đông Bắc hoặc Tây Nam.</p>
+
+                <svg viewBox="0 0 440 250" class="w-full h-auto rounded-xl bg-stone-50 border border-stone-200 mb-3">
+                  <rect x="20" y="24" width="210" height="196" rx="8" fill="#ffffff" stroke="#44403c" stroke-width="2.5" />
+                  <line x1="90" y1="24" x2="90" y2="220" stroke="#a8a29e" stroke-dasharray="4,3" />
+                  <line x1="160" y1="24" x2="160" y2="220" stroke="#a8a29e" stroke-dasharray="4,3" />
+                  <line x1="20" y1="89" x2="230" y2="89" stroke="#a8a29e" stroke-dasharray="4,3" />
+                  <line x1="20" y1="154" x2="230" y2="154" stroke="#a8a29e" stroke-dasharray="4,3" />
+
+                  <rect x="22" y="26" width="66" height="61" fill="#bbf7d0" />
+                  <text x="55" y="47" text-anchor="middle" font-size="10.2" font-weight="800" fill="#14532d">ĐÔNG NAM</text>
+                  <text x="55" y="62" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803d">Bát Bạch (8)</text>
+                  <text x="55" y="78" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">★ BỔ CUỐC #1</text>
+
+                  <rect x="162" y="156" width="66" height="62" fill="#a7f3d0" />
+                  <text x="195" y="177" text-anchor="middle" font-size="10.2" font-weight="800" fill="#064e3b">TÂY BẮC</text>
+                  <text x="195" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#047857">Càn – Hợi (1)</text>
+                  <text x="195" y="208" text-anchor="middle" font-size="9.5" font-weight="800" fill="#065f46">★ BỔ CUỐC #2</text>
+
+                  <rect x="92" y="156" width="66" height="62" fill="#fecaca" />
+                  <text x="125" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">BẮC (5)</text>
+                  <text x="125" y="200" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7f1d1d">✕ CẤM MỞ ĐẦU</text>
+
+                  <rect x="162" y="91" width="66" height="61" fill="#fecaca" />
+                  <text x="195" y="117" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">TÂY (Sát)</text>
+                  <text x="195" y="135" text-anchor="middle" font-size="9.2" font-weight="800" fill="#7f1d1d">✕ CẤM MỞ ĐẦU</text>
+
+                  <text x="125" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#57534e">NAM</text>
+                  <text x="125" y="238" text-anchor="middle" font-size="10.5" font-weight="800" fill="#57534e">BẮC</text>
+
+                  <text x="244" y="40" font-size="11.5" font-weight="800" fill="#991b1b">3 BƯỚC CHẾ SÁT ĐỘNG THỔ:</text>
+                  <text x="244" y="64" font-size="10.8" font-weight="800" fill="#1c1917">1. Chia đất 9 ô (Cửu Cung):</text>
+                  <text x="244" y="81" font-size="10.2" fill="#44403c">Đặt lễ &amp; bổ nhát cuốc đầu tiên</text>
+                  <text x="244" y="96" font-size="10.2" fill="#44403c">tại Đông Nam hoặc Càn–Hợi.</text>
+
+                  <text x="244" y="123" font-size="10.8" font-weight="800" fill="#1c1917">2. Đáo Sơn Đáo Hướng:</text>
+                  <text x="244" y="140" font-size="10.2" fill="#44403c">Chọn ngày giờ có Thái Dương,</text>
+                  <text x="244" y="155" font-size="10.2" fill="#44403c">Thiên Đức đáo sơn để áp hung.</text>
+
+                  <text x="244" y="182" font-size="10.8" font-weight="800" fill="#1c1917">3. Chuyển Sơn (đất rộng):</text>
+                  <text x="244" y="199" font-size="10.2" fill="#44403c">Xoay nhẹ trục cửa chính vài độ</text>
+                  <text x="244" y="214" font-size="10.2" fill="#44403c">sang sơn sạch (VD: Tuất → Càn).</text>
+                </svg>
+
+                <p class="txt-card text-stone-700">
+                  <strong>Chế sát Ngũ hành:</strong> Với hướng phạm <strong>Ngũ Hoàng (Bắc)</strong> hoặc <strong>Nhị Hắc – Đô Thiên (Tây)</strong> (Thổ), luôn dùng <strong>hành Kim tĩnh</strong> (đồng nguyên chất) để tiết khí (<em>Thổ sinh Kim</em>), không xếp nhiều nước sau lưng tọa sơn.
+                </p>
+              </div>
+
+              <div class="rounded-2xl border-2 border-emerald-300 bg-white p-5 shadow-sm">
+                <h3 class="font-heading txt-h3 font-bold text-imperial-jade mb-1">
+                  Hình 7B: "Đa Cát Thắng Tiểu Hung" (Không Hợp Mệnh Chủ)
+                </h3>
+                <p class="txt-small text-stone-600 mb-3">Áp dụng khi gia chủ Đông Tứ Mệnh ở nhà Tây Tứ Trạch (hoặc ngược lại) — hóa giải nội cục.</p>
+
+                <svg viewBox="0 0 440 250" class="w-full h-auto rounded-xl bg-stone-50 border border-stone-200 mb-3">
+                  <rect x="20" y="22" width="218" height="202" rx="8" fill="#ffffff" stroke="#065f46" stroke-width="2.5" />
+
+                  <rect x="32" y="34" width="90" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.8" />
+                  <text x="77" y="53" text-anchor="middle" font-size="10.5" font-weight="800" fill="#92400e">BAN THỜ</text>
+                  <text x="77" y="69" text-anchor="middle" font-size="9.2" font-weight="700" fill="#b45309">Tọa Cát – Hướng Cát</text>
+
+                  <rect x="132" y="34" width="94" height="58" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+                  <text x="179" y="59" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">PHÒNG NGỦ</text>
+                  <text x="179" y="76" text-anchor="middle" font-size="9.2" fill="#047857">Đầu giường cung Tốt</text>
+
+                  <rect x="32" y="92" width="90" height="54" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8" />
+                  <text x="77" y="113" text-anchor="middle" font-size="10.2" font-weight="800" fill="#991b1b">BẾP TRẤN SÁT</text>
+                  <text x="77" y="128" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b91c1c">Tọa Cung Xấu</text>
+                  <text x="77" y="141" text-anchor="middle" font-size="8.8" font-weight="700" fill="#15803d">Quay Hướng Cát →</text>
+
+                  <rect x="132" y="162" width="76" height="10" rx="3" fill="#b45309" />
+                  <text x="170" y="156" text-anchor="middle" font-size="9.2" font-weight="800" fill="#92400e">Vách Huyền Quan</text>
+
+                  <rect x="146" y="218" width="46" height="8" fill="#dc2626" />
+                  <text x="169" y="241" text-anchor="middle" font-size="10" font-weight="800" fill="#991b1b">Cửa Chính (Hướng Xấu)</text>
+                  <path d="M169 216 L169 184 Q169 176 154 176 L108 176 L108 162" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-dasharray="4,2" />
+                  <polygon points="103,165 113,165 108,156" fill="#0284c7" />
+
+                  <rect x="149" y="200" width="40" height="13" rx="2" fill="#38bdf8" stroke="#0369a1" />
+                  <text x="169" y="210" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">THẢM</text>
+
+                  <text x="250" y="40" font-size="11.5" font-weight="800" fill="#065f46">4 CÁCH HÓA GIẢI BÁT TRẠCH:</text>
+                  <text x="250" y="64" font-size="10.8" font-weight="800" fill="#1c1917">1. Bếp Tọa Hung Hướng Cát:</text>
+                  <text x="250" y="80" font-size="10.2" fill="#44403c">Đặt bếp ở cung xấu đốt hung khí,</text>
+                  <text x="250" y="95" font-size="10.2" fill="#44403c">quay hướng về Sinh Khí/Thiên Y.</text>
+
+                  <text x="250" y="119" font-size="10.8" font-weight="800" fill="#1c1917">2. Ban Thờ &amp; Giường Cung Tốt:</text>
+                  <text x="250" y="135" font-size="10.2" fill="#44403c">Giữ vững phúc đức &amp; sức khỏe.</text>
+
+                  <text x="250" y="159" font-size="10.8" font-weight="800" fill="#1c1917">3. Sảnh Đệm / Cửa Phụ Nạp Khí:</text>
+                  <text x="250" y="175" font-size="10.2" fill="#44403c">Dùng vách CNC bẻ khí xộc thẳng;</text>
+                  <text x="250" y="190" font-size="10.2" fill="#44403c">đi thường xuyên cửa phụ hợp mệnh.</text>
+
+                  <text x="250" y="214" font-size="10.8" font-weight="800" fill="#1c1917">4. Ngũ Hành Thông Quan:</text>
+                  <text x="250" y="230" font-size="10.2" fill="#44403c">Dùng thảm &amp; vật liệu hành trung gian.</text>
+                </svg>
+
+                <p class="txt-card text-stone-700">
+                  <strong>Ví dụ Ngũ hành thông quan:</strong> Hướng cửa hành Kim khắc mệnh gia chủ hành Mộc → trải thảm hoặc bố trí sảnh mang sắc <strong>hành Thủy</strong> (xanh dương/đen) để <em>Kim sinh Thủy → Thủy sinh Mộc</em>, hóa giải êm ái mà đẹp mắt.
+                </p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- CHÂN TRANG -->
+        <footer class="bg-stone-100 border-t border-stone-300 px-6 sm:px-9 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-stone-600">
+          <p class="font-bold text-stone-800">Bài Giảng Phong Thủy Đinh Mùi 2027 — Bản Chữ To Dễ Đọc (v3)</p>
+          <p>Nguyên lý hành nghề: <em>Thiên Thời – Địa Lợi – Nhân Hòa</em> • Hình vẽ &amp; độ số La Kinh 24 Sơn</p>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: LA KINH 24 SƠN CHỮ TO + CỠ CHỮ + TRA TUỔI + BÚT VẼ       -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =======================================================================
+       1. DỮ LIỆU CHUẨN 24 SƠN HƯỚNG NĂM ĐINH MÙI 2027 (MỖI SƠN ĐÚNG 15°)
+       ======================================================================= */
+    const SONS_2027 = [
+      { name: 'Tý', deg: 0, range: '352,5° – 7,5°', cung: 'Chính Bắc', toa: 'Ngọ', toaRange: '172,5°–187,5°', starDir: 'Ngũ Hoàng (5 – Thổ)', starToa: 'Tứ Lục (4 – Mộc)', level: 'ky', badge: 'ĐẠI KỴ', sat: 'Ngũ Hoàng Đại Sát (5) chiếu thẳng + Tý hại Mùi (Lục Hại).', molong: 'Tọa Ngọ thuộc Hỏa Hồng Phạm (Mộ Tuất – Kim sinh Thủy) → Bình hòa.', advice: 'Hướng Tý nằm trong nhóm bất lợi nhất năm 2027. Nếu không thật sự bất khả kháng nên tránh động thổ xây mới.' },
+      { name: 'Quý', deg: 15, range: '7,5° – 22,5°', cung: 'Chính Bắc', toa: 'Đinh', toaRange: '187,5°–202,5°', starDir: 'Ngũ Hoàng (5 – Thổ)', starToa: 'Tứ Lục (4 – Mộc)', level: 'ky', badge: 'ĐẠI KỴ', sat: 'Ngũ Hoàng Đại Sát (5) chiếu trực diện + Quý Thủy khắc Đinh Hỏa của năm.', molong: 'Tọa Đinh thuộc Kim Hồng Phạm (Mộ Sửu – Thổ khắc Tuế) → Tốt Mộ vận nhưng cửa phạm Ngũ Hoàng.', advice: 'Hướng Quý phạm Ngũ Hoàng và thiên can tương khắc, không nên động thổ khởi công trong năm 2027.' },
+      { name: 'Sửu', deg: 30, range: '22,5° – 37,5°', cung: 'Đông Bắc', toa: 'Mùi', toaRange: '202,5°–217,5°', starDir: 'Tam Bích (3 – Mộc)', starToa: 'Lục Bạch (6 – Kim)', level: 'ky', badge: 'ĐẠI KỴ TUẾ PHÁ', sat: 'Hướng Sửu phạm Tuế Phá + Tam Bích; Lưng Tọa Mùi đâm thẳng Thái Tuế!', molong: 'Tọa Mùi thuộc Thổ Hồng Phạm (Mộ Thìn) → Phạm Mộ Long Biến Vận.', advice: 'Đại kỵ động thổ năm 2027 vì vướng trọn cặp Thái Tuế (Mùi) – Tuế Phá (Sửu) và Mộ Long.' },
+      { name: 'Cấn', deg: 45, range: '37,5° – 52,5°', cung: 'Đông Bắc', toa: 'Khôn', toaRange: '217,5°–232,5°', starDir: 'Tam Bích (3 – Mộc)', starToa: 'Lục Bạch (6 – Kim)', level: 'warn', badge: 'THẬN TRỌNG', sat: 'Hướng Cấn đón Tam Bích (thị phi, cãi vã); Tọa Khôn sạch Ngũ Đại Sát.', molong: 'Tọa Khôn thuộc Thổ Hồng Phạm (Mộ Thìn) → Cần ngày nạp âm Mộc thông quan.', advice: 'Có thể cân nhắc làm nếu thật cần, nhưng phải giữ hòa khí với hàng xóm/thợ thuyền và dùng hành Hỏa chế Tam Bích.' },
+      { name: 'Dần', deg: 60, range: '52,5° – 67,5°', cung: 'Đông Bắc', toa: 'Thân', toaRange: '232,5°–247,5°', starDir: 'Tam Bích (3 – Mộc)', starToa: 'Lục Bạch (6 – Kim)', level: 'ky', badge: 'ĐẠI KỴ TỌA SÁT', sat: 'Lưng Tọa Thân phạm kép Tam Sát + Mậu Kỷ Đô Thiên; mặt đón Tam Bích.', molong: 'Tọa Thân thuộc Thủy Hồng Phạm (Mộ Thìn) → Phạm Mộ Long Biến Vận.', advice: 'Nhà hướng Dần bị Tọa Thân gánh cả Tam Sát, Mậu Kỷ lẫn Mộ Long. Tuyệt đối tránh tự ý động thổ.' },
+      { name: 'Giáp', deg: 75, range: '67,5° – 82,5°', cung: 'Chính Đông', toa: 'Canh', toaRange: '247,5°–262,5°', starDir: 'Thất Xích (7 – Kim)', starToa: 'Nhị Hắc (2 – Thổ)', level: 'ky', badge: 'HUNG PHƯƠNG', sat: 'Mặt tiền đón Thất Xích (khẩu thiệt, dao kiếm); Lưng Tọa Tây vướng Nhị Hắc Bệnh Phù.', molong: 'Tọa Canh thuộc Thổ Hồng Phạm (Mộ Thìn) → Phạm Mộ Long Biến Vận.', advice: 'Nhà hướng Giáp bất lợi cả Tọa lẫn Hướng; nếu bắt buộc làm phải mượn cung cát động thổ và chế sát bằng Tĩnh Kim.' },
+      { name: 'Mão', deg: 90, range: '82,5° – 97,5°', cung: 'Chính Đông', toa: 'Dậu', toaRange: '262,5°–277,5°', starDir: 'Thất Xích (7 – Kim)', starToa: 'Nhị Hắc (2 – Thổ)', level: 'ky', badge: 'ĐẠI KỴ KÉP', sat: 'Lưng Tọa Dậu hứng trọn 3 Đại Sát (Tam Sát + Mậu Kỷ Đô Thiên + Nhị Hắc); mặt đón Thất Xích.', molong: 'Tọa Dậu có Mộ Sửu tốt nhưng không gánh nổi 3 đại sát chồng trực diện.', advice: 'Hung hiểm bậc nhất trong các hướng Đông. Tuyệt đối không đặt nhiều nước sau nhà; nên dời sang năm 2028.' },
+      { name: 'Ất', deg: 105, range: '97,5° – 112,5°', cung: 'Chính Đông', toa: 'Tân', toaRange: '277,5°–292,5°', starDir: 'Thất Xích (7 – Kim)', starToa: 'Nhị Hắc (2 – Thổ)', level: 'ky', badge: 'HUNG PHƯƠNG', sat: 'Mặt đón Thất Xích Phá Quân (7); Lưng Tọa Tân (Chính Tây) vướng Nhị Hắc (2).', molong: 'Tọa Tân thuộc Thủy Hồng Phạm (Mộ Thìn) → Phạm Mộ Long Biến Vận.', advice: 'Không thuận lợi để hạ móng năm 2027; dễ phát sinh tranh chấp, hao tài và tai nạn kim khí nếu không chế sát chuẩn.' },
+      { name: 'Thìn', deg: 120, range: '112,5° – 127,5°', cung: 'Đông Nam', toa: 'Tuất', toaRange: '292,5°–307,5°', starDir: 'Bát Bạch (8 – Thổ)', starToa: 'Nhất Bạch (1 – Thủy)', level: 'ky', badge: 'KỴ TỌA TAM SÁT', sat: 'Dù mặt tiền đón Bát Bạch (8), nhưng Lưng Tọa Tuất đâm thẳng vào phương Tam Sát!', molong: 'Tọa Tuất thuộc Thủy Hồng Phạm (Mộ Thìn) → Phạm thêm Mộ Long Biến Vận.', advice: 'Điểm rất dễ nhầm lẫn: cung Đông Nam chỉ đẹp ở Tốn & Tỵ, phải loại riêng sơn Thìn vì Tọa Tuất phạm Tam Sát.' },
+      { name: 'Tốn', deg: 135, range: '127,5° – 142,5°', cung: 'Đông Nam', toa: 'Càn', toaRange: '307,5°–322,5°', starDir: 'Bát Bạch (8 – Thổ)', starToa: 'Nhất Bạch (1 – Thủy)', level: 'cat', badge: 'ĐẠI CÁT 10/10', sat: 'Sạch 100% Ngũ Đại Sát cả Tọa Càn lẫn Hướng Tốn.', molong: 'Tọa Càn thuộc Kim Hồng Phạm (Mộ Sửu – Thổ khắc Tuế Thủy) → ĐẶC BIỆT CÁT.', advice: 'Sơn hướng hoàn hảo 10/10 của năm 2027! Rất vượng điền sản, tài lộc bền vững và quý nhân phù trợ.' },
+      { name: 'Tỵ', deg: 150, range: '142,5° – 157,5°', cung: 'Đông Nam', toa: 'Hợi', toaRange: '322,5°–337,5°', starDir: 'Bát Bạch (8 – Thổ)', starToa: 'Nhất Bạch (1 – Thủy)', level: 'cat', badge: 'ĐẠI CÁT 10/10', sat: 'Sạch 100% Ngũ Đại Sát cả Tọa Hợi lẫn Hướng Tỵ.', molong: 'Tọa Hợi thuộc Kim Hồng Phạm (Mộ Sửu – Thổ khắc Tuế Thủy) → ĐẶC BIỆT CÁT.', advice: 'Sơn hướng hoàn hảo 10/10 của năm 2027! Vượng cả nhân đinh lẫn tài vận, rất lý tưởng để động thổ xây mới.' },
+      { name: 'Bính', deg: 165, range: '157,5° – 172,5°', cung: 'Chính Nam', toa: 'Nhâm', toaRange: '337,5°–352,5°', starDir: 'Tứ Lục (4 – Mộc)', starToa: 'Ngũ Hoàng (5 – Thổ)', level: 'bancat', badge: 'BÁN CÁT', sat: 'Mặt tiền đón Tứ Lục (Mộc sinh Hỏa) rất đẹp, nhưng Lưng Tọa Nhâm bị Ngũ Hoàng (5) đè.', molong: 'Tọa Nhâm thuộc Hỏa Hồng Phạm (Mộ Tuất – Kim sinh Thủy) → Bình hòa.', advice: 'Xây được nhưng thuộc nhóm Bán Cát. Bắt buộc mượn cung cát (Đông Nam/Tây Bắc) bổ nhát cuốc đầu và giám sát an toàn lao động.' },
+      { name: 'Ngọ', deg: 180, range: '172,5° – 187,5°', cung: 'Chính Nam', toa: 'Tý', toaRange: '352,5°–7,5°', starDir: 'Tứ Lục (4 – Mộc)', starToa: 'Ngũ Hoàng (5 – Thổ)', level: 'bancat', badge: 'BÁN CÁT', sat: 'Mặt tiền Tứ Lục sáng đẹp, nhưng Lưng Tọa Tý dính Ngũ Hoàng (5) + Tý hại Mùi.', molong: 'Tọa Tý thuộc Thủy Hồng Phạm (Mộ Thìn) → Cần ngày nạp âm Mộc thông quan.', advice: 'Bán Cát mức thận trọng cao hơn Bính/Đinh. Phải mượn cung động thổ, đặt Tĩnh Kim phía Bắc và chọn ngày giờ kỹ.' },
+      { name: 'Đinh', deg: 195, range: '187,5° – 202,5°', cung: 'Chính Nam', toa: 'Quý', toaRange: '7,5°–22,5°', starDir: 'Tứ Lục (4 – Mộc)', starToa: 'Ngũ Hoàng (5 – Thổ)', level: 'bancat', badge: 'BÁN CÁT', sat: 'Mặt tiền Tứ Lục tốt; Lưng Tọa Quý dính Ngũ Hoàng (5) và Quý khắc Đinh.', molong: 'Tọa Quý thuộc Thổ Hồng Phạm (Mộ Thìn) → Cần ngày nạp âm Mộc thông quan.', advice: 'Xếp nhóm Bán Cát. Muốn xây năm 2027 phải mượn cung cát động thổ, chế sát Ngũ Hoàng và đặc biệt chú ý sức khỏe – an toàn.' },
+      { name: 'Mùi', deg: 210, range: '202,5° – 217,5°', cung: 'Tây Nam', toa: 'Sửu', toaRange: '22,5°–37,5°', starDir: 'Lục Bạch (6 – Kim)', starToa: 'Tam Bích (3 – Mộc)', level: 'ky', badge: 'ĐẠI KỴ THÁI TUẾ', sat: 'Mặt tiền đâm thẳng Thái Tuế (Mùi), Lưng Tọa Sửu phạm trực diện Tuế Phá + Tam Bích!', molong: 'Tọa Sửu thuộc Thổ Hồng Phạm (Mộ Thìn) → Phạm Mộ Long Biến Vận.', advice: 'Tuyệt đối tránh động thổ xây mới trên sơn Mùi (VD: 215°) trong năm Đinh Mùi 2027.' },
+      { name: 'Khôn', deg: 225, range: '217,5° – 232,5°', cung: 'Tây Nam', toa: 'Cấn', toaRange: '37,5°–52,5°', starDir: 'Lục Bạch (6 – Kim)', starToa: 'Tam Bích (3 – Mộc)', level: 'kha', badge: 'XÂY ĐƯỢC (KHÁ)', sat: 'Sạch Thái Tuế, sạch Tam Sát, sạch Đô Thiên. Chỉ lưu ý Tam Bích (3) ở Tọa Cấn.', molong: 'Tọa Cấn thuộc Mộc Hồng Phạm (Mộ Mùi – Thủy tỷ hòa) → SẠCH MỘ VẬN!', advice: 'Sơn sáng duy nhất của cung Tây Nam! Đo chuẩn tâm 222°–228° (tránh sát mép 230° cận sơn Thân), làm chuẩn giấy tờ pháp lý là xây tốt.' },
+      { name: 'Thân', deg: 240, range: '232,5° – 247,5°', cung: 'Tây Nam', toa: 'Dần', toaRange: '52,5°–67,5°', starDir: 'Lục Bạch (6 – Kim)', starToa: 'Tam Bích (3 – Mộc)', level: 'ky', badge: 'ĐẠI KỴ KÉP', sat: 'Sơn Thân hứng kép Tam Sát + Mậu Kỷ Đô Thiên Sát; Tọa Dần vướng Tam Bích.', molong: 'Tọa Dần thuộc Thủy Hồng Phạm (Mộ Thìn) → Phạm Mộ Long Biến Vận.', advice: 'Sơn Thân kỵ cả xây mới lẫn đào bới sửa chữa trực tiếp tại phương vị này. Nên tránh khởi công trong năm 2027.' },
+      { name: 'Canh', deg: 255, range: '247,5° – 262,5°', cung: 'Chính Tây', toa: 'Giáp', toaRange: '67,5°–82,5°', starDir: 'Nhị Hắc (2 – Thổ)', starToa: 'Thất Xích (7 – Kim)', level: 'warn', badge: 'THẬN TRỌNG', sat: 'Mặt tiền gặp Nhị Hắc Bệnh Phù (2); Tọa Giáp vướng Thất Xích (7). Đỡ hơn sơn Dậu vì không dính Đô Thiên.', molong: 'Tọa Giáp thuộc Thủy Hồng Phạm (Mộ Thìn) → Cần ngày nạp âm Mộc thông quan.', advice: 'Chỉ làm khi thật cần thiết: mượn cung cát động thổ, giữ dĩ hòa vi quý với hàng xóm và đặt Tĩnh Kim ở phương Tây.' },
+      { name: 'Dậu', deg: 270, range: '262,5° – 277,5°', cung: 'Chính Tây', toa: 'Mão', toaRange: '82,5°–97,5°', starDir: 'Nhị Hắc (2 – Thổ)', starToa: 'Thất Xích (7 – Kim)', level: 'ky', badge: 'ĐẠI KỴ NẶNG NHẤT', sat: 'Hội tụ đủ 3 Đại Sát: Tam Sát + Mậu Kỷ Đô Thiên + Nhị Hắc (2); Tọa Mão thêm Thất Xích (7).', molong: 'Tọa Mão sạch Mộ vận nhưng 3 đại sát trước mặt quá hung hiểm khi đào móng mặt tiền.', advice: 'Chú ý chuẩn độ số sơn Dậu là 270° ± 7,5° (262,5°–277,5°). Rất kỵ động thổ đào bới trực diện trong năm 2027.' },
+      { name: 'Tân', deg: 285, range: '277,5° – 292,5°', cung: 'Chính Tây', toa: 'Ất', toaRange: '97,5°–112,5°', starDir: 'Nhị Hắc (2 – Thổ)', starToa: 'Thất Xích (7 – Kim)', level: 'warn', badge: 'THẬN TRỌNG', sat: 'Mặt tiền gặp Nhị Hắc (2), Tọa Ất gặp Thất Xích (7). Sạch Tam Sát và Đô Thiên hơn sơn Dậu.', molong: 'Tọa Ất thuộc Hỏa Hồng Phạm (Mộ Tuất – Kim sinh Thủy) → Bình hòa.', advice: 'Nếu bắt buộc phải làm trong năm 2027 cần mượn cung cát động thổ, dùng Tĩnh Kim tiết Nhị Hắc và chọn ngày giờ kỹ.' },
+      { name: 'Tuất', deg: 300, range: '292,5° – 307,5°', cung: 'Tây Bắc', toa: 'Thìn', toaRange: '112,5°–127,5°', starDir: 'Nhất Bạch (1 – Thủy)', starToa: 'Bát Bạch (8 – Thổ)', level: 'ky', badge: 'PHẠM TAM SÁT', sat: 'Dù nằm ở Tây Bắc đón Nhất Bạch, sơn Tuất dính trực tiếp phương Tam Sát (Thân–Dậu–Tuất).', molong: 'Tọa Thìn thuộc Thủy Hồng Phạm (Mộ Thìn) → Phạm Mộ Long Biến Vận.', advice: 'Không được gộp sơn Tuất vào hướng đẹp Tây Bắc! Nếu đất rộng nên xoay nhẹ trục cửa sang sơn Càn (>307,5°) để hóa hung thành Đại Cát.' },
+      { name: 'Càn', deg: 315, range: '307,5° – 322,5°', cung: 'Tây Bắc', toa: 'Tốn', toaRange: '127,5°–142,5°', starDir: 'Nhất Bạch (1 – Thủy)', starToa: 'Bát Bạch (8 – Thổ)', level: 'cat', badge: 'ĐẠI CÁT 9/10', sat: 'Sạch 100% Ngũ Đại Sát! Hướng đón Nhất Bạch (1) vượng quan lộc, Tọa đón Bát Bạch (8).', molong: 'Tọa Tốn thuộc Thủy Hồng Phạm (Mộ Thìn) → Chọn ngày động thổ nạp âm Mộc để đạt 10/10.', advice: 'Một trong những hướng đẹp hàng đầu năm 2027. Chuẩn bị tốt giấy tờ và chọn ngày giờ nạp âm Mộc là viên mãn.' },
+      { name: 'Hợi', deg: 330, range: '322,5° – 337,5°', cung: 'Tây Bắc', toa: 'Tỵ', toaRange: '142,5°–157,5°', starDir: 'Nhất Bạch (1 – Thủy)', starToa: 'Bát Bạch (8 – Thổ)', level: 'cat', badge: 'ĐẠI CÁT 10/10', sat: 'Sạch 100% Ngũ Đại Sát cả Tọa Tỵ lẫn Hướng Hợi.', molong: 'Tọa Tỵ thuộc Mộc Hồng Phạm (Mộ Mùi – Thủy tỷ hòa) → ĐẠI CÁT MỘ VẬN!', advice: 'Đẹp toàn diện 10/10 cả Huyền Không lẫn Tam Hợp! Đứng đầu danh sách các hướng nên xây mới trong năm Đinh Mùi 2027.' },
+      { name: 'Nhâm', deg: 345, range: '337,5° – 352,5°', cung: 'Chính Bắc', toa: 'Bính', toaRange: '157,5°–172,5°', starDir: 'Ngũ Hoàng (5 – Thổ)', starToa: 'Tứ Lục (4 – Mộc)', level: 'ky', badge: 'ĐẠI KỴ', sat: 'Ngũ Hoàng Đại Sát (5) chiếu thẳng vào cửa chính phương Bắc.', molong: 'Tọa Bính thuộc Hỏa Hồng Phạm (Mộ Tuất – Kim sinh Thủy) → Bình hòa.', advice: 'Thuộc vùng Chính Bắc phạm Ngũ Hoàng, không nên động thổ khởi công năm 2027 nếu có thể chờ.' }
+    ];
+
+    const PALETTE_LEVEL = {
+      cat:    { fill: '#bbf7d0', stroke: '#15803d', text: '#064e3b', badgeCls: 'bg-emerald-700 text-white', boxCls: 'bg-emerald-50 border-emerald-300 text-emerald-950' },
+      kha:    { fill: '#99f6e4', stroke: '#0f766e', text: '#134e4a', badgeCls: 'bg-teal-700 text-white',    boxCls: 'bg-teal-50 border-teal-300 text-teal-950' },
+      bancat: { fill: '#fde68a', stroke: '#b45309', text: '#78350f', badgeCls: 'bg-amber-600 text-white',   boxCls: 'bg-amber-50 border-amber-300 text-amber-950' },
+      warn:   { fill: '#fed7aa', stroke: '#c2410c', text: '#7c2d12', badgeCls: 'bg-orange-600 text-white',  boxCls: 'bg-orange-50 border-orange-300 text-orange-950' },
+      ky:     { fill: '#fecaca', stroke: '#b91c1c', text: '#7f1d1d', badgeCls: 'bg-red-700 text-white',     boxCls: 'bg-red-50 border-red-300 text-red-950' }
+    };
+
+    let compassOrientation = 'south-up';
+    let selectedSonIndex = 22;
+
+    /* Chuyển đổi 3 mức cỡ chữ nhanh (A / A+ / A++) */
+    function setFontScale(scaleCls) {
+      const doc = document.getElementById('lecture-document');
+      if (!doc) return;
+      doc.classList.remove('scale-md', 'scale-lg', 'scale-xl');
+      doc.classList.add(scaleCls);
+      document.querySelectorAll('.font-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.scale === scaleCls);
+      });
+      setTimeout(resizeAnnotationCanvases, 120);
+      const labelMap = { 'scale-md': 'Chữ Vừa (A)', 'scale-lg': 'Chữ To Rõ (A+)', 'scale-xl': 'Chữ Cực To (A++)' };
+      showToast(`Đã chuyển sang chế độ ${labelMap[scaleCls] || ''}`, 'info');
+    }
+
+    function compassToSvgAngle(compassDeg) {
+      const offset = compassOrientation === 'south-up' ? 90 : -90;
+      return ((compassDeg + offset) * Math.PI) / 180;
+    }
+
+    function polarToCartesian(cx, cy, r, compassDeg) {
+      const rad = compassToSvgAngle(compassDeg);
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function describeAnnularSector(cx, cy, rInner, rOuter, startDeg, endDeg) {
+      const p1 = polarToCartesian(cx, cy, rOuter, startDeg);
+      const p2 = polarToCartesian(cx, cy, rOuter, endDeg);
+      const p3 = polarToCartesian(cx, cy, rInner, endDeg);
+      const p4 = polarToCartesian(cx, cy, rInner, startDeg);
+      return [
+        `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+        `A ${rOuter} ${rOuter} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+        `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+        `A ${rInner} ${rInner} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+        'Z'
+      ].join(' ');
+    }
+
+    /* Vẽ La Kinh 24 Sơn với chữ lớn đậm sắc nét */
+    function renderLaKinhSVG() {
+      const svg = document.getElementById('lakinh-svg');
+      if (!svg) return;
+
+      const cx = 300, cy = 300;
+      const ns = 'http://www.w3.org/2000/svg';
+      svg.innerHTML = '';
+
+      const addEl = (tag, attrs, parent = svg) => {
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        parent.appendChild(el);
+        return el;
+      };
+
+      addEl('circle', { cx, cy, r: 295, fill: '#292524', stroke: '#b67d24', 'stroke-width': 3.2 });
+      addEl('circle', { cx, cy, r: 273, fill: '#fafaf9', stroke: '#d6d3d1', 'stroke-width': 1.5 });
+
+      const dirLabels = [
+        { deg: 0, text: 'BẮC 0°' },
+        { deg: 45, text: 'ĐÔNG BẮC 45°' },
+        { deg: 90, text: 'ĐÔNG 90°' },
+        { deg: 135, text: 'ĐÔNG NAM 135°' },
+        { deg: 180, text: 'NAM 180°' },
+        { deg: 225, text: 'TÂY NAM 225°' },
+        { deg: 270, text: 'TÂY 270°' },
+        { deg: 315, text: 'TÂY BẮC 315°' }
+      ];
+
+      dirLabels.forEach((d) => {
+        const pos = polarToCartesian(cx, cy, 284, d.deg);
+        let rot = compassOrientation === 'south-up' ? d.deg + 180 : d.deg;
+        const norm = ((rot % 360) + 360) % 360;
+        if (norm > 90 && norm < 270) rot += 180;
+        const txt = addEl('text', {
+          x: pos.x.toFixed(1),
+          y: pos.y.toFixed(1),
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          fill: '#fef3c7',
+          'font-size': '11.5',
+          'font-weight': '800',
+          transform: `rotate(${rot.toFixed(1)} ${pos.x.toFixed(1)} ${pos.y.toFixed(1)})`
+        });
+        txt.textContent = d.text;
+      });
+
+      const eightSectors = [
+        { start: 337.5, end: 22.5, name: 'KHẢM', star: '5', fill: '#fee2e2', txt: '#991b1b' },
+        { start: 22.5, end: 67.5, name: 'CẤN', star: '3', fill: '#ffedd5', txt: '#9a3412' },
+        { start: 67.5, end: 112.5, name: 'CHẤN', star: '7', fill: '#fee2e2', txt: '#991b1b' },
+        { start: 112.5, end: 157.5, name: 'TỐN', star: '8', fill: '#dcfce7', txt: '#166534' },
+        { start: 157.5, end: 202.5, name: 'LY', star: '4', fill: '#fef3c7', txt: '#92400e' },
+        { start: 202.5, end: 247.5, name: 'KHÔN', star: '6', fill: '#ffedd5', txt: '#9a3412' },
+        { start: 247.5, end: 292.5, name: 'ĐOÀI', star: '2', fill: '#fee2e2', txt: '#991b1b' },
+        { start: 292.5, end: 337.5, name: 'CÀN', star: '1', fill: '#dcfce7', txt: '#166534' }
+      ];
+
+      eightSectors.forEach((sec) => {
+        const endFixed = sec.end < sec.start ? sec.end + 360 : sec.end;
+        addEl('path', {
+          d: describeAnnularSector(cx, cy, 106, 166, sec.start, endFixed),
+          fill: sec.fill,
+          stroke: '#a8a29e',
+          'stroke-width': '1.1'
+        });
+
+        const mid = sec.start + (endFixed - sec.start) / 2;
+        const pStar = polarToCartesian(cx, cy, 136, mid);
+        const t1 = addEl('text', {
+          x: pStar.x.toFixed(1),
+          y: (pStar.y - 7).toFixed(1),
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          fill: sec.txt,
+          'font-size': '17.5',
+          'font-weight': '800'
+        });
+        t1.textContent = sec.star;
+
+        const t2 = addEl('text', {
+          x: pStar.x.toFixed(1),
+          y: (pStar.y + 11).toFixed(1),
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          fill: sec.txt,
+          'font-size': '10.8',
+          'font-weight': '800'
+        });
+        t2.textContent = sec.name;
+      });
+
+      const curSon = SONS_2027[selectedSonIndex];
+      const oppIdx = (selectedSonIndex + 12) % 24;
+
+      SONS_2027.forEach((son, idx) => {
+        const startDeg = son.deg - 7.5;
+        const endDeg = son.deg + 7.5;
+        const pal = PALETTE_LEVEL[son.level];
+        const isSelected = idx === selectedSonIndex;
+        const isOpposite = idx === oppIdx;
+
+        const wedge = addEl('path', {
+          d: describeAnnularSector(cx, cy, 166, 245, startDeg, endDeg),
+          fill: pal.fill,
+          stroke: isOpposite ? '#2563eb' : pal.stroke,
+          'stroke-width': isSelected ? '2.8' : (isOpposite ? '2.2' : '1.1'),
+          class: `lakinh-wedge ${isSelected ? 'selected-wedge' : ''}`
+        });
+        wedge.addEventListener('click', () => selectSon(idx));
+      });
+
+      const pFrontInner = polarToCartesian(cx, cy, 166, curSon.deg);
+      const pBackInner = polarToCartesian(cx, cy, 166, (curSon.deg + 180) % 360);
+      addEl('line', {
+        x1: pBackInner.x.toFixed(1),
+        y1: pBackInner.y.toFixed(1),
+        x2: pFrontInner.x.toFixed(1),
+        y2: pFrontInner.y.toFixed(1),
+        stroke: '#1c1917',
+        'stroke-opacity': '0.5',
+        'stroke-width': '2',
+        'stroke-dasharray': '5,4',
+        'pointer-events': 'none'
+      });
+
+      SONS_2027.forEach((son) => {
+        const pal = PALETTE_LEVEL[son.level];
+        const pName = polarToCartesian(cx, cy, 214, son.deg);
+        let rot = compassOrientation === 'south-up' ? son.deg + 180 : son.deg;
+        const norm = ((rot % 360) + 360) % 360;
+        if (norm > 90 && norm < 270) rot += 180;
+
+        const tName = addEl('text', {
+          x: pName.x.toFixed(1),
+          y: pName.y.toFixed(1),
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          fill: pal.text,
+          'font-size': '14',
+          'font-weight': '800',
+          'pointer-events': 'none',
+          transform: `rotate(${rot.toFixed(1)} ${pName.x.toFixed(1)} ${pName.y.toFixed(1)})`
+        });
+        tName.textContent = son.name;
+
+        const pDeg = polarToCartesian(cx, cy, 259, son.deg);
+        const tDeg = addEl('text', {
+          x: pDeg.x.toFixed(1),
+          y: pDeg.y.toFixed(1),
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          fill: '#44403c',
+          'font-size': '9.8',
+          'font-weight': '800',
+          'pointer-events': 'none'
+        });
+        tDeg.textContent = `${son.deg}°`;
+
+        let shortTag = '';
+        if (son.name === 'Mùi') shortTag = 'TT';
+        else if (son.name === 'Sửu') shortTag = 'TP';
+        else if (son.name === 'Thân' || son.name === 'Dậu') shortTag = '3S+ĐT';
+        else if (son.name === 'Tuất') shortTag = '3S';
+        else if (son.name === 'Tý' || son.name === 'Nhâm' || son.name === 'Quý') shortTag = 'NH';
+        else if (son.name === 'Hợi' || son.name === 'Tỵ' || son.name === 'Tốn') shortTag = '10/10';
+        else if (son.name === 'Càn') shortTag = '9/10';
+        else if (son.name === 'Khôn') shortTag = 'KHÁ';
+
+        if (shortTag) {
+          const pTag = polarToCartesian(cx, cy, 182, son.deg);
+          const tTag = addEl('text', {
+            x: pTag.x.toFixed(1),
+            y: pTag.y.toFixed(1),
+            'text-anchor': 'middle',
+            'dominant-baseline': 'central',
+            fill: pal.text,
+            'font-size': '8.5',
+            'font-weight': '800',
+            'pointer-events': 'none',
+            transform: `rotate(${rot.toFixed(1)} ${pTag.x.toFixed(1)} ${pTag.y.toFixed(1)})`
+          });
+          tTag.textContent = shortTag;
+        }
+      });
+
+      const pFront = polarToCartesian(cx, cy, 245, curSon.deg);
+      const pBack = polarToCartesian(cx, cy, 245, (curSon.deg + 180) % 360);
+      addEl('circle', { cx: pFront.x.toFixed(1), cy: pFront.y.toFixed(1), r: '6.5', fill: '#dc2626', stroke: '#ffffff', 'stroke-width': '2', 'pointer-events': 'none' });
+      addEl('circle', { cx: pBack.x.toFixed(1), cy: pBack.y.toFixed(1), r: '6.5', fill: '#2563eb', stroke: '#ffffff', 'stroke-width': '2', 'pointer-events': 'none' });
+
+      addEl('circle', { cx, cy, r: 106, fill: '#fffbeb', stroke: '#b67d24', 'stroke-width': '3' });
+      addEl('circle', { cx, cy, r: 95, fill: 'none', stroke: '#d97706', 'stroke-width': '1', 'stroke-dasharray': '3,3' });
+
+      const c1 = addEl('text', { x: cx, y: cy - 38, 'text-anchor': 'middle', fill: '#8c1d18', 'font-size': '12.5', 'font-weight': '800' });
+      c1.textContent = 'ĐINH MÙI 2027';
+      const c2 = addEl('text', { x: cx, y: cy + 6, 'text-anchor': 'middle', fill: '#8c1d18', 'font-size': '48', 'font-weight': '800', 'font-family': 'Noto Serif, serif' });
+      c2.textContent = '9';
+      const c3 = addEl('text', { x: cx, y: cy + 32, 'text-anchor': 'middle', fill: '#92400e', 'font-size': '11.5', 'font-weight': '800' });
+      c3.textContent = 'CỬU TỬ HỎA TINH';
+      const c4 = addEl('text', { x: cx, y: cy + 50, 'text-anchor': 'middle', fill: '#57534e', 'font-size': '10', 'font-weight': '700' });
+      c4.textContent = 'Chấm Đỏ: Hướng • Xanh: Tọa';
+    }
+
+    function selectSon(index) {
+      selectedSonIndex = index;
+      const son = SONS_2027[index];
+      const pal = PALETTE_LEVEL[son.level];
+
+      document.getElementById('insp-title').textContent = `Hướng ${son.name} (${son.cung}) • Tọa ${son.toa}`;
+      const badge = document.getElementById('insp-badge');
+      badge.textContent = son.badge;
+      badge.className = `px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold shrink-0 ${pal.badgeCls}`;
+
+      document.getElementById('insp-deg').textContent = son.range;
+      document.getElementById('insp-toa').textContent = `Tọa ${son.toa} (${son.toaRange})`;
+      document.getElementById('insp-star-dir').textContent = son.starDir;
+      document.getElementById('insp-star-toa').textContent = son.starToa;
+      document.getElementById('insp-sat').textContent = son.sat;
+      document.getElementById('insp-molong').textContent = son.molong;
+
+      const adv = document.getElementById('insp-advice');
+      adv.textContent = son.advice;
+      adv.className = `mt-2.5 p-3.5 rounded-xl border font-semibold ${pal.boxCls}`;
+
+      renderLaKinhSVG();
+    }
+
+    function setCompassOrientation(mode) {
+      compassOrientation = mode;
+      const btnS = document.getElementById('btn-ori-south');
+      const btnN = document.getElementById('btn-ori-north');
+      if (mode === 'south-up') {
+        btnS.className = 'px-3.5 py-2 rounded-xl bg-imperial-red text-white text-sm font-bold shadow cursor-pointer';
+        btnN.className = 'px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-stone-800 hover:bg-stone-100 text-sm font-semibold cursor-pointer';
+      } else {
+        btnN.className = 'px-3.5 py-2 rounded-xl bg-imperial-red text-white text-sm font-bold shadow cursor-pointer';
+        btnS.className = 'px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-stone-800 hover:bg-stone-100 text-sm font-semibold cursor-pointer';
+      }
+      renderLaKinhSVG();
+    }
+
+    function lookupDegree() {
+      const input = document.getElementById('degree-input');
+      const val = parseFloat(input.value);
+      if (isNaN(val) || val < 0 || val > 360) {
+        showToast('Vui lòng nhập độ số hướng nhà hợp lệ từ 0° đến 360°.', 'error');
+        return;
+      }
+      const norm = ((val % 360) + 360) % 360;
+      const idx = Math.floor(((norm + 7.5) % 360) / 15);
+      selectSon(idx);
+
+      const center = SONS_2027[idx].deg;
+      let diff = Math.abs(norm - center);
+      if (diff > 180) diff = 360 - diff;
+      if (diff >= 5) {
+        showToast(`Độ số ${val}° rơi sơn ${SONS_2027[idx].name} nhưng cận ranh kiêm sơn (cách biên ${(7.5 - diff).toFixed(1)}°). Cần đo lại bằng La Kinh chuẩn!`, 'info');
+      } else {
+        showToast(`Độ số ${val}° rơi chính sơn ${SONS_2027[idx].name} (${SONS_2027[idx].cung}) — ${SONS_2027[idx].badge}.`, 'success');
+      }
+    }
+
+    /* =======================================================================
+       2. TRA CỨU TỨC THÌ TUỔI XÂY NHÀ 2027 (4 HẠN CHUẨN)
+       ======================================================================= */
+    const CAN_LIST = ['Canh', 'Tân', 'Nhâm', 'Quý', 'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ'];
+    const CHI_LIST = ['Thân', 'Dậu', 'Tuất', 'Hợi', 'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi'];
+    const HOANG_OC_NAMES = [
+      { name: 'Nhất Cát', good: true },
+      { name: 'Nhì Nghi', good: true },
+      { name: 'Tam Địa Sát', good: false },
+      { name: 'Tứ Tấn Tài', good: true },
+      { name: 'Ngũ Thọ Tử', good: false },
+      { name: 'Lục Hoang Ốc', good: false }
+    ];
+
+    function checkAge2027() {
+      const box = document.getElementById('age-result-box');
+      const year = parseInt(document.getElementById('birth-year-input').value, 10);
+      if (isNaN(year) || year < 1930 || year > 2015) {
+        showToast('Vui lòng nhập năm sinh hợp lệ (1930 – 2015).', 'error');
+        return;
+      }
+
+      const tuoiMu = 2027 - year + 1;
+      const can = CAN_LIST[year % 10];
+      const chi = CHI_LIST[year % 12];
+
+      const isTamTai = ['Hợi', 'Mão', 'Mùi'].includes(chi);
+      const klMap = { 1: 'Kim Lâu Thân', 3: 'Kim Lâu Thê', 6: 'Kim Lâu Tử', 8: 'Kim Lâu Lục Súc' };
+      const kimLau = klMap[tuoiMu % 9] || null;
+
+      const tens = Math.floor(tuoiMu / 10);
+      const units = tuoiMu % 10;
+      const startIdx = ((tens - 1) % 6 + 6) % 6;
+      const hoObj = HOANG_OC_NAMES[(startIdx + units) % 6];
+
+      let thaiTue = 'Không phạm';
+      let ttSeverity = 0;
+      if (chi === 'Mùi') { thaiTue = 'Trực Thái Tuế (Năm tuổi)'; ttSeverity = 3; }
+      else if (chi === 'Sửu') { thaiTue = 'Xung Thái Tuế (Sửu – Mùi)'; ttSeverity = 2; }
+      else if (chi === 'Tuất') { thaiTue = 'Hình / Phá Thái Tuế'; ttSeverity = 2; }
+      else if (chi === 'Tý') { thaiTue = 'Hại Thái Tuế (Nhẹ)'; ttSeverity = 1; }
+
+      const hasMainBad = isTamTai || Boolean(kimLau) || !hoObj.good;
+
+      let verdictHTML = '';
+      if (!hasMainBad && ttSeverity === 0) {
+        verdictHTML = '<span class="px-3 py-1 rounded-full bg-emerald-700 text-white font-bold text-sm">ĐẠI CÁT 10/10 — Rất đẹp để tự xây &amp; cho mượn tuổi!</span>';
+      } else if (!hasMainBad && ttSeverity === 1) {
+        verdictHTML = '<span class="px-3 py-1 rounded-full bg-emerald-600 text-white font-bold text-sm">TỐT — Xây được (chỉ Hại Thái Tuế nhẹ)</span>';
+      } else if (!hasMainBad && ttSeverity === 2) {
+        verdictHTML = '<span class="px-3 py-1 rounded-full bg-amber-600 text-white font-bold text-sm">XÂY ĐƯỢC NHƯNG CẦN CHỌN NGÀY KỸ (Vướng Thái Tuế)</span>';
+      } else {
+        verdictHTML = '<span class="px-3 py-1 rounded-full bg-red-700 text-white font-bold text-sm">KỴ ĐỨNG TUỔI — Nên mượn tuổi (1952, 1969, 1976, 1988)</span>';
+      }
+
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-stone-200">
+          <div class="font-bold text-stone-900 text-base">Năm sinh ${year} (${can} ${chi}) — <strong>${tuoiMu} tuổi mụ</strong> năm 2027</div>
+          <div>${verdictHTML}</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-sm">
+          <div class="p-2.5 rounded-lg ${isTamTai ? 'bg-red-50 border border-red-200 text-red-900' : 'bg-emerald-50 border border-emerald-200 text-emerald-900'}">
+            <span class="block text-xs uppercase font-bold opacity-75">Tam Tai</span>
+            <strong>${isTamTai ? 'PHẠM (Năm cuối)' : 'Không phạm'}</strong>
+          </div>
+          <div class="p-2.5 rounded-lg ${kimLau ? 'bg-red-50 border border-red-200 text-red-900' : 'bg-emerald-50 border border-emerald-200 text-emerald-900'}">
+            <span class="block text-xs uppercase font-bold opacity-75">Kim Lâu</span>
+            <strong>${kimLau ? 'PHẠM ' + kimLau : 'Không phạm'}</strong>
+          </div>
+          <div class="p-2.5 rounded-lg ${!hoObj.good ? 'bg-red-50 border border-red-200 text-red-900' : 'bg-emerald-50 border border-emerald-200 text-emerald-900'}">
+            <span class="block text-xs uppercase font-bold opacity-75">Hoang Ốc</span>
+            <strong>${hoObj.name} (${hoObj.good ? 'Tốt' : 'Xấu'})</strong>
+          </div>
+          <div class="p-2.5 rounded-lg ${ttSeverity >= 2 ? 'bg-amber-50 border border-amber-300 text-amber-950' : 'bg-emerald-50 border border-emerald-200 text-emerald-900'}">
+            <span class="block text-xs uppercase font-bold opacity-75">Thái Tuế 2027</span>
+            <strong>${thaiTue}</strong>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =======================================================================
+       3. HỆ THỐNG BÚT KẺ VẼ BÊN PHẢI & THU GỌN 2 BÊN
+       ======================================================================= */
+    const drawCanvas = document.getElementById('draw-canvas');
+    const laserCanvas = document.getElementById('laser-canvas');
+    const drawCtx = drawCanvas.getContext('2d');
+    const laserCtx = laserCanvas.getContext('2d');
+    const stageEl = document.getElementById('lecture-stage');
+
+    const TOOL_SHORT = {
+      pointer: 'Con trỏ',
+      pen: 'Bút viết',
+      highlighter: 'Dạ quang',
+      arrow: 'Mũi tên',
+      line: 'Đường thẳng',
+      ellipse: 'Khoanh tròn',
+      rect: 'Đóng khung',
+      laser: 'Tia Laser',
+      eraser: 'Cục tẩy'
+    };
+
+    let currentTool = 'pointer';
+    let currentColor = '#dc2626';
+    let currentSize = 5;
+    let isDrawing = false;
+    let inkVisible = true;
+    let strokes = [];
+    let redoStack = [];
+    let activeStroke = null;
+    let laserPoints = [];
+    let laserAnimId = null;
+    let clearArmedTimer = null;
+
+    function toggleCollapseRails() {
+      if (window.innerWidth < 1024) {
+        document.body.classList.remove('mobile-left-open', 'mobile-right-open');
+      } else {
+        document.body.classList.toggle('rails-collapsed');
+        setTimeout(resizeAnnotationCanvases, 280);
+      }
+    }
+
+    function reopenLeftRail() {
+      if (window.innerWidth < 1024) {
+        document.body.classList.toggle('mobile-left-open');
+        document.body.classList.remove('mobile-right-open');
+      } else {
+        document.body.classList.remove('rails-collapsed');
+        setTimeout(resizeAnnotationCanvases, 280);
+      }
+    }
+
+    function reopenRightRail() {
+      if (window.innerWidth < 1024) {
+        document.body.classList.toggle('mobile-right-open');
+        document.body.classList.remove('mobile-left-open');
+      } else {
+        document.body.classList.remove('rails-collapsed');
+        setTimeout(resizeAnnotationCanvases, 280);
+      }
+    }
+
+    function resizeAnnotationCanvases() {
+      try {
+        const w = stageEl.clientWidth;
+        const h = stageEl.scrollHeight;
+        if (w <= 0 || h <= 0) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        if (drawCanvas.width !== Math.floor(w * dpr) || drawCanvas.height !== Math.floor(h * dpr)) {
+          drawCanvas.width = Math.floor(w * dpr);
+          drawCanvas.height = Math.floor(h * dpr);
+          drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          laserCanvas.width = Math.floor(w * dpr);
+          laserCanvas.height = Math.floor(h * dpr);
+          laserCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          redrawAllStrokes();
+        }
+      } catch (err) {
+        console.error('Lỗi cập nhật canvas vẽ:', err);
+      }
+    }
+
+    function getStagePoint(evt) {
+      const rect = drawCanvas.getBoundingClientRect();
+      return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
+    }
+
+    function drawSingleStroke(ctx, st) {
+      if (!st) return;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      if (st.tool === 'eraser') {
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.strokeStyle = 'rgba(0,0,0,1)';
+        ctx.lineWidth = st.size * 4;
+      } else if (st.tool === 'highlighter') {
+        ctx.globalAlpha = 0.34;
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = st.size * 3.6;
+      } else {
+        ctx.globalAlpha = 0.95;
+        ctx.strokeStyle = st.color;
+        ctx.fillStyle = st.color;
+        ctx.lineWidth = st.size;
+      }
+
+      if (st.tool === 'pen' || st.tool === 'highlighter' || st.tool === 'eraser') {
+        const pts = st.points;
+        if (pts.length === 1) {
+          ctx.beginPath();
+          ctx.arc(pts[0].x, pts[0].y, ctx.lineWidth / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pts.length > 1) {
+          ctx.beginPath();
+          ctx.moveTo(pts[0].x, pts[0].y);
+          for (let i = 1; i < pts.length - 1; i++) {
+            const midX = (pts[i].x + pts[i + 1].x) / 2;
+            const midY = (pts[i].y + pts[i + 1].y) / 2;
+            ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+          }
+          const last = pts[pts.length - 1];
+          ctx.lineTo(last.x, last.y);
+          ctx.stroke();
+        }
+      } else if (st.tool === 'line') {
+        ctx.beginPath();
+        ctx.moveTo(st.start.x, st.start.y);
+        ctx.lineTo(st.end.x, st.end.y);
+        ctx.stroke();
+      } else if (st.tool === 'arrow') {
+        const dx = st.end.x - st.start.x;
+        const dy = st.end.y - st.start.y;
+        const angle = Math.atan2(dy, dx);
+        const headLen = Math.max(14, st.size * 3.2);
+
+        ctx.beginPath();
+        ctx.moveTo(st.start.x, st.start.y);
+        ctx.lineTo(st.end.x, st.end.y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(st.end.x, st.end.y);
+        ctx.lineTo(st.end.x - headLen * Math.cos(angle - Math.PI / 6), st.end.y - headLen * Math.sin(angle - Math.PI / 6));
+        ctx.lineTo(st.end.x - headLen * Math.cos(angle + Math.PI / 6), st.end.y - headLen * Math.sin(angle + Math.PI / 6));
+        ctx.closePath();
+        ctx.fill();
+      } else if (st.tool === 'ellipse') {
+        const cx = (st.start.x + st.end.x) / 2;
+        const cy = (st.start.y + st.end.y) / 2;
+        const rx = Math.abs(st.end.x - st.start.x) / 2;
+        const ry = Math.abs(st.end.y - st.start.y) / 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (st.tool === 'rect') {
+        const x = Math.min(st.start.x, st.end.x);
+        const y = Math.min(st.start.y, st.end.y);
+        const w = Math.abs(st.end.x - st.start.x);
+        const h = Math.abs(st.end.y - st.start.y);
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function redrawAllStrokes() {
+      const w = stageEl.clientWidth;
+      const h = stageEl.scrollHeight;
+      drawCtx.clearRect(0, 0, w, h);
+      if (!inkVisible) return;
+      for (const st of strokes) drawSingleStroke(drawCtx, st);
+      if (activeStroke) drawSingleStroke(drawCtx, activeStroke);
+    }
+
+    function animateLaser() {
+      const w = stageEl.clientWidth;
+      const h = stageEl.scrollHeight;
+      laserCtx.clearRect(0, 0, w, h);
+
+      const now = performance.now();
+      laserPoints = laserPoints.filter((p) => now - p.t < 520);
+
+      if (laserPoints.length > 1) {
+        for (let i = 1; i < laserPoints.length; i++) {
+          const p0 = laserPoints[i - 1];
+          const p1 = laserPoints[i];
+          const alpha = Math.max(0, 1 - (now - p1.t) / 520);
+          laserCtx.save();
+          laserCtx.lineCap = 'round';
+          laserCtx.strokeStyle = `rgba(239, 68, 68, ${alpha.toFixed(2)})`;
+          laserCtx.shadowColor = '#ef4444';
+          laserCtx.shadowBlur = 12;
+          laserCtx.lineWidth = 4 + alpha * 5;
+          laserCtx.beginPath();
+          laserCtx.moveTo(p0.x, p0.y);
+          laserCtx.lineTo(p1.x, p1.y);
+          laserCtx.stroke();
+          laserCtx.restore();
+        }
+        const head = laserPoints[laserPoints.length - 1];
+        laserCtx.save();
+        laserCtx.fillStyle = '#ffffff';
+        laserCtx.shadowColor = '#dc2626';
+        laserCtx.shadowBlur = 14;
+        laserCtx.beginPath();
+        laserCtx.arc(head.x, head.y, 4.5, 0, Math.PI * 2);
+        laserCtx.fill();
+        laserCtx.restore();
+
+        laserAnimId = requestAnimationFrame(animateLaser);
+      } else {
+        laserAnimId = null;
+      }
+    }
+
+    drawCanvas.addEventListener('pointerdown', (e) => {
+      if (currentTool === 'pointer') return;
+      e.preventDefault();
+      drawCanvas.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      const pt = getStagePoint(e);
+
+      if (currentTool === 'laser') {
+        laserPoints.push({ x: pt.x, y: pt.y, t: performance.now() });
+        if (!laserAnimId) animateLaser();
+        return;
+      }
+
+      if (!inkVisible) {
+        inkVisible = true;
+        updateInkToggleUI();
+      }
+
+      if (currentTool === 'pen' || currentTool === 'highlighter' || currentTool === 'eraser') {
+        activeStroke = { tool: currentTool, color: currentColor, size: currentSize, points: [pt] };
+      } else {
+        activeStroke = { tool: currentTool, color: currentColor, size: currentSize, start: pt, end: pt };
+      }
+      redrawAllStrokes();
+    });
+
+    drawCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || currentTool === 'pointer') return;
+      e.preventDefault();
+      const pt = getStagePoint(e);
+
+      if (currentTool === 'laser') {
+        laserPoints.push({ x: pt.x, y: pt.y, t: performance.now() });
+        if (!laserAnimId) animateLaser();
+        return;
+      }
+
+      if (!activeStroke) return;
+      if (activeStroke.points) activeStroke.points.push(pt);
+      else activeStroke.end = pt;
+      redrawAllStrokes();
+    });
+
+    function finishDrawing(e) {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (e && drawCanvas.hasPointerCapture(e.pointerId)) {
+        drawCanvas.releasePointerCapture(e.pointerId);
+      }
+      if (activeStroke) {
+        strokes.push(activeStroke);
+        redoStack = [];
+        activeStroke = null;
+        redrawAllStrokes();
+      }
+    }
+
+    drawCanvas.addEventListener('pointerup', finishDrawing);
+    drawCanvas.addEventListener('pointercancel', finishDrawing);
+
+    function setTool(tool) {
+      currentTool = tool;
+      document.querySelectorAll('#rail-right [data-tool]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tool === tool);
+      });
+
+      drawCanvas.classList.remove('pass-through', 'drawing-active', 'eraser-active');
+      if (tool === 'pointer') drawCanvas.classList.add('pass-through');
+      else if (tool === 'eraser') drawCanvas.classList.add('eraser-active');
+      else drawCanvas.classList.add('drawing-active');
+
+      const modeText = document.getElementById('mode-text');
+      const modeDot = document.getElementById('mode-dot');
+      if (modeText) modeText.textContent = TOOL_SHORT[tool] || tool;
+      if (modeDot) {
+        modeDot.style.backgroundColor = tool === 'pointer' ? '#34d399' : (tool === 'laser' ? '#f43f5e' : currentColor);
+      }
+    }
+
+    function setColor(hex) {
+      currentColor = hex;
+      document.querySelectorAll('.color-swatch').forEach((sw) => {
+        const active = sw.dataset.color === hex;
+        sw.classList.toggle('ring-2', active);
+        sw.classList.toggle('ring-white', active);
+        sw.classList.toggle('scale-110', active);
+        sw.classList.toggle('ring-1', !active);
+        sw.classList.toggle('ring-stone-500', !active);
+      });
+      if (currentTool === 'pointer' || currentTool === 'eraser') {
+        setTool('pen');
+      } else {
+        const modeDot = document.getElementById('mode-dot');
+        if (modeDot && currentTool !== 'laser') modeDot.style.backgroundColor = hex;
+      }
+    }
+
+    function setStrokeSize(sz) {
+      currentSize = sz;
+      document.querySelectorAll('.size-btn').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.dataset.size) === sz);
+      });
+    }
+
+    function undoStroke() {
+      if (strokes.length === 0) {
+        showToast('Không còn nét vẽ nào để hoàn tác.', 'info');
+        return;
+      }
+      redoStack.push(strokes.pop());
+      redrawAllStrokes();
+    }
+
+    function redoStroke() {
+      if (redoStack.length === 0) {
+        showToast('Không có nét vẽ nào để làm lại.', 'info');
+        return;
+      }
+      strokes.push(redoStack.pop());
+      redrawAllStrokes();
+    }
+
+    function updateInkToggleUI() {
+      const btn = document.getElementById('btn-toggle-ink');
+      const lbl = document.getElementById('lbl-toggle-ink');
+      if (!btn) return;
+      btn.classList.toggle('active', !inkVisible);
+      if (lbl) lbl.textContent = inkVisible ? 'Ẩn nét' : 'Hiện nét';
+    }
+
+    function toggleInkVisibility() {
+      inkVisible = !inkVisible;
+      updateInkToggleUI();
+      redrawAllStrokes();
+      showToast(inkVisible ? 'Đã hiện lại toàn bộ nét bút bài giảng.' : 'Đã tạm ẩn nét bút (không bị mất).', 'info');
+    }
+
+    function requestClearCanvas() {
+      const btn = document.getElementById('btn-clear-ink');
+      if (strokes.length === 0) {
+        showToast('Trang bài giảng hiện chưa có nét vẽ nào.', 'info');
+        return;
+      }
+      if (!btn.dataset.armed) {
+        btn.dataset.armed = '1';
+        btn.classList.add('!bg-red-700', '!text-white');
+        showToast('Bấm nút Xóa hết thêm 1 lần nữa trong 3 giây để xác nhận xóa sạch!', 'info');
+        clearTimeout(clearArmedTimer);
+        clearArmedTimer = setTimeout(() => {
+          delete btn.dataset.armed;
+          btn.classList.remove('!bg-red-700', '!text-white');
+        }, 3200);
+      } else {
+        delete btn.dataset.armed;
+        btn.classList.remove('!bg-red-700', '!text-white');
+        clearTimeout(clearArmedTimer);
+        strokes = [];
+        redoStack = [];
+        redrawAllStrokes();
+        showToast('Đã xóa sạch toàn bộ nét bút trên bài giảng.', 'success');
+      }
+    }
+
+    /* Tự động tô sáng mục lục bên trái theo phần đang cuộn */
+    function initScrollSpy() {
+      const ids = ['dau-trang', 'phan-1', 'phan-2', 'phan-3', 'phan-4', 'phan-5', 'phan-6'];
+      const navLinks = document.querySelectorAll('#side-nav .nav-item');
+
+      navLinks.forEach((lnk) => {
+        lnk.addEventListener('click', () => {
+          if (window.innerWidth < 1024) {
+            document.body.classList.remove('mobile-left-open');
+          }
+        });
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((a) => a.classList.toggle('nav-active', a.dataset.sec === id));
+            }
+          });
+        },
+        { rootMargin: '-15% 0px -65% 0px', threshold: 0.01 }
+      );
+
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        undoStroke();
+        return;
+      }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') {
+        e.preventDefault();
+        redoStroke();
+        return;
+      }
+      const keyMap = { v: 'pointer', p: 'pen', h: 'highlighter', a: 'arrow', l: 'line', o: 'ellipse', r: 'rect', k: 'laser', e: 'eraser' };
+      const mapped = keyMap[e.key.toLowerCase()];
+      if (mapped) setTool(mapped);
+    });
+
+    /* =======================================================================
+       4. THÔNG BÁO TOAST + XUẤT FILE PDF, IN ẤN & XUẤT HTML ĐỘC LẬP
+       ======================================================================= */
+    function showToast(message, type = 'info') {
+      try {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const palette = {
+          success: 'bg-emerald-800 text-white border-emerald-400',
+          info: 'bg-stone-900 text-amber-100 border-amber-500',
+          error: 'bg-red-800 text-white border-red-400'
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border shadow-xl text-xs font-semibold transition-all duration-300 opacity-0 translate-y-2 ${palette[type] || palette.info}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 4000);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function syncPrintInkPreference() {
+      const keep = document.getElementById('chk-include-ink').checked;
+      document.body.classList.toggle('hide-ink-on-print', !keep);
+    }
+
+    async function exportToPDF() {
+      const btn = document.getElementById('btn-export-pdf');
+      const label = document.getElementById('btn-pdf-label');
+      const keepInk = document.getElementById('chk-include-ink').checked;
+      const targetEl = keepInk ? document.getElementById('lecture-stage') : document.getElementById('lecture-document');
+
+      if (typeof window.html2pdf === 'undefined') {
+        showToast('Đang mở hộp thoại In / Lưu PDF vector sắc nét nhất!', 'info');
+        printDocument();
+        return;
+      }
+
+      try {
+        btn.disabled = true;
+        label.textContent = 'Đang xuất...';
+        showToast('Đang tạo file PDF khổ A4 (Bản Chữ To v3)...', 'info');
+        laserCanvas.style.display = 'none';
+
+        const options = {
+          margin: [8, 8, 10, 8],
+          filename: 'Bai_Giang_Phong_Thuy_2027_Chu_To_v3.pdf',
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, scrollY: 0, windowWidth: 1120 },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+
+        await window.html2pdf().set(options).from(targetEl).save();
+        showToast('Đã xuất file PDF thành công (Bai_Giang_Phong_Thuy_2027_Chu_To_v3.pdf)!', 'success');
+      } catch (err) {
+        console.error('Lỗi xuất PDF:', err);
+        showToast('Trình duyệt hạn chế tải PDF tự động. Đang mở hộp thoại In / Lưu PDF...', 'info');
+        setTimeout(() => window.print(), 500);
+      } finally {
+        laserCanvas.style.display = '';
+        btn.disabled = false;
+        label.textContent = 'Xuất file PDF';
+      }
+    }
+
+    function printDocument() {
+      syncPrintInkPreference();
+      showToast('Chọn "Lưu dưới dạng PDF (Save as PDF)" trong hộp thoại In để lưu file sắc nét nhất.', 'info');
+      setTimeout(() => window.print(), 250);
+    }
+
+    function buildFullStandaloneHTML() {
+      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    }
+
+    function exportToHTML() {
+      try {
+        const htmlContent = buildFullStandaloneHTML();
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Bai_Giang_Phong_Thuy_2027_Chu_To_v3.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('Đã tải xuống file HTML bài giảng Bản Chữ To v3 độc lập!', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể tải tự động. Hãy bấm nút "Sao chép HTML" để lưu thủ công.', 'error');
+      }
+    }
+
+    function copyStandaloneHTML() {
+      try {
+        const htmlContent = buildFullStandaloneHTML();
+        const ta = document.createElement('textarea');
+        ta.value = htmlContent;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, htmlContent.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast('Đã sao chép toàn bộ mã nguồn HTML v3! Dán vào file .html để mở giảng bất cứ lúc nào.', 'success');
+        } else {
+          showToast('Không thể sao chép tự động, vui lòng dùng nút Xuất file HTML.', 'error');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Có lỗi khi sao chép mã nguồn HTML.', 'error');
+      }
+    }
+
+    /* =======================================================================
+       5. KHỞI TẠO KHI TRANG TẢI HOÀN TẤT
+       ======================================================================= */
+    window.addEventListener('load', () => {
+      selectSon(22);
+      checkAge2027();
+      syncPrintInkPreference();
+      initScrollSpy();
+      resizeAnnotationCanvases();
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => resizeAnnotationCanvases());
+        ro.observe(stageEl);
+      }
+      window.addEventListener('resize', resizeAnnotationCanvases);
+    });
+  </script>
+</body>
+</html>
