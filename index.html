@@ -8,6 +8,8 @@
     <!-- Tải Tailwind CSS & Font Awesome tương thích mọi trình duyệt và thiết bị -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Thư viện html2canvas hỗ trợ chụp ảnh sắc nét 1:1 ở mọi màn hình -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
@@ -24,7 +26,6 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Khung co giãn linh hoạt: 100% gọn gàng trên điện thoại, mở rộng cân đối tỷ lệ 1:1 trên máy tính */
         .responsive-shell {
             width: 100%;
             max-width: 920px;
@@ -59,28 +60,6 @@
 
         .btn-action:active {
             transform: scale(0.97);
-        }
-
-        .section-tag {
-            display: inline-block;
-            padding: 4px 18px;
-            background: #fee2e2;
-            color: #b91c1c;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-            letter-spacing: 0.06em;
-        }
-
-        .check-icon {
-            color: #b91c1c;
-            margin-right: 10px;
-            font-weight: 900;
-            font-size: 1.1rem;
-            line-height: 1.45;
-            flex-shrink: 0;
         }
 
         .zalo-icon-svg {
@@ -126,7 +105,6 @@
             box-shadow: 0 12px 26px rgba(185, 28, 28, 0.28);
         }
 
-        /* Nút đỏ đậm chuẩn giao diện mẫu */
         .btn-red-submit {
             background-color: #b91c1c;
             color: white;
@@ -136,7 +114,6 @@
             background-color: #991b1b;
         }
 
-        /* Bảng Cung Sanh - Cung Phi co giãn đẹp trên điện thoại lẫn máy tính */
         .cung-table-scroll {
             max-height: 55vh;
             overflow-y: auto;
@@ -185,7 +162,6 @@
             }
         }
 
-        /* Co giãn hộp Sao Hạn cân đối trên máy tính bảng & máy tính mà KHÔNG chạm vào mã khóa gốc */
         @media (min-width: 768px) {
             .mission-box {
                 padding: 32px 28px;
@@ -223,39 +199,29 @@
 
 <body class="min-h-screen py-5 sm:py-7 md:py-10 px-3.5 sm:px-6 md:px-8 flex justify-center">
 
-<div class="responsive-shell space-y-5 sm:space-y-6 md:space-y-8">
+<!-- NÚT CHỤP ẢNH 1:1 ĐỘC LẬP NẰM BÊN NGOÀI (CHỤP ĐƯỢC MỌI MÀN HÌNH ĐANG MỞ) -->
+<button type="button" id="_mm_btn_capture" onclick="captureCurrentScreen1x1()" title="Chụp ảnh màn hình đang mở tỷ lệ 1:1"
+    class="no-capture fixed bottom-4 right-4 z-[90] bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-black px-4 py-3 rounded-full shadow-2xl border-2 border-white flex items-center gap-2 text-xs sm:text-sm uppercase tracking-wider transition cursor-pointer">
+    <i class="fa-solid fa-camera text-base sm:text-lg"></i>
+    <span>Chụp Ảnh 1:1</span>
+</button>
 
-    <!-- 1. GIỚI THIỆU -->
-    <div class="card-custom p-5 sm:p-7 md:p-10 border-t-[7px] md:border-t-[8px] border-red-700">
-        <div class="text-center mb-5 md:mb-6">
-            <span class="section-tag">Giới thiệu</span>
-            <h1 class="font-black text-2xl sm:text-3xl md:text-4xl text-gray-900 leading-tight uppercase tracking-tight">MẬT MÃ CUỘC ĐỜI</h1>
-            <p class="font-black text-lg sm:text-xl md:text-2xl text-red-700 uppercase tracking-wide mt-1.5">TỬ VI - NĂNG LƯỢNG SỐ</p>
-        </div>
+<!-- THÔNG BÁO TRẠNG THÁI CHỤP ẢNH -->
+<div id="_mm_toast" class="no-capture hidden fixed bottom-16 right-4 z-[95] bg-gray-900 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 border border-gray-700">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="_mm_toast_txt">Đang xuất ảnh vuông 1:1...</span>
+</div>
 
-        <div class="space-y-4 md:space-y-5 text-[1rem] sm:text-[1.08rem] md:text-[1.16rem] mt-5 max-w-3xl mx-auto">
-            <div class="flex items-start">
-                <span class="check-icon">✔</span>
-                <p class="font-black text-gray-900 italic leading-relaxed">
-                    Bạn không thiếu may mắn. Bạn chỉ đang chưa hiểu đúng <strong>“mật mã”</strong> của chính mình.
-                </p>
-            </div>
-            <div class="flex items-start">
-                <span class="check-icon">✔</span>
-                <p class="font-black text-gray-900 italic leading-relaxed">
-                    Khi hiểu rõ bản mệnh và dòng năng lượng các con số xung quanh, bạn có thể <strong>chủ động nắm bắt cơ hội – tránh sai lầm – định hình lại vận trình.</strong>
-                </p>
-            </div>
-            <div class="flex items-start">
-                <span class="check-icon">✔</span>
-                <p class="font-black text-gray-900 italic leading-relaxed">
-                    <strong>MẬT MÃ CUỘC ĐỜI</strong> là thương hiệu chuyên sâu, kết hợp giữa Tử Vi Chính Thống và Năng Lượng Số, giúp bạn <strong>hiểu đúng – điều chỉnh đúng – hành động đúng thời điểm.</strong>
-                </p>
-            </div>
+<div class="responsive-shell space-y-5 sm:space-y-6 md:space-y-8" id="_mm_main_shell">
+
+    <!-- 1. GIỚI THIỆU BẰNG ẢNH CHÂN DUNG -->
+    <div class="card-custom p-4 sm:p-6 md:p-7 border-t-[7px] md:border-t-[8px] border-red-700">
+        <div style="text-align: center; width: 100%;">
+            <img src="https://i.postimg.cc/PfS2HvDP/0702-(1)(2).jpg" alt="Giới thiệu Mật Mã Cuộc Đời" style="width: 100%; height: auto; display: block; border-radius: 14px;">
         </div>
     </div>
 
-    <!-- 2. CÔNG CỤ TRA CỨU CHÍNH THỐNG (TỰ ĐỘNG 1 CỘT TRÊN ĐIỆN THOẠI, 2 CỘT TRÊN MÁY TÍNH) -->
+    <!-- 2. CÔNG CỤ TRA CỨU CHÍNH THỐNG -->
     <div class="space-y-3.5 sm:space-y-4">
         <div class="text-center">
             <h2 class="font-black text-gray-900 uppercase text-lg sm:text-xl md:text-2xl tracking-wide">HỆ SINH THÁI MẬT MÃ CUỘC ĐỜI</h2>
@@ -274,7 +240,7 @@
                 </div>
             </div>
 
-            <!-- NÚT TRA CỨU CUNG SANH - CUNG PHI (ĐÃ MÃ HÓA KHÓA BẢN QUYỀN) -->
+            <!-- NÚT TRA CỨU CUNG SANH - CUNG PHI (GIỮ NGUYÊN MÃ HÓA) -->
             <div id="_mm_btn_cp" class="card-custom p-4 sm:p-5 md:p-6 flex items-center border-l-[8px] border-emerald-700 community-card">
                 <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-700 flex-shrink-0">
                     <i class="fa-solid fa-compass text-2xl sm:text-3xl"></i>
@@ -287,34 +253,34 @@
         </div>
     </div>
 
-    <!-- 3. CỘNG ĐỒNG & GIAO LƯU (1 CỘT TRÊN ĐIỆN THOẠI, 2 CỘT TRÊN TABLET & MÁY TÍNH) -->
+    <!-- 3. CỘNG ĐỒNG & GIAO LƯU (4 HÀNG x 2 CỘT = 8 Ô) -->
     <div class="space-y-3.5 sm:space-y-4">
         <h2 class="text-center font-black text-gray-900 uppercase text-lg sm:text-xl md:text-2xl tracking-wide">CỘNG ĐỒNG &amp; GIAO LƯU</h2>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-            <!-- YOUTUBE -->
-            <a href="https://youtube.com/@matmacuocdoi" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-red-600 community-card">
+            <!-- HÀNG 1 - TRÁI: YOUTUBE MẬT MÃ CUỘC ĐỜI -->
+            <a href="https://www.youtube.com/@matmacuocdoi?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-red-600 community-card">
                 <div class="w-12 flex justify-center text-red-600 flex-shrink-0">
                     <i class="fa-brands fa-youtube text-3xl"></i>
                 </div>
                 <div class="ml-3.5 sm:ml-4 text-left">
-                    <p class="font-black text-[15px] md:text-base uppercase text-red-700 leading-none mb-1.5">YOUTUBE</p>
+                    <p class="font-black text-[15px] md:text-base uppercase text-red-700 leading-none mb-1.5">YOUTUBE MẬT MÃ CUỘC ĐỜI</p>
                     <p class="text-[11px] md:text-xs text-gray-500 font-bold uppercase">Video bài giảng &amp; Kiến thức tử vi</p>
                 </div>
             </a>
 
-            <!-- BĐS O2LAND -->
-            <a href="https://o2land.vn" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-red-600 community-card">
-                <div class="w-12 flex justify-center text-red-600 flex-shrink-0">
-                    <i class="fa-solid fa-building text-3xl"></i>
+            <!-- HÀNG 1 - PHẢI: FANPAGE MẬT MÃ CUỘC ĐỜI -->
+            <a href="https://www.facebook.com/matmacuocdoivn" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-blue-800 community-card">
+                <div class="w-12 flex justify-center text-blue-800 flex-shrink-0">
+                    <i class="fa-brands fa-facebook text-3xl"></i>
                 </div>
                 <div class="ml-3.5 sm:ml-4 text-left">
-                    <p class="font-black text-[15px] md:text-base uppercase text-red-700 leading-none mb-1.5">BẤT ĐỘNG SẢN O2LAND</p>
-                    <p class="text-[11px] md:text-xs text-gray-500 font-bold uppercase">Cùng Nhau Đổi Vị Thế</p>
+                    <p class="font-black text-[15px] md:text-base uppercase text-blue-800 leading-none mb-1.5">FANPAGE MẬT MÃ CUỘC ĐỜI</p>
+                    <p class="text-[11px] md:text-xs text-gray-500 font-bold uppercase">CHIA SẺ TỬ VI, PHONG THỦY &amp; NĂNG LƯỢNG SỐ</p>
                 </div>
             </a>
 
-            <!-- TIKTOK 1 -->
+            <!-- HÀNG 2 - TRÁI: TIKTOK (KÊNH 1) -->
             <a href="https://tiktok.com/@matmacuocdoivn" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-black community-card">
                 <div class="w-12 flex justify-center text-black flex-shrink-0">
                     <i class="fa-brands fa-tiktok text-3xl"></i>
@@ -325,7 +291,7 @@
                 </div>
             </a>
 
-            <!-- TIKTOK 2 -->
+            <!-- HÀNG 2 - PHẢI: TIKTOK (KÊNH 2) -->
             <a href="https://tiktok.com/@matmacuocdoituvi" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-gray-800 community-card">
                 <div class="w-12 flex justify-center text-gray-800 flex-shrink-0">
                     <i class="fa-brands fa-tiktok text-3xl"></i>
@@ -336,7 +302,7 @@
                 </div>
             </a>
 
-            <!-- ZALO -->
+            <!-- HÀNG 3 - TRÁI: NHÓM ZALO CỘNG ĐỒNG -->
             <a href="https://zalo.me/g/iljgbe719" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-blue-500 community-card">
                 <div class="w-12 flex justify-center flex-shrink-0">
                     <img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg" onerror="this.src='https://placehold.co/40x40/0068ff/ffffff?text=Zalo'" class="w-10 h-10" alt="Zalo">
@@ -347,16 +313,38 @@
                 </div>
             </a>
 
-            <!-- FACEBOOK -->
-            <a href="https://www.facebook.com/matmacuocdoivn" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-blue-800 community-card">
-                <div class="w-12 flex justify-center text-blue-800 flex-shrink-0">
-                    <i class="fa-brands fa-facebook text-3xl"></i>
+            <!-- HÀNG 3 - PHẢI: YOUTUBE MẬT MÃ CẢI VẬN (CỔNG MỚI) -->
+            <a href="https://www.youtube.com/@thymozin?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-red-600 community-card">
+                <div class="w-12 flex justify-center text-red-600 flex-shrink-0">
+                    <i class="fa-brands fa-youtube text-3xl"></i>
                 </div>
                 <div class="ml-3.5 sm:ml-4 text-left">
-                    <p class="font-black text-[15px] md:text-base uppercase text-blue-800 leading-none mb-1.5">FANPAGE MẬT MÃ CUỘC ĐỜI </p>
-                    <p class="text-[11px] md:text-xs text-gray-500 font-bold uppercase">CHIA SẺ TỬ VI, PHONG THỦY &amp; NĂNG LƯỢNG SỐ</p>
+                    <p class="font-black text-[15px] md:text-base uppercase text-red-700 leading-none mb-1.5">KÊNH MẬT MÃ CẢI VẬN</p>
+                    <p class="text-[11px] md:text-xs text-gray-500 font-bold uppercase">Kênh YouTube Mật Mã Cải Vận</p>
                 </div>
             </a>
+
+            <!-- HÀNG 4 - TRÁI: BẤT ĐỘNG SẢN O2LAND -->
+            <a href="https://o2land.vn" target="_blank" rel="noopener noreferrer" class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-red-600 community-card">
+                <div class="w-12 flex justify-center text-red-600 flex-shrink-0">
+                    <i class="fa-solid fa-building text-3xl"></i>
+                </div>
+                <div class="ml-3.5 sm:ml-4 text-left">
+                    <p class="font-black text-[15px] md:text-base uppercase text-red-700 leading-none mb-1.5">BẤT ĐỘNG SẢN O2LAND</p>
+                    <p class="text-[11px] md:text-xs text-gray-500 font-bold uppercase">Cùng Nhau Đổi Vị Thế</p>
+                </div>
+            </a>
+
+            <!-- HÀNG 4 - PHẢI: Ô TRỐNG CHỜ SẴN -->
+            <div class="card-custom p-4 md:p-5 flex items-center border-l-[8px] border-dashed border-gray-300 bg-gray-50/70" style="min-height: 76px;">
+                <div class="w-12 flex justify-center text-gray-300 flex-shrink-0">
+                    <i class="fa-solid fa-plus text-2xl"></i>
+                </div>
+                <div class="ml-3.5 sm:ml-4 text-left">
+                    <p class="font-bold text-[14px] md:text-[15px] uppercase text-gray-400 leading-none mb-1">ĐANG CẬP NHẬT</p>
+                    <p class="text-[10px] md:text-[11px] text-gray-400 font-bold uppercase">Cổng chờ sẵn</p>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -366,7 +354,7 @@
     <!-- VÙNG HIỂN THỊ CUNG SANH - CUNG PHI (ĐÃ MÃ HÓA) -->
     <div id="_mm_cp_root"></div>
 
-    <!-- 4. ĐỘI NGŨ CHUYÊN GIA (1 CỘT TRÊN ĐIỆN THOẠI, 2 CỘT TRÊN MÁY TÍNH) -->
+    <!-- 4. ĐỘI NGŨ CHUYÊN GIA -->
     <div class="space-y-3.5 sm:space-y-4">
         <h2 class="text-center font-black text-gray-900 uppercase text-lg sm:text-xl md:text-2xl tracking-wide">ĐỘI NGŨ CHUYÊN GIA</h2>
 
@@ -413,7 +401,7 @@
         <p class="font-black text-lg sm:text-xl md:text-2xl italic leading-snug">“Vận mệnh có thể dự đoán, nhưng cải vận nằm trong tầm tay.”</p>
     </div>
 
-    <!-- 6. GIÁ TRỊ CỐT LÕI (1 CỘT TRÊN ĐIỆN THOẠI, 3 CỘT NGANG TRÊN MÁY TÍNH) -->
+    <!-- 6. GIÁ TRỊ CỐT LÕI -->
     <div class="card-custom p-5 sm:p-6 md:p-8">
         <div class="text-center mb-6 md:mb-8">
             <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-red-800 uppercase">GIÁ TRỊ CỐT LÕI</h2>
@@ -450,9 +438,18 @@
     </div>
 
     <!-- 7. FOOTER -->
-    <div class="text-center py-7 sm:py-8 md:py-10 bg-[#1a1c2e] rounded-[26px] shadow-xl">
-        <p class="text-lg sm:text-xl md:text-2xl text-yellow-400 font-black uppercase italic mb-1.5">THAY TƯ DUY ĐỔI VẬN MỆNH</p>
-        <p class="text-gray-400 text-[10px] md:text-xs font-bold uppercase tracking-[0.4em]">© 2027 MẬT MÃ CUỘC ĐỜI</p>
+    <div class="text-center py-7 sm:py-8 md:py-10 px-4 bg-[#1a1c2e] rounded-[26px] shadow-xl space-y-2.5">
+        <p class="text-lg sm:text-xl md:text-2xl text-yellow-400 font-black uppercase italic">THAY TƯ DUY ĐỔI VẬN MỆNH</p>
+        <div class="pt-1 space-y-1.5">
+            <p class="text-sm sm:text-base font-black text-white">
+                <a href="https://matmacuocdoi.vn" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-300 underline decoration-yellow-400/60 underline-offset-4 transition">https://matmacuocdoi.vn</a>
+            </p>
+            <p class="text-xs sm:text-sm md:text-[15px] font-bold text-gray-200 leading-relaxed">
+                <a href="https://zalo.me/0789414153" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-300 transition">Chuyên gia Nguyễn Tuấn Anh – Zalo: <span class="text-yellow-400 font-black">0789.414.153</span></a>
+                <span class="mx-2 text-gray-500 hidden sm:inline">|</span><br class="sm:hidden">
+                <a href="https://zalo.me/0849328628" target="_blank" rel="noopener noreferrer" class="hover:text-yellow-300 transition">Chuyên gia Kim Nguyên Bảo – Zalo: <span class="text-yellow-400 font-black">0849.328.628</span></a>
+            </p>
+        </div>
     </div>
 
 </div>
@@ -521,7 +518,7 @@
 })();
 </script>
 
-<!-- MODULE 2: CUNG SANH & CUNG PHI BÁT TRẠCH (ĐÃ BĂM MẢNH & KHÓA BẢN QUYỀN MATMACUOCDOI.VN) -->
+<!-- MODULE 2: CUNG SANH & CUNG PHI BÁT TRẠCH (GIỮ NGUYÊN 100% BẢN GỐC CỦA ANH) -->
 <script>
 /* MMCD Protected Cung Sanh - Cung Phi Module Only - Unauthorized hosting prohibited */
 (function(){
@@ -600,6 +597,175 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',_init);
   else _init();
+})();
+</script>
+
+<!-- MODULE 3: GẮN THÔNG TIN WEB/ZALO VÀO BẢNG SAO HẠN + NÚT CHỤP ẢNH 1:1 ĐỘC LẬP (KHÔNG CHẠM MÃ KHÓA GỐC) -->
+<script>
+(function(){
+  'use strict';
+
+  function showToast(msg, duration){
+    var t = document.getElementById('_mm_toast');
+    var tx = document.getElementById('_mm_toast_txt');
+    if(!t || !tx) return;
+    tx.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window.__mmToastTimer);
+    window.__mmToastTimer = setTimeout(function(){
+      t.classList.add('hidden');
+    }, duration || 2500);
+  }
+
+  function injectSaoHanBranding(){
+    var card = document.querySelector('#_sh_m #_sh_c') || document.getElementById('_sh_c');
+    if(!card || card.getAttribute('data-mm-branded') === '1') return;
+
+    // Ẩn các dòng chữ thừa bên trong hộp Sao Hạn gốc (không chạm mã hóa gốc)
+    var allParas = card.querySelectorAll('p, div, span');
+    allParas.forEach(function(el){
+      if(el.children.length > 0) return;
+      var txt = (el.textContent || '').trim().toLowerCase();
+      if(txt.indexOf('dữ liệu sao-hạn') >= 0 || txt.indexOf('logic tứ đại hạn') >= 0 || txt.indexOf('miễn phí độc quyền') >= 0){
+        el.style.display = 'none';
+      }
+    });
+
+    var heading = card.querySelector('h2');
+    if(heading){
+      var topBar = document.createElement('div');
+      topBar.className = 'text-center mt-1.5 mb-2.5 px-1';
+      topBar.innerHTML =
+        '<div class="text-xs sm:text-sm md:text-[15px] font-black leading-snug">' +
+          '<a href="https://matmacuocdoi.vn" target="_blank" rel="noopener noreferrer" class="text-red-700 hover:underline">https://matmacuocdoi.vn</a>' +
+        '</div>' +
+        '<div class="text-xs sm:text-sm md:text-[15px] font-black text-gray-900 leading-snug mt-0.5">' +
+          '<a href="https://zalo.me/0789414153" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">Mr. Tuấn Anh: 0789.414.153</a>' +
+          ' <span class="text-gray-400 mx-1">|</span> ' +
+          '<a href="https://zalo.me/0849328628" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">Kim Nguyên Bảo: 0849.328.628</a>' +
+        '</div>';
+      heading.insertAdjacentElement('afterend', topBar);
+    }
+
+    var bottomBar = document.createElement('div');
+    bottomBar.className = 'text-center mt-3 pt-2.5 border-t border-gray-200';
+    bottomBar.innerHTML =
+      '<a href="https://matmacuocdoi.vn" target="_blank" rel="noopener noreferrer" ' +
+      'class="text-xs sm:text-sm font-black tracking-wide text-gray-800 hover:text-red-700 transition">' +
+      'BẢN QUYỀN – MẬT MÃ CUỘC ĐỜI (https://matmacuocdoi.vn)' +
+      '</a>';
+    card.appendChild(bottomBar);
+
+    card.setAttribute('data-mm-branded', '1');
+  }
+
+  function watchSaoHan(){
+    injectSaoHanBranding();
+    var root = document.getElementById('_mm_sh_root');
+    if(root && typeof MutationObserver !== 'undefined'){
+      var obs = new MutationObserver(function(){
+        injectSaoHanBranding();
+      });
+      obs.observe(root, { childList: true, subtree: true });
+    }
+    var btnSh = document.getElementById('_mm_btn_sh');
+    if(btnSh){
+      btnSh.addEventListener('click', function(){
+        setTimeout(injectSaoHanBranding, 50);
+        setTimeout(injectSaoHanBranding, 200);
+      });
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', watchSaoHan);
+  } else {
+    watchSaoHan();
+  }
+
+  window.captureCurrentScreen1x1 = async function(){
+    if(typeof html2canvas === 'undefined'){
+      showToast('Chưa tải được công cụ chụp ảnh, vui lòng thử lại!');
+      return;
+    }
+
+    var shModal = document.getElementById('_sh_m');
+    var cpModal = document.getElementById('_cp_m');
+    var targetEl = document.getElementById('_mm_main_shell');
+    var fileName = 'Mat-Ma-Cuoc-Doi-1x1.png';
+    var bgColor = '#e9edf3';
+
+    if(shModal && !shModal.classList.contains('hidden')){
+      injectSaoHanBranding();
+      targetEl = document.getElementById('_sh_c') || shModal;
+      bgColor = '#ffffff';
+      fileName = 'Sao-Han-Mat-Ma-Cuoc-Doi-1x1.png';
+    } else if(cpModal && !cpModal.classList.contains('hidden')){
+      targetEl = cpModal.querySelector('.card-custom') || cpModal;
+      bgColor = '#ffffff';
+      fileName = 'Cung-Sanh-Cung-Phi-1x1.png';
+    }
+
+    if(!targetEl){
+      showToast('Không tìm thấy vùng cần chụp!');
+      return;
+    }
+
+    showToast('Đang xuất ảnh vuông 1:1 siêu nét...');
+    var btnCap = document.getElementById('_mm_btn_capture');
+    if(btnCap) btnCap.style.visibility = 'hidden';
+
+    try {
+      var canvas = await html2canvas(targetEl, {
+        scale: 3,
+        backgroundColor: bgColor,
+        useCORS: true,
+        logging: false,
+        onclone: function(clonedDoc){
+          var clonedTarget = targetEl.id ? clonedDoc.getElementById(targetEl.id) : null;
+          if(clonedTarget){
+            clonedTarget.style.maxHeight = 'none';
+            clonedTarget.style.overflow = 'visible';
+            var selects = clonedTarget.querySelectorAll('select');
+            selects.forEach(function(sel){
+              var txt = (sel.options && sel.selectedIndex >= 0) ? sel.options[sel.selectedIndex].text : sel.value;
+              var div = clonedDoc.createElement('div');
+              div.textContent = txt;
+              div.className = sel.className;
+              div.style.display = 'flex';
+              div.style.alignItems = 'center';
+              div.style.justifyContent = 'center';
+              div.style.minHeight = (sel.offsetHeight || 42) + 'px';
+              if(sel.parentNode) sel.parentNode.replaceChild(div, sel);
+            });
+          }
+        }
+      });
+
+      var side = Math.max(canvas.width, canvas.height);
+      var sqCanvas = document.createElement('canvas');
+      sqCanvas.width = side;
+      sqCanvas.height = side;
+      var ctx = sqCanvas.getContext('2d');
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, side, side);
+      ctx.drawImage(canvas, Math.round((side - canvas.width) / 2), Math.round((side - canvas.height) / 2));
+
+      var link = document.createElement('a');
+      link.download = fileName;
+      link.href = sqCanvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast('Đã tải xong ảnh vuông 1:1!');
+    } catch(err){
+      console.error(err);
+      showToast('Có lỗi khi xuất ảnh, vui lòng thử lại!');
+    } finally {
+      if(btnCap) btnCap.style.visibility = 'visible';
+    }
+  };
 })();
 </script>
 
