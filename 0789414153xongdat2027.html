@@ -1,628 +1,594 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tuổi Xông Đất Năm Đinh Mùi 2027</title>
-    <!-- Tải Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tải font Be Vietnam Pro & Playfair Display cho tiêu đề Tết sang trọng -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                    },
-                    colors: {
-                        tet: {
-                            red: '#9B1C1C',
-                            crimson: '#7F1D1D',
-                            gold: '#D97706',
-                            amber: '#F59E0B',
-                            cream: '#FFFBEB',
-                            sand: '#FEF3C7',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bảng Chuẩn 12 Con Giáp Kèm Giờ Đẹp - Tết Đinh Mùi 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF8F2;
+    --card: #FFFFFF;
+    --soft: #FAF5E8;
+    --teal: #0E4D44;
+    --teal-bg: #EAF5F3;
+    --red: #8B1E24;
+    --red-bg: #FDF0F0;
+    --gold: #C5A059;
+    --gold-bg: #FBF4E1;
+    --ink: #1C201E;
+    --border: #DECBA4;
+  }
 
-    <style>
-        /* Đảm bảo giữ nguyên màu sắc nền đẹp đẽ khi xuất ra PDF */
-        @media print {
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-            body {
-                background-color: #FFFBEB !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .page-break {
-                page-break-before: always;
-            }
-            .avoid-break {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            }
-            .shadow-lg, .shadow-xl, .shadow-md {
-                box-shadow: none !important;
-                border: 1px solid #FDE68A !important;
-            }
-        }
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm;
+  }
 
-        /* Hiệu ứng hoa văn nền nhẹ nhàng */
-        body {
-            background-color: #FFF8EB;
-            background-image: radial-gradient(#FDE68A 0.8px, transparent 0.8px);
-            background-size: 24px 24px;
-        }
-    </style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  .toolbar {
+    max-width: 960px;
+    margin: 16px auto 0;
+    padding: 0 14px;
+  }
+
+  .toolbar-box {
+    background: var(--teal);
+    color: #FFFDF8;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-pdf {
+    background: var(--red);
+    color: #FFF;
+    border: 2px solid #F4DC9B;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 14px 48px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #7B1E26, #0E4D44);
+    color: #FFFDF8;
+    border: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 26px 24px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 32px;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    margin: 0;
+    font-size: 17.5px;
+    color: #F4EAD6;
+  }
+
+  .info-strip {
+    background: var(--gold-bg);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 17px;
+  }
+
+  .part-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-top: 6px solid var(--teal);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .part-card.ban {
+    border-top-color: var(--red);
+  }
+
+  .part-title {
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--teal);
+    margin: 0 0 12px;
+    border-bottom: 2px solid #EAE0CB;
+    padding-bottom: 8px;
+  }
+
+  .part-card.ban .part-title {
+    color: var(--red);
+  }
+
+  .good-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+
+  .good-pill {
+    display: block;
+    background: var(--teal-bg);
+    border: 2px solid var(--teal);
+    color: var(--teal);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 18px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s, transform 0.12s;
+  }
+
+  .good-pill:hover,
+  .good-pill:focus {
+    background: var(--teal);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+  }
+
+  .zodiac-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-top: 6px solid var(--red);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    scroll-margin-top: 16px;
+  }
+
+  .zodiac-card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-top: 6px solid var(--red);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .z-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid #EAE0CB;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .z-title {
+    font-family: "Noto Serif", Georgia, serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--red);
+    margin: 0;
+  }
+
+  .z-badge {
+    background: var(--teal-bg);
+    color: var(--teal);
+    border: 1.5px solid var(--teal);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 17px;
+  }
+
+  th {
+    background: var(--teal);
+    color: #FFF;
+    text-align: left;
+    padding: 10px 12px;
+  }
+
+  td {
+    padding: 9px 12px;
+    border: 1px solid #E3D3B3;
+  }
+
+  tbody tr:nth-child(even) td {
+    background: #FAF5EA;
+  }
+
+  .box-hour {
+    background: var(--teal-bg);
+    border: 1.5px solid var(--teal);
+    border-left: 6px solid var(--teal);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 16.5px;
+  }
+
+  .box-avoid {
+    background: var(--red-bg);
+    border: 1.5px solid var(--red);
+    border-left: 6px solid var(--red);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 16.5px;
+    color: #4A1111;
+  }
+
+  @media print {
+    body { background: #FFF; font-size: 11pt; }
+    .toolbar { display: none; }
+    .wrap { max-width: 100%; padding: 0; }
+    .hero { padding: 14pt; margin-bottom: 10pt; }
+    .hero h1 { font-size: 20pt; }
+    .zodiac-card { padding: 10pt 12pt; margin-bottom: 10pt; }
+    table { font-size: 10pt; }
+    th, td { padding: 5pt 7pt; }
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 24px; }
+    .good-list { grid-template-columns: repeat(2, 1fr); }
+    table { font-size: 15px; }
+    th, td { padding: 7px 8px; }
+  }
+</style>
 </head>
-<body class="text-slate-800 antialiased pb-16">
+<body>
 
-    <!-- Thanh công cụ nổi (Ẩn khi xuất PDF) -->
-    <div class="no-print sticky top-0 z-50 bg-gradient-to-r from-red-900 via-red-800 to-red-900 text-amber-100 shadow-lg border-b-2 border-amber-400">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <span class="text-2xl">🧧</span>
-                <span class="font-bold tracking-wide text-sm sm:text-base">CẨM NANG ĐINH MÙI 2027</span>
-            </div>
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="downloadHTML()" class="flex items-center gap-2 bg-amber-100 hover:bg-white text-red-900 font-semibold px-4 py-2 rounded-xl text-sm transition shadow">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                    Tải file HTML
-                </button>
-                <button onclick="window.print()" class="flex items-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-red-950 font-bold px-4 py-2 rounded-xl text-sm transition shadow-md">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                    Xuất file PDF (Giữ màu)
-                </button>
-            </div>
-        </div>
+<div class="toolbar">
+  <div class="toolbar-box">
+    <div><strong>Bản đầy đủ nguyên văn PDF gốc (đủ Mục I → V) + bổ sung giờ đẹp từng tuổi</strong></div>
+    <button type="button" class="btn-pdf" onclick="window.print()">Xuất / Lưu PDF Màu A4</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>Cẩm Nang Chọn Tuổi Xông Đất &amp; Giờ Đẹp Năm Đinh Mùi 2027</h1>
+    <p>Đầy đủ 100% theo bản PDF gốc 15 trang • Đã bổ sung khung giờ đẹp và giờ cần tránh vào từng con giáp</p>
+  </header>
+
+  <section class="part-card ban">
+    <h2 class="part-title">I. Sáu con giáp không nên mời xông đất năm Đinh Mùi 2027</h2>
+    <p style="margin-top:0;">Nhóm loại khỏi danh sách theo tiêu chuẩn nghiêm ngặt của tài liệu (sạch hạn đứng trước hợp tuổi):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="background:#8B1E24; width:28%;">Con giáp</th>
+          <th style="background:#8B1E24; width:72%;">Yếu tố cần tránh trong năm 2027</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Mùi</strong></td><td>Trực Thái Tuế, đồng thời là năm thứ ba Tam Tai</td></tr>
+        <tr><td><strong>Sửu</strong></td><td>Xung Thái Tuế, Hình Thái Tuế</td></tr>
+        <tr><td><strong>Tuất</strong></td><td>Hình Thái Tuế, Phá Thái Tuế</td></tr>
+        <tr><td><strong>Tý</strong></td><td>Hại Thái Tuế</td></tr>
+        <tr><td><strong>Hợi</strong></td><td>Năm thứ ba Tam Tai (không phạm Thái Tuế)</td></tr>
+        <tr><td><strong>Mão</strong></td><td>Năm thứ ba Tam Tai (không phạm Thái Tuế)</td></tr>
+      </tbody>
+    </table>
+    <div class="box-avoid">
+      <strong>Lưu ý:</strong> Không chỉ thấy Hợi, Mão hợp Tam Hợp với Mùi mà vội mời xông đất. Sáu con giáp trên bị loại theo phương pháp chọn người xông đất nghiêm ngặt của phong tục, không có nghĩa mọi người sinh các tuổi đó chắc chắn gặp điều xấu.
     </div>
+  </section>
 
-    <!-- Container chính -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-10">
+  <section class="part-card">
+    <h2 class="part-title">II. Sáu con giáp còn lại có thể lựa chọn</h2>
+    <p style="margin-top:0; font-size:16px; color:#4A3F30;"><strong>Mẹo tra nhanh:</strong> Bấm thẳng vào từng tuổi bên dưới để nhảy xuống đúng bảng của con giáp đó ở Mục III.</p>
+    <div class="good-list">
+      <a class="good-pill" href="#z-ngo">Tuổi Ngọ</a>
+      <a class="good-pill" href="#z-dan">Tuổi Dần</a>
+      <a class="good-pill" href="#z-thin">Tuổi Thìn</a>
+      <a class="good-pill" href="#z-ty">Tuổi Tỵ *</a>
+      <a class="good-pill" href="#z-than">Tuổi Thân</a>
+      <a class="good-pill" href="#z-dau">Tuổi Dậu *</a>
+    </div>
+    <div class="info-strip" style="margin-bottom:0;">
+      <strong>* Lưu ý Thiên Can:</strong> Tuy thuộc sáu con giáp sạch hạn, tài liệu vẫn loại riêng một số năm sinh vì Thiên Can xung với năm Đinh Mùi, đáng chú ý là <strong>Quý Tỵ 1953 (và 2013)</strong> và <strong>Quý Dậu 1993 (và 1933)</strong>. Ngoài ra, phải xét Can Chi và nạp âm của người xông đất với chính gia chủ.
+    </div>
+  </section>
 
-        <!-- HERO BANNER -->
-        <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-red-900 via-red-800 to-amber-700 text-white shadow-2xl border-4 border-amber-300 p-6 sm:p-10 md:p-12 text-center">
-            <div class="absolute top-0 left-0 w-32 h-32 bg-amber-400/20 rounded-full -translate-x-10 -translate-y-10 blur-2xl"></div>
-            <div class="absolute bottom-0 right-0 w-48 h-48 bg-yellow-300/20 rounded-full translate-x-12 translate-y-12 blur-2xl"></div>
-            
-            <div class="relative z-10 max-w-4xl mx-auto">
-                <div class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-300/50 text-amber-200 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4 uppercase tracking-wider">
-                    <span>✨</span> Tết Nguyên Đán 2027 • Mùng 1: 06/02/2027 (Dương lịch) <span>✨</span>
-                </div>
-                <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-extrabold text-amber-200 drop-shadow-md leading-tight mb-4">
-                    Tuổi Xông Đất<br>Năm Đinh Mùi 2027
-                </h1>
-                <p class="text-amber-50/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-3xl mx-auto">
-                    Chi tiết cho <strong>12 con giáp</strong> và <strong>từng năm sinh gia chủ</strong>. Bộ lọc nghiêm ngặt xét cả hạn năm 2027, Thiên Can, nạp âm và phân biệt rõ giờ Giao Thừa với giờ Mùng 1 Tết.
-                </p>
-            </div>
-        </header>
+  <h2 class="part-title" style="color:#8B1E24; border-bottom-color:#8B1E24; margin-top:26px;">III. Lọc tuổi xông đất tốt nhất &amp; Giờ đẹp cho từng con giáp gia chủ</h2>
 
-        <!-- PHẦN I & II: TỔNG QUAN BỘ LỌC -->
-        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 avoid-break">
-            <!-- Phần I: 6 con giáp không nên mời -->
-            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-red-200 flex flex-col">
-                <div class="bg-gradient-to-r from-red-800 to-rose-700 px-6 py-4 text-white flex items-center justify-between">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-rose-200">Phần I • Bộ lọc nghiêm ngặt</span>
-                        <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 mt-0.5">
-                            <span>⛔</span> 6 Con Giáp Không Nên Mời
-                        </h2>
-                    </div>
-                </div>
-                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
-                    <div class="overflow-x-auto rounded-2xl border border-red-100">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-red-50 text-red-900 text-sm uppercase tracking-wider">
-                                    <th class="py-3 px-4 font-bold border-b border-red-200 w-1/3">Con giáp</th>
-                                    <th class="py-3 px-4 font-bold border-b border-red-200">Yếu tố cần tránh năm 2027</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-red-100 text-sm sm:text-base">
-                                <tr class="hover:bg-red-50/60">
-                                    <td class="py-3 px-4 font-bold text-red-800">🐐 Mùi</td>
-                                    <td class="py-3 px-4">Trực Thái Tuế, năm thứ 3 Tam Tai</td>
-                                </tr>
-                                <tr class="hover:bg-red-50/60">
-                                    <td class="py-3 px-4 font-bold text-red-800">🐂 Sửu</td>
-                                    <td class="py-3 px-4">Xung Thái Tuế, Hình Thái Tuế</td>
-                                </tr>
-                                <tr class="hover:bg-red-50/60">
-                                    <td class="py-3 px-4 font-bold text-red-800">🐕 Tuất</td>
-                                    <td class="py-3 px-4">Hình Thái Tuế, Phá Thái Tuế</td>
-                                </tr>
-                                <tr class="hover:bg-red-50/60">
-                                    <td class="py-3 px-4 font-bold text-red-800">🐀 Tý</td>
-                                    <td class="py-3 px-4">Hại Thái Tuế</td>
-                                </tr>
-                                <tr class="hover:bg-red-50/60">
-                                    <td class="py-3 px-4 font-bold text-red-800">🐖 Hợi</td>
-                                    <td class="py-3 px-4">Năm thứ 3 Tam Tai</td>
-                                </tr>
-                                <tr class="hover:bg-red-50/60">
-                                    <td class="py-3 px-4 font-bold text-red-800">🐇 Mão</td>
-                                    <td class="py-3 px-4">Năm thứ 3 Tam Tai</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <p class="text-xs sm:text-sm text-red-800 bg-red-50 p-3.5 rounded-2xl border border-red-200 leading-relaxed">
-                        <strong>Lưu ý quan trọng:</strong> Không nên chỉ thấy Hợi, Mão hợp Tam Hợp với Mùi mà vội mời xông đất. Tài liệu đặt tiêu chí <em>sạch hạn</em> lên trước. Đây là quan niệm phong tục, không phải kết luận khoa học.
-                    </p>
-                </div>
-            </div>
+  <div id="cards"></div>
 
-            <!-- Phần II: 6 con giáp có thể lựa chọn -->
-            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border-2 border-emerald-200 flex flex-col">
-                <div class="bg-gradient-to-r from-emerald-700 to-teal-700 px-6 py-4 text-white">
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-200">Phần II • Nguồn tuổi xét chọn</span>
-                    <h2 class="text-xl sm:text-2xl font-bold flex items-center gap-2 mt-0.5">
-                        <span>✅</span> 6 Con Giáp Có Thể Lựa Chọn
-                    </h2>
-                </div>
-                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-3xl mb-1">🐎</div>
-                            <div class="font-bold text-emerald-900 text-lg">Tuổi Ngọ</div>
-                        </div>
-                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-3xl mb-1">🐅</div>
-                            <div class="font-bold text-emerald-900 text-lg">Tuổi Dần</div>
-                        </div>
-                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-3xl mb-1">🐉</div>
-                            <div class="font-bold text-emerald-900 text-lg">Tuổi Thìn</div>
-                        </div>
-                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-3xl mb-1">🐍</div>
-                            <div class="font-bold text-emerald-900 text-lg">Tuổi Tỵ</div>
-                        </div>
-                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-3xl mb-1">🐒</div>
-                            <div class="font-bold text-emerald-900 text-lg">Tuổi Thân</div>
-                        </div>
-                        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-3xl mb-1">🐓</div>
-                            <div class="font-bold text-emerald-900 text-lg">Tuổi Dậu</div>
-                        </div>
-                    </div>
+  <section class="part-card">
+    <h2 class="part-title">IV. Ngày giờ xông đất cụ thể năm 2027 (Đối chiếu 3 ngày Tết)</h2>
+    <p style="margin-top:0;"><strong>Ngày chính:</strong> Mùng 1 Tết Đinh Mùi — Thứ Bảy, <strong>06/02/2027</strong> (Ngày Bính Thìn, Tháng Nhâm Dần, Năm Đinh Mùi).<br>
+    <strong>Đêm Giao thừa:</strong> Tối thứ Sáu <strong>05/02/2027</strong> (tháng Chạp chỉ có 29 ngày). Không tự động dùng giờ Tý 23:00–01:00 như giờ Hoàng Đạo mùng 1.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:16%;">Ngày</th>
+          <th style="width:20%;">Dương lịch</th>
+          <th style="width:18%;">Can Chi ngày</th>
+          <th style="width:46%;">6 Giờ Hoàng Đạo trong ngày</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Mùng 1</strong></td><td>06/02/2027</td><td>Bính Thìn</td><td>Dần (03–05), Thìn (07–09), Tỵ (09–11), Thân (15–17), Dậu (17–19), Hợi (21–23)</td></tr>
+        <tr><td><strong>Mùng 2</strong></td><td>07/02/2027</td><td>Đinh Tỵ</td><td>Sửu (01–03), Thìn (07–09), Ngọ (11–13), Mùi (13–15), Tuất (19–21), Hợi (21–23)</td></tr>
+        <tr><td><strong>Mùng 3</strong></td><td>08/02/2027</td><td>Mậu Ngọ</td><td>Tý (23–01), Sửu (01–03), Mão (05–07), Ngọ (11–13), Thân (15–17), Dậu (17–19)</td></tr>
+      </tbody>
+    </table>
+    <div class="box-hour">
+      <strong>Lưu ý chọn ngày tránh xung:</strong><br>
+      • <strong>Gia chủ tuổi Tuất:</strong> Không lấy ngày Bính Thìn mùng 1 làm mặc định vì Thìn – Tuất xung; có thể xem xét mùng 2.<br>
+      • <strong>Gia chủ tuổi Hợi:</strong> Tránh ngày Đinh Tỵ mùng 2 vì Tỵ – Hợi xung; mùng 1 an toàn.<br>
+      • <strong>Gia chủ tuổi Tý:</strong> Tránh ngày Mậu Ngọ mùng 3 vì Tý – Ngọ xung.<br>
+      • <strong>Gia chủ tuổi Mão:</strong> Ngày Bính Thìn mùng 1 có Mão – Thìn Lục Hại, không nên chọn máy móc.
+    </div>
+  </section>
 
-                    <div class="space-y-3">
-                        <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-sm text-amber-900 leading-relaxed">
-                            <strong class="text-amber-800 block mb-1">⚠️ Ngoại lệ Thiên Can xung năm Đinh Mùi:</strong>
-                            Không phải cứ thuộc 6 con giáp trên là đương nhiên tốt. Cần loại riêng một số năm sinh phạm xung Thiên Can, đáng chú ý nhất là:
-                            <div class="flex flex-wrap gap-2 mt-2">
-                                <span class="bg-red-100 text-red-800 font-bold px-3 py-1 rounded-full text-xs border border-red-300">Quý Tỵ 1953</span>
-                                <span class="bg-red-100 text-red-800 font-bold px-3 py-1 rounded-full text-xs border border-red-300">Quý Dậu 1993</span>
-                            </div>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-600 italic">
-                            * Ngoài ra, cần xét kỹ Can Chi và nạp âm của người đi xông đất đối chiếu trực tiếp với chính gia chủ.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <section class="part-card ban">
+    <h2 class="part-title">V. Ba điểm cần ghi nhớ khi áp dụng hoặc đưa lên video</h2>
+    <ol style="margin:0; padding-left:22px; font-size:17px;">
+      <li style="margin-bottom:6px;">Không gọi cả sáu tuổi bị loại là “phạm Thái Tuế”. <strong>Hợi và Mão bị loại vì Tam Tai</strong>; lý do khác với Mùi, Sửu, Tuất, Tý.</li>
+      <li style="margin-bottom:6px;">Không dùng một danh sách tuổi xông đất chung cho mọi gia chủ (ví dụ 2002 Nhâm Ngọ tốt cho nhiều tuổi nhưng cần né gia chủ Can Bính xung Nhâm).</li>
+      <li>Không nói mùng 1 và cả 6 giờ Hoàng Đạo hợp tuyệt đối với cả 12 con giáp. Phải xét riêng từng tuổi và từng khung giờ như đã bổ sung ở Mục III.</li>
+    </ol>
+  </section>
+</main>
 
-        <!-- PHẦN III: BẢNG LỌC CHI TIẾT 12 CON GIÁP -->
-        <section class="page-break space-y-6">
-            <div class="text-center max-w-3xl mx-auto">
-                <span class="inline-block bg-red-100 text-red-800 font-bold text-xs uppercase tracking-widest px-4 py-1 rounded-full mb-2">Phần III • Chi tiết từng năm sinh</span>
-                <h2 class="font-serif text-2xl sm:text-4xl font-extrabold text-red-900">
-                    Bảng Lọc Tuổi Xông Đất Cho 12 Con Giáp
-                </h2>
-                <p class="text-slate-600 text-sm sm:text-base mt-2">Tra cứu nhanh tuổi xông đất đẹp nhất và tuổi cần kiêng kỵ cho từng gia chủ.</p>
-            </div>
+<script>
+  var ZODIACS = [
+    {
+      id: "z-tys",
+      title: "1. Gia chủ tuổi Tý",
+      badge: "Ưu tiên: Thân và Thìn",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Thân và Thìn.<br><strong>• Ghi chú:</strong> Cả hai đều nằm trong bộ Tam Hợp Thân – Tý – Thìn và sạch hạn năm 2027.",
+      rows: [
+        ["Mậu Tý 1948, 2008", "Mậu Thìn 1988; Canh Thân 1980", "Nhâm Thìn 1952; Nhâm Thân 1992; Canh Dần 1950"],
+        ["Canh Tý 1960", "Nhâm Thân 1992; Canh Thìn 2000", "Mậu Thìn 1988; Giáp Thân 2004; Kỷ Tỵ 1989"],
+        ["Nhâm Tý 1972", "Giáp Thân 2004; Nhâm Thìn 1952", "Canh Thân 1980; Mậu Thìn 1988; Canh Thìn 2000"],
+        ["Giáp Tý 1984", "Nhâm Thân 1992; Nhâm Thìn 1952", "Giáp Thân 2004; Mậu Thìn 1988; Tân Tỵ 2001"],
+        ["Bính Tý 1996", "Giáp Thân 2004; Mậu Thìn 1988", "Canh Thân 1980; Canh Thìn 2000; Kỷ Tỵ 1989"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Thìn (07:00–09:00) hoặc Giờ Thân (15:00–17:00). <strong>Dùng thêm:</strong> Tỵ (09:00–11:00), Dần (03:00–05:00). <strong>Tránh giờ:</strong> Dậu (17:00–19:00, Lục Phá), Ngọ (11:00–13:00, Lục Xung), Mùi (13:00–15:00, Lục Hại).",
+      avoid: "<strong>Không mời:</strong> Ngọ vì Lục Xung với Tý; Dậu vì Lục Phá với Tý; đồng thời loại 6 con giáp phạm hạn năm 2027."
+    },
+    {
+      id: "z-suu",
+      title: "2. Gia chủ tuổi Sửu",
+      badge: "Ưu tiên: Tỵ, Dậu • Dự phòng: Dần, Thân",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Tỵ và Dậu.<br><strong>• Dự phòng:</strong> Dần và Thân.",
+      rows: [
+        ["Kỷ Sửu 1949, 2009", "Kỷ Tỵ 1989; Tân Dậu 1981", "Tân Tỵ 2001; Ất Dậu 2005; Nhâm Thân 1992"],
+        ["Tân Sửu 1961", "Tân Tỵ 2001; Nhâm Dần 1962; Nhâm Thân 1992", "Kỷ Tỵ 1989; Tân Dậu 1981; Canh Thân 1980"],
+        ["Quý Sửu 1973", "Ất Dậu 2005; Kỷ Tỵ 1989", "Tân Dậu 1981; Tân Tỵ 2001; Nhâm Thân 1992"],
+        ["Ất Sửu 1985", "Ất Dậu 2005; Nhâm Dần 1962; Nhâm Thân 1992", "Kỷ Tỵ 1989; Giáp Dần 1974; Canh Thân 1980"],
+        ["Đinh Sửu 1997", "Kỷ Tỵ 1989; Ất Dậu 2005", "Tân Tỵ 2001; Nhâm Thân 1992; Nhâm Dần 1962"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Dậu (17:00–19:00) hoặc Giờ Tỵ (09:00–11:00). <strong>Dùng thêm:</strong> Thân (15:00–17:00), Dần (03:00–05:00). <strong>Tránh giờ:</strong> Thìn (07:00–09:00, Tương Phá), Mùi (13:00–15:00, Lục Xung), Ngọ (11:00–13:00, Lục Hại).",
+      avoid: "<strong>Không mời:</strong> Ngọ vì Sửu – Ngọ Lục Hại; Thìn vì Sửu – Thìn Tương Phá; đồng thời loại 6 con giáp phạm hạn năm 2027."
+    },
+    {
+      id: "z-dan",
+      title: "3. Gia chủ tuổi Dần",
+      badge: "Ưu tiên: Ngọ • Dự phòng: Thìn, Dậu",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Ngọ.<br><strong>• Dự phòng:</strong> Thìn và Dậu.",
+      rows: [
+        ["Canh Dần 1950, 2010", "Nhâm Ngọ 2002; Bính Ngọ 1966", "Canh Thìn 2000; Nhâm Thìn 1952; Tân Dậu 1981"],
+        ["Nhâm Dần 1962", "Giáp Ngọ 1954", "Mậu Thìn 1988; Nhâm Thìn 1952; Ất Dậu 2005"],
+        ["Giáp Dần 1974", "Nhâm Ngọ 2002; Giáp Ngọ 1954", "Mậu Thìn 1988; Nhâm Thìn 1952; Ất Dậu 2005"],
+        ["Bính Dần 1986", "Mậu Thìn 1988; Canh Dần 1950", "Giáp Ngọ 1954; Bính Ngọ 1966; Tân Dậu 1981"],
+        ["Mậu Dần 1998", "Canh Thìn 2000; Nhâm Dần 1962", "Nhâm Ngọ 2002; Giáp Ngọ 1954; Ất Dậu 2005"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Dần (03:00–05:00) hoặc Giờ Hợi (21:00–23:00). <strong>Dùng thêm:</strong> Thìn (07:00–09:00), Dậu (17:00–19:00). <strong>Tránh giờ:</strong> Thân (15:00–17:00, Lục Xung), Tỵ (09:00–11:00, Hình & Hại).",
+      avoid: "<strong>Không mời:</strong> Thân vì Dần – Thân Lục Xung; Tỵ vì Dần – Tỵ có quan hệ Hình và Hại; đồng thời loại 6 con giáp phạm hạn năm 2027."
+    },
+    {
+      id: "z-mao",
+      title: "4. Gia chủ tuổi Mão",
+      badge: "Ưu tiên: Dần • Tiếp: Tỵ, Thân",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Dần.<br><strong>• Tiếp theo:</strong> Tỵ và Thân. <em>(Các tuổi hợp cổ truyền Hợi, Mùi, Tuất đều phạm hạn năm 2027.)</em>",
+      rows: [
+        ["Tân Mão 1951", "Giáp Dần 1974; Giáp Thân 2004", "Nhâm Dần 1962; Nhâm Thân 1992; Kỷ Tỵ 1989"],
+        ["Quý Mão 1963", "Nhâm Dần 1962; Nhâm Thân 1992", "Giáp Dần 1974; Canh Thân 1980; Kỷ Tỵ 1989"],
+        ["Ất Mão 1975", "Nhâm Dần 1962; Nhâm Thân 1992", "Giáp Dần 1974; Giáp Thân 2004; Kỷ Tỵ 1989"],
+        ["Đinh Mão 1987", "Kỷ Tỵ 1989; Canh Dần 1950", "Nhâm Dần 1962; Canh Thân 1980; Tân Tỵ 2001"],
+        ["Kỷ Mão 1999", "Nhâm Dần 1962; Nhâm Thân 1992", "Giáp Dần 1974; Kỷ Tỵ 1989; Canh Thân 1980"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Tỵ (09:00–11:00) hoặc Giờ Hợi (21:00–23:00). <strong>Dùng thêm:</strong> Dần (03:00–05:00), Thân (15:00–17:00). <strong>Tránh giờ:</strong> Dậu (17:00–19:00, Lục Xung), Thìn (07:00–09:00, Lục Hại), Ngọ (11:00–13:00, Tương Phá).",
+      avoid: "<strong>Không mời:</strong> Dậu vì Lục Xung; Thìn vì Lục Hại; Ngọ vì Tương Phá; đồng thời loại 6 con giáp phạm hạn năm 2027 (kể cả Hợi, Mùi, Tuất)."
+    },
+    {
+      id: "z-thin",
+      title: "5. Gia chủ tuổi Thìn",
+      badge: "Ưu tiên: Thân, Dậu • Dự phòng: Ngọ",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Thân và Dậu.<br><strong>• Dự phòng:</strong> Ngọ.",
+      rows: [
+        ["Nhâm Thìn 1952", "Nhâm Thân 1992; Ất Dậu 2005", "Canh Thân 1980; Tân Dậu 1981; Giáp Ngọ 1954"],
+        ["Giáp Thìn 1964", "Nhâm Ngọ 2002; Tân Dậu 1981", "Nhâm Thân 1992; Giáp Ngọ 1954; Kỷ Tỵ 1989"],
+        ["Bính Thìn 1976", "Giáp Ngọ 1954; Tân Tỵ 2001", "Canh Thân 1980; Ất Dậu 2005; Kỷ Tỵ 1989"],
+        ["Mậu Thìn 1988", "Canh Thân 1980; Nhâm Ngọ 2002", "Nhâm Thân 1992; Tân Dậu 1981; Ất Dậu 2005"],
+        ["Canh Thìn 2000", "Nhâm Thân 1992; Ất Dậu 2005", "Giáp Thân 2004; Tân Dậu 1981; Nhâm Ngọ 2002"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Thân (15:00–17:00) hoặc Giờ Dậu (17:00–19:00). <strong>Dùng thêm:</strong> Tỵ (09:00–11:00), Dần (03:00–05:00). <strong>Tránh giờ:</strong> Thìn (07:00–09:00, Tự Hình nhẹ), Tuất (19:00–21:00, Lục Xung), Mão (05:00–07:00, Lục Hại).",
+      avoid: "<strong>Không mời:</strong> Thìn vì Thìn – Thìn Tự Hình; đồng thời loại 6 con giáp phạm hạn năm 2027."
+    },
+    {
+      id: "z-ty",
+      title: "6. Gia chủ tuổi Tỵ",
+      badge: "Ưu tiên: Dậu, Thân • Dự phòng: Ngọ, Thìn",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Dậu và Thân.<br><strong>• Dự phòng:</strong> Ngọ và Thìn.",
+      rows: [
+        ["Quý Tỵ 1953", "Nhâm Thân 1992; Ất Dậu 2005", "Canh Thân 1980; Tân Dậu 1981; Nhâm Thìn 1952"],
+        ["Ất Tỵ 1965", "Canh Thân 1980; Nhâm Ngọ 2002", "Nhâm Thân 1992; Ất Dậu 2005; Mậu Thìn 1988"],
+        ["Đinh Tỵ 1977", "Nhâm Thân 1992; Giáp Ngọ 1954", "Canh Thân 1980; Tân Dậu 1981; Canh Thìn 2000"],
+        ["Kỷ Tỵ 1989", "Canh Thân 1980; Tân Dậu 1981", "Nhâm Thân 1992; Ất Dậu 2005; Nhâm Ngọ 2002"],
+        ["Tân Tỵ 2001", "Nhâm Thân 1992; Giáp Thân 2004", "Canh Thân 1980; Nhâm Thìn 1952; Giáp Ngọ 1954"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Dậu (17:00–19:00) hoặc Giờ Thân (15:00–17:00). <strong>Dùng thêm:</strong> Thìn (07:00–09:00), Tỵ (09:00–11:00). <strong>Tránh giờ:</strong> Hợi (21:00–23:00, Lục Xung), Dần (03:00–05:00, Hình & Hại).",
+      avoid: "<strong>Không mời:</strong> Dần vì Dần – Tỵ có quan hệ Hình và Hại; đồng thời loại 6 con giáp phạm hạn năm 2027. (Quý Tỵ 1953 là gia chủ vẫn chọn theo bảng này bình thường)."
+    },
+    {
+      id: "z-ngo",
+      title: "7. Gia chủ tuổi Ngọ",
+      badge: "Ưu tiên: Dần • Dự phòng: Tỵ, Thìn, Thân",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Dần.<br><strong>• Dự phòng:</strong> Tỵ, Thìn và Thân.",
+      rows: [
+        ["Giáp Ngọ 1954", "Nhâm Dần 1962; Giáp Dần 1974", "Kỷ Tỵ 1989; Nhâm Thân 1992; Nhâm Thìn 1952"],
+        ["Bính Ngọ 1966", "Giáp Dần 1974; Canh Dần 1950", "Mậu Thìn 1988; Kỷ Tỵ 1989; Canh Thân 1980"],
+        ["Mậu Ngọ 1978", "Canh Dần 1950; Kỷ Tỵ 1989", "Giáp Dần 1974; Mậu Thìn 1988; Canh Thân 1980"],
+        ["Canh Ngọ 1990", "Nhâm Dần 1962", "Nhâm Thân 1992; Canh Thìn 2000; Kỷ Tỵ 1989"],
+        ["Nhâm Ngọ 2002", "Giáp Dần 1974; Canh Dần 1950", "Nhâm Thân 1992; Kỷ Tỵ 1989; Nhâm Thìn 1952"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Tỵ (09:00–11:00) hoặc Giờ Dần (03:00–05:00). <strong>Dùng thêm:</strong> Thìn (07:00–09:00), Thân (15:00–17:00), Dậu (17:00–19:00). <strong>Tránh giờ:</strong> Tý (23:00–01:00, Lục Xung), Ngọ (11:00–13:00, Tự Hình), Sửu (01:00–03:00, Lục Hại).",
+      avoid: "<strong>Không mời:</strong> Ngọ vì Ngọ – Ngọ Tự Hình; đồng thời loại 6 con giáp phạm hạn năm 2027."
+    },
+    {
+      id: "z-mui",
+      title: "8. Gia chủ tuổi Mùi",
+      badge: "Ưu tiên 1: Ngọ • Dự phòng: Tỵ, Dần, Thìn, Thân",
+      priorityNote: "<strong>• Ưu tiên số 1:</strong> Ngọ.<br><strong>• Dự phòng:</strong> Tỵ, Dần, Thìn và Thân.",
+      rows: [
+        ["Ất Mùi 1955", "Giáp Ngọ 1954; Bính Ngọ 1966", "Nhâm Dần 1962; Nhâm Thân 1992; Canh Thìn 2000"],
+        ["Đinh Mùi 1967", "Nhâm Ngọ 2002; Giáp Ngọ 1954", "Nhâm Thân 1992; Kỷ Tỵ 1989; Nhâm Dần 1962"],
+        ["Kỷ Mùi 1979", "Nhâm Ngọ 2002; Kỷ Tỵ 1989", "Canh Dần 1950; Mậu Thìn 1988; Canh Thân 1980"],
+        ["Tân Mùi 1991", "Giáp Ngọ 1954; Nhâm Dần 1962; Nhâm Thân 1992", "Canh Thìn 2000; Tân Tỵ 2001; Giáp Thân 2004"],
+        ["Quý Mùi 2003", "Nhâm Ngọ 2002; Bính Ngọ 1966", "Canh Dần 1950; Kỷ Tỵ 1989; Canh Thân 1980"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Tỵ (09:00–11:00) hoặc Giờ Thìn (07:00–09:00). <strong>Dùng thêm:</strong> Thân (15:00–17:00), Dậu (17:00–19:00), Dần (03:00–05:00). <strong>Tránh giờ:</strong> Sửu (01:00–03:00, Lục Xung), Tý (23:00–01:00, Lục Hại), Tuất (19:00–21:00, Hình & Phá).",
+      avoid: "<strong>Không mời:</strong> Hợi và Mão dù Tam Hợp với Mùi (vì phạm Tam Tai); đặc biệt loại Sửu (Lục Xung) và Tý (Lục Hại)."
+    },
+    {
+      id: "z-than",
+      title: "9. Gia chủ tuổi Thân",
+      badge: "Ưu tiên: Thìn, Tỵ • Dự phòng: Ngọ, Dậu",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Thìn và Tỵ.<br><strong>• Dự phòng:</strong> Ngọ và Dậu.",
+      rows: [
+        ["Bính Thân 1956", "Mậu Thìn 1988; Kỷ Tỵ 1989", "Giáp Ngọ 1954; Tân Dậu 1981; Canh Thìn 2000"],
+        ["Mậu Thân 1968", "Canh Thìn 2000; Tân Tỵ 2001", "Nhâm Thìn 1952; Giáp Ngọ 1954; Ất Dậu 2005"],
+        ["Canh Thân 1980", "Nhâm Thìn 1952; Mậu Thìn 1988", "Kỷ Tỵ 1989; Nhâm Ngọ 2002; Tân Dậu 1981"],
+        ["Nhâm Thân 1992", "Nhâm Thìn 1952; Canh Thìn 2000", "Tân Tỵ 2001; Giáp Ngọ 1954; Ất Dậu 2005"],
+        ["Giáp Thân 2004", "Nhâm Thìn 1952; Kỷ Tỵ 1989", "Mậu Thìn 1988; Nhâm Ngọ 2002; Ất Dậu 2005"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Thìn (07:00–09:00) hoặc Giờ Tỵ (09:00–11:00). <strong>Dùng thêm:</strong> Thân (15:00–17:00), Dậu (17:00–19:00). <strong>Tránh giờ:</strong> Dần (03:00–05:00, Lục Xung), Hợi (21:00–23:00, Lục Hại).",
+      avoid: "<strong>Không mời:</strong> Dần vì Lục Xung với Thân; đồng thời loại 6 con giáp phạm hạn năm 2027."
+    },
+    {
+      id: "z-dau",
+      title: "10. Gia chủ tuổi Dậu",
+      badge: "Ưu tiên: Tỵ, Thìn • Dự phòng: Ngọ, Thân, Dần",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Tỵ và Thìn.<br><strong>• Dự phòng:</strong> Ngọ, Thân và Dần.",
+      rows: [
+        ["Đinh Dậu 1957", "Kỷ Tỵ 1989; Mậu Thìn 1988", "Nhâm Ngọ 2002; Canh Thân 1980; Canh Dần 1950"],
+        ["Kỷ Dậu 1969", "Canh Thìn 2000; Tân Tỵ 2001", "Nhâm Thân 1992; Giáp Ngọ 1954; Nhâm Dần 1962"],
+        ["Tân Dậu 1981", "Nhâm Thìn 1952; Kỷ Tỵ 1989", "Nhâm Ngọ 2002; Canh Thân 1980; Giáp Dần 1974"],
+        ["Quý Dậu 1993", "Nhâm Thìn 1952; Canh Thìn 2000", "Nhâm Thân 1992; Nhâm Dần 1962; Giáp Ngọ 1954"],
+        ["Ất Dậu 2005", "Canh Thìn 2000; Nhâm Thìn 1952", "Nhâm Thân 1992; Kỷ Tỵ 1989; Nhâm Dần 1962"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Thìn (07:00–09:00) hoặc Giờ Tỵ (09:00–11:00). <strong>Dùng thêm:</strong> Thân (15:00–17:00), Dần (03:00–05:00). <strong>Tránh giờ:</strong> Dậu (17:00–19:00, Tự Hình nhẹ), Mão (05:00–07:00, Lục Xung), Tuất (19:00–21:00, Lục Hại).",
+      avoid: "<strong>Không mời:</strong> Dậu vì Dậu – Dậu Tự Hình; đồng thời loại 6 con giáp phạm hạn năm 2027."
+    },
+    {
+      id: "z-tuat",
+      title: "11. Gia chủ tuổi Tuất",
+      badge: "Lựa chọn chính: Ngọ và Dần",
+      priorityNote: "<strong>• Nên ưu tiên:</strong> Ngọ và Dần.<br><strong>• Dự phòng:</strong> Không nên chọn Thìn (Lục Xung) và Dậu (Lục Hại).",
+      rows: [
+        ["Mậu Tuất 1958", "Bính Ngọ 1966; Nhâm Ngọ 2002", "Canh Dần 1950; Giáp Dần 1974; Nhâm Dần 1962"],
+        ["Canh Tuất 1970", "Nhâm Dần 1962", "Giáp Ngọ 1954; Kỷ Tỵ 1989; Nhâm Thân 1992"],
+        ["Nhâm Tuất 1982", "Giáp Ngọ 1954; Nhâm Ngọ 2002", "Giáp Dần 1974; Nhâm Dần 1962; Nhâm Thân 1992"],
+        ["Giáp Tuất 1994", "Nhâm Ngọ 2002", "Giáp Ngọ 1954; Giáp Dần 1974; Kỷ Tỵ 1989"],
+        ["Bính Tuất 2006", "Giáp Ngọ 1954", "Canh Dần 1950; Kỷ Tỵ 1989; Canh Thân 1980"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Ngày Mùng 1 (Bính Thìn) xung Tuất — nên chuyển sang <strong>Mùng 2 (07/02/2027, ngày Đinh Tỵ) giờ Ngọ (11:00–13:00)</strong>. Nếu đi mùng 1: Dần (03:00–05:00), Tỵ (09:00–11:00). <strong>Tránh giờ:</strong> Thìn (07:00–09:00, Lục Xung), Dậu (17:00–19:00, Lục Hại), Mùi (13:00–15:00, Hình & Phá).",
+      avoid: "<strong>Không mời:</strong> Mão dù Lục Hợp với Tuất (vì phạm Tam Tai); Thìn (Lục Xung), Dậu (Lục Hại) và 6 con giáp phạm hạn năm 2027."
+    },
+    {
+      id: "z-hoi",
+      title: "12. Gia chủ tuổi Hợi",
+      badge: "Ưu tiên 1: Dần • Ưu tiên 2: Ngọ • DP: Thìn, Dậu",
+      priorityNote: "<strong>• Ưu tiên số 1:</strong> Dần.<br><strong>• Ưu tiên số 2:</strong> Ngọ. <strong>Dự phòng:</strong> Thìn và Dậu.",
+      rows: [
+        ["Kỷ Hợi 1959", "Giáp Dần 1974; Canh Dần 1950", "Nhâm Ngọ 2002; Mậu Thìn 1988; Tân Dậu 1981"],
+        ["Tân Hợi 1971", "Nhâm Dần 1962", "Giáp Ngọ 1954; Nhâm Thìn 1952; Ất Dậu 2005"],
+        ["Quý Hợi 1983", "Nhâm Dần 1962; Giáp Dần 1974; Canh Dần 1950", "Nhâm Ngọ 2002; Nhâm Thìn 1952; Ất Dậu 2005"],
+        ["Ất Hợi 1995", "Canh Dần 1950; Nhâm Ngọ 2002", "Giáp Dần 1974; Bính Ngọ 1966; Mậu Thìn 1988"],
+        ["Đinh Hợi 2007", "Nhâm Dần 1962; Giáp Ngọ 1954", "Canh Thìn 2000; Tân Dậu 1981; Giáp Dần 1974"]
+      ],
+      hour: "<strong>Đẹp nhất:</strong> Giờ Dần (03:00–05:00) hoặc Giờ Thìn (07:00–09:00). <strong>Dùng thêm:</strong> Dậu (17:00–19:00), Hợi (21:00–23:00). <strong>Tránh giờ:</strong> Tỵ (09:00–11:00, Lục Xung), Thân (15:00–17:00, Lục Hại). (Tránh ngày Mùng 2 Đinh Tỵ).",
+      avoid: "<strong>Không mời:</strong> Tỵ vì Lục Xung với Hợi; Thân vì Lục Hại với Hợi; Mão, Mùi (Tam Tai) và 6 con giáp phạm hạn năm 2027."
+    }
+  ];
 
-            <!-- Grid chứa 12 card con giáp được render bằng JS cho gọn gàng, sạch sẽ -->
-            <div id="zodiac-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-        </section>
+  var BAN_NOTE =
+    '<div style="margin-top:8px; padding-top:8px; border-top:1px dashed #D8A0A4; font-size:15px; line-height:1.6;">' +
+    '<strong>Danh sách 6 con giáp phạm hạn năm 2027 cần loại:</strong><br>' +
+    '1/ <strong>Mùi:</strong> Trực Thái Tuế, đồng thời là năm thứ ba Tam Tai &nbsp;|&nbsp; ' +
+    '2/ <strong>Sửu:</strong> Xung Thái Tuế, Hình Thái Tuế<br>' +
+    '3/ <strong>Tuất:</strong> Hình Thái Tuế, Phá Thái Tuế &nbsp;|&nbsp; ' +
+    '4/ <strong>Tý:</strong> Hại Thái Tuế<br>' +
+    '5/ <strong>Hợi:</strong> Năm thứ ba Tam Tai &nbsp;|&nbsp; ' +
+    '6/ <strong>Mão:</strong> Năm thứ ba Tam Tai' +
+    '</div>';
 
-        <!-- PHẦN IV: NGÀY GIỜ XÔNG ĐẤT -->
-        <section class="page-break space-y-6">
-            <div class="text-center max-w-3xl mx-auto">
-                <span class="inline-block bg-amber-200 text-amber-900 font-bold text-xs uppercase tracking-widest px-4 py-1 rounded-full mb-2">Phần IV • Lịch Vạn Niên Tết 2027</span>
-                <h2 class="font-serif text-2xl sm:text-4xl font-extrabold text-red-900">
-                    Ngày Giờ Xông Đất Cụ Thể Năm 2027
-                </h2>
-            </div>
-
-            <!-- Highlight Mùng 1 -->
-            <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-600 rounded-3xl p-1 shadow-xl avoid-break">
-                <div class="bg-amber-50 rounded-[22px] p-6 sm:p-8">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200 pb-5 mb-6">
-                        <div>
-                            <div class="text-sm font-bold text-orange-700 uppercase tracking-wider">Ngày chính trong tài liệu</div>
-                            <h3 class="text-2xl sm:text-3xl font-extrabold text-red-900 mt-1">Mùng 1 Tết Đinh Mùi • 06/02/2027</h3>
-                            <p class="text-slate-700 font-medium mt-1">Thứ Bảy • Ngày <span class="text-red-700 font-bold">Bính Thìn</span> • Tháng Nhâm Dần • Năm Đinh Mùi</p>
-                        </div>
-                        <div class="bg-red-100 border border-red-300 text-red-900 px-4 py-3 rounded-2xl text-sm max-w-sm">
-                            <strong>Lưu ý giờ Giao thừa:</strong> Tối Thứ Sáu 05/02/2027 (tháng Chạp 29 ngày). Không tự động dùng giờ Tý 23:00–01:00 như giờ Hoàng Đạo mùng 1.
-                        </div>
-                    </div>
-
-                    <h4 class="font-bold text-red-900 text-lg mb-3 flex items-center gap-2">
-                        <span>⏰</span> Các Giờ Hoàng Đạo Ngày Mùng 1 Tết
-                    </h4>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-5">
-                        <div class="bg-white border border-amber-200 rounded-2xl p-3 text-center shadow-sm">
-                            <div class="font-bold text-red-800">Giờ Dần</div>
-                            <div class="text-xs text-slate-600 mt-1 font-medium">03:00 - 05:00</div>
-                        </div>
-                        <div class="bg-gradient-to-b from-amber-200 to-amber-100 border-2 border-amber-500 rounded-2xl p-3 text-center shadow-md relative">
-                            <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-red-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">Đề xuất</span>
-                            <div class="font-extrabold text-red-900 mt-1">Giờ Thìn</div>
-                            <div class="text-xs text-red-800 mt-1 font-bold">07:00 - 09:00</div>
-                        </div>
-                        <div class="bg-gradient-to-b from-amber-200 to-amber-100 border-2 border-amber-500 rounded-2xl p-3 text-center shadow-md relative">
-                            <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-red-700 text-white text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap">Đề xuất</span>
-                            <div class="font-extrabold text-red-900 mt-1">Giờ Tỵ</div>
-                            <div class="text-xs text-red-800 mt-1 font-bold">09:00 - 11:00</div>
-                        </div>
-                        <div class="bg-white border border-amber-200 rounded-2xl p-3 text-center shadow-sm">
-                            <div class="font-bold text-red-800">Giờ Thân</div>
-                            <div class="text-xs text-slate-600 mt-1 font-medium">15:00 - 17:00</div>
-                        </div>
-                        <div class="bg-white border border-amber-200 rounded-2xl p-3 text-center shadow-sm">
-                            <div class="font-bold text-red-800">Giờ Dậu</div>
-                            <div class="text-xs text-slate-600 mt-1 font-medium">17:00 - 19:00</div>
-                        </div>
-                        <div class="bg-white border border-amber-200 rounded-2xl p-3 text-center shadow-sm">
-                            <div class="font-bold text-red-800">Giờ Hợi</div>
-                            <div class="text-xs text-slate-600 mt-1 font-medium">21:00 - 23:00</div>
-                        </div>
-                    </div>
-                    <p class="text-sm text-amber-900 bg-amber-100/80 p-3.5 rounded-xl border border-amber-300">
-                        Khung <strong>07:00–09:00</strong> và <strong>09:00–11:00</strong> được đề xuất vì dễ hẹn người và thuận tiện sinh hoạt ban ngày. Tuy nhiên ngày <strong>Bính Thìn xung với tuổi Tuất</strong>, không dùng chung máy móc cho cả 12 con giáp.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Bảng so sánh 3 ngày Tết -->
-            <div class="bg-white rounded-3xl shadow-xl border-2 border-amber-200 overflow-hidden avoid-break">
-                <div class="bg-gradient-to-r from-red-800 to-amber-700 px-6 py-4 text-white">
-                    <h3 class="text-xl font-bold">📅 Phương Án Đối Chiếu Mùng 1 – Mùng 2 – Mùng 3 Tết 2027</h3>
-                </div>
-                <div class="p-5 sm:p-6 space-y-5">
-                    <div class="overflow-x-auto rounded-2xl border border-amber-200">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-amber-100 text-red-900 text-sm uppercase">
-                                    <th class="py-3 px-4 font-bold border-b border-amber-200">Ngày Tết</th>
-                                    <th class="py-3 px-4 font-bold border-b border-amber-200">Dương lịch</th>
-                                    <th class="py-3 px-4 font-bold border-b border-amber-200">Can Chi ngày</th>
-                                    <th class="py-3 px-4 font-bold border-b border-amber-200">Giờ Hoàng Đạo</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-amber-100 text-sm sm:text-base">
-                                <tr class="hover:bg-amber-50/50">
-                                    <td class="py-3 px-4 font-bold text-red-800">Mùng 1</td>
-                                    <td class="py-3 px-4 font-medium">06/02/2027</td>
-                                    <td class="py-3 px-4 font-semibold text-amber-800">Bính Thìn</td>
-                                    <td class="py-3 px-4">Dần, Thìn, Tỵ, Thân, Dậu, Hợi</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50">
-                                    <td class="py-3 px-4 font-bold text-red-800">Mùng 2</td>
-                                    <td class="py-3 px-4 font-medium">07/02/2027</td>
-                                    <td class="py-3 px-4 font-semibold text-amber-800">Đinh Tỵ</td>
-                                    <td class="py-3 px-4">Sửu, Thìn, Ngọ, Mùi, Tuất, Hợi</td>
-                                </tr>
-                                <tr class="hover:bg-amber-50/50">
-                                    <td class="py-3 px-4 font-bold text-red-800">Mùng 3</td>
-                                    <td class="py-3 px-4 font-medium">08/02/2027</td>
-                                    <td class="py-3 px-4 font-semibold text-amber-800">Mậu Ngọ</td>
-                                    <td class="py-3 px-4">Tý, Sửu, Mão, Ngọ, Thân, Dậu</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
-                        <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
-                            <div class="font-bold text-red-900 mb-1">🐕 Gia chủ tuổi Tuất</div>
-                            <p class="text-slate-700">Tránh Mùng 1 (Thìn – Tuất xung). Có thể xem xét Mùng 2 nhưng cần đối chiếu kỹ tuổi người xông đất.</p>
-                        </div>
-                        <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
-                            <div class="font-bold text-red-900 mb-1">🐖 Gia chủ tuổi Hợi</div>
-                            <p class="text-slate-700">Tránh Mùng 2 (Tỵ – Hợi xung). Mùng 1 là phương án không có cặp xung trực tiếp này.</p>
-                        </div>
-                        <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
-                            <div class="font-bold text-red-900 mb-1">🐀 Gia chủ tuổi Tý</div>
-                            <p class="text-slate-700">Tránh Mùng 3 (Tý – Ngọ xung trực tiếp).</p>
-                        </div>
-                        <div class="bg-red-50 border border-red-200 rounded-2xl p-4">
-                            <div class="font-bold text-red-900 mb-1">🐇 Gia chủ tuổi Mão</div>
-                            <p class="text-slate-700">Mùng 1 có quan hệ Mão – Thìn Lục Hại, không nên chọn một cách máy móc.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- PHẦN V: 3 LƯU Ý CẦN KIỂM TRA TRƯỚC KHI LÊN VIDEO -->
-        <section class="bg-gradient-to-br from-slate-900 to-red-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-amber-400 avoid-break">
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-amber-300 mb-5 flex items-center gap-2">
-                <span>📌</span> Phần V: 3 Điểm Cần Lưu Ý Trước Khi Đưa Lên Video
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
-                    <div class="text-amber-300 font-bold text-base mb-1">1. Gọi đúng tên hạn</div>
-                    <p class="text-slate-200 leading-relaxed">Không gọi tất cả 6 tuổi bị loại là “phạm Thái Tuế”. <strong>Hợi và Mão</strong> bị loại vì Tam Tai; lý do khác với Sửu, Tuất, Tý, Mùi.</p>
-                </div>
-                <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
-                    <div class="text-amber-300 font-bold text-base mb-1">2. Không dùng danh sách chung</div>
-                    <p class="text-slate-200 leading-relaxed">Ví dụ <strong>2002 Nhâm Ngọ</strong> tốt cho nhiều gia chủ nhưng lại có thể bị loại nếu gia chủ có Thiên Can xung với Nhâm.</p>
-                </div>
-                <div class="bg-white/10 border border-white/20 rounded-2xl p-4">
-                    <div class="text-amber-300 font-bold text-base mb-1">3. Rõ ràng ngày giờ xung khắc</div>
-                    <p class="text-slate-200 leading-relaxed">Không nói Mùng 1 và cả 6 giờ Hoàng Đạo đều hợp tuyệt đối với 12 con giáp (ngày Bính Thìn xung Tuất).</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="text-center text-xs sm:text-sm text-slate-500 pt-4">
-            <p>Cẩm nang chọn tuổi xông đất năm Đinh Mùi 2027 • Chúc mừng năm mới An Khang Thịnh Vượng • Vạn Sự Như Ý 🏮</p>
-        </footer>
-    </main>
-
-    <script>
-        // Dữ liệu đầy đủ 12 con giáp từ tài liệu PDF
-        const zodiacData = [
-            {
-                id: 1, name: "Gia chủ tuổi Tý", icon: "🐀",
-                headerBg: "from-blue-800 to-indigo-700",
-                borderColor: "border-blue-200",
-                priority: "Ưu tiên: Thân và Thìn",
-                rows: [
-                    { owner: "Mậu Tý 1948, 2008", guest: "Mậu Thìn 1988; Canh Thân 1980" },
-                    { owner: "Canh Tý 1960", guest: "Nhâm Thân 1992; Canh Thìn 2000" },
-                    { owner: "Nhâm Tý 1972", guest: "Giáp Thân 2004; Nhâm Thìn 1952" },
-                    { owner: "Giáp Tý 1984", guest: "Nhâm Thân 1992; Nhâm Thìn 1952" },
-                    { owner: "Bính Tý 1996", guest: "Giáp Thân 2004; Mậu Thìn 1988" }
-                ],
-                avoid: "Tránh Ngọ (Lục Xung), Dậu (Lục Phá) và nhóm 6 con giáp phạm hạn."
-            },
-            {
-                id: 2, name: "Gia chủ tuổi Sửu", icon: "🐂",
-                headerBg: "from-amber-700 to-orange-700",
-                borderColor: "border-amber-200",
-                priority: "Ưu tiên: Tỵ, Dậu • Dự phòng: Dần, Thân",
-                rows: [
-                    { owner: "Kỷ Sửu 1949, 2009", guest: "Kỷ Tỵ 1989; Tân Dậu 1981" },
-                    { owner: "Tân Sửu 1961", guest: "Tân Tỵ 2001; Nhâm Dần 1962; Nhâm Thân 1992" },
-                    { owner: "Quý Sửu 1973", guest: "Ất Dậu 2005; Kỷ Tỵ 1989" },
-                    { owner: "Ất Sửu 1985", guest: "Ất Dậu 2005; Nhâm Dần 1962; Nhâm Thân 1992" },
-                    { owner: "Đinh Sửu 1997", guest: "Kỷ Tỵ 1989; Ất Dậu 2005" }
-                ],
-                avoid: "Tránh Ngọ (Lục Hại), Thìn (Tương Phá) và nhóm 6 con giáp phạm hạn."
-            },
-            {
-                id: 3, name: "Gia chủ tuổi Dần", icon: "🐅",
-                headerBg: "from-orange-700 to-red-700",
-                borderColor: "border-orange-200",
-                priority: "Ưu tiên: Ngọ • Dự phòng: Thìn, Dậu",
-                rows: [
-                    { owner: "Canh Dần 1950, 2010", guest: "Nhâm Ngọ 2002; Bính Ngọ 1966" },
-                    { owner: "Nhâm Dần 1962", guest: "Giáp Ngọ 1954" },
-                    { owner: "Giáp Dần 1974", guest: "Nhâm Ngọ 2002; Giáp Ngọ 1954" },
-                    { owner: "Bính Dần 1986", guest: "Mậu Thìn 1988; Canh Dần 1950" },
-                    { owner: "Mậu Dần 1998", guest: "Canh Thìn 2000; Nhâm Dần 1962" }
-                ],
-                avoid: "Tránh Thân (Lục Xung), Tỵ (Hình & Hại) và nhóm 6 con giáp phạm hạn."
-            },
-            {
-                id: 4, name: "Gia chủ tuổi Mão", icon: "🐇",
-                headerBg: "from-emerald-700 to-green-700",
-                borderColor: "border-emerald-200",
-                priority: "Ưu tiên: Dần • Tiếp theo: Tỵ, Thân",
-                note: "Trường hợp đặc biệt: Hợi, Mùi, Tuất hợp cổ truyền nhưng đều bị loại theo bộ lọc hạn 2027.",
-                rows: [
-                    { owner: "Tân Mão 1951", guest: "Giáp Dần 1974; Giáp Thân 2004" },
-                    { owner: "Quý Mão 1963", guest: "Nhâm Dần 1962; Nhâm Thân 1992" },
-                    { owner: "Ất Mão 1975", guest: "Nhâm Dần 1962; Nhâm Thân 1992" },
-                    { owner: "Đinh Mão 1987", guest: "Kỷ Tỵ 1989; Canh Dần 1950" },
-                    { owner: "Kỷ Mão 1999", guest: "Nhâm Dần 1962; Nhâm Thân 1992" }
-                ],
-                avoid: "Tránh Dậu (Lục Xung), Thìn (Lục Hại), Ngọ (Tương Phá) và 6 con giáp phạm hạn."
-            },
-            {
-                id: 5, name: "Gia chủ tuổi Thìn", icon: "🐉",
-                headerBg: "from-yellow-600 to-amber-700",
-                borderColor: "border-yellow-300",
-                priority: "Ưu tiên: Thân, Dậu • Dự phòng: Ngọ",
-                rows: [
-                    { owner: "Nhâm Thìn 1952", guest: "Nhâm Thân 1992; Ất Dậu 2005" },
-                    { owner: "Giáp Thìn 1964", guest: "Nhâm Ngọ 2002; Tân Dậu 1981" },
-                    { owner: "Bính Thìn 1976", guest: "Giáp Ngọ 1954; Tân Tỵ 2001" },
-                    { owner: "Mậu Thìn 1988", guest: "Canh Thân 1980; Nhâm Ngọ 2002" },
-                    { owner: "Canh Thìn 2000", guest: "Nhâm Thân 1992; Ất Dậu 2005" }
-                ],
-                avoid: "Tránh Thìn (Tự Hình) và nhóm 6 con giáp phạm hạn."
-            },
-            {
-                id: 6, name: "Gia chủ tuổi Tỵ", icon: "🐍",
-                headerBg: "from-purple-800 to-fuchsia-700",
-                borderColor: "border-purple-200",
-                priority: "Ưu tiên: Dậu, Thân • Dự phòng: Ngọ, Thìn",
-                note: "Gia chủ Quý Tỵ 1953 vẫn chọn người xông đất theo bảng này bình thường.",
-                rows: [
-                    { owner: "Quý Tỵ 1953", guest: "Nhâm Thân 1992; Ất Dậu 2005" },
-                    { owner: "Ất Tỵ 1965", guest: "Canh Thân 1980; Nhâm Ngọ 2002" },
-                    { owner: "Đinh Tỵ 1977", guest: "Nhâm Thân 1992; Giáp Ngọ 1954" },
-                    { owner: "Kỷ Tỵ 1989", guest: "Canh Thân 1980; Tân Dậu 1981" },
-                    { owner: "Tân Tỵ 2001", guest: "Nhâm Thân 1992; Giáp Thân 2004" }
-                ],
-                avoid: "Tránh Dần (Hình & Hại) và nhóm 6 con giáp phạm hạn."
-            },
-            {
-                id: 7, name: "Gia chủ tuổi Ngọ", icon: "🐎",
-                headerBg: "from-red-700 to-rose-700",
-                borderColor: "border-red-200",
-                priority: "Ưu tiên: Dần • Dự phòng: Tỵ, Thìn, Thân",
-                rows: [
-                    { owner: "Giáp Ngọ 1954", guest: "Nhâm Dần 1962; Giáp Dần 1974" },
-                    { owner: "Bính Ngọ 1966", guest: "Giáp Dần 1974; Canh Dần 1950" },
-                    { owner: "Mậu Ngọ 1978", guest: "Canh Dần 1950; Kỷ Tỵ 1989" },
-                    { owner: "Canh Ngọ 1990", guest: "Nhâm Dần 1962" },
-                    { owner: "Nhâm Ngọ 2002", guest: "Giáp Dần 1974; Canh Dần 1950" }
-                ],
-                avoid: "Tránh Ngọ (Tự Hình) và nhóm 6 con giáp phạm hạn."
-            },
-            {
-                id: 8, name: "Gia chủ tuổi Mùi", icon: "🐐",
-                headerBg: "from-pink-700 to-rose-600",
-                borderColor: "border-pink-200",
-                priority: "Ưu tiên 1: Ngọ • Dự phòng: Tỵ, Dần, Thìn, Thân",
-                note: "Năm 2027 gặp Trực Thái Tuế và Tam Tai, cần đặc biệt ưu tiên người sạch hạn.",
-                rows: [
-                    { owner: "Ất Mùi 1955", guest: "Giáp Ngọ 1954; Bính Ngọ 1966" },
-                    { owner: "Đinh Mùi 1967", guest: "Nhâm Ngọ 2002; Giáp Ngọ 1954" },
-                    { owner: "Kỷ Mùi 1979", guest: "Nhâm Ngọ 2002; Kỷ Tỵ 1989" },
-                    { owner: "Tân Mùi 1991", guest: "Giáp Ngọ 1954; Nhâm Dần 1962; Nhâm Thân 1992" },
-                    { owner: "Quý Mùi 2003", guest: "Nhâm Ngọ 2002; Bính Ngọ 1966" }
-                ],
-                avoid: "Tránh Hợi, Mão (Tam Tai), Sửu (Lục Xung), Tý (Lục Hại)."
-            },
-            {
-                id: 9, name: "Gia chủ tuổi Thân", icon: "🐒",
-                headerBg: "from-cyan-700 to-teal-700",
-                borderColor: "border-cyan-200",
-                priority: "Ưu tiên: Thìn, Tỵ • Dự phòng: Ngọ, Dậu",
-                rows: [
-                    { owner: "Bính Thân 1956", guest: "Mậu Thìn 1988; Kỷ Tỵ 1989" },
-                    { owner: "Mậu Thân 1968", guest: "Canh Thìn 2000; Tân Tỵ 2001" },
-                    { owner: "Canh Thân 1980", guest: "Nhâm Thìn 1952; Mậu Thìn 1988" },
-                    { owner: "Nhâm Thân 1992", guest: "Nhâm Thìn 1952; Canh Thìn 2000" },
-                    { owner: "Giáp Thân 2004", guest: "Nhâm Thìn 1952; Kỷ Tỵ 1989" }
-                ],
-                avoid: "Tránh Dần (Lục Xung) và nhóm 6 con giáp phạm hạn."
-            },
-            {
-                id: 10, name: "Gia chủ tuổi Dậu", icon: "🐓",
-                headerBg: "from-amber-600 to-yellow-600",
-                borderColor: "border-amber-200",
-                priority: "Ưu tiên: Tỵ, Thìn • Dự phòng: Ngọ, Thân, Dần",
-                rows: [
-                    { owner: "Đinh Dậu 1957", guest: "Kỷ Tỵ 1989; Mậu Thìn 1988" },
-                    { owner: "Kỷ Dậu 1969", guest: "Canh Thìn 2000; Tân Tỵ 2001" },
-                    { owner: "Tân Dậu 1981", guest: "Nhâm Thìn 1952; Kỷ Tỵ 1989" },
-                    { owner: "Quý Dậu 1993", guest: "Nhâm Thìn 1952; Canh Thìn 2000" },
-                    { owner: "Ất Dậu 2005", guest: "Canh Thìn 2000; Nhâm Thìn 1952" }
-                ],
-                avoid: "Tránh Dậu (Tự Hình) và nhóm 6 con giáp phạm hạn."
-            },
-            {
-                id: 11, name: "Gia chủ tuổi Tuất", icon: "🐕",
-                headerBg: "from-stone-700 to-amber-800",
-                borderColor: "border-stone-300",
-                priority: "Ưu tiên chính: Ngọ và Dần",
-                rows: [
-                    { owner: "Mậu Tuất 1958", guest: "Bính Ngọ 1966; Nhâm Ngọ 2002" },
-                    { owner: "Canh Tuất 1970", guest: "Nhâm Dần 1962" },
-                    { owner: "Nhâm Tuất 1982", guest: "Giáp Ngọ 1954; Nhâm Ngọ 2002" },
-                    { owner: "Giáp Tuất 1994", guest: "Nhâm Ngọ 2002" },
-                    { owner: "Bính Tuất 2006", guest: "Giáp Ngọ 1954" }
-                ],
-                avoid: "Tránh Mão (Tam Tai), Thìn (Lục Xung), Dậu (Lục Hại) và 6 con giáp phạm hạn."
-            },
-            {
-                id: 12, name: "Gia chủ tuổi Hợi", icon: "🐖",
-                headerBg: "from-indigo-800 to-purple-800",
-                borderColor: "border-indigo-200",
-                priority: "Ưu tiên 1: Dần • Ưu tiên 2: Ngọ • Dự phòng: Thìn, Dậu",
-                note: "Năm cuối Tam Tai. Không chỉ nhìn Tam Hợp Hợi–Mão–Mùi mà mời Mão, Mùi.",
-                rows: [
-                    { owner: "Kỷ Hợi 1959", guest: "Giáp Dần 1974; Canh Dần 1950" },
-                    { owner: "Tân Hợi 1971", guest: "Nhâm Dần 1962" },
-                    { owner: "Quý Hợi 1983", guest: "Nhâm Dần 1962; Giáp Dần 1974; Canh Dần 1950" },
-                    { owner: "Ất Hợi 1995", guest: "Canh Dần 1950; Nhâm Ngọ 2002" },
-                    { owner: "Đinh Hợi 2007", guest: "Nhâm Dần 1962; Giáp Ngọ 1954" }
-                ],
-                avoid: "Tránh Tỵ (Lục Xung), Thân (Lục Hại) và nhóm 6 con giáp phạm hạn."
-            }
-        ];
-
-        // Render danh sách 12 con giáp
-        const grid = document.getElementById('zodiac-grid');
-        zodiacData.forEach(item => {
-            const card = document.createElement('div');
-            card.className = `bg-white rounded-3xl shadow-lg border-2 ${item.borderColor} overflow-hidden flex flex-col avoid-break`;
-            
-            const rowsHtml = item.rows.map((r, i) => `
-                <tr class="${i % 2 === 0 ? 'bg-white' : 'bg-amber-50/40'} hover:bg-amber-50 transition">
-                    <td class="py-2.5 px-3 font-semibold text-slate-800 border-r border-slate-100 w-5/12 text-xs sm:text-sm">${r.owner}</td>
-                    <td class="py-2.5 px-3 font-bold text-red-800 text-xs sm:text-sm">${r.guest}</td>
-                </tr>
-            `).join('');
-
-            const noteHtml = item.note ? `
-                <div class="bg-amber-50 text-amber-900 text-xs px-4 py-2 border-b border-amber-200 italic">
-                    ℹ️ ${item.note}
-                </div>
-            ` : '';
-
-            card.innerHTML = `
-                <div class="bg-gradient-to-r ${item.headerBg} px-5 py-3.5 text-white flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-2xl bg-white/20 w-10 h-10 rounded-2xl flex items-center justify-center shadow-inner">${item.icon}</span>
-                        <div>
-                            <h3 class="font-bold text-lg leading-tight">${item.id}. ${item.name}</h3>
-                            <p class="text-xs text-white/90 font-medium mt-0.5">${item.priority}</p>
-                        </div>
-                    </div>
-                </div>
-                ${noteHtml}
-                <div class="overflow-x-auto flex-1">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider border-b border-slate-200">
-                                <th class="py-2 px-3 font-bold border-r border-slate-200">Năm sinh gia chủ</th>
-                                <th class="py-2 px-3 font-bold text-red-900">Tuổi xông đất ưu tiên</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100">
-                            ${rowsHtml}
-                        </tbody>
-                    </table>
-                </div>
-                <div class="bg-red-50 px-4 py-2.5 border-t border-red-100 text-xs text-red-800">
-                    <strong>🚫 Không mời:</strong> ${item.avoid}
-                </div>
-            `;
-            grid.appendChild(card);
-        });
-
-        // Hàm tải xuống chính file HTML này
-        function downloadHTML() {
-            const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'cam-nang-xong-dat-dinh-mui-2027.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-    </script>
+  var box = document.getElementById("cards");
+  var html = "";
+  for (var i = 0; i < ZODIACS.length; i++) {
+    var z = ZODIACS[i];
+    html += '<section id="' + z.id + '" class="zodiac-card">';
+    html += '<div class="z-head"><h2 class="z-title">' + z.title + '</h2><span class="z-badge">' + z.badge + '</span></div>';
+    html += '<div style="margin-bottom:10px; font-size:16.5px; line-height:1.6; color:#0E4D44; background:#EAF5F3; border-left:5px solid #0E4D44; padding:8px 12px; border-radius:0 8px 8px 0;">' + z.priorityNote + '</div>';
+    html += '<table><thead><tr><th style="width:24%;">Gia chủ (năm sinh)</th><th style="width:34%;">Tuổi ưu tiên số 1</th><th style="width:42%; background:#8F5D14;">Tuổi phòng bị (dự phòng thêm)</th></tr></thead><tbody>';
+    for (var r = 0; r < z.rows.length; r++) {
+      html += '<tr><td><strong>' + z.rows[r][0] + '</strong></td><td><strong>' + z.rows[r][1] + '</strong></td><td>' + z.rows[r][2] + '</td></tr>';
+    }
+    html += '</tbody></table>';
+    html += '<div class="box-hour">' + z.hour + '</div>';
+    html += '<div class="box-avoid">' + z.avoid + BAN_NOTE + '</div>';
+    html += '</section>';
+  }
+  box.innerHTML = html;
+</script>
 </body>
 </html>
