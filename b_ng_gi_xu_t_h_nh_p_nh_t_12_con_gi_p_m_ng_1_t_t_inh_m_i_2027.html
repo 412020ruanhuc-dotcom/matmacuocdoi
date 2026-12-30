@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bảng giờ xuất hành, đi chơi, chúc Tết đẹp nhất và giờ cần tránh cho đủ 12 con giáp trong ngày Mùng 1 Tết Đinh Mùi 2027 (06/02/2027, ngày Bính Thìn) từ Mật Mã Cuộc Đời.">
+<title>Bảng Giờ Xuất Hành 12 Con Giáp - Mùng 1 Tết Đinh Mùi 2027 | Mật Mã Cuộc Đời</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Serif:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* Thiet lap mau sac sang trong, chu to ro net de doc khi quay YouTube va in PDF A4 */
+  :root {
+    --bg: #FBF8F2;
+    --surface: #FFFFFF;
+    --soft: #FAF5E8;
+    --teal: #0E4D44;
+    --teal-dark: #08332D;
+    --teal-bg: #EAF5F3;
+    --red: #8B1E24;
+    --red-dark: #5C1216;
+    --red-bg: #FDF0F0;
+    --gold: #C5A059;
+    --gold-dark: #8C6821;
+    --gold-bg: #FBF4E1;
+    --ink: #1C201E;
+    --muted: #554B3D;
+    --border: #DECBA4;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm 12mm 10mm;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+    font-size: 19px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Thanh dieu khien tren cung (tu an khi in PDF) */
+  .toolbar {
+    max-width: 1080px;
+    margin: 16px auto 0 auto;
+    padding: 0 14px;
+  }
+
+  .toolbar-box {
+    background: linear-gradient(135deg, #0E4D44, #08332D);
+    color: #FFFDF8;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 6px 20px rgba(14, 77, 68, 0.18);
+  }
+
+  .toolbar-text {
+    font-size: 15.5px;
+    line-height: 1.45;
+  }
+
+  .toolbar-text strong {
+    color: #F4DC9B;
+  }
+
+  .btn-pdf {
+    background: linear-gradient(135deg, #B3262E, #7B1E26);
+    color: #FFFFFF;
+    border: 2px solid #F4DC9B;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-pdf:hover {
+    filter: brightness(1.08);
+  }
+
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px 14px 52px 14px;
+  }
+
+  /* Phan dau trang */
+  .hero {
+    background: linear-gradient(135deg, #7B1E26 0%, #59141A 55%, #0E4D44 100%);
+    color: #FFFDF8;
+    border: 3px solid var(--gold);
+    border-radius: 16px;
+    padding: 32px 30px;
+    text-align: center;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(55, 38, 16, 0.14);
+  }
+
+  .kicker {
+    display: inline-block;
+    background-color: rgba(255, 253, 248, 0.15);
+    border: 1px solid #F4DC9B;
+    color: #F9E5AE;
+    padding: 5px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-family: "Noto Serif", "Times New Roman", serif;
+    font-size: 36px;
+    line-height: 1.28;
+    margin: 0 0 10px 0;
+    color: #FFFFFF;
+  }
+
+  .hero p {
+    margin: 0 auto;
+    max-width: 820px;
+    font-size: 18.5px;
+    color: #F4EAD6;
+  }
+
+  /* 3 o thong tin ngay Mung 1 */
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .meta-card {
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-top: 6px solid var(--teal);
+    border-radius: 12px;
+    padding: 15px 18px;
+    text-align: center;
+  }
+
+  .meta-card.gold-top {
+    border-top-color: var(--gold-dark);
+    background-color: var(--gold-bg);
+  }
+
+  .meta-card.red-top {
+    border-top-color: var(--red);
+    background-color: var(--red-bg);
+  }
+
+  .meta-label {
+    font-size: 13.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.6px;
+    margin-bottom: 4px;
+  }
+
+  .meta-val {
+    font-family: "Noto Serif", "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: #161A18;
+  }
+
+  .meta-sub {
+    font-size: 14.5px;
+    color: #463B2C;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* Bo loc chon nhanh 12 con giap */
+  .picker-card {
+    background-color: var(--surface);
+    border: 2px solid var(--gold);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+
+  .picker-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 0 0 12px 0;
+    text-align: center;
+  }
+
+  .picker-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .pick-btn {
+    min-width: 78px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 2px solid var(--teal);
+    background-color: #FFFFFF;
+    color: var(--teal);
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .pick-btn:hover {
+    background-color: var(--teal-bg);
+  }
+
+  .pick-btn.active {
+    background-color: var(--red);
+    border-color: var(--red-dark);
+    color: #FFFFFF;
+  }
+
+  /* Bang chinh 12 con giap */
+  .table-card {
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 8px 24px rgba(45, 34, 18, 0.06);
+    margin-bottom: 22px;
+  }
+
+  .sec-title {
+    font-family: "Noto Serif", "Times New Roman", serif;
+    font-size: 25px;
+    color: var(--red);
+    margin: 0 0 14px 0;
+    padding: 6px 14px;
+    background: linear-gradient(90deg, #FBF2E1, transparent);
+    border-left: 6px solid var(--red);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 2px solid #CBB282;
+    border-radius: 12px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 17px;
+    background-color: #FFFFFF;
+  }
+
+  th {
+    background-color: var(--teal);
+    color: #FFFFFF;
+    text-align: left;
+    padding: 13px 14px;
+    font-size: 16px;
+    font-weight: 800;
+    border-bottom: 3px solid var(--teal-dark);
+  }
+
+  th.head-red {
+    background-color: var(--red);
+    border-bottom-color: var(--red-dark);
+  }
+
+  td {
+    padding: 13px 14px;
+    border-top: 1px solid #E3D3B3;
+    vertical-align: top;
+  }
+
+  tbody tr:nth-child(even) td {
+    background-color: #FAF5EA;
+  }
+
+  tbody tr.is-hidden {
+    display: none;
+  }
+
+  tbody tr.is-focus td {
+    background-color: #FFF4D6;
+    border-top: 2px solid var(--gold-dark);
+    border-bottom: 2px solid var(--gold-dark);
+  }
+
+  .sign-badge {
+    display: inline-block;
+    font-family: "Noto Serif", "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--red);
+  }
+
+  .sign-num {
+    display: block;
+    font-size: 13.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .pill-good {
+    display: inline-block;
+    background-color: var(--teal-bg);
+    color: var(--teal);
+    border: 1.5px solid var(--teal);
+    border-radius: 7px;
+    padding: 3px 9px;
+    font-weight: 700;
+    font-size: 15.5px;
+    margin: 2px 4px 2px 0;
+  }
+
+  .pill-ok {
+    display: inline-block;
+    background-color: var(--gold-bg);
+    color: #6B4D10;
+    border: 1.5px solid var(--gold-dark);
+    border-radius: 7px;
+    padding: 3px 9px;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 2px 4px 2px 0;
+  }
+
+  .pill-ban {
+    display: inline-block;
+    background-color: var(--red-bg);
+    color: var(--red);
+    border: 1.5px solid var(--red);
+    border-radius: 7px;
+    padding: 3px 9px;
+    font-weight: 700;
+    font-size: 15px;
+    margin: 2px 4px 2px 0;
+  }
+
+  /* Luu y cuoi trang */
+  .note-box {
+    background-color: var(--gold-bg);
+    border: 2px solid var(--gold);
+    border-left: 7px solid #A86A14;
+    border-radius: 12px;
+    padding: 18px 22px;
+    font-size: 17px;
+    margin-bottom: 18px;
+  }
+
+  .note-box strong {
+    color: #7B3E07;
+  }
+
+  .note-box ul {
+    margin: 8px 0 0 0;
+    padding-left: 22px;
+  }
+
+  .note-box li {
+    margin-bottom: 6px;
+  }
+
+  footer {
+    background-color: var(--teal);
+    color: #F4EAD6;
+    text-align: center;
+    padding: 16px 20px;
+    border-top: 4px solid var(--gold);
+    border-radius: 12px;
+    font-size: 15.5px;
+    font-weight: 600;
+  }
+
+  footer strong {
+    color: #F9E5AE;
+  }
+
+  /* Responsive tren dien thoai */
+  @media (max-width: 780px) {
+    .meta-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      padding: 24px 16px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+    }
+
+    .table-card {
+      padding: 16px 12px;
+    }
+
+    table, thead, tbody, tr, th, td {
+      display: block;
+      width: 100%;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tbody tr {
+      border-bottom: 3px solid var(--gold);
+      padding: 10px 0;
+    }
+
+    td {
+      border: none;
+      padding: 6px 12px;
+    }
+
+    td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--teal);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+  }
+
+  /* Chuan in PDF giu nguyen mau sac */
+  @media print {
+    html, body {
+      background-color: #FFFFFF;
+      font-size: 10.5pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar, .picker-card {
+      display: none;
+    }
+
+    .container {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .hero {
+      padding: 16pt 18pt;
+      margin-bottom: 12pt;
+    }
+
+    .hero h1 {
+      font-size: 20pt;
+    }
+
+    .meta-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8pt;
+      margin-bottom: 12pt;
+    }
+
+    .table-card {
+      padding: 10pt;
+      box-shadow: none;
+      border-width: 1.5pt;
+    }
+
+    table {
+      font-size: 9.5pt;
+    }
+
+    th, td {
+      padding: 6pt 7pt;
+    }
+
+    tr, .note-box {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    tbody tr.is-hidden {
+      display: table-row;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-box">
+    <div class="toolbar-text">
+      <strong>Bảng Giờ Xuất Hành Đẹp Nhất 12 Con Giáp (Mùng 1 Tết 2027):</strong> Bấm chọn tuổi bên dưới để lọc nhanh hoặc bấm nút đỏ đô để in ra PDF màu sắc khổ A4.
+    </div>
+    <button type="button" class="btn-pdf" onclick="xuatPdf()">Xuất / Lưu PDF Màu A4</button>
+  </div>
+</div>
+
+<main class="container">
+  <header class="hero">
+    <div class="kicker">Mật Mã Cuộc Đời • Mùng 1 Tết Đinh Mùi 2027</div>
+    <h1>Bảng Giờ Xuất Hành &amp; Giờ Đẹp Cho 12 Con Giáp</h1>
+    <p>Tra cứu một mắt nhìn: sáng mùng 1 Tết đi chơi, chúc Tết, mở cửa đón khách giờ nào đẹp nhất và giờ nào cần tránh cho từng tuổi</p>
+  </header>
+
+  <section class="meta-grid">
+    <div class="meta-card">
+      <div class="meta-label">Mùng 1 Tết Đinh Mùi</div>
+      <div class="meta-val">Thứ Bảy, 06/02/2027</div>
+      <div class="meta-sub">Ngày Bính Thìn • Tháng Nhâm Dần</div>
+    </div>
+    <div class="meta-card gold-top">
+      <div class="meta-label">Hướng xuất hành đẹp</div>
+      <div class="meta-val">Tây Nam &amp; Chính Đông</div>
+      <div class="meta-sub">Hỷ Thần: Tây Nam • Tài Thần: Chính Đông</div>
+    </div>
+    <div class="meta-card red-top">
+      <div class="meta-label">6 Giờ Hoàng Đạo ngày</div>
+      <div class="meta-val">Dần, Thìn, Tỵ, Thân, Dậu, Hợi</div>
+      <div class="meta-sub">03–05 | 07–09 | 09–11 | 15–17 | 17–19 | 21–23</div>
+    </div>
+  </section>
+
+  <section class="picker-card" aria-label="Lọc nhanh theo con giáp">
+    <p class="picker-title">Bấm chọn đúng tuổi của anh chị để xem ngay giờ đẹp</p>
+    <div class="picker-grid" id="picker-grid"></div>
+  </section>
+
+  <section class="table-card">
+    <h2 class="sec-title">Bảng Chi Tiết Giờ Xuất Hành &amp; Giờ Tránh Của Đủ 12 Con Giáp</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="head-red" style="width: 14%;">Con giáp</th>
+            <th style="width: 30%;">Giờ xuất hành ĐẸP NHẤT (Mùng 1)</th>
+            <th style="width: 26%;">Giờ dùng thêm (sạch xung)</th>
+            <th class="head-red" style="width: 30%;">Giờ cần TRÁNH trong ngày</th>
+          </tr>
+        </thead>
+        <tbody id="hour-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="note-box">
+    <strong>Lưu ý thực tế để áp dụng cho chuẩn (không máy móc):</strong>
+    <ul>
+      <li><strong>Gia chủ tuổi Tuất:</strong> Ngày Mùng 1 (Bính Thìn) xung trực tiếp với tuổi Tuất (Thìn – Tuất Lục Xung). Nếu không bắt buộc đi sớm sáng mùng 1, tuổi Tuất có thể chọn xuất hành chính sang <strong>Mùng 2 Tết (07/02/2027, ngày Đinh Tỵ)</strong> vào <strong>giờ Ngọ (11:00–13:00)</strong> rất đẹp.</li>
+      <li><strong>Gia chủ tuổi Mão:</strong> Ngày Mùng 1 (Bính Thìn) có quan hệ Mão – Thìn Lục Hại nên không cần cố đi vào giờ Thìn (07:00–09:00); ưu tiên khung sáng <strong>giờ Tỵ (09:00–11:00)</strong> hoặc sớm <strong>giờ Dần (03:00–05:00)</strong>.</li>
+      <li><strong>Nguyên tắc chung:</strong> Cứ chọn khung giờ ban ngày sáng sủa, tâm lý vui vẻ, quần áo gọn gàng, nói lời chúc lành là đẹp nhất cho cả năm mới. Tuyệt đối không đặt nặng lo âu hay mê tín dị đoan.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <strong>MẬT MÃ CUỘC ĐỜI</strong> • Bảng Giờ Xuất Hành Đẹp Nhất Cho 12 Con Giáp • Mùng 1 Tết Đinh Mùi 2027 (06/02/2027)
+  </footer>
+</main>
+
+<script>
+  // Dữ liệu 12 con giáp đối chiếu đúng 6 giờ Hoàng Đạo Mùng 1 Tết 2027 (ngày Bính Thìn)
+  // Dần (03-05), Thìn (07-09), Tỵ (09-11), Thân (15-17), Dậu (17-19), Hợi (21-23)
+  var DATA = [
+    {
+      name: "Tý",
+      pos: "Số 12 • Hại Thái Tuế",
+      best: ["Thìn 07:00–09:00 (Tam Hợp)", "Thân 15:00–17:00 (Tam Hợp)"],
+      backup: ["Tỵ 09:00–11:00", "Dần 03:00–05:00"],
+      avoid: ["Dậu 17:00–19:00 (Lục Phá)", "Ngọ 11:00–13:00 (Lục Xung)", "Mùi 13:00–15:00 (Lục Hại)"]
+    },
+    {
+      name: "Sửu",
+      pos: "Số 1 • Xung Thái Tuế",
+      best: ["Dậu 17:00–19:00 (Tam Hợp)", "Tỵ 09:00–11:00 (Tam Hợp)"],
+      backup: ["Thân 15:00–17:00", "Dần 03:00–05:00"],
+      avoid: ["Thìn 07:00–09:00 (Tương Phá)", "Mùi 13:00–15:00 (Lục Xung)", "Ngọ 11:00–13:00 (Lục Hại)"]
+    },
+    {
+      name: "Dần",
+      pos: "Số 2 • Sạch hạn 2027",
+      best: ["Dần 03:00–05:00 (Tự hợp)", "Hợi 21:00–23:00 (Lục Hợp)"],
+      backup: ["Thìn 07:00–09:00", "Dậu 17:00–19:00"],
+      avoid: ["Thân 15:00–17:00 (Lục Xung)", "Tỵ 09:00–11:00 (Hình & Hại)"]
+    },
+    {
+      name: "Mão",
+      pos: "Số 3 • Năm cuối Tam Tai",
+      best: ["Tỵ 09:00–11:00 (Ban ngày đẹp)", "Hợi 21:00–23:00 (Tam Hợp)"],
+      backup: ["Dần 03:00–05:00", "Thân 15:00–17:00"],
+      avoid: ["Dậu 17:00–19:00 (Lục Xung)", "Thìn 07:00–09:00 (Lục Hại)", "Ngọ 11:00–13:00 (Tương Phá)"]
+    },
+    {
+      name: "Thìn",
+      pos: "Số 4 • Sạch hạn 2027",
+      best: ["Thân 15:00–17:00 (Tam Hợp)", "Dậu 17:00–19:00 (Lục Hợp)"],
+      backup: ["Tỵ 09:00–11:00", "Dần 03:00–05:00"],
+      avoid: ["Thìn 07:00–09:00 (Tự Hình nhẹ)", "Tuất 19:00–21:00 (Lục Xung)", "Mão 05:00–07:00 (Lục Hại)"]
+    },
+    {
+      name: "Tỵ",
+      pos: "Số 5 • Sạch hạn (trừ Quý Tỵ)",
+      best: ["Dậu 17:00–19:00 (Tam Hợp)", "Thân 15:00–17:00 (Lục Hợp)"],
+      backup: ["Thìn 07:00–09:00", "Tỵ 09:00–11:00"],
+      avoid: ["Hợi 21:00–23:00 (Lục Xung)", "Dần 03:00–05:00 (Hình & Hại)"]
+    },
+    {
+      name: "Ngọ",
+      pos: "Số 6 • Lục Hợp năm 2027",
+      best: ["Tỵ 09:00–11:00 (Cùng hành Hỏa)", "Dần 03:00–05:00 (Tam Hợp)"],
+      backup: ["Thìn 07:00–09:00", "Thân 15:00–17:00", "Dậu 17:00–19:00"],
+      avoid: ["Tý 23:00–01:00 (Lục Xung)", "Ngọ 11:00–13:00 (Tự Hình)", "Sửu 01:00–03:00 (Lục Hại)"]
+    },
+    {
+      name: "Mùi",
+      pos: "Số 7 • Trực Thái Tuế & Tam Tai",
+      best: ["Tỵ 09:00–11:00 (Sáng sủa, đẹp)", "Thìn 07:00–09:00 (Cùng hành Thổ)"],
+      backup: ["Thân 15:00–17:00", "Dậu 17:00–19:00", "Dần 03:00–05:00"],
+      avoid: ["Sửu 01:00–03:00 (Lục Xung)", "Tý 23:00–01:00 (Lục Hại)", "Tuất 19:00–21:00 (Hình & Phá)"]
+    },
+    {
+      name: "Thân",
+      pos: "Số 8 • Sạch hạn 2027",
+      best: ["Thìn 07:00–09:00 (Tam Hợp)", "Tỵ 09:00–11:00 (Lục Hợp)"],
+      backup: ["Thân 15:00–17:00", "Dậu 17:00–19:00"],
+      avoid: ["Dần 03:00–05:00 (Lục Xung)", "Hợi 21:00–23:00 (Lục Hại)"]
+    },
+    {
+      name: "Dậu",
+      pos: "Số 9 • Sạch hạn (trừ Quý Dậu)",
+      best: ["Thìn 07:00–09:00 (Lục Hợp)", "Tỵ 09:00–11:00 (Tam Hợp)"],
+      backup: ["Thân 15:00–17:00", "Dần 03:00–05:00"],
+      avoid: ["Dậu 17:00–19:00 (Tự Hình nhẹ)", "Mão 05:00–07:00 (Lục Xung)", "Tuất 19:00–21:00 (Lục Hại)"]
+    },
+    {
+      name: "Tuất",
+      pos: "Số 10 • Hình & Phá Thái Tuế",
+      best: ["Dần 03:00–05:00 (Tam Hợp)", "Tỵ 09:00–11:00 (Hỏa sinh Thổ)"],
+      backup: ["Mùng 2: Ngọ 11:00–13:00 (Khuyên dùng)"],
+      avoid: ["Thìn 07:00–09:00 (Lục Xung)", "Dậu 17:00–19:00 (Lục Hại)", "Mùi 13:00–15:00 (Hình & Phá)"]
+    },
+    {
+      name: "Hợi",
+      pos: "Số 11 • Năm cuối Tam Tai",
+      best: ["Dần 03:00–05:00 (Lục Hợp)", "Thìn 07:00–09:00 (Ban ngày đẹp)"],
+      backup: ["Dậu 17:00–19:00", "Hợi 21:00–23:00"],
+      avoid: ["Tỵ 09:00–11:00 (Lục Xung)", "Thân 15:00–17:00 (Lục Hại)"]
+    }
+  ];
+
+  function renderPills(list, cls) {
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      html += '<span class="' + cls + '">' + list[i] + '</span>';
+    }
+    return html;
+  }
+
+  function buildTable() {
+    var tbody = document.getElementById("hour-tbody");
+    var html = "";
+    for (var i = 0; i < DATA.length; i++) {
+      var d = DATA[i];
+      html +=
+        '<tr data-sign="' + d.name + '">' +
+        '<td data-label="Con giáp"><span class="sign-badge">Tuổi ' + d.name + '</span><span class="sign-num">' + d.pos + '</span></td>' +
+        '<td data-label="Giờ xuất hành ĐẸP NHẤT">' + renderPills(d.best, "pill-good") + '</td>' +
+        '<td data-label="Giờ dùng thêm">' + renderPills(d.backup, "pill-ok") + '</td>' +
+        '<td data-label="Giờ cần TRÁNH">' + renderPills(d.avoid, "pill-ban") + '</td>' +
+        '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function filterSign(signName, btn) {
+    var btns = document.querySelectorAll(".pick-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.remove("active");
+    }
+    btn.classList.add("active");
+
+    var rows = document.querySelectorAll("#hour-tbody tr");
+    for (var r = 0; r < rows.length; r++) {
+      var s = rows[r].getAttribute("data-sign");
+      rows[r].classList.remove("is-hidden", "is-focus");
+      if (signName !== "ALL") {
+        if (s === signName) {
+          rows[r].classList.add("is-focus");
+        } else {
+          rows[r].classList.add("is-hidden");
+        }
+      }
+    }
+  }
+
+  function buildPicker() {
+    var grid = document.getElementById("picker-grid");
+    var allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = "pick-btn active";
+    allBtn.textContent = "Hiện đủ 12 tuổi";
+    allBtn.onclick = function () { filterSign("ALL", allBtn); };
+    grid.appendChild(allBtn);
+
+    for (var i = 0; i < DATA.length; i++) {
+      (function (name) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pick-btn";
+        btn.textContent = name;
+        btn.onclick = function () { filterSign(name, btn); };
+        grid.appendChild(btn);
+      })(DATA[i].name);
+    }
+  }
+
+  function xuatPdf() {
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () {
+        window.print();
+      });
+    } else {
+      window.print();
+    }
+  }
+
+  window.onload = function () {
+    buildTable();
+    buildPicker();
+  };
+</script>
+</body>
+</html>
