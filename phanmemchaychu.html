@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mật Mã Cuộc Đời — Sân Khấu Chữ Chạy Thiên Hà Siêu Mượt V2 (GPU 16:9)</title>
+
+  <!-- Tải Tailwind CSS, PDF.js, Mammoth.js và Font tiếng Việt sắc nét -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --reader-font-size: 32px;
+      --reader-line-height: 1.65;
+      --reader-gap: 22px;
+      --glass-alpha: 0.62;
+      --text-color: #ffffff;
+      --title-color: #ffffff;
+      --logo-size: 196px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #050c24;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================================
+       1. PHÔNG NỀN THIÊN HÀ ĐẸP SÂU (KHÔNG DÙNG BLUR ĐỘNG GÂY GIẬT)
+       ============================================================ */
+    #bgBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 85% 58% at 22% 96%, rgba(190, 24, 93, 0.72) 0%, rgba(127, 15, 58, 0.38) 38%, transparent 72%),
+        radial-gradient(ellipse 75% 48% at 72% 100%, rgba(153, 27, 27, 0.62) 0%, rgba(92, 14, 42, 0.3) 42%, transparent 74%),
+        radial-gradient(ellipse 65% 55% at 18% 22%, rgba(22, 62, 138, 0.48) 0%, transparent 70%),
+        linear-gradient(180deg, #040d26 0%, #071940 38%, #161842 66%, #3f0e2a 88%, #5f0b1d 100%);
+      transition: background 0.5s ease;
+    }
+
+    body.bg-royal-gold #bgBackdrop {
+      background:
+        radial-gradient(ellipse 85% 55% at 30% 100%, rgba(217, 119, 6, 0.52) 0%, rgba(120, 53, 15, 0.32) 45%, transparent 76%),
+        radial-gradient(ellipse 70% 50% at 80% 90%, rgba(180, 83, 9, 0.44) 0%, transparent 72%),
+        linear-gradient(180deg, #070b18 0%, #0f172a 42%, #1e1b2e 74%, #3d2110 100%);
+    }
+
+    body.bg-lotus-red #bgBackdrop {
+      background:
+        radial-gradient(ellipse 85% 60% at 20% 95%, rgba(220, 38, 38, 0.55) 0%, transparent 72%),
+        radial-gradient(ellipse 75% 50% at 82% 88%, rgba(217, 119, 6, 0.42) 0%, transparent 70%),
+        linear-gradient(180deg, #1d060a 0%, #3b0a14 45%, #5c0f1b 78%, #34080e 100%);
+    }
+
+    body.bg-jade-calm #bgBackdrop {
+      background:
+        radial-gradient(ellipse 80% 55% at 24% 96%, rgba(16, 185, 129, 0.45) 0%, transparent 72%),
+        radial-gradient(ellipse 75% 50% at 78% 92%, rgba(245, 158, 11, 0.32) 0%, transparent 70%),
+        linear-gradient(180deg, #041317 0%, #072226 46%, #0c3130 78%, #071f1d 100%);
+    }
+
+    #customBgVideo, #customBgImage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #cosmicCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       2. BỐ CỤC CHÍNH 16:9 SIÊU THOÁNG (TRÁI: HUY HIỆU • PHẢI: KHUNG KÍNH VIỀN VÀNG)
+       ============================================================ */
+    #broadcastStage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: stretch;
+      padding: clamp(18px, 3vh, 34px) clamp(18px, 2.8vw, 44px);
+      gap: clamp(18px, 2.6vw, 38px);
+    }
+
+    #leftBrandRail {
+      width: clamp(170px, 20vw, 275px);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(24px, 6.5vh, 72px);
+      position: relative;
+    }
+
+    #emblemBox {
+      width: var(--logo-size);
+      height: var(--logo-size);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+    }
+
+    #emblemCustomImg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 9999px;
+    }
+
+    #emblemCaption {
+      margin-top: 14px;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* ============================================================
+       3. KHUNG KÍNH TRONG SUỐT VIỀN VÀNG KÉP Á ĐÔNG (TỐI ƯU GPU 0% RUNG GIẬT)
+       ============================================================ */
+    #glassFrameOuter {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      padding: 12px;
+      display: flex;
+    }
+
+    #glassFrameOuter::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid rgba(232, 200, 122, 0.9);
+      pointer-events: none;
+    }
+
+    #glassFrameOuter::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(232, 200, 122, 0.52);
+      pointer-events: none;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .corner-tl { top: -4px; left: -4px; }
+    .corner-tr { top: -4px; right: -4px; transform: scaleX(-1); }
+    .corner-bl { bottom: -4px; left: -4px; transform: scaleY(-1); }
+    .corner-br { bottom: -4px; right: -4px; transform: scale(-1, -1); }
+
+    /* Tấm kính tint trong suốt nhẹ tênh GPU (KHÔNG dùng backdrop-filter đè lên canvas động!) */
+    #glassPanel {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        rgba(38, 44, 62, var(--glass-alpha)) 0%,
+        rgba(56, 60, 76, var(--glass-alpha)) 50%,
+        rgba(46, 36, 54, var(--glass-alpha)) 100%
+      );
+      box-shadow:
+        inset 0 0 48px rgba(6, 10, 24, 0.34),
+        0 18px 48px rgba(0, 0, 0, 0.44);
+      display: flex;
+      flex-direction: column;
+      contain: strict;
+    }
+
+    /* Vùng cuộn chữ tách lớp GPU độc lập hoàn toàn (KHÔNG dùng mask-image gây giật lại texture!) */
+    #scrollViewport {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      contain: layout paint size;
+    }
+    #scrollViewport:active { cursor: grabbing; }
+
+    /* Thanh mờ viền trên/dưới cực nhẹ tĩnh trên GPU giúp chữ vào/ra êm ái mà không ép vẽ lại chữ */
+    .edge-soft-top, .edge-soft-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 44px;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .edge-soft-top {
+      top: 0;
+      background: linear-gradient(to bottom, rgba(16, 22, 38, 0.58) 0%, rgba(16, 22, 38, 0) 100%);
+    }
+    .edge-soft-bottom {
+      bottom: 0;
+      background: linear-gradient(to top, rgba(28, 16, 30, 0.58) 0%, rgba(28, 16, 30, 0) 100%);
+    }
+
+    /* Đường chạy chữ chạy hoàn toàn bằng Web Animations API trên luồng GPU Compositor */
+    #scrollTrack {
+      will-change: transform;
+      backface-visibility: hidden;
+      transform: translate3d(0, 0, 0);
+      width: 100%;
+      padding: 0 clamp(28px, 4.2vw, 68px);
+      contain: layout style;
+    }
+
+    /* Định dạng văn bản sạch nét, bóng nhẹ cố định (tối ưu raster 1 lần trên GPU) */
+    .cosmos-doc {
+      color: var(--text-color);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .cosmos-doc.align-center {
+      text-align: center;
+    }
+
+    .cosmos-doc .doc-main-title {
+      font-size: calc(var(--reader-font-size) * 1.12);
+      line-height: 1.44;
+      font-weight: 900;
+      color: var(--title-color);
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+      margin-bottom: calc(var(--reader-gap) * 1.45);
+      overflow-wrap: break-word;
+    }
+
+    .cosmos-doc .doc-section-title {
+      font-size: calc(var(--reader-font-size) * 1.08);
+      line-height: 1.44;
+      font-weight: 900;
+      color: #fde68a;
+      margin-top: calc(var(--reader-gap) * 1.75);
+      margin-bottom: calc(var(--reader-gap) * 0.9);
+      letter-spacing: 0.012em;
+      overflow-wrap: break-word;
+    }
+    .cosmos-doc .doc-section-title:first-child { margin-top: 0; }
+
+    .cosmos-doc .doc-p {
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      margin-bottom: var(--reader-gap);
+      font-weight: 700;
+      letter-spacing: 0.008em;
+      overflow-wrap: break-word;
+    }
+
+    .cosmos-doc .doc-p strong,
+    .cosmos-doc .doc-bullet strong,
+    .cosmos-doc .doc-highlight strong {
+      color: #fef08a;
+      font-weight: 900;
+    }
+
+    .cosmos-doc .doc-bullet {
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      margin-bottom: calc(var(--reader-gap) * 0.85);
+      padding-left: 1.05em;
+      position: relative;
+      font-weight: 700;
+      overflow-wrap: break-word;
+    }
+    .cosmos-doc .doc-bullet::before {
+      content: "•";
+      position: absolute;
+      left: 0.15em;
+      color: #fde047;
+      font-weight: 900;
+    }
+
+    .cosmos-doc .doc-highlight {
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      margin: calc(var(--reader-gap) * 1.1) 0;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: rgba(12, 18, 36, 0.45);
+      border-left: 4px solid #facc15;
+      color: #fef9c3;
+      font-weight: 800;
+      overflow-wrap: break-word;
+    }
+
+    .cosmos-doc .doc-verse {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: calc(var(--reader-font-size) * 1.06);
+      line-height: 1.8;
+      font-style: italic;
+      font-weight: 700;
+      text-align: center;
+      margin: calc(var(--reader-gap) * 1.2) auto;
+      padding: 14px 20px;
+      color: #fef9c3;
+    }
+
+    .live-pill-glow {
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      border: 1.5px solid rgba(254, 240, 138, 0.9);
+      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.55);
+    }
+
+    /* ============================================================
+       4. BẢNG ĐIỀU KHIỂN NỔI GÓC DƯỚI TRÁI (1 CHẠM ẨN SẠCH 100%)
+       ============================================================ */
+    #floatingControls {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      width: 312px;
+      max-height: calc(100vh - 32px);
+      z-index: 60;
+      background: rgba(14, 18, 30, 0.95);
+      border: 1.5px solid rgba(226, 192, 116, 0.72);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    #floatingControls.drawer-hidden {
+      transform: translateX(-115%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #btnShowControls {
+      position: fixed;
+      left: 14px;
+      bottom: 14px;
+      z-index: 55;
+      opacity: 0.22;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #btnShowControls:hover {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .pill-active {
+      background-color: #9b1c1c !important;
+      color: #ffffff !important;
+      border-color: #facc15 !important;
+    }
+
+    .slim-scroll::-webkit-scrollbar { width: 5px; }
+    .slim-scroll::-webkit-scrollbar-thumb {
+      background: rgba(232, 200, 122, 0.45);
+      border-radius: 999px;
+    }
+
+    @media (max-width: 820px) {
+      #broadcastStage {
+        flex-direction: column;
+        padding: 12px;
+        gap: 12px;
+      }
+      #leftBrandRail {
+        width: 100%;
+        padding-top: 4px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 14px;
+      }
+      #emblemBox {
+        width: 78px !important;
+        height: 78px !important;
+      }
+      #emblemCaption { margin-top: 0; text-align: left; }
+      #floatingControls {
+        left: 10px;
+        right: 10px;
+        width: auto;
+        max-height: 76vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Nhạc nền Guitar riêng từ máy tính -->
+  <audio id="bgMusicPlayer" preload="auto"></audio>
+
+  <!-- Phông nền Thiên Hà + Video/Ảnh tùy chọn + Canvas hạt sao vẽ sẵn siêu nhẹ -->
+  <div id="bgBackdrop"></div>
+  <video id="customBgVideo" class="hidden" autoplay loop muted playsinline></video>
+  <img id="customBgImage" class="hidden" alt="Nền tùy chọn" />
+  <canvas id="cosmicCanvas"></canvas>
+
+  <!-- Lớp kéo thả file PDF / Word / TXT -->
+  <div id="dropOverlay" class="hidden fixed inset-0 z-[120] bg-black/80 items-center justify-center p-6 pointer-events-none">
+    <div class="max-w-lg w-full rounded-3xl border-4 border-dashed border-amber-300 bg-[#0d1326]/95 p-9 text-center space-y-3 shadow-2xl">
+      <div class="text-5xl">✨</div>
+      <h2 class="font-serif text-2xl font-black text-amber-300">Thả File PDF, Word Hoặc TXT Vào Đây</h2>
+      <p class="text-sm text-amber-100 font-semibold">Tự bóc sạch chữ và chạy mượt GPU 0% rung giật!</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SÂN KHẤU CHÍNH 16:9 SIÊU MƯỢT
+       ============================================================ -->
+  <div id="broadcastStage">
+
+    <!-- BÊN TRÁI: HUY HIỆU TRÒN SANG TRỌNG -->
+    <aside id="leftBrandRail">
+      <div id="liveBadge" class="hidden mb-4 live-pill-glow px-3.5 py-1 rounded-full items-center gap-2 text-xs font-black tracking-wider uppercase">
+        <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+        <span>TRỰC TIẾP</span>
+        <span id="liveClock" class="font-mono text-yellow-200">00:00</span>
+      </div>
+
+      <div id="emblemBox">
+        <svg id="emblemDefaultSvg" viewBox="0 0 260 260" class="w-full h-full select-none" aria-label="Huy hiệu Mật Mã Cuộc Đời">
+          <defs>
+            <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="35%" stop-color="#d97706" />
+              <stop offset="70%" stop-color="#fde047" />
+              <stop offset="100%" stop-color="#92400e" />
+            </linearGradient>
+            <radialGradient id="crimsonMedallion" cx="45%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="#a8181c" />
+              <stop offset="65%" stop-color="#7c0e13" />
+              <stop offset="100%" stop-color="#45070a" />
+            </radialGradient>
+            <linearGradient id="lotusPink" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde2e4" />
+              <stop offset="55%" stop-color="#f472b6" />
+              <stop offset="100%" stop-color="#be185d" />
+            </linearGradient>
+          </defs>
+
+          <circle cx="130" cy="122" r="106" fill="url(#goldRing)" />
+          <circle cx="130" cy="122" r="99" fill="#0d2b22" stroke="#fef08a" stroke-width="1.5" />
+          <circle cx="130" cy="122" r="91" fill="url(#crimsonMedallion)" stroke="url(#goldRing)" stroke-width="3" />
+          <circle cx="130" cy="122" r="85" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="1" stroke-dasharray="3 4" />
+
+          <text x="130" y="88" text-anchor="middle" fill="#fef08a" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700" letter-spacing="1">Mật Mã</text>
+          <text x="130" y="130" text-anchor="middle" fill="#fde047" font-family="Playfair Display, Georgia, serif" font-size="31" font-weight="900">Cuộc Đời</text>
+          <text x="130" y="156" text-anchor="middle" fill="#fde68a" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6">NGŨ HÀNH • SỐ HỌC</text>
+
+          <g transform="translate(106, 206)">
+            <circle r="31" fill="url(#goldRing)" />
+            <circle r="27" fill="#5e0b10" stroke="#fef08a" stroke-width="1.2" />
+            <circle r="21" fill="#ffffff" />
+            <path d="M 0 -21 A 21 21 0 0 1 0 21 A 10.5 10.5 0 0 1 0 0 A 10.5 10.5 0 0 0 0 -21 Z" fill="#8b0e14" />
+            <circle cx="0" cy="-10.5" r="3.4" fill="#8b0e14" />
+            <circle cx="0" cy="10.5" r="3.4" fill="#ffffff" />
+          </g>
+
+          <g transform="translate(54, 184) scale(0.88)">
+            <ellipse cx="0" cy="-16" rx="8" ry="18" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
+            <ellipse cx="-14" cy="-8" rx="8" ry="16" transform="rotate(-42 -14 -8)" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
+            <ellipse cx="14" cy="-8" rx="8" ry="16" transform="rotate(42 14 -8)" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
+            <ellipse cx="-16" cy="8" rx="7" ry="14" transform="rotate(-78 -16 8)" fill="#f9a8d4" stroke="#fef08a" stroke-width="0.7" />
+            <ellipse cx="16" cy="8" rx="7" ry="14" transform="rotate(78 16 8)" fill="#f9a8d4" stroke="#fef08a" stroke-width="0.7" />
+            <circle cx="0" cy="0" r="6" fill="#fde047" />
+          </g>
+
+          <g transform="translate(158, 214) scale(0.76)">
+            <ellipse cx="0" cy="-16" rx="8" ry="18" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
+            <ellipse cx="-14" cy="-8" rx="8" ry="16" transform="rotate(-42 -14 -8)" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
+            <ellipse cx="14" cy="-8" rx="8" ry="16" transform="rotate(42 14 -8)" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
+            <ellipse cx="-16" cy="8" rx="7" ry="14" transform="rotate(-78 -16 8)" fill="#f9a8d4" stroke="#fef08a" stroke-width="0.7" />
+            <ellipse cx="16" cy="8" rx="7" ry="14" transform="rotate(78 16 8)" fill="#f9a8d4" stroke="#fef08a" stroke-width="0.7" />
+            <circle cx="0" cy="0" r="6" fill="#fde047" />
+          </g>
+        </svg>
+
+        <img id="emblemCustomImg" src="" alt="Logo riêng" class="hidden" />
+      </div>
+
+      <div id="emblemCaption" class="space-y-0.5">
+        <div class="text-sm font-extrabold text-amber-200 tracking-wide">Nguyễn Tuấn Anh</div>
+        <div class="text-xs font-semibold text-amber-100/80">matmacuocdoi.vn</div>
+      </div>
+    </aside>
+
+    <!-- BÊN PHẢI: KHUNG KÍNH VIỀN VÀNG Á ĐÔNG — CHỮ TRÔI THUẦN GPU SIÊU MƯỢT -->
+    <section id="glassFrameOuter">
+      <svg class="corner-ornament corner-tl" viewBox="0 0 32 32" fill="none">
+        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#f0cf7b" stroke-width="1.8" />
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 32 32" fill="none">
+        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#f0cf7b" stroke-width="1.8" />
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 32 32" fill="none">
+        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#f0cf7b" stroke-width="1.8" />
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 32 32" fill="none">
+        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#f0cf7b" stroke-width="1.8" />
+      </svg>
+
+      <div id="glassPanel">
+        <div id="loadingOverlay" class="hidden absolute inset-0 z-30 bg-black/75 flex flex-col items-center justify-center gap-3 text-center p-6">
+          <div class="w-11 h-11 rounded-full border-4 border-amber-300 border-t-transparent animate-spin"></div>
+          <div id="loadingText" class="text-base font-extrabold text-amber-200">Đang bóc chữ tài liệu...</div>
+        </div>
+
+        <div id="scrollViewport">
+          <div class="edge-soft-top"></div>
+          <div class="edge-soft-bottom"></div>
+
+          <div id="scrollTrack">
+            <div id="topSpacer" style="height: 220px;"></div>
+            <article id="docBody" class="cosmos-doc"></article>
+            <div id="bottomSpacer" style="height: 360px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Nút gọi lại bảng điều khiển siêu kín đáo -->
+  <button id="btnShowControls" type="button" class="hidden px-3.5 py-2 rounded-full bg-black/80 hover:bg-[#9b1c1c] text-amber-200 hover:text-white border border-amber-400/60 text-xs font-extrabold shadow-xl">
+    🎛️ Điều khiển (H)
+  </button>
+
+  <!-- ============================================================
+       BẢNG ĐIỀU KHIỂN NỔI GỌN GÀNG (BẤM "🙈 Ẩn (H)" SẠCH 100%)
+       ============================================================ -->
+  <aside id="floatingControls">
+    <div class="shrink-0 px-3.5 py-2.5 bg-gradient-to-r from-[#7c1111] to-[#9a3412] border-b border-amber-400/45 flex items-center justify-between gap-2">
+      <div class="text-xs font-black text-yellow-300 tracking-wide truncate">✨ THIÊN HÀ SIÊU MƯỢT V2 (GPU)</div>
+      <div class="flex items-center gap-1">
+        <button id="btnFullscreen" type="button" class="px-2 py-1 rounded-lg bg-black/35 hover:bg-black/65 text-white text-[11px] font-bold" title="Toàn màn hình (F)">⛶</button>
+        <button id="btnHideControls" type="button" class="px-2.5 py-1 rounded-lg bg-black/45 hover:bg-black/80 border border-yellow-300/70 text-yellow-200 text-[11px] font-black" title="Ẩn sạch bảng để quay 16:9 (Phím H)">🙈 Ẩn (H)</button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto slim-scroll p-3 space-y-3 text-xs">
+
+      <!-- 1. PHÁT / DỪNG / TỐC ĐỘ GPU -->
+      <div class="rounded-xl bg-white/5 border border-emerald-400/55 p-2.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-emerald-300 uppercase">1. Chạy Chữ GPU (Space)</span>
+          <span class="font-mono font-bold text-yellow-300"><span id="elapsedLabel">00:00</span> / <span id="totalLabel">04:30</span></span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="btnPlayPause" type="button" class="col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black text-sm shadow-lg transition">▶ PLAY</button>
+          <button id="btnRestart" type="button" class="py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold" title="Đưa về đầu (R)">↺ Đầu</button>
+        </div>
+
+        <div id="scrubBar" class="h-2.5 w-full rounded-full bg-white/15 cursor-pointer overflow-hidden">
+          <div id="scrubFill" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-amber-400 to-yellow-300"></div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="text-amber-200 font-bold">Tốc độ trôi êm:</span>
+            <span class="font-extrabold text-white"><span id="speedPxVal">42</span> px/giây</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1">
+            <button type="button" class="spd-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-[11px]" data-px="28">Chậm</button>
+            <button type="button" class="spd-btn pill-active py-1 rounded-lg font-bold text-[11px]" data-px="42">Vừa nói</button>
+            <button type="button" class="spd-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-[11px]" data-px="60">Nhanh</button>
+            <button type="button" class="spd-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-[11px]" data-px="85">Rất nhanh</button>
+          </div>
+          <input id="speedSlider" type="range" min="18" max="120" step="2" value="42" class="w-full accent-amber-400 cursor-pointer" />
+        </div>
+
+        <label class="flex items-center gap-2 font-bold text-gray-200 cursor-pointer pt-0.5">
+          <input id="chkAutoLoop" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
+          <span>🔁 Chạy hết tự lặp lại từ đầu</span>
+        </label>
+      </div>
+
+      <!-- 2. NẠP BÀI MỚI -->
+      <div class="rounded-xl bg-amber-500/15 border border-amber-400/60 p-2.5 space-y-2">
+        <div class="font-black text-yellow-300 uppercase">2. Nội Dung Chạy</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btnOpenEditor" type="button" class="py-2 px-2 rounded-xl bg-amber-400 hover:bg-yellow-300 text-[#450a0a] font-black shadow transition">📝 Dán / Sửa Bài</button>
+          <label class="cursor-pointer py-2 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold text-center transition">
+            📄 Nạp PDF/Word
+            <input id="inputFile" type="file" accept=".pdf,.docx,.txt,.html,.htm" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- 3. PHÔNG NỀN THIÊN HÀ & KHUNG KÍNH -->
+      <div class="rounded-xl bg-white/5 border border-white/15 p-2.5 space-y-2">
+        <div class="font-black text-amber-300 uppercase">3. Nền Đằng Sau &amp; Khung Kính</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-bg="nebula" class="bg-preset pill-active py-1.5 rounded-lg border border-white/20 font-extrabold text-[11px]">🌌 Tinh Vân Mẫu</button>
+          <button type="button" data-bg="royal-gold" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">✨ Ngân Hà Vàng</button>
+          <button type="button" data-bg="lotus-red" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">🪷 Đỏ Đô Ánh Kim</button>
+          <button type="button" data-bg="jade-calm" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">🌿 Ngọc Bích</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <label class="cursor-pointer py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-[11px] text-center">
+            🎬 Nạp Video/Ảnh Nền
+            <input id="inputCustomBg" type="file" accept="video/*,image/*" class="hidden" />
+          </label>
+          <button id="btnResetBg" type="button" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-red-600/70 text-gray-200 font-bold text-[11px]">↺ Nền Thiên Hà</button>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="text-gray-200 font-semibold">Độ đậm tấm kính:</span>
+            <span class="font-mono font-bold text-amber-200"><span id="glassAlphaVal">62</span>%</span>
+          </div>
+          <input id="glassAlphaSlider" type="range" min="20" max="88" step="2" value="62" class="w-full accent-amber-400 cursor-pointer" />
+        </div>
+
+        <label class="flex items-center gap-2 font-semibold text-emerald-200 cursor-pointer">
+          <input id="chkStarMotion" type="checkbox" checked class="w-4 h-4 accent-emerald-400" />
+          <span>✨ Sao bay lấp lánh (bỏ tích nếu muốn sao tĩnh)</span>
+        </label>
+      </div>
+
+      <!-- 4. CỠ CHỮ & HUY HIỆU -->
+      <div class="rounded-xl bg-white/5 border border-white/15 p-2.5 space-y-2">
+        <div class="font-black text-amber-300 uppercase">4. Cỡ Chữ (+ / −) &amp; Huy Hiệu</div>
+
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-gray-200">Cỡ chữ:</span>
+          <div class="inline-flex items-center gap-1.5">
+            <button id="btnFontDec" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-black">A−</button>
+            <span id="fontSizeVal" class="font-black text-yellow-300 min-w-[44px] text-center">32px</span>
+            <button id="btnFontInc" type="button" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#450a0a] font-black">A+</button>
+          </div>
+        </div>
+        <input id="fontSizeSlider" type="range" min="20" max="84" step="2" value="32" class="w-full accent-yellow-400 cursor-pointer" />
+
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="btnAlignLeft" type="button" class="pill-active py-1 rounded-lg border border-white/20 font-bold text-[11px]">☰ Căn trái (Mẫu)</button>
+          <button id="btnAlignCenter" type="button" class="py-1 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">☷ Căn giữa</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-white/10">
+          <label class="cursor-pointer py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-[11px] text-center">
+            🏅 Đổi Logo Riêng
+            <input id="inputCustomLogo" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="btnResetLogo" type="button" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 font-bold text-[11px]">☯️ Logo Mặc Định</button>
+        </div>
+
+        <label class="flex items-center gap-2 font-semibold text-gray-200 cursor-pointer">
+          <input id="chkShowCaption" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
+          <span>Hiện tên kênh dưới huy hiệu</span>
+        </label>
+      </div>
+
+      <!-- 5. NHẠC NỀN GUITAR & LƯU FILE HTML -->
+      <div class="rounded-xl bg-emerald-950/50 border border-emerald-400/50 p-2.5 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-emerald-300 uppercase">5. Nhạc Guitar Riêng</span>
+          <span id="musicStatus" class="text-[10px] text-amber-200 font-bold">Chưa chọn</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1">
+          <label class="col-span-2 cursor-pointer py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-center text-[11px]">
+            📂 Chọn Nhạc
+            <input id="inputMusic" type="file" accept="audio/*" multiple class="hidden" />
+          </label>
+          <button id="btnMusicDuck" type="button" class="py-1.5 rounded-lg bg-white/15 hover:bg-amber-600 text-amber-200 font-bold text-[11px]" title="Hạ nhạc êm 15% khi nói (D)">🎙️ Êm</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnMusicPlay" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-emerald-600 font-bold text-[11px]">▶ Nhạc</button>
+          <input id="musicVolSlider" type="range" min="0" max="100" value="35" class="flex-1 accent-emerald-400 cursor-pointer" />
+          <span id="musicVolVal" class="font-mono text-emerald-200">35%</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 pb-1">
+        <button id="btnToggleLive" type="button" class="py-2 rounded-xl bg-red-950/75 hover:bg-red-700 border border-red-400/70 text-red-100 font-black">🔴 TRỰC TIẾP (L)</button>
+        <button id="btnExportHtml" type="button" class="py-2 rounded-xl bg-gradient-to-r from-[#9b1c1c] to-amber-700 hover:from-red-700 hover:to-amber-600 text-white font-black shadow">💾 Lưu HTML</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HỘP THOẠI DÁN / SỬA BÀI VIẾT -->
+  <div id="editorModal" class="hidden fixed inset-0 z-[100] bg-black/80 items-center justify-center p-4">
+    <div class="bg-[#141826] border-2 border-amber-400/75 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-gradient-to-r from-[#7c1111] to-[#9a3412]">
+        <h3 class="font-black text-base text-yellow-300">📝 Dán Hoặc Chỉnh Sửa Nội Dung Chạy Chữ</h3>
+        <button id="btnCloseEditor" type="button" class="w-8 h-8 rounded-full bg-black/35 hover:bg-red-600 font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3 overflow-y-auto slim-scroll flex-1">
+        <div>
+          <label for="inTitle" class="block text-xs font-bold text-amber-200 mb-1">Tiêu đề mở đầu (IN HOA nổi bật trên đầu trang):</label>
+          <input id="inTitle" type="text" class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-white/25 text-sm sm:text-base font-bold text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label for="inBody" class="block text-xs font-bold text-amber-200 mb-1">Nội dung bài (mỗi đoạn xuống dòng bình thường — máy tự căn thoáng đẹp):</label>
+          <textarea id="inBody" rows="12" class="w-full p-4 rounded-2xl bg-black/45 border border-white/25 text-sm sm:text-base leading-relaxed text-white focus:outline-none focus:border-amber-400 slim-scroll"></textarea>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-white/10 bg-black/30">
+        <button id="btnClearBody" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-red-600 text-xs font-bold">🗑️ Xóa trắng</button>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelEditor" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold">Đóng</button>
+          <button id="btnSaveEditor" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-black shadow-lg">✅ Lưu &amp; Áp Dụng Ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo nổi -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-4 bg-black/90 border border-amber-400/75 text-amber-100 px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold opacity-0 pointer-events-none transition-all duration-200 z-[130] shadow-2xl">
+    Thông báo
+  </div>
+
+  <script id="savedStatePayload" type="application/json"></script>
+
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    /* ============================================================
+       1. DỮ LIỆU MẪU & CẤU HÌNH SÂN KHẤU SIÊU MƯỢT V2
+       ============================================================ */
+    let state = {
+      title: 'BƯỚC SANG VẬN 9 (2024 – 2043) & NĂNG LƯỢNG CON SỐ TRONG ĐỜI SỐNG NĂM 2027',
+      body: `Bước sang năm Đinh Mùi 2027, chúng ta đang sống trọn vẹn trong dòng chảy mạnh mẽ của Vận 9 — vận cuối cùng trong chu kỳ 180 năm của Tam Nguyên Cửu Vận, thuộc quẻ Ly và mang hành Hỏa.
+
+Hiểu đúng về Vận 9 và năng lượng các con số không phải để lo sợ hay làm những nghi thức mê tín tốn kém, mà để nắm bắt nhịp chuyển mình của thời đại và sắp xếp lại công việc, gia đạo cho vững vàng hơn.
+
+Trong đời sống hiện đại ngày nay, mỗi con người đều gắn liền với những con số quen thuộc từ ngày tháng năm sinh, số điện thoại đang dùng hàng ngày cho đến số Căn Cước Công Dân.
+
+- Hành Mộc (Xuân): Nuôi dưỡng sự sinh trưởng, lòng nhân hậu và nền tảng sức khỏe gan mật.
+- Hành Hỏa (Hạ): Đại diện cho trí tuệ sáng rõ, truyền thông, công nghệ và tinh thần quyết đoán của Vận 9.
+- Hành Thổ (Trung tâm): Giữ chữ tín, sự bền bỉ và nền móng bình an cho gia đạo.
+- Hành Kim (Thu): Rèn tính kỷ luật, nguyên tắc rõ ràng và quản trị tài chính chắc chắn.
+- Hành Thủy (Đông): Mang lại sự linh hoạt, chiều sâu tư duy và khả năng thích ứng trước mọi biến động.
+
+Lưu ý: Khi hiểu thấu quy luật Ngũ Hành Kim – Mộc – Thủy – Hỏa – Thổ và năng lượng của chính bản thân mình, mỗi người sẽ tự biết lúc nào nên tiến bước, lúc nào cần giữ tâm tĩnh lặng để công việc hanh thông và gia đình luôn an vui.
+
+Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời một năm mới sức khỏe dồi dào, trí tuệ sáng suốt và vạn sự bình an.`,
+      speedPx: 42,
+      fontSize: 32,
+      glassAlpha: 62,
+      bgPreset: 'nebula',
+      align: 'left',
+      autoLoop: true,
+      starMotion: true,
+      showCaption: true,
+      customLogoDataUrl: ''
+    };
+
+    /* ============================================================
+       2. HỆ THỐNG SAO THIÊN HÀ SIÊU NHẸ (PRE-RENDERED SPRITE — 0% NGHẼN GPU!)
+       Vẽ sẵn 4 hạt sao phát sáng lên Offscreen Canvas lúc khởi động rồi dán bằng drawImage
+       ============================================================ */
+    const cosmicCanvas = document.getElementById('cosmicCanvas');
+    const cctx = cosmicCanvas.getContext('2d', { alpha: true });
+    let cw = 1280, ch = 720;
+    let starSprites = [];
+    let staticStars = [];
+    let driftStars = [];
+
+    const PALETTES = {
+      'nebula':     ['#ffffff', '#fde68a', '#f472b6', '#93c5fd'],
+      'royal-gold': ['#ffffff', '#fef08a', '#facc15', '#fed7aa'],
+      'lotus-red':  ['#ffffff', '#fde047', '#fda4af', '#fbbf24'],
+      'jade-calm':  ['#ffffff', '#a7f3d0', '#34d399', '#fde047']
+    };
+
+    function createGlowSprite(colorHex, size) {
+      const oc = document.createElement('canvas');
+      oc.width = size;
+      oc.height = size;
+      const octx = oc.getContext('2d');
+      const half = size / 2;
+      const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.28, colorHex);
+      grad.addColorStop(0.65, colorHex + '44');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      octx.fillStyle = grad;
+      octx.beginPath();
+      octx.arc(half, half, half, 0, Math.PI * 2);
+      octx.fill();
+      return oc;
+    }
+
+    function rebuildStarSprites() {
+      const pal = PALETTES[state.bgPreset] || PALETTES.nebula;
+      starSprites = pal.map(hex => createGlowSprite(hex, 24));
+    }
+
+    function initStars() {
+      rebuildStarSprites();
+      staticStars = Array.from({ length: 95 }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        size: 4 + Math.random() * 7,
+        alpha: 0.35 + Math.random() * 0.6,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.7 + Math.random() * 1.1,
+        spIdx: Math.floor(Math.random() * starSprites.length)
+      }));
+
+      driftStars = Array.from({ length: 85 }, () => ({
+        x: Math.random() * cw,
+        y: Math.random() * ch,
+        vx: 8 + Math.random() * 16,
+        vy: -(12 + Math.random() * 24),
+        size: 5 + Math.random() * 11,
+        alpha: 0.3 + Math.random() * 0.65,
+        spIdx: Math.floor(Math.random() * starSprites.length)
+      }));
+    }
+
+    function resizeCosmicCanvas() {
+      // Giới hạn DPR = 1 cho nền sao mờ ảo để giải phóng 100% băng thông GPU cho chữ siêu nét
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      cosmicCanvas.width = cw;
+      cosmicCanvas.height = ch;
+      initStars();
+      drawCosmicFrame(performance.now(), 0);
+    }
+
+    function drawCosmicFrame(ts, dt) {
+      const timeSec = ts * 0.001;
+      cctx.clearRect(0, 0, cw, ch);
+
+      for (let i = 0; i < staticStars.length; i++) {
+        const s = staticStars[i];
+        const tw = state.starMotion ? (0.45 + 0.55 * Math.sin(timeSec * s.speed + s.phase)) : 0.85;
+        cctx.globalAlpha = s.alpha * tw;
+        const sp = starSprites[s.spIdx];
+        cctx.drawImage(sp, s.x - s.size * 0.5, s.y - s.size * 0.5, s.size, s.size);
+      }
+
+      for (let i = 0; i < driftStars.length; i++) {
+        const d = driftStars[i];
+        if (state.starMotion && dt > 0) {
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+          if (d.y < -20 || d.x > cw + 20) {
+            d.x = Math.random() * cw * 1.05 - cw * 0.05;
+            d.y = ch + 10 + Math.random() * 35;
+          }
+        }
+        cctx.globalAlpha = d.alpha * Math.min(1, 0.4 + (d.y / ch) * 0.75);
+        const sp = starSprites[d.spIdx];
+        cctx.drawImage(sp, d.x - d.size * 0.5, d.y - d.size * 0.5, d.size, d.size);
+      }
+      cctx.globalAlpha = 1;
+    }
+
+    // Chạy nền sao nhẹ 30fps (đủ lấp lánh dịu mắt, không bao giờ tranh chấp GPU với chữ!)
+    let lastStarDrawTs = 0;
+    function starAnimLoop(ts) {
+      if (state.starMotion) {
+        const elapsed = ts - lastStarDrawTs;
+        if (elapsed >= 33) {
+          const dt = Math.min(elapsed / 1000, 0.1);
+          lastStarDrawTs = ts;
+          drawCosmicFrame(ts, dt);
+        }
+      }
+      requestAnimationFrame(starAnimLoop);
+    }
+
+    /* ============================================================
+       3. ĐỘNG CƠ CUỘN ĐIỆN ẢNH THUẦN GPU (WEB ANIMATIONS API — 0% RUNG GIẬT!)
+       Không bao giờ ghi đè style.transform bằng JS từng khung hình khi đang phát!
+       ============================================================ */
+    const viewport = document.getElementById('scrollViewport');
+    const scrollTrack = document.getElementById('scrollTrack');
+    const docBody = document.getElementById('docBody');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const scrubBar = document.getElementById('scrubBar');
+    const scrubFill = document.getElementById('scrubFill');
+    const elapsedLabel = document.getElementById('elapsedLabel');
+    const totalLabel = document.getElementById('totalLabel');
+
+    let isPlaying = false;
+    let virtualScrollY = 0;
+    let maxScrollY = 600;
+    let scrollAnim = null;
+    let animStartY = 0;
+    let animDurationMs = 10000;
+    let animBaseSpeedPx = 42;
+    let hudTimer = null;
+    let wheelResumeTimer = null;
+
+    function escapeHtml(s) {
+      return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function formatInline(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      if (!safe.includes('<strong>')) {
+        safe = safe.replace(/^([^:]{2,42}:)(\s+)/, '<strong>$1</strong>$2');
+      }
+      return safe;
+    }
+
+    function getCurrentScrollY() {
+      if (scrollAnim && animDurationMs > 0) {
+        const ct = typeof scrollAnim.currentTime === 'number' ? scrollAnim.currentTime : 0;
+        const prog = Math.max(0, Math.min(1, ct / animDurationMs));
+        return animStartY + prog * (maxScrollY - animStartY);
+      }
+      return virtualScrollY;
+    }
+
+    function getTotalDurationSec() {
+      return Math.max(5, maxScrollY / Math.max(10, state.speedPx));
+    }
+
+    // Cập nhật đồng hồ & thanh tiến độ nhẹ nhàng 4 lần/giây (không động vào DOM 60fps!)
+    let lastElapsedStr = '';
+    let lastTotalStr = '';
+    function updateProgressHud() {
+      const curY = getCurrentScrollY();
+      const prog = maxScrollY > 0 ? Math.max(0, Math.min(1, curY / maxScrollY)) : 0;
+      const totSec = getTotalDurationSec();
+      const elStr = formatMMSS(prog * totSec);
+      const totStr = formatMMSS(totSec);
+
+      scrubFill.style.width = `${(prog * 100).toFixed(1)}%`;
+      if (elStr !== lastElapsedStr) { elapsedLabel.textContent = elStr; lastElapsedStr = elStr; }
+      if (totStr !== lastTotalStr) { totalLabel.textContent = totStr; lastTotalStr = totStr; }
+    }
+
+    function stopGpuAnimAndSync() {
+      if (scrollAnim) {
+        virtualScrollY = getCurrentScrollY();
+        scrollAnim.onfinish = null;
+        scrollAnim.cancel();
+        scrollAnim = null;
+      }
+      virtualScrollY = Math.max(0, Math.min(virtualScrollY, maxScrollY));
+      scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+    }
+
+    function launchGpuScroll() {
+      stopGpuAnimAndSync();
+      if (virtualScrollY >= maxScrollY - 2) virtualScrollY = 0;
+
+      const remainPx = Math.max(1, maxScrollY - virtualScrollY);
+      animStartY = virtualScrollY;
+      animBaseSpeedPx = Math.max(10, state.speedPx);
+      animDurationMs = Math.max(400, (remainPx / animBaseSpeedPx) * 1000);
+
+      // Chạy thuần trên GPU Compositor Thread — loại bỏ 100% rung giật!
+      scrollAnim = scrollTrack.animate(
+        [
+          { transform: `translate3d(0, ${-animStartY}px, 0)` },
+          { transform: `translate3d(0, ${-maxScrollY}px, 0)` }
+        ],
+        {
+          duration: animDurationMs,
+          easing: 'linear',
+          fill: 'forwards'
+        }
+      );
+
+      scrollAnim.onfinish = () => {
+        if (!isPlaying) return;
+        virtualScrollY = maxScrollY;
+        scrollAnim = null;
+        if (state.autoLoop) {
+          virtualScrollY = 0;
+          launchGpuScroll();
+        } else {
+          pausePlayback(false);
+          scrollTrack.style.transform = `translate3d(0, ${-maxScrollY}px, 0)`;
+          updateProgressHud();
+          showToast('✅ Đã chạy hết nội dung bài!');
+        }
+      };
+    }
+
+    function startPlayback() {
+      isPlaying = true;
+      btnPlayPause.textContent = '⏸ Tạm dừng';
+      btnPlayPause.className = 'col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-black text-sm shadow-lg transition';
+      launchGpuScroll();
+      clearInterval(hudTimer);
+      hudTimer = setInterval(updateProgressHud, 250);
+      updateProgressHud();
+
+      if (musicList.length && bgAudio.paused) {
+        bgAudio.play().then(updateMusicUI).catch(() => {});
+      }
+    }
+
+    function pausePlayback(keepMusic = false) {
+      isPlaying = false;
+      clearTimeout(wheelResumeTimer);
+      clearInterval(hudTimer);
+      stopGpuAnimAndSync();
+      updateProgressHud();
+
+      btnPlayPause.textContent = '▶ PLAY';
+      btnPlayPause.className = 'col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black text-sm shadow-lg transition';
+
+      if (!keepMusic && !bgAudio.paused) {
+        bgAudio.pause();
+        updateMusicUI();
+      }
+    }
+
+    function renderDocument() {
+      const wasPlaying = isPlaying;
+      stopGpuAnimAndSync();
+
+      let html = '';
+      if (state.title && state.title.trim()) {
+        html += `<h1 class="doc-main-title">${escapeHtml(state.title.trim())}</h1>`;
+      }
+
+      const lines = (state.body || '').replace(/\r\n/g, '\n').split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+
+        const isBullet = /^(?:[-•▪▸–—*]\s+|\d{1,2}\)\s+)/u.test(line);
+        const isHighlight = /^(?:lưu ý|chú ý|ghi nhớ|kết luận|quan trọng|lời khuyên|tóm lại)\s*[:\-–—]/iu.test(line);
+        const letters = line.replace(/[^A-Za-zÀ-ỹĐđ]/gu, '');
+        const isHeading = !isBullet && (
+          /^#{1,4}\s+/.test(line) ||
+          (/^(?:PHẦN|CHƯƠNG|MỤC|BÀI|\d{1,2}\.)\s+/iu.test(line) && line.length <= 110 && !/[.!?]$/.test(line)) ||
+          (letters.length >= 4 && line === line.toUpperCase() && line.length <= 115)
+        );
+
+        if (isHeading) {
+          html += `<h2 class="doc-section-title">${escapeHtml(line.replace(/^#+\s*/, ''))}</h2>`;
+        } else if (isHighlight) {
+          html += `<div class="doc-highlight">${formatInline(line)}</div>`;
+        } else if (isBullet) {
+          const cleaned = line.replace(/^(?:[-•▪▸–—*]\s+)/u, '').trim();
+          html += `<div class="doc-bullet">${formatInline(cleaned)}</div>`;
+        } else {
+          html += `<p class="doc-p">${formatInline(line)}</p>`;
+        }
+      }
+
+      docBody.innerHTML = html;
+      docBody.classList.toggle('align-center', state.align === 'center');
+      recalcBounds(wasPlaying);
+      syncSavedPayload();
+    }
+
+    function recalcBounds(resumeIfPlaying = false) {
+      const prevRatio = maxScrollY > 0 ? Math.max(0, Math.min(1, getCurrentScrollY() / maxScrollY)) : 0;
+      const wasPlaying = isPlaying || resumeIfPlaying;
+      stopGpuAnimAndSync();
+
+      const vpH = viewport.clientHeight || 500;
+      document.getElementById('topSpacer').style.height = Math.round(vpH * 0.34) + 'px';
+      document.getElementById('bottomSpacer').style.height = Math.round(vpH * 0.65) + 'px';
+
+      maxScrollY = Math.max(60, scrollTrack.scrollHeight - vpH);
+      virtualScrollY = Math.max(0, Math.min(prevRatio * maxScrollY, maxScrollY));
+      scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+      updateProgressHud();
+
+      if (wasPlaying && isPlaying) launchGpuScroll();
+    }
+
+    btnPlayPause.addEventListener('click', () => { if (isPlaying) pausePlayback(false); else startPlayback(); });
+
+    document.getElementById('btnRestart').addEventListener('click', () => {
+      const wasPlaying = isPlaying;
+      stopGpuAnimAndSync();
+      virtualScrollY = 0;
+      scrollTrack.style.transform = 'translate3d(0, 0px, 0)';
+      updateProgressHud();
+      if (wasPlaying) launchGpuScroll();
+      showToast('↺ Đã đưa chữ về ngay vị trí bắt đầu!');
+    });
+
+    scrubBar.addEventListener('click', (e) => {
+      const r = scrubBar.getBoundingClientRect();
+      const wasPlaying = isPlaying;
+      stopGpuAnimAndSync();
+      virtualScrollY = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * maxScrollY;
+      scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+      updateProgressHud();
+      if (wasPlaying) launchGpuScroll();
+    });
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      stopGpuAnimAndSync();
+      virtualScrollY = Math.max(0, Math.min(maxScrollY, virtualScrollY + e.deltaY * 0.65));
+      scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+      updateProgressHud();
+
+      if (isPlaying) {
+        clearTimeout(wheelResumeTimer);
+        wheelResumeTimer = setTimeout(() => { if (isPlaying) launchGpuScroll(); }, 140);
+      }
+    }, { passive: false });
+
+    let dragY = null, dragStartY = 0, dragWasPlaying = false;
+    viewport.addEventListener('pointerdown', (e) => {
+      dragWasPlaying = isPlaying;
+      stopGpuAnimAndSync();
+      dragY = e.clientY;
+      dragStartY = virtualScrollY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (dragY === null) return;
+      const dy = dragY - e.clientY;
+      if (Math.abs(dy) > 3) {
+        virtualScrollY = Math.max(0, Math.min(maxScrollY, dragStartY + dy));
+        scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+        updateProgressHud();
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (dragY === null) return;
+      dragY = null;
+      if (dragWasPlaying && isPlaying) launchGpuScroll();
+    });
+
+    /* ============================================================
+       4. ĐIỀU KHIỂN GIAO DIỆN • TỐC ĐỘ • NẠP FILE PDF/WORD/TXT
+       ============================================================ */
+    const floatingControls = document.getElementById('floatingControls');
+    const btnShowControls = document.getElementById('btnShowControls');
+    let controlsHidden = false;
+
+    function setControlsHidden(hide) {
+      controlsHidden = hide;
+      floatingControls.classList.toggle('drawer-hidden', hide);
+      btnShowControls.classList.toggle('hidden', !hide);
+      showToast(hide ? '🙈 Đã ẩn sạch điều khiển — nhấn Space để PLAY, phím H để mở lại!' : '🎛️ Đã mở bảng điều khiển!');
+    }
+    document.getElementById('btnHideControls').addEventListener('click', () => setControlsHidden(true));
+    btnShowControls.addEventListener('click', () => setControlsHidden(false));
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => showToast('Anh nhấn phím F11 để bật Toàn màn hình nhé!'));
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // Đổi tốc độ mượt tức thì bằng playbackRate (không hề khựng chữ!)
+    function applySpeedPx(px) {
+      state.speedPx = Math.max(18, Math.min(120, parseInt(px, 10) || 42));
+      document.getElementById('speedPxVal').textContent = state.speedPx;
+      document.getElementById('speedSlider').value = state.speedPx;
+      document.querySelectorAll('.spd-btn').forEach(b => {
+        const act = parseInt(b.dataset.px, 10) === state.speedPx;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/10', !act);
+      });
+      if (scrollAnim && isPlaying && animBaseSpeedPx > 0) {
+        scrollAnim.playbackRate = state.speedPx / animBaseSpeedPx;
+      }
+      updateProgressHud();
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.spd-btn').forEach(b => b.addEventListener('click', () => applySpeedPx(b.dataset.px)));
+    document.getElementById('speedSlider').addEventListener('input', (e) => applySpeedPx(e.target.value));
+    document.getElementById('chkAutoLoop').addEventListener('change', (e) => { state.autoLoop = e.target.checked; syncSavedPayload(); });
+
+    function applyFontSize(px) {
+      state.fontSize = Math.max(20, Math.min(84, parseInt(px, 10) || 32));
+      document.documentElement.style.setProperty('--reader-font-size', state.fontSize + 'px');
+      document.getElementById('fontSizeVal').textContent = state.fontSize + 'px';
+      document.getElementById('fontSizeSlider').value = state.fontSize;
+      recalcBounds(isPlaying);
+      syncSavedPayload();
+    }
+    document.getElementById('btnFontInc').addEventListener('click', () => applyFontSize(state.fontSize + 2));
+    document.getElementById('btnFontDec').addEventListener('click', () => applyFontSize(state.fontSize - 2));
+    document.getElementById('fontSizeSlider').addEventListener('input', (e) => applyFontSize(e.target.value));
+
+    function applyAlign(al) {
+      state.align = al;
+      docBody.classList.toggle('align-center', al === 'center');
+      document.getElementById('btnAlignLeft').classList.toggle('pill-active', al === 'left');
+      document.getElementById('btnAlignLeft').classList.toggle('bg-white/5', al !== 'left');
+      document.getElementById('btnAlignCenter').classList.toggle('pill-active', al === 'center');
+      document.getElementById('btnAlignCenter').classList.toggle('bg-white/5', al !== 'center');
+      syncSavedPayload();
+    }
+    document.getElementById('btnAlignLeft').addEventListener('click', () => applyAlign('left'));
+    document.getElementById('btnAlignCenter').addEventListener('click', () => applyAlign('center'));
+
+    function applyBgPreset(preset) {
+      state.bgPreset = preset;
+      document.body.classList.remove('bg-royal-gold', 'bg-lotus-red', 'bg-jade-calm');
+      if (preset !== 'nebula') document.body.classList.add('bg-' + preset);
+      document.querySelectorAll('.bg-preset').forEach(b => {
+        const act = b.dataset.bg === preset;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/5', !act);
+      });
+      initStars();
+      drawCosmicFrame(performance.now(), 0);
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.bg-preset').forEach(b => b.addEventListener('click', () => applyBgPreset(b.dataset.bg)));
+
+    const customBgVideo = document.getElementById('customBgVideo');
+    const customBgImage = document.getElementById('customBgImage');
+    let customBgObjUrl = '';
+
+    document.getElementById('inputCustomBg').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (customBgObjUrl) { try { URL.revokeObjectURL(customBgObjUrl); } catch (err) {} }
+      customBgObjUrl = URL.createObjectURL(f);
+      if (f.type.startsWith('video/')) {
+        customBgImage.classList.add('hidden');
+        customBgVideo.src = customBgObjUrl;
+        customBgVideo.classList.remove('hidden');
+        customBgVideo.play().catch(() => {});
+      } else {
+        customBgVideo.classList.add('hidden');
+        customBgImage.src = customBgObjUrl;
+        customBgImage.classList.remove('hidden');
+      }
+      showToast('🎬 Đã nạp nền động riêng của anh phía sau khung kính!');
+    });
+
+    document.getElementById('btnResetBg').addEventListener('click', () => {
+      customBgVideo.pause(); customBgVideo.src = ''; customBgVideo.classList.add('hidden');
+      customBgImage.src = ''; customBgImage.classList.add('hidden');
+      showToast('🌌 Đã quay về nền thiên hà lấp lánh mặc định!');
+    });
+
+    function applyGlassAlpha(pct) {
+      state.glassAlpha = Math.max(20, Math.min(88, parseInt(pct, 10) || 62));
+      document.documentElement.style.setProperty('--glass-alpha', (state.glassAlpha / 100).toFixed(2));
+      document.getElementById('glassAlphaVal').textContent = state.glassAlpha;
+      document.getElementById('glassAlphaSlider').value = state.glassAlpha;
+      syncSavedPayload();
+    }
+    document.getElementById('glassAlphaSlider').addEventListener('input', (e) => applyGlassAlpha(e.target.value));
+
+    document.getElementById('chkStarMotion').addEventListener('change', (e) => {
+      state.starMotion = e.target.checked;
+      drawCosmicFrame(performance.now(), 0);
+      syncSavedPayload();
+    });
+
+    // Logo riêng
+    const emblemDefaultSvg = document.getElementById('emblemDefaultSvg');
+    const emblemCustomImg = document.getElementById('emblemCustomImg');
+
+    function applyCustomLogo(dataUrl) {
+      state.customLogoDataUrl = dataUrl || '';
+      if (dataUrl) {
+        emblemCustomImg.src = dataUrl;
+        emblemCustomImg.classList.remove('hidden');
+        emblemDefaultSvg.classList.add('hidden');
+      } else {
+        emblemCustomImg.src = '';
+        emblemCustomImg.classList.add('hidden');
+        emblemDefaultSvg.classList.remove('hidden');
+      }
+      syncSavedPayload();
+    }
+    document.getElementById('inputCustomLogo').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => { applyCustomLogo(ev.target.result); showToast('🏅 Đã thay Logo riêng của anh vào huy hiệu!'); };
+      r.readAsDataURL(f);
+    });
+    document.getElementById('btnResetLogo').addEventListener('click', () => {
+      applyCustomLogo('');
+      showToast('☯️ Đã dùng lại huy hiệu Mật Mã Cuộc Đời mặc định!');
+    });
+    document.getElementById('chkShowCaption').addEventListener('change', (e) => {
+      state.showCaption = e.target.checked;
+      document.getElementById('emblemCaption').classList.toggle('hidden', !state.showCaption);
+      syncSavedPayload();
+    });
+
+    // Hộp thoại Dán / Sửa bài
+    const editorModal = document.getElementById('editorModal');
+    function openEditor() {
+      if (isPlaying) pausePlayback(true);
+      document.getElementById('inTitle').value = state.title || '';
+      document.getElementById('inBody').value = state.body || '';
+      editorModal.classList.remove('hidden'); editorModal.classList.add('flex');
+      setTimeout(() => document.getElementById('inBody').focus(), 60);
+    }
+    function closeEditor() { editorModal.classList.add('hidden'); editorModal.classList.remove('flex'); }
+    document.getElementById('btnOpenEditor').addEventListener('click', openEditor);
+    document.getElementById('btnCloseEditor').addEventListener('click', closeEditor);
+    document.getElementById('btnCancelEditor').addEventListener('click', closeEditor);
+    document.getElementById('btnClearBody').addEventListener('click', () => {
+      document.getElementById('inTitle').value = '';
+      document.getElementById('inBody').value = '';
+    });
+    document.getElementById('btnSaveEditor').addEventListener('click', () => {
+      const b = document.getElementById('inBody').value.trim();
+      if (!b) { showToast('Anh dán nội dung bài vào ô trống trước nhé!'); return; }
+      state.title = document.getElementById('inTitle').value.trim();
+      state.body = b;
+      virtualScrollY = 0;
+      renderDocument();
+      closeEditor();
+      showToast('✅ Đã cập nhật bài viết lên sân khấu siêu mượt!');
+    });
+
+    // Nạp file PDF / Word / TXT / HTML
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingText');
+
+    async function loadUploadedFile(file) {
+      if (!file) return;
+      if (isPlaying) pausePlayback(true);
+      const lname = file.name.toLowerCase();
+      loadingOverlay.classList.remove('hidden');
+      loadingText.textContent = `Đang đọc file: ${file.name}...`;
+      try {
+        let extracted = '';
+        if (lname.endsWith('.pdf') && typeof pdfjsLib !== 'undefined') {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({
+            data: new Uint8Array(buf),
+            cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+            cMapPacked: true
+          }).promise;
+          const lines = [];
+          for (let p = 1; p <= pdf.numPages; p++) {
+            loadingText.textContent = `Đang bóc chữ trang ${p} / ${pdf.numPages}...`;
+            const page = await pdf.getPage(p);
+            const tc = await page.getTextContent();
+            const pageStr = tc.items.map(it => it.str || '').join(' ').replace(/\s{2,}/g, ' ').trim();
+            if (pageStr) lines.push(pageStr);
+          }
+          extracted = lines.join('\n\n');
+        } else if (lname.endsWith('.docx') && typeof mammoth !== 'undefined') {
+          const buf = await file.arrayBuffer();
+          const res = await mammoth.extractRawText({ arrayBuffer: buf });
+          extracted = (res.value || '').trim();
+        } else {
+          const raw = await file.text();
+          if (/\.html?$/i.test(lname)) {
+            const pdoc = new DOMParser().parseFromString(raw, 'text/html');
+            pdoc.querySelectorAll('script, style, noscript, nav, footer, button, select').forEach(el => el.remove());
+            extracted = (pdoc.body ? pdoc.body.innerText : raw).trim();
+          } else {
+            extracted = raw.trim();
+          }
+        }
+
+        if (!extracted || extracted.length < 5) {
+          showToast('File này không có chữ hoặc là PDF dạng ảnh scan!');
+          return;
+        }
+        const splitLines = extracted.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+        if (splitLines.length > 1 && splitLines[0].length <= 120) {
+          state.title = splitLines[0];
+          state.body = splitLines.slice(1).join('\n\n');
+        } else {
+          state.title = file.name.replace(/\.[^/.]+$/, '').toUpperCase();
+          state.body = extracted;
+        }
+        virtualScrollY = 0;
+        renderDocument();
+        showToast(`✅ Đã nạp xong "${file.name}" — bấm ▶ PLAY để chữ trôi êm ru!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Không đọc được tệp này, anh kiểm tra lại định dạng nhé!');
+      } finally {
+        loadingOverlay.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('inputFile').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) loadUploadedFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    const dropOverlay = document.getElementById('dropOverlay');
+    let dragCnt = 0;
+    window.addEventListener('dragenter', (e) => { e.preventDefault(); dragCnt++; dropOverlay.classList.remove('hidden'); dropOverlay.classList.add('flex'); });
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('dragleave', (e) => { e.preventDefault(); dragCnt = Math.max(0, dragCnt - 1); if (!dragCnt) { dropOverlay.classList.add('hidden'); dropOverlay.classList.remove('flex'); } });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault(); dragCnt = 0;
+      dropOverlay.classList.add('hidden'); dropOverlay.classList.remove('flex');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadUploadedFile(e.dataTransfer.files[0]);
+    });
+
+    /* ============================================================
+       5. NHẠC NỀN GUITAR, TEM TRỰC TIẾP & LƯU FILE HTML
+       ============================================================ */
+    const bgAudio = document.getElementById('bgMusicPlayer');
+    let musicList = [], musicIdx = 0, musicVol = 0.35, musicDucked = false;
+
+    function applyMusicVol() {
+      bgAudio.volume = musicDucked ? Math.min(0.15, musicVol * 0.35) : musicVol;
+      document.getElementById('musicVolVal').textContent = Math.round(bgAudio.volume * 100) + '%';
+    }
+    function updateMusicUI() {
+      const has = musicList.length > 0;
+      const playing = has && !bgAudio.paused;
+      document.getElementById('musicStatus').textContent = has ? `${musicList.length} bài` : 'Chưa chọn';
+      document.getElementById('btnMusicPlay').textContent = playing ? '⏸ Dừng' : '▶ Nhạc';
+      document.getElementById('btnMusicDuck').classList.toggle('pill-active', musicDucked);
+    }
+
+    document.getElementById('inputMusic').addEventListener('change', (e) => {
+      if (!e.target.files || !e.target.files.length) return;
+      musicList.forEach(x => { try { URL.revokeObjectURL(x.url); } catch (err) {} });
+      musicList = Array.from(e.target.files).map(f => ({ name: f.name, url: URL.createObjectURL(f) }));
+      musicIdx = 0;
+      bgAudio.src = musicList[0].url;
+      applyMusicVol();
+      bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      showToast(`🎸 Đã nạp ${musicList.length} bản nhạc Guitar!`);
+    });
+    document.getElementById('btnMusicPlay').addEventListener('click', () => {
+      if (!musicList.length) { showToast('Anh chọn file nhạc từ máy trước nhé!'); return; }
+      if (bgAudio.paused) bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      else { bgAudio.pause(); updateMusicUI(); }
+    });
+    document.getElementById('btnMusicDuck').addEventListener('click', () => {
+      musicDucked = !musicDucked;
+      applyMusicVol(); updateMusicUI();
+      showToast(musicDucked ? '🎙️ Đã hạ nhạc êm 15% khi nói!' : '🔊 Đã khôi phục âm lượng nhạc!');
+    });
+    document.getElementById('musicVolSlider').addEventListener('input', (e) => {
+      musicVol = Number(e.target.value) / 100;
+      musicDucked = false; applyMusicVol(); updateMusicUI();
+    });
+    bgAudio.addEventListener('ended', () => {
+      if (!musicList.length) return;
+      musicIdx = (musicIdx + 1) % musicList.length;
+      bgAudio.src = musicList[musicIdx].url;
+      bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+    });
+
+    let liveOn = false, liveSec = 0, liveTimer = null;
+    function toggleLive() {
+      liveOn = !liveOn;
+      const badge = document.getElementById('liveBadge');
+      badge.classList.toggle('hidden', !liveOn);
+      badge.classList.toggle('inline-flex', liveOn);
+      document.getElementById('btnToggleLive').classList.toggle('pill-active', liveOn);
+      if (liveOn) {
+        liveSec = 0;
+        document.getElementById('liveClock').textContent = '00:00';
+        clearInterval(liveTimer);
+        liveTimer = setInterval(() => {
+          liveSec++;
+          document.getElementById('liveClock').textContent = formatMMSS(liveSec);
+        }, 1000);
+      } else {
+        clearInterval(liveTimer);
+      }
+    }
+    document.getElementById('btnToggleLive').addEventListener('click', toggleLive);
+
+    function syncSavedPayload() {
+      document.getElementById('savedStatePayload').textContent = JSON.stringify(state);
+    }
+
+    document.getElementById('btnExportHtml').addEventListener('click', () => {
+      pausePlayback(true);
+      closeEditor();
+      syncSavedPayload();
+      const clone = document.documentElement.cloneNode(true);
+      const track = clone.querySelector('#scrollTrack');
+      if (track) track.style.transform = 'translate3d(0, 0px, 0)';
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'san-khau-thien-ha-sieu-muot-v2-mat-ma-cuoc-doi.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 Đã lưu file HTML Sân Khấu Siêu Mượt V2 về máy!');
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const tg = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tg === 'input' || tg === 'textarea' || tg === 'select') return;
+      if (!editorModal.classList.contains('hidden')) return;
+
+      if (e.code === 'Space') { e.preventDefault(); if (isPlaying) pausePlayback(false); else startPlayback(); }
+      else if (e.key.toLowerCase() === 'h') { e.preventDefault(); setControlsHidden(!controlsHidden); }
+      else if (e.key.toLowerCase() === 'r') { e.preventDefault(); document.getElementById('btnRestart').click(); }
+      else if (e.key === '+' || e.key === '=') { e.preventDefault(); applyFontSize(state.fontSize + 2); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); applyFontSize(state.fontSize - 2); }
+      else if (e.key.toLowerCase() === 'l') { e.preventDefault(); toggleLive(); }
+      else if (e.key.toLowerCase() === 'm') { e.preventDefault(); document.getElementById('btnMusicPlay').click(); }
+      else if (e.key.toLowerCase() === 'd') { e.preventDefault(); document.getElementById('btnMusicDuck').click(); }
+      else if (e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('btnFullscreen').click(); }
+    });
+
+    window.addEventListener('resize', () => { resizeCosmicCanvas(); recalcBounds(isPlaying); });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    window.addEventListener('load', () => {
+      try {
+        const raw = document.getElementById('savedStatePayload').textContent.trim();
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+
+      applyBgPreset(state.bgPreset);
+      applyGlassAlpha(state.glassAlpha);
+      document.getElementById('chkStarMotion').checked = state.starMotion;
+      applyFontSize(state.fontSize);
+      applyAlign(state.align);
+      applySpeedPx(state.speedPx);
+      document.getElementById('chkAutoLoop').checked = state.autoLoop;
+      document.getElementById('chkShowCaption').checked = state.showCaption;
+      document.getElementById('emblemCaption').classList.toggle('hidden', !state.showCaption);
+      if (state.customLogoDataUrl) applyCustomLogo(state.customLogoDataUrl);
+
+      applyMusicVol();
+      updateMusicUI();
+      resizeCosmicCanvas();
+      renderDocument();
+      requestAnimationFrame(starAnimLoop);
+    });
+  </script>
+</body>
+</html>
