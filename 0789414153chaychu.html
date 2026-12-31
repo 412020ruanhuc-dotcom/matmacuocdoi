@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mật Mã Cuộc Đời — Sân Khấu Chúc Mừng Năm Mới 2027 V4 (Chạy Siêu Chậm • Bút Vẽ • Banner Trực Tiếp)</title>
+
+  <!-- Tải Tailwind CSS, PDF.js, Mammoth.js, html2canvas và Font tiếng Việt sắc nét -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --reader-font-size: 32px;
+      --reader-line-height: 1.68;
+      --reader-gap: 22px;
+      --glass-alpha: 0.56;
+      --bg-brightness: 1;
+      --text-color: #ffffff;
+      --title-color: #fef08a;
+      --logo-size: 192px;
+      --ticker-speed: 38s;
+      --ticker-bg: #7f0c11;
+      --ticker-fg: #fef08a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #12040a;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ============================================================
+       1. PHÔNG NỀN NĂM MỚI PHÁT SÁNG + HÌNH/VIDEO NỀN RIÊNG + PHÁO HOA
+       ============================================================ */
+    #bgBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 75% 55% at 18% 18%, rgba(250, 204, 21, 0.34) 0%, rgba(217, 119, 6, 0.14) 40%, transparent 72%),
+        radial-gradient(ellipse 80% 58% at 84% 20%, rgba(244, 63, 94, 0.34) 0%, rgba(190, 24, 93, 0.14) 42%, transparent 72%),
+        radial-gradient(ellipse 90% 56% at 50% 98%, rgba(234, 88, 12, 0.58) 0%, rgba(185, 28, 28, 0.42) 38%, transparent 74%),
+        radial-gradient(ellipse 70% 50% at 16% 88%, rgba(245, 158, 11, 0.48) 0%, transparent 70%),
+        linear-gradient(180deg, #0b112c 0%, #1c1036 38%, #470d25 74%, #741016 100%);
+      transition: background 0.5s ease;
+    }
+
+    body.bg-tet-gold #bgBackdrop {
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 12%, rgba(254, 240, 138, 0.42) 0%, rgba(245, 158, 11, 0.22) 40%, transparent 72%),
+        radial-gradient(ellipse 80% 58% at 18% 92%, rgba(250, 204, 21, 0.52) 0%, transparent 70%),
+        radial-gradient(ellipse 78% 55% at 85% 90%, rgba(239, 68, 68, 0.55) 0%, transparent 72%),
+        linear-gradient(180deg, #5c060c 0%, #8e0c14 45%, #a81515 78%, #63080b 100%);
+    }
+
+    body.bg-lux-gold #bgBackdrop {
+      background:
+        radial-gradient(ellipse 72% 52% at 20% 24%, rgba(254, 240, 138, 0.36) 0%, transparent 68%),
+        radial-gradient(ellipse 85% 60% at 75% 95%, rgba(245, 158, 11, 0.58) 0%, rgba(180, 83, 9, 0.26) 44%, transparent 74%),
+        radial-gradient(ellipse 75% 50% at 25% 95%, rgba(217, 119, 6, 0.45) 0%, transparent 72%),
+        linear-gradient(180deg, #090b14 0%, #17131e 42%, #2c1b0e 78%, #472508 100%);
+    }
+
+    body.bg-nebula #bgBackdrop {
+      background:
+        radial-gradient(ellipse 85% 58% at 22% 96%, rgba(190, 24, 93, 0.72) 0%, rgba(127, 15, 58, 0.38) 38%, transparent 72%),
+        radial-gradient(ellipse 75% 48% at 72% 100%, rgba(153, 27, 27, 0.62) 0%, rgba(92, 14, 42, 0.3) 42%, transparent 74%),
+        radial-gradient(ellipse 65% 55% at 18% 22%, rgba(22, 62, 138, 0.48) 0%, transparent 70%),
+        linear-gradient(180deg, #040d26 0%, #071940 38%, #161842 66%, #3f0e2a 88%, #5f0b1d 100%);
+    }
+
+    #customBgVideo, #customBgImage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+      filter: brightness(var(--bg-brightness));
+    }
+
+    #festiveCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       2. VỎ SÂN KHẤU TOÀN MÀN HÌNH: BANNER TRÊN + SÂN KHẤU 16:9 + BANNER DƯỚI
+       ============================================================ */
+    #appShell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* 2 DẢI BANNER CHỮ CHẠY NGANG KIỂU ĐÀI TRUYỀN HÌNH (CHẠY LIÊN TỤC SIÊU MƯỢT) */
+    .tv-banner-bar {
+      flex-shrink: 0;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(90deg, #6b080d 0%, var(--ticker-bg) 50%, #6b080d 100%);
+      color: var(--ticker-fg);
+      border-color: rgba(253, 224, 71, 0.85);
+      overflow: hidden;
+      white-space: nowrap;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.48);
+      z-index: 25;
+    }
+
+    .tv-banner-tag {
+      flex-shrink: 0;
+      height: 100%;
+      padding: 0 14px;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      border-right: 1.5px solid rgba(253, 224, 71, 0.85);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 4px 0 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .tv-banner-viewport {
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .tv-banner-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 44px;
+      padding-left: 100%;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+      will-change: transform;
+      animation: tvMarquee var(--ticker-speed) linear infinite;
+    }
+
+    .tv-banner-bar.paused .tv-banner-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tvMarquee {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    /* ============================================================
+       3. SÂN KHẤU CHÍNH (TRÁI: LOGO + TEM 2027 • PHẢI: KHUNG KÍNH VIỀN VÀNG + BÚT VẼ)
+       ============================================================ */
+    #broadcastStage {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: stretch;
+      padding: clamp(12px, 2.2vh, 24px) clamp(14px, 2.5vw, 38px);
+      gap: clamp(14px, 2.2vw, 32px);
+    }
+
+    #leftBrandRail {
+      width: clamp(180px, 20vw, 275px);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(10px, 3vh, 36px);
+      position: relative;
+    }
+
+    #emblemWrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    #emblemWrapper::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(245, 158, 11, 0.16) 48%, transparent 72%);
+      pointer-events: none;
+    }
+
+    #emblemBox {
+      width: var(--logo-size);
+      height: var(--logo-size);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 10px 24px rgba(250, 204, 21, 0.34)) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55));
+      transition: transform 0.2s ease, width 0.2s ease, height 0.2s ease;
+    }
+
+    #emblemWrapper:hover #emblemBox { transform: scale(1.03); }
+
+    #emblemCustomImg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9999px;
+      border: 3px solid #fde047;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45);
+    }
+    #emblemCustomImg.shape-rounded {
+      border-radius: 24px;
+      object-fit: contain;
+      background: rgba(0, 0, 0, 0.25);
+    }
+    #emblemCustomImg.shape-free {
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      object-fit: contain;
+    }
+
+    #logoHoverBadge {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(155, 28, 28, 0.94);
+      border: 1.5px solid #fde047;
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    body:not(.controls-clean-mode) #emblemWrapper:hover #logoHoverBadge { opacity: 1; }
+
+    #emblemCaption {
+      margin-top: 14px;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    #newYearBadge {
+      margin-top: 14px;
+      padding: 9px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.8) 0%, rgba(180, 83, 9, 0.72) 100%);
+      border: 1.5px solid rgba(254, 240, 138, 0.9);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      text-align: center;
+      width: 100%;
+      max-width: 238px;
+    }
+
+    .gold-shimmer-text {
+      background: linear-gradient(90deg, #fef9c3 0%, #facc15 45%, #ffffff 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(234, 179, 8, 0.45));
+    }
+
+    /* ============================================================
+       4. KHUNG KÍNH VIỀN VÀNG KÉP + TEM TRỰC TIẾP NỔI BẬT + BÚT VẼ BÁM CHỮ GPU
+       ============================================================ */
+    #glassFrameOuter {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      padding: 12px;
+      display: flex;
+      filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.22));
+    }
+
+    #glassFrameOuter::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid rgba(253, 224, 71, 0.95);
+      pointer-events: none;
+    }
+
+    #glassFrameOuter::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(254, 240, 138, 0.58);
+      pointer-events: none;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .corner-tl { top: -4px; left: -4px; }
+    .corner-tr { top: -4px; right: -4px; transform: scaleX(-1); }
+    .corner-bl { bottom: -4px; left: -4px; transform: scaleY(-1); }
+    .corner-br { bottom: -4px; right: -4px; transform: scale(-1, -1); }
+
+    #glassPanel {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        rgba(34, 18, 28, var(--glass-alpha)) 0%,
+        rgba(48, 22, 34, var(--glass-alpha)) 50%,
+        rgba(36, 14, 20, var(--glass-alpha)) 100%
+      );
+      box-shadow:
+        inset 0 0 48px rgba(250, 204, 21, 0.14),
+        0 18px 48px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      contain: strict;
+    }
+
+    /* TEM "● TRỰC TIẾP • 00:00" NỔI BẬT RỰC RỠ NGAY TRONG KHUNG KÍNH (KHÔNG BAO GIỜ BỊ CHE!) */
+    #stageLiveBadge {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      z-index: 38;
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 60%, #7f1d1d 100%);
+      border: 2px solid #fef08a;
+      border-radius: 14px;
+      padding: 6px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 6px 22px rgba(220, 38, 38, 0.72), 0 0 18px rgba(250, 204, 21, 0.35);
+      cursor: move;
+      user-select: none;
+      animation: liveGlow 2s ease-in-out infinite;
+    }
+    #stageLiveBadge.hidden { display: none; }
+
+    @keyframes liveGlow {
+      0%, 100% { box-shadow: 0 4px 18px rgba(220, 38, 38, 0.65), 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      50%      { box-shadow: 0 6px 26px rgba(220, 38, 38, 0.9), 0 0 0 7px rgba(239, 68, 68, 0); }
+    }
+
+    .live-ping-dot { animation: livePing 1.3s cubic-bezier(0, 0, 0.2, 1) infinite; }
+    @keyframes livePing {
+      0% { transform: scale(1); opacity: 1; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    #scrollViewport {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      contain: layout paint size;
+    }
+    #scrollViewport:active { cursor: grabbing; }
+
+    .edge-soft-top, .edge-soft-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 44px;
+      pointer-events: none;
+      z-index: 12;
+    }
+    .edge-soft-top {
+      top: 0;
+      background: linear-gradient(to bottom, rgba(24, 10, 18, 0.62) 0%, rgba(24, 10, 18, 0) 100%);
+    }
+    .edge-soft-bottom {
+      bottom: 0;
+      background: linear-gradient(to top, rgba(32, 10, 16, 0.62) 0%, rgba(32, 10, 16, 0) 100%);
+    }
+
+    /* Đường chạy chữ GPU + Lớp SVG Bút Vẽ gắn trực tiếp bên trong để BÁM CHẶT CHỮ 100% 0% GIẬT! */
+    #scrollTrack {
+      position: relative;
+      will-change: transform;
+      backface-visibility: hidden;
+      transform: translate3d(0, 0, 0);
+      width: 100%;
+      padding: 0 clamp(28px, 4.2vw, 68px);
+      contain: layout style;
+    }
+
+    #drawSvgLayer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 18;
+    }
+
+    /* Lớp bắt nét vẽ phủ trọn khung nhìn khi bật bút vẽ */
+    #drawHitShield {
+      position: absolute;
+      inset: 0;
+      z-index: 28;
+      pointer-events: none;
+    }
+    #drawHitShield.drawing-active {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    #drawHitShield.laser-active {
+      pointer-events: auto;
+      cursor: none;
+    }
+
+    /* Lớp Canvas nhỏ riêng cho vệt sáng Đèn Laser chỉ chữ */
+    #laserCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 29;
+      pointer-events: none;
+    }
+
+    .festive-doc {
+      position: relative;
+      z-index: 5;
+      color: var(--text-color);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+    }
+
+    .festive-doc.align-center { text-align: center; }
+
+    .festive-doc .doc-main-title {
+      font-size: calc(var(--reader-font-size) * 1.14);
+      line-height: 1.44;
+      font-weight: 900;
+      color: var(--title-color);
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+      margin-bottom: calc(var(--reader-gap) * 1.45);
+      overflow-wrap: break-word;
+    }
+
+    .festive-doc .doc-section-title {
+      font-size: calc(var(--reader-font-size) * 1.08);
+      line-height: 1.44;
+      font-weight: 900;
+      color: #fde047;
+      margin-top: calc(var(--reader-gap) * 1.75);
+      margin-bottom: calc(var(--reader-gap) * 0.9);
+      letter-spacing: 0.012em;
+      overflow-wrap: break-word;
+    }
+    .festive-doc .doc-section-title:first-child { margin-top: 0; }
+
+    .festive-doc .doc-p {
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      margin-bottom: var(--reader-gap);
+      font-weight: 700;
+      letter-spacing: 0.008em;
+      overflow-wrap: break-word;
+    }
+
+    .festive-doc .doc-p strong,
+    .festive-doc .doc-bullet strong,
+    .festive-doc .doc-highlight strong {
+      color: #fde047;
+      font-weight: 900;
+    }
+
+    .festive-doc .doc-bullet {
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      margin-bottom: calc(var(--reader-gap) * 0.85);
+      padding-left: 1.05em;
+      position: relative;
+      font-weight: 700;
+      overflow-wrap: break-word;
+    }
+    .festive-doc .doc-bullet::before {
+      content: "✦";
+      position: absolute;
+      left: 0.05em;
+      color: #fde047;
+      font-weight: 900;
+    }
+
+    .festive-doc .doc-highlight {
+      font-size: var(--reader-font-size);
+      line-height: var(--reader-line-height);
+      margin: calc(var(--reader-gap) * 1.15) 0;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: rgba(124, 17, 17, 0.48);
+      border-left: 4px solid #fde047;
+      color: #fef9c3;
+      font-weight: 800;
+      overflow-wrap: break-word;
+    }
+
+    /* ============================================================
+       5. BẢNG ĐIỀU KHIỂN 1 BÊN CHIA 4 THẺ (TAB) GỌN GÀNG — 1 CHẠM GIẤU SẠCH (PHÍM H)
+       ============================================================ */
+    #floatingControls {
+      position: fixed;
+      left: 14px;
+      bottom: 46px;
+      width: 344px;
+      max-height: calc(100vh - 96px);
+      z-index: 60;
+      background: rgba(18, 12, 18, 0.96);
+      border: 1.5px solid rgba(253, 224, 71, 0.82);
+      border-radius: 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+
+    #floatingControls.drawer-hidden {
+      transform: translateX(-115%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Nút gọi lại bảng điều khiển siêu kín đáo khi đã giấu đi */
+    #btnShowControls {
+      position: fixed;
+      left: 14px;
+      bottom: 46px;
+      z-index: 55;
+      opacity: 0.24;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #btnShowControls:hover {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .pill-active {
+      background-color: #9b1c1c !important;
+      color: #ffffff !important;
+      border-color: #facc15 !important;
+    }
+
+    .tab-active {
+      background: linear-gradient(135deg, #b91c1c 0%, #d97706 100%) !important;
+      color: #ffffff !important;
+      border-color: #fde047 !important;
+    }
+
+    .color-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .color-swatch:hover { transform: scale(1.12); }
+    .color-swatch.active {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px #ef4444, 0 0 0 4px #fef08a;
+    }
+
+    .slim-scroll::-webkit-scrollbar { width: 5px; }
+    .slim-scroll::-webkit-scrollbar-thumb {
+      background: rgba(253, 224, 71, 0.48);
+      border-radius: 999px;
+    }
+
+    @media (max-width: 820px) {
+      #broadcastStage {
+        flex-direction: column;
+        padding: 10px;
+        gap: 10px;
+      }
+      #leftBrandRail {
+        width: 100%;
+        padding-top: 2px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      #emblemBox { width: 72px !important; height: 72px !important; }
+      #emblemCaption { margin-top: 0; text-align: left; }
+      #newYearBadge { margin-top: 0; max-width: 200px; padding: 6px 10px; }
+      #floatingControls {
+        left: 8px;
+        right: 8px;
+        bottom: 44px;
+        width: auto;
+        max-height: 74vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Nhạc nền Guitar / Nhạc Xuân riêng từ máy tính -->
+  <audio id="bgMusicPlayer" preload="auto"></audio>
+
+  <!-- Phông nền Năm Mới Phát Sáng + Video/Ảnh nền riêng + Canvas Pháo Hoa -->
+  <div id="bgBackdrop"></div>
+  <video id="customBgVideo" class="hidden" autoplay loop muted playsinline></video>
+  <img id="customBgImage" class="hidden" alt="Hình nền riêng" />
+  <canvas id="festiveCanvas"></canvas>
+
+  <!-- Lớp kéo thả file PDF / Word / TXT -->
+  <div id="dropOverlay" class="hidden fixed inset-0 z-[120] bg-black/80 items-center justify-center p-6 pointer-events-none">
+    <div class="max-w-lg w-full rounded-3xl border-4 border-dashed border-yellow-300 bg-[#1c0b12]/95 p-9 text-center space-y-3 shadow-2xl">
+      <div class="text-5xl">🎆</div>
+      <h2 class="font-serif text-2xl font-black text-yellow-300">Thả File PDF, Word Hoặc TXT Vào Đây</h2>
+      <p class="text-sm text-amber-100 font-semibold">Tự bóc sạch chữ và chạy siêu chậm êm mượt trên Sân Khấu V4!</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       VỎ SÂN KHẤU 16:9: BANNER TRÊN + SÂN KHẤU CHÍNH + BANNER DƯỚI
+       ============================================================ -->
+  <div id="appShell">
+
+    <!-- 1. BANNER CHẠY TRỰC TIẾP PHÍA TRÊN (BẬT SẴN — TẮT/BẬT & SỬA CHỮ 1 CHẠM) -->
+    <div id="topBannerBar" class="tv-banner-bar border-b-2">
+      <div class="tv-banner-tag">
+        <span>🎆</span><span id="topBannerTagText">CHÚC MỪNG NĂM MỚI 2027</span>
+      </div>
+      <div class="tv-banner-viewport">
+        <div id="topBannerTrack" class="tv-banner-track"></div>
+      </div>
+    </div>
+
+    <!-- 2. SÂN KHẤU CHÍNH GIỮA -->
+    <div id="broadcastStage">
+
+      <!-- BÊN TRÁI: LOGO RIÊNG / MẶC ĐỊNH + TÊN KÊNH + TEM 2027 -->
+      <aside id="leftBrandRail">
+        <div id="emblemWrapper" title="Bấm vào đây để đổi Logo mới của anh">
+          <div id="emblemBox">
+            <svg id="emblemDefaultSvg" viewBox="0 0 260 260" class="w-full h-full select-none" aria-label="Huy hiệu Mật Mã Cuộc Đời">
+              <defs>
+                <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef9c3" />
+                  <stop offset="35%" stop-color="#f59e0b" />
+                  <stop offset="70%" stop-color="#fde047" />
+                  <stop offset="100%" stop-color="#92400e" />
+                </linearGradient>
+                <radialGradient id="crimsonMedallion" cx="45%" cy="35%" r="68%">
+                  <stop offset="0%" stop-color="#dc2626" />
+                  <stop offset="58%" stop-color="#991b1b" />
+                  <stop offset="100%" stop-color="#450a0a" />
+                </radialGradient>
+                <linearGradient id="lotusGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef9c3" />
+                  <stop offset="50%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#d97706" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="130" cy="122" r="106" fill="url(#goldRing)" />
+              <circle cx="130" cy="122" r="99" fill="#3a070b" stroke="#fef08a" stroke-width="1.8" />
+              <circle cx="130" cy="122" r="91" fill="url(#crimsonMedallion)" stroke="url(#goldRing)" stroke-width="3" />
+              <circle cx="130" cy="122" r="84" fill="none" stroke="rgba(254,240,138,0.55)" stroke-width="1.2" stroke-dasharray="3 4" />
+
+              <text x="130" y="88" text-anchor="middle" fill="#fef9c3" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700" letter-spacing="1">Mật Mã</text>
+              <text x="130" y="130" text-anchor="middle" fill="#fde047" font-family="Playfair Display, Georgia, serif" font-size="31" font-weight="900">Cuộc Đời</text>
+              <text x="130" y="156" text-anchor="middle" fill="#fef08a" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.6">XUÂN ĐINH MÙI 2027</text>
+
+              <g transform="translate(106, 206)">
+                <circle r="31" fill="url(#goldRing)" />
+                <circle r="27" fill="#5e0b10" stroke="#fef08a" stroke-width="1.2" />
+                <circle r="21" fill="#ffffff" />
+                <path d="M 0 -21 A 21 21 0 0 1 0 21 A 10.5 10.5 0 0 1 0 0 A 10.5 10.5 0 0 0 0 -21 Z" fill="#991b1b" />
+                <circle cx="0" cy="-10.5" r="3.4" fill="#991b1b" />
+                <circle cx="0" cy="10.5" r="3.4" fill="#ffffff" />
+              </g>
+
+              <g transform="translate(54, 184) scale(0.92)">
+                <ellipse cx="0" cy="-14" rx="7" ry="15" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <ellipse cx="-13" cy="-5" rx="7" ry="14" transform="rotate(-68 -13 -5)" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <ellipse cx="13" cy="-5" rx="7" ry="14" transform="rotate(68 13 -5)" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <ellipse cx="-9" cy="11" rx="7" ry="14" transform="rotate(-140 -9 11)" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <ellipse cx="9" cy="11" rx="7" ry="14" transform="rotate(140 9 11)" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <circle cx="0" cy="0" r="5.5" fill="#dc2626" stroke="#fef9c3" stroke-width="1" />
+              </g>
+
+              <g transform="translate(158, 214) scale(0.76)">
+                <ellipse cx="0" cy="-14" rx="7" ry="15" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <ellipse cx="-13" cy="-5" rx="7" ry="14" transform="rotate(-68 -13 -5)" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <ellipse cx="13" cy="-5" rx="7" ry="14" transform="rotate(68 13 -5)" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <ellipse cx="-9" cy="11" rx="7" ry="14" transform="rotate(-140 -9 11)" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <ellipse cx="9" cy="11" rx="7" ry="14" transform="rotate(140 9 11)" fill="url(#lotusGold)" stroke="#fef9c3" stroke-width="0.8" />
+                <circle cx="0" cy="0" r="5.5" fill="#dc2626" stroke="#fef9c3" stroke-width="1" />
+              </g>
+            </svg>
+
+            <img id="emblemCustomImg" src="" alt="Logo riêng của anh" class="hidden" />
+          </div>
+          <div id="logoHoverBadge">🏅 Bấm để đổi Logo mới</div>
+        </div>
+
+        <div id="emblemCaption" class="space-y-0.5">
+          <div id="captionLine1" class="text-base font-black text-yellow-200 tracking-wide">Nguyễn Tuấn Anh</div>
+          <div id="captionLine2" class="text-xs font-bold text-amber-100/90">matmacuocdoi.vn</div>
+        </div>
+
+        <div id="newYearBadge">
+          <div class="text-[11px] font-black tracking-[0.16em] text-yellow-100 uppercase">✨ CHÚC MỪNG NĂM MỚI ✨</div>
+          <div class="font-serif text-2xl font-black gold-shimmer-text leading-tight mt-0.5">2027</div>
+          <div class="text-[11px] font-extrabold text-amber-100 tracking-wide mt-0.5">AN KHANG • THỊNH VƯỢNG</div>
+        </div>
+      </aside>
+
+      <!-- BÊN PHẢI: KHUNG KÍNH VIỀN VÀNG + TEM TRỰC TIẾP NỔI BẬT + BÚT VẼ BÁM CHỮ GPU -->
+      <section id="glassFrameOuter">
+        <svg class="corner-ornament corner-tl" viewBox="0 0 32 32" fill="none">
+          <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#fde047" stroke-width="2" />
+        </svg>
+        <svg class="corner-ornament corner-tr" viewBox="0 0 32 32" fill="none">
+          <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#fde047" stroke-width="2" />
+        </svg>
+        <svg class="corner-ornament corner-bl" viewBox="0 0 32 32" fill="none">
+          <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#fde047" stroke-width="2" />
+        </svg>
+        <svg class="corner-ornament corner-br" viewBox="0 0 32 32" fill="none">
+          <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#fde047" stroke-width="2" />
+        </svg>
+
+        <div id="glassPanel">
+          <!-- TEM "● TRỰC TIẾP" RỰC RỠ NGAY TRÊN KHUNG KÍNH (KÉO THẢ ĐƯỢC, BẤM L LÀ HIỆN NGAY!) -->
+          <div id="stageLiveBadge" class="hidden" title="Kéo thả tem TRỰC TIẾP tới bất kỳ góc nào trong khung">
+            <span class="relative flex h-3 w-3">
+              <span class="live-ping-dot absolute inline-flex h-full w-full rounded-full bg-white opacity-85"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+            </span>
+            <span class="font-black text-xs sm:text-sm tracking-widest uppercase text-white">TRỰC TIẾP</span>
+            <span id="liveStageClock" class="font-mono text-xs font-extrabold bg-black/40 px-2 py-0.5 rounded-md text-yellow-200">00:00</span>
+          </div>
+
+          <div id="loadingOverlay" class="hidden absolute inset-0 z-40 bg-black/75 flex flex-col items-center justify-center gap-3 text-center p-6">
+            <div class="w-11 h-11 rounded-full border-4 border-yellow-300 border-t-transparent animate-spin"></div>
+            <div id="loadingText" class="text-base font-extrabold text-yellow-200">Đang bóc chữ tài liệu...</div>
+          </div>
+
+          <div id="scrollViewport">
+            <div class="edge-soft-top"></div>
+            <div class="edge-soft-bottom"></div>
+
+            <!-- Lớp bắt thao tác vẽ & lớp Laser chỉ chữ -->
+            <div id="drawHitShield"></div>
+            <canvas id="laserCanvas"></canvas>
+
+            <!-- Đường chạy chữ GPU + Lớp SVG Bút Vẽ gắn trực tiếp để BÁM CHẶT CHỮ 100%! -->
+            <div id="scrollTrack">
+              <svg id="drawSvgLayer" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div id="topSpacer" style="height: 220px;"></div>
+              <article id="docBody" class="festive-doc"></article>
+              <div id="bottomSpacer" style="height: 360px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. BANNER CHẠY TRỰC TIẾP PHÍA DƯỚI (BẬT SẴN — TẮT/BẬT & SỬA CHỮ 1 CHẠM) -->
+    <div id="bottomBannerBar" class="tv-banner-bar border-t-2">
+      <div class="tv-banner-tag">
+        <span>🔔</span><span id="bottomBannerTagText">MẬT MÃ CUỘC ĐỜI</span>
+      </div>
+      <div class="tv-banner-viewport">
+        <div id="bottomBannerTrack" class="tv-banner-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút gọi lại bảng điều khiển siêu kín đáo khi đã giấu đi -->
+  <button id="btnShowControls" type="button" class="hidden px-3.5 py-2 rounded-full bg-black/85 hover:bg-[#9b1c1c] text-yellow-200 hover:text-white border border-yellow-400/75 text-xs font-extrabold shadow-xl">
+    🎛️ Mở điều khiển (H)
+  </button>
+
+  <!-- ============================================================
+       BẢNG ĐIỀU KHIỂN 1 BÊN CHIA 4 THẺ (TAB) GỌN GÀNG — GIẤU / MỞ 1 CHẠM (H)
+       ============================================================ -->
+  <aside id="floatingControls">
+    <!-- Thanh tiêu đề bảng -->
+    <div class="shrink-0 px-3.5 py-2.5 bg-gradient-to-r from-[#8b0e14] to-[#b45309] border-b border-yellow-300/60 flex items-center justify-between gap-2">
+      <div class="text-xs font-black text-yellow-200 tracking-wide truncate">🎆 ĐIỀU KHIỂN V4 (CHẬM + BÚT)</div>
+      <div class="flex items-center gap-1">
+        <button id="btnFullscreen" type="button" class="px-2 py-1 rounded-lg bg-black/35 hover:bg-black/65 text-white text-[11px] font-bold" title="Toàn màn hình (F)">⛶</button>
+        <button id="btnHideControls" type="button" class="px-2.5 py-1 rounded-lg bg-black/45 hover:bg-black/85 border border-yellow-300/80 text-yellow-200 text-[11px] font-black" title="Giấu sạch bảng để quay 16:9 (Phím H)">🙈 Giấu (H)</button>
+      </div>
+    </div>
+
+    <!-- Thanh chuyển 4 Thẻ (Tab) gọn gàng — mở thẻ nào hiện rõ phần đó! -->
+    <div class="shrink-0 grid grid-cols-4 gap-1 p-2 bg-black/45 border-b border-white/10 text-[11px] font-extrabold">
+      <button type="button" data-tab="tab-play" class="ctrl-tab tab-active py-1.5 px-1 rounded-lg border border-white/15 transition">▶ Chạy/Bút</button>
+      <button type="button" data-tab="tab-live" class="ctrl-tab py-1.5 px-1 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 transition">📺 Trực Tiếp</button>
+      <button type="button" data-tab="tab-look" class="ctrl-tab py-1.5 px-1 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 transition">🏅 Logo/Nền</button>
+      <button type="button" data-tab="tab-doc" class="ctrl-tab py-1.5 px-1 rounded-lg border border-white/15 bg-white/5 hover:bg-white/15 transition">📝 Bài/Nhạc</button>
+    </div>
+
+    <!-- Nội dung 4 Thẻ -->
+    <div class="flex-1 overflow-y-auto slim-scroll p-3 text-xs">
+
+      <!-- ==================== TAB 1: CHẠY CHỮ SIÊU CHẬM + ĐỦ BỘ BÚT VẼ ==================== -->
+      <div id="tab-play" class="ctrl-panel space-y-3">
+
+        <!-- 1A. CHẠY CHỮ & TỐC ĐỘ SIÊU CHẬM ĐẾN NHANH -->
+        <div class="rounded-xl bg-white/5 border border-emerald-400/55 p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-emerald-300 uppercase">▶ Chạy Chữ (Space)</span>
+            <span class="font-mono font-bold text-yellow-300"><span id="elapsedLabel">00:00</span> / <span id="totalLabel">08:00</span></span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
+            <button id="btnPlayPause" type="button" class="col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black text-sm shadow-lg transition">▶ PLAY</button>
+            <button id="btnRestart" type="button" class="py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold" title="Về đầu bài (R)">↺ Đầu</button>
+          </div>
+
+          <div id="scrubBar" class="h-2.5 w-full rounded-full bg-white/15 cursor-pointer overflow-hidden" title="Bấm để tua nhanh">
+            <div id="scrubFill" class="h-full w-0 bg-gradient-to-r from-emerald-400 via-amber-400 to-yellow-300"></div>
+          </div>
+
+          <!-- TỐC ĐỘ CHẬM SÂU TỪ 4 PX/GIÂY — TINH CHỈNH TỪNG CHÚT MỘT! -->
+          <div class="space-y-1.5 pt-0.5">
+            <div class="flex items-center justify-between">
+              <span class="text-amber-200 font-bold">Tốc độ (Chậm ↔ Nhanh):</span>
+              <div class="inline-flex items-center gap-1">
+                <button id="btnSpdSlow" type="button" class="px-2 py-0.5 rounded bg-white/15 hover:bg-amber-600 font-black" title="Chậm hơn 2 nấc">−</button>
+                <span class="font-mono font-black text-yellow-300 min-w-[54px] text-center"><span id="speedPxVal">18</span> px/s</span>
+                <button id="btnSpdFast" type="button" class="px-2 py-0.5 rounded bg-white/15 hover:bg-amber-600 font-black" title="Nhanh hơn 2 nấc">+</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1">
+              <button type="button" class="spd-btn py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-[10px]" data-px="10">🐢 Siêu chậm</button>
+              <button type="button" class="spd-btn pill-active py-1.5 rounded-lg font-bold text-[10px]" data-px="18">✍️ Chậm vừa</button>
+              <button type="button" class="spd-btn py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-[10px]" data-px="28">🗣️ Vừa nói</button>
+              <button type="button" class="spd-btn py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-[10px]" data-px="45">📖 Nhanh</button>
+            </div>
+
+            <input id="speedSlider" type="range" min="4" max="90" step="1" value="18" class="w-full accent-yellow-400 cursor-pointer" />
+          </div>
+
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-1.5 font-bold text-gray-200 cursor-pointer">
+              <input id="chkAutoLoop" type="checkbox" checked class="w-4 h-4 accent-yellow-400" />
+              <span>🔁 Hết tự lặp</span>
+            </label>
+            <div class="inline-flex items-center gap-1">
+              <button id="btnFontDec" type="button" class="px-2.5 py-0.5 rounded bg-white/15 hover:bg-white/25 font-black">A−</button>
+              <span id="fontSizeVal" class="font-bold text-yellow-300 min-w-[36px] text-center">32px</span>
+              <button id="btnFontInc" type="button" class="px-2.5 py-0.5 rounded bg-amber-500 text-[#450a0a] font-black">A+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1B. ĐẦY ĐỦ BỘ BÚT VẼ TRÌNH CHIẾU BÁM CHẶT THEO CHỮ -->
+        <div class="rounded-xl bg-amber-500/12 border-2 border-yellow-400/70 p-2.5 space-y-2 shadow">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-yellow-300 uppercase">🖍️ Bút Vẽ Trình Chiếu Bám Chữ</span>
+            <span id="strokeCountLabel" class="text-[10px] font-bold text-amber-200">0 nét</span>
+          </div>
+
+          <!-- 2 Nấc vẽ: Vừa chạy vừa vẽ vs Đặt bút tự dừng -->
+          <div class="grid grid-cols-2 gap-1 bg-black/45 p-1 rounded-xl border border-amber-400/40">
+            <button id="btnDrawModeFlow" type="button" class="pill-active py-1.5 px-1 rounded-lg text-[10px] font-black transition">✍️ Vừa chạy vừa vẽ</button>
+            <button id="btnDrawModeStop" type="button" class="py-1.5 px-1 rounded-lg bg-white/5 hover:bg-white/15 text-[10px] font-bold transition">⏸️ Đặt bút tự dừng</button>
+          </div>
+
+          <!-- 7 Công cụ bút vẽ quen thuộc -->
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-tool="cursor" class="draw-tool-btn pill-active py-1.5 px-2 rounded-lg border border-white/20 font-extrabold inline-flex items-center justify-center gap-1 transition">
+              <span>👆</span><span>Cuộn / Bấm</span>
+            </button>
+            <button type="button" data-tool="laser" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/15 font-extrabold inline-flex items-center justify-center gap-1 transition">
+              <span>🔴</span><span>Laser chỉ</span>
+            </button>
+            <button type="button" data-tool="circle" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/15 font-extrabold inline-flex items-center justify-center gap-1 transition">
+              <span>⭕</span><span>Khoanh tròn</span>
+            </button>
+            <button type="button" data-tool="pen" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/15 font-extrabold inline-flex items-center justify-center gap-1 transition">
+              <span>🖊️</span><span>Bút vẽ</span>
+            </button>
+            <button type="button" data-tool="arrow" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/15 font-extrabold inline-flex items-center justify-center gap-1 transition">
+              <span>➡️</span><span>Mũi tên</span>
+            </button>
+            <button type="button" data-tool="rect" class="draw-tool-btn py-1.5 px-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/15 font-extrabold inline-flex items-center justify-center gap-1 transition">
+              <span>⬜</span><span>Đóng khung</span>
+            </button>
+            <button type="button" data-tool="highlighter" class="draw-tool-btn col-span-2 py-1.5 px-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/15 font-extrabold inline-flex items-center justify-center gap-1 transition">
+              <span>🖍️</span><span>Bút dạ quang tô sáng dòng chữ</span>
+            </button>
+          </div>
+
+          <!-- 5 Màu mực nổi bật trên nền tối/đỏ -->
+          <div class="flex items-center justify-between bg-black/45 px-2.5 py-1.5 rounded-xl border border-white/15">
+            <span class="font-bold text-gray-200">Màu mực:</span>
+            <div class="flex items-center gap-2">
+              <button type="button" class="color-swatch active" data-color="#facc15" style="background:#facc15" title="Vàng sáng"></button>
+              <button type="button" class="color-swatch" data-color="#ef4444" style="background:#ef4444" title="Đỏ rực"></button>
+              <button type="button" class="color-swatch" data-color="#ffffff" style="background:#ffffff" title="Trắng tinh"></button>
+              <button type="button" class="color-swatch" data-color="#22c55e" style="background:#22c55e" title="Xanh lá"></button>
+              <button type="button" class="color-swatch" data-color="#38bdf8" style="background:#38bdf8" title="Xanh biển"></button>
+            </div>
+          </div>
+
+          <!-- Độ dày nét + Hoàn tác + Xóa sạch -->
+          <div class="grid grid-cols-4 gap-1.5">
+            <select id="strokeWidthSelect" class="col-span-2 rounded-lg bg-black/60 border border-white/20 px-2 py-1.5 font-bold text-white cursor-pointer">
+              <option value="3">Nét mảnh</option>
+              <option value="5" selected>Nét vừa</option>
+              <option value="9">Nét đậm</option>
+              <option value="14">Siêu to</option>
+            </select>
+            <button id="btnUndo" type="button" class="py-1.5 rounded-lg bg-white/15 hover:bg-white/25 font-bold" title="Hoàn tác 1 nét (Ctrl+Z)">↩️</button>
+            <button id="btnClearDraw" type="button" class="py-1.5 rounded-lg bg-red-600/40 hover:bg-red-600 text-red-100 font-bold" title="Xóa sạch tất cả nét vẽ">🗑️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: BANNER CHẠY TRỰC TIẾP • TEM LIVE • CHỤP ẢNH ==================== -->
+      <div id="tab-live" class="ctrl-panel hidden space-y-3">
+
+        <!-- 2A. TEM TRỰC TIẾP NỔI BẬT -->
+        <div class="rounded-xl bg-red-950/60 border-2 border-red-400/75 p-2.5 space-y-2 shadow">
+          <div class="font-black text-red-200 uppercase">🔴 Chữ TRỰC TIẾP Nổi Bật (Phím L)</div>
+          <button id="btnToggleLive" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-black text-sm shadow-lg transition">
+            🔴 BẬT TEM TRỰC TIẾP NGAY (L)
+          </button>
+          <p class="text-[11px] text-amber-100/85 leading-snug">
+            Tem <strong>● TRỰC TIẾP • 00:00</strong> sẽ hiện rực rỡ ở góc trên bên phải khung kính (anh kéo thả đi đâu trong khung cũng được).
+          </p>
+        </div>
+
+        <!-- 2B. 2 DẢI BANNER CHỮ CHẠY NGANG TRÊN & DƯỚI -->
+        <div class="rounded-xl bg-white/5 border border-yellow-400/55 p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-yellow-300 uppercase">📺 Banner Chữ Chạy Ngang</span>
+            <button id="btnToggleBannerRun" type="button" class="px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-black">⏸ Dừng chạy</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+              <input id="chkShowTopBanner" type="checkbox" checked class="w-4 h-4 accent-yellow-400" />
+              <span>Hiện Banner Trên</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+              <input id="chkShowBottomBanner" type="checkbox" checked class="w-4 h-4 accent-yellow-400" />
+              <span>Hiện Banner Dưới</span>
+            </label>
+          </div>
+
+          <div class="space-y-1">
+            <label for="inTopBanner" class="block text-[11px] font-bold text-amber-200">Nội dung Banner TRÊN (ngăn câu bằng | ):</label>
+            <textarea id="inTopBanner" rows="2" class="w-full p-2 rounded-lg bg-black/55 border border-white/20 text-[11px] text-white focus:outline-none focus:border-yellow-400"></textarea>
+          </div>
+
+          <div class="space-y-1">
+            <label for="inBottomBanner" class="block text-[11px] font-bold text-amber-200">Nội dung Banner DƯỚI (ngăn câu bằng | ):</label>
+            <textarea id="inBottomBanner" rows="2" class="w-full p-2 rounded-lg bg-black/55 border border-white/20 text-[11px] text-white focus:outline-none focus:border-yellow-400"></textarea>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-gray-200 font-semibold">Tốc độ chạy ngang Banner:</span>
+              <span class="font-mono font-bold text-yellow-300"><span id="tickerSecVal">38</span> giây/vòng</span>
+            </div>
+            <input id="tickerSecSlider" type="range" min="15" max="80" step="2" value="38" class="w-full accent-yellow-400 cursor-pointer" title="Số giây càng lớn thì Banner chạy càng chậm" />
+          </div>
+
+          <button id="btnApplyBanners" type="button" class="w-full py-2 rounded-xl bg-amber-400 hover:bg-yellow-300 text-[#450a0a] font-black shadow transition">
+            ✅ Cập Nhật Chữ Banner Ngay
+          </button>
+        </div>
+
+        <!-- 2C. CHỤP ẢNH MÀN HÌNH KÈM TOÀN BỘ NÉT VẼ -->
+        <button id="btnCaptureStage" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-black text-sm shadow-lg transition">
+          📸 Chụp Ảnh Màn Hình + Nét Vẽ (P)
+        </button>
+      </div>
+
+      <!-- ==================== TAB 3: ĐỔI LOGO MỚI & ĐỔI HÌNH NỀN / VIDEO NỀN ==================== -->
+      <div id="tab-look" class="ctrl-panel hidden space-y-3">
+
+        <!-- 3A. ĐỔI LOGO CỦA ANH -->
+        <div class="rounded-xl bg-amber-500/15 border-2 border-yellow-400/75 p-2.5 space-y-2 shadow">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-yellow-300 uppercase">🏅 Đổi Logo Của Anh</span>
+            <button id="btnResetLogo" type="button" class="px-2 py-0.5 rounded bg-black/40 hover:bg-red-700 text-[10px] font-bold text-amber-200">↺ Mặc định</button>
+          </div>
+
+          <label class="w-full cursor-pointer py-2 px-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-400 hover:from-yellow-300 hover:to-amber-300 text-[#450a0a] font-black text-xs shadow flex items-center justify-center gap-1.5 transition">
+            <span>🏅</span><span>ĐỔI LOGO MỚI TỪ MÁY TÍNH</span>
+            <input id="inputCustomLogo" type="file" accept="image/*" class="hidden" />
+          </label>
+
+          <div class="grid grid-cols-3 gap-1">
+            <button type="button" class="logo-shape-btn pill-active py-1 rounded-lg border border-white/20 text-[11px] font-bold" data-shape="circle">⭕ Tròn</button>
+            <button type="button" class="logo-shape-btn py-1 rounded-lg border border-white/20 bg-white/5 text-[11px] font-bold" data-shape="rounded">🔲 Bo góc</button>
+            <button type="button" class="logo-shape-btn py-1 rounded-lg border border-white/20 bg-white/5 text-[11px] font-bold" data-shape="free">✨ Nguyên ảnh</button>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between">
+              <span class="text-amber-100 font-semibold">Cỡ Logo:</span>
+              <span class="font-mono font-bold text-yellow-300"><span id="logoSizeVal">192</span>px</span>
+            </div>
+            <input id="logoSizeSlider" type="range" min="110" max="250" step="4" value="192" class="w-full accent-yellow-400 cursor-pointer" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="inCaption1" type="text" value="Nguyễn Tuấn Anh" placeholder="Tên kênh..." class="px-2 py-1 rounded-lg bg-black/50 border border-white/20 text-[11px] font-bold text-yellow-200 focus:outline-none focus:border-yellow-400" />
+            <input id="inCaption2" type="text" value="matmacuocdoi.vn" placeholder="Website..." class="px-2 py-1 rounded-lg bg-black/50 border border-white/20 text-[11px] font-semibold text-white focus:outline-none focus:border-yellow-400" />
+          </div>
+
+          <div class="flex items-center justify-between pt-0.5 text-[11px]">
+            <label class="inline-flex items-center gap-1.5 font-semibold text-gray-200 cursor-pointer">
+              <input id="chkShowCaption" type="checkbox" checked class="w-3.5 h-3.5 accent-yellow-400" />
+              <span>Hiện tên kênh</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 font-semibold text-yellow-200 cursor-pointer">
+              <input id="chkShowNewYearBadge" type="checkbox" checked class="w-3.5 h-3.5 accent-yellow-400" />
+              <span>🎆 Tem 2027</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 3B. ĐỔI HÌNH NỀN / VIDEO NỀN & PHÁO HOA -->
+        <div class="rounded-xl bg-red-950/45 border border-amber-400/60 p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-amber-300 uppercase">🖼️ Đổi Hình Nền &amp; Pháo Hoa</span>
+            <button id="btnResetBg" type="button" class="px-2 py-0.5 rounded bg-black/40 hover:bg-red-700 text-[10px] font-bold text-amber-200">↺ Nền Năm Mới</button>
+          </div>
+
+          <label class="w-full cursor-pointer py-2 px-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black text-xs shadow flex items-center justify-center gap-1.5 transition">
+            <span>🖼️</span><span>ĐỔI HÌNH NỀN / VIDEO NỀN CỦA TÔI</span>
+            <input id="inputCustomBg" type="file" accept="image/*,video/*" class="hidden" />
+          </label>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-bg="fireworks" class="bg-preset pill-active py-1.5 rounded-lg border border-white/20 font-extrabold text-[11px]">🎆 Giao Thừa Sáng</button>
+            <button type="button" data-bg="tet-gold" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">🏮 Đỏ Hoàng Kim</button>
+            <button type="button" data-bg="lux-gold" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">✨ Vàng Tài Lộc</button>
+            <button type="button" data-bg="nebula" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">🌌 Tinh Vân Đêm</button>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between">
+              <span class="text-gray-200 font-semibold">Độ sáng hình nền riêng:</span>
+              <span class="font-mono font-bold text-yellow-300"><span id="bgBrightVal">100</span>%</span>
+            </div>
+            <input id="bgBrightSlider" type="range" min="40" max="150" step="5" value="100" class="w-full accent-yellow-400 cursor-pointer" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between">
+              <span class="text-gray-200 font-semibold">Độ đậm khung kính chữ:</span>
+              <span class="font-mono font-bold text-yellow-300"><span id="glassAlphaVal">56</span>%</span>
+            </div>
+            <input id="glassAlphaSlider" type="range" min="15" max="88" step="2" value="56" class="w-full accent-yellow-400 cursor-pointer" />
+          </div>
+
+          <label class="flex items-center gap-2 font-semibold text-yellow-200 cursor-pointer">
+            <input id="chkFestiveFx" type="checkbox" checked class="w-4 h-4 accent-yellow-400" />
+            <span>🎆 Pháo hoa &amp; bụi vàng phát sáng lấp lánh</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 4: NỘI DUNG BÀI • NHẠC GUITAR • LƯU HTML ==================== -->
+      <div id="tab-doc" class="ctrl-panel hidden space-y-3">
+
+        <!-- 4A. NỘI DUNG BÀI VIẾT -->
+        <div class="rounded-xl bg-white/5 border border-white/15 p-2.5 space-y-2">
+          <div class="font-black text-amber-300 uppercase">📝 Nội Dung Bài Chạy</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btnOpenEditor" type="button" class="py-2 px-2 rounded-xl bg-amber-400 hover:bg-yellow-300 text-[#450a0a] font-black shadow transition">📝 Dán / Sửa Bài</button>
+            <label class="cursor-pointer py-2 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold text-center transition">
+              📄 Nạp PDF/Word
+              <input id="inputFile" type="file" accept=".pdf,.docx,.txt,.html,.htm" class="hidden" />
+            </label>
+          </div>
+
+          <div class="space-y-1 pt-1">
+            <div class="flex justify-between">
+              <span class="text-gray-200 font-semibold">Cỡ chữ bài:</span>
+              <span class="font-mono font-bold text-yellow-300"><span id="fontSizeVal2">32px</span></span>
+            </div>
+            <input id="fontSizeSlider" type="range" min="20" max="88" step="2" value="32" class="w-full accent-yellow-400 cursor-pointer" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btnAlignLeft" type="button" class="pill-active py-1.5 rounded-lg border border-white/20 font-bold text-[11px]">☰ Căn trái</button>
+            <button id="btnAlignCenter" type="button" class="py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">☷ Căn giữa</button>
+          </div>
+        </div>
+
+        <!-- 4B. NHẠC NỀN GUITAR / NHẠC XUÂN -->
+        <div class="rounded-xl bg-emerald-950/55 border border-emerald-400/55 p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-black text-emerald-300 uppercase">🎸 Nhạc Guitar / Nhạc Xuân</span>
+            <span id="musicStatus" class="text-[10px] text-amber-200 font-bold">Chưa chọn</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1">
+            <label class="col-span-2 cursor-pointer py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-center text-[11px]">
+              📂 Chọn Nhạc Từ Máy
+              <input id="inputMusic" type="file" accept="audio/*" multiple class="hidden" />
+            </label>
+            <button id="btnMusicDuck" type="button" class="py-2 rounded-lg bg-white/15 hover:bg-amber-600 text-amber-200 font-bold text-[11px]" title="Hạ nhạc êm 15% khi nói (D)">🎙️ Êm</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnMusicPlay" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-emerald-600 font-bold text-[11px]">▶ Nhạc</button>
+            <input id="musicVolSlider" type="range" min="0" max="100" value="35" class="flex-1 accent-emerald-400 cursor-pointer" />
+            <span id="musicVolVal" class="font-mono text-emerald-200">35%</span>
+          </div>
+        </div>
+
+        <!-- 4C. LƯU FILE HTML ĐỘC LẬP -->
+        <button id="btnExportHtml" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#9b1c1c] to-amber-700 hover:from-red-700 hover:to-amber-600 text-white font-black text-sm shadow-lg transition">
+          💾 Lưu File HTML V4 (Giữ Logo, Nền &amp; Bài)
+        </button>
+
+        <div class="text-[10px] text-gray-300 text-center leading-relaxed">
+          <strong>Space</strong>: PLAY • <strong>H</strong>: Giấu bảng • <strong>L</strong>: Trực Tiếp • <strong>P</strong>: Chụp ảnh • <strong>Ctrl+Z</strong>: Hoàn tác nét
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- HỘP THOẠI DÁN / SỬA BÀI VIẾT -->
+  <div id="editorModal" class="hidden fixed inset-0 z-[100] bg-black/80 items-center justify-center p-4">
+    <div class="bg-[#180d14] border-2 border-yellow-400/75 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-gradient-to-r from-[#8b0e14] to-[#b45309]">
+        <h3 class="font-black text-base text-yellow-200">📝 Dán Hoặc Chỉnh Sửa Nội Dung Chạy Chữ</h3>
+        <button id="btnCloseEditor" type="button" class="w-8 h-8 rounded-full bg-black/35 hover:bg-red-600 font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-3 overflow-y-auto slim-scroll flex-1">
+        <div>
+          <label for="inTitle" class="block text-xs font-bold text-yellow-200 mb-1">Tiêu đề mở đầu (IN HOA nổi bật trên đầu trang):</label>
+          <input id="inTitle" type="text" class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-white/25 text-sm sm:text-base font-bold text-white focus:outline-none focus:border-yellow-400" />
+        </div>
+        <div>
+          <label for="inBody" class="block text-xs font-bold text-yellow-200 mb-1">Nội dung bài (mỗi đoạn xuống dòng bình thường — máy tự căn thoáng đẹp):</label>
+          <textarea id="inBody" rows="12" class="w-full p-4 rounded-2xl bg-black/45 border border-white/25 text-sm sm:text-base leading-relaxed text-white focus:outline-none focus:border-yellow-400 slim-scroll"></textarea>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-white/10 bg-black/30">
+        <button id="btnClearBody" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-red-600 text-xs font-bold">🗑️ Xóa trắng</button>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelEditor" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold">Đóng</button>
+          <button id="btnSaveEditor" type="button" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-black shadow-lg">✅ Lưu &amp; Áp Dụng Ngay</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HỘP THOẠI XEM TRƯỚC & TẢI ẢNH CHỤP KÈM NÉT VẼ -->
+  <div id="captureModal" class="hidden fixed inset-0 z-[115] bg-black/85 items-center justify-center p-4">
+    <div class="bg-[#1a0f16] text-white border-2 border-yellow-400/75 rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-gradient-to-r from-[#8b0e14] to-[#b45309]">
+        <h3 class="font-black text-base text-yellow-200">📸 Ảnh Chụp Sân Khấu 16:9 (Đã Kèm Toàn Bộ Nét Vẽ)</h3>
+        <button id="btnCloseCapture" type="button" class="w-8 h-8 rounded-full bg-black/35 hover:bg-red-600 font-bold">✕</button>
+      </div>
+      <div class="p-4 overflow-auto flex-1 bg-black/50 flex items-center justify-center">
+        <img id="capturedPreviewImg" src="" alt="Ảnh chụp màn hình" class="max-w-full rounded-xl shadow-lg border border-white/20" />
+      </div>
+      <div class="flex justify-end gap-2 px-5 py-3.5 border-t border-white/10 bg-black/30">
+        <button id="btnCloseCapture2" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold">Đóng</button>
+        <a id="btnDownloadImg" href="#" download="san-khau-nam-moi-2027-v4.png" class="px-5 py-2 rounded-xl bg-[#9b1c1c] hover:bg-red-700 text-white text-sm font-extrabold shadow">⬇️ Tải Ảnh PNG Về Máy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thông báo nổi -->
+  <div id="toast" class="fixed top-12 left-1/2 -translate-x-1/2 -translate-y-4 bg-black/92 border border-yellow-400/85 text-yellow-100 px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold opacity-0 pointer-events-none transition-all duration-200 z-[130] shadow-2xl">
+    Thông báo
+  </div>
+
+  <script id="savedStatePayload" type="application/json"></script>
+
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    /* ============================================================
+       1. DỮ LIỆU MẪU & CẤU HÌNH SÂN KHẤU V4 (MẶC ĐỊNH CHẠY CHẬM 18 PX/S!)
+       ============================================================ */
+    let state = {
+      title: 'CHÚC MỪNG NĂM MỚI 2027 — ĐINH MÙI AN KHANG • THỊNH VƯỢNG & NĂNG LƯỢNG VẬN 9 RỰC RỠ',
+      body: `Kính chào toàn thể quý vị, cô chú và các anh chị đang theo dõi kênh Mật Mã Cuộc Đời trong thời khắc thiêng liêng đón chào Năm Mới 2027!
+
+Khép lại một năm cũ với biết bao nỗ lực và trải nghiệm quý giá, bước sang năm mới Đinh Mùi 2027, chúng ta tiếp tục đi sâu vào dòng năng lượng rực rỡ của Vận 9 — thời đại của ánh sáng, trí tuệ, sự minh bạch và những bước chuyển mình mạnh mẽ.
+
+Đầu xuân năm mới, hiểu đúng về Ngũ Hành Kim – Mộc – Thủy – Hỏa – Thổ và năng lượng các con số trong đời sống không phải để lo âu hay chạy theo mê tín tốn kém, mà để mỗi gia đình chủ động sắp xếp công việc, sức khỏe và gia đạo thật vững vàng:
+
+- Giữ Tâm An Tĩnh: Tâm vững thì trí sáng, mọi quyết định làm ăn và đối nhân xử thế trong năm 2027 đều thêm phần thấu đáo.
+- Giữ Hòa Khí Gia Đạo: Gia đình thuận hòa chính là phong thủy tốt đẹp và bền vững nhất của mỗi ngôi nhà.
+- Hiểu Đúng Năng Lượng Bản Thân: Biết rõ điểm mạnh, điểm cần tiết chế từ ngày tháng năm sinh, số điện thoại đến Căn Cước Công Dân để tiến lui nhịp nhàng.
+- Lan Tỏa Điều Tử Tế: Chia sẻ tri thức thực tế, sống giữ chữ tín và giúp đỡ nhau bằng tấm lòng chân thành.
+
+Lưu ý: Kính chúc quý vị cùng gia đình ở Việt Nam và bà con đang sinh sống khắp năm châu bước sang Năm Mới 2027 thật nhiều sức khỏe dồi dào, tâm trí minh mẫn, công việc hanh thông, tài lộc vững bền và vạn sự bình an!`,
+      speedPx: 18, // Chậm vừa dễ đọc & chép tay!
+      fontSize: 32,
+      glassAlpha: 56,
+      bgBrightness: 100,
+      bgPreset: 'fireworks',
+      align: 'left',
+      autoLoop: true,
+      festiveFx: true,
+      showCaption: true,
+      showNewYearBadge: true,
+      caption1: 'Nguyễn Tuấn Anh',
+      caption2: 'matmacuocdoi.vn',
+      logoSize: 192,
+      logoShape: 'circle',
+      customLogoDataUrl: '',
+      customBgImageDataUrl: '',
+      pauseOnDraw: false,
+      showTopBanner: true,
+      showBottomBanner: true,
+      bannerRunning: true,
+      tickerSec: 38,
+      topBannerText: '🎆 CHÚC MỪNG NĂM MỚI 2027 — AN KHANG THỊNH VƯỢNG — VẠN SỰ BÌNH AN | ☯️ KÊNH MẬT MÃ CUỘC ĐỜI: TỬ VI • PHONG THỦY • NĂNG LƯỢNG SỐ THỰC TẾ',
+      bottomBannerText: '📌 BÀ CON ĐANG THEO DÕI CHƯƠNG TRÌNH CHIA SẺ MIỄN PHÍ TRÊN KÊNH MẬT MÃ CUỘC ĐỜI | 🌐 https://matmacuocdoi.vn • KẾT NỐI: @789.414.153'
+    };
+
+    /* ============================================================
+       2. CHUYỂN 4 THẺ (TAB) TRONG BẢNG ĐIỀU KHIỂN 1 BÊN
+       ============================================================ */
+    function switchControlTab(tabId) {
+      document.querySelectorAll('.ctrl-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.ctrl-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('bg-white/5', !active);
+      });
+    }
+    document.querySelectorAll('.ctrl-tab').forEach(b => b.addEventListener('click', () => switchControlTab(b.dataset.tab)));
+
+    /* ============================================================
+       3. ĐỘNG CƠ PHÁO HOA & BỤI ÁNH SÁNG NĂM MỚI (PRE-RENDERED SPRITE — 0% GIẬT!)
+       ============================================================ */
+    const festiveCanvas = document.getElementById('festiveCanvas');
+    const cctx = festiveCanvas.getContext('2d', { alpha: true });
+    let cw = 1280, ch = 720;
+    let glowSprites = [], sparkles = [], bokehOrbs = [], fireworks = [];
+    let nextFireworkTimer = 0.6;
+
+    const FESTIVE_PALETTES = {
+      'fireworks': ['#fef08a', '#facc15', '#fb7185', '#f97316', '#ffffff', '#60a5fa'],
+      'tet-gold':  ['#fef9c3', '#fde047', '#f59e0b', '#fb923c', '#fda4af', '#ffffff'],
+      'lux-gold':  ['#ffffff', '#fef9c3', '#fde047', '#f59e0b', '#fcd34d'],
+      'nebula':    ['#ffffff', '#fde68a', '#f472b6', '#93c5fd', '#fb7185']
+    };
+
+    function createBrightGlowSprite(colorHex, size) {
+      const oc = document.createElement('canvas');
+      oc.width = size; oc.height = size;
+      const octx = oc.getContext('2d');
+      const half = size / 2;
+      const grad = octx.createRadialGradient(half, half, 0, half, half, half);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.22, colorHex);
+      grad.addColorStop(0.55, colorHex + '66');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      octx.fillStyle = grad;
+      octx.beginPath();
+      octx.arc(half, half, half, 0, Math.PI * 2);
+      octx.fill();
+      return oc;
+    }
+
+    function spawnFireworkBurst() {
+      if (!glowSprites.length) return;
+      const cx = Math.random() < 0.48
+        ? (cw * (0.06 + Math.random() * 0.24))
+        : (cw * (0.35 + Math.random() * 0.6));
+      const cy = ch * (0.1 + Math.random() * 0.4);
+      const spIdx = Math.floor(Math.random() * glowSprites.length);
+      const spIdx2 = (spIdx + 1) % glowSprites.length;
+      const count = 26 + Math.floor(Math.random() * 14);
+      const sparks = [];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+        const speed = 55 + Math.random() * 115;
+        sparks.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, size: 8 + Math.random() * 10, spIdx: i % 3 === 0 ? spIdx2 : spIdx });
+      }
+      fireworks.push({ age: 0, life: 1.55 + Math.random() * 0.55, cx, cy, spIdx, sparks });
+    }
+
+    function initFestiveParticles() {
+      const pal = FESTIVE_PALETTES[state.bgPreset] || FESTIVE_PALETTES.fireworks;
+      glowSprites = pal.map(hex => createBrightGlowSprite(hex, 32));
+      fireworks = [];
+      nextFireworkTimer = 0.25;
+
+      sparkles = Array.from({ length: 105 }, () => ({
+        x: Math.random() * cw, y: Math.random() * ch,
+        vx: (Math.random() - 0.25) * 16, vy: -(12 + Math.random() * 26),
+        size: 6 + Math.random() * 12, alpha: 0.4 + Math.random() * 0.6,
+        phase: Math.random() * Math.PI * 2, twinkle: 1.6 + Math.random() * 2.6,
+        spIdx: Math.floor(Math.random() * glowSprites.length)
+      }));
+
+      bokehOrbs = Array.from({ length: 20 }, () => ({
+        x: Math.random() * cw, y: Math.random() * ch,
+        vx: (Math.random() - 0.5) * 10, vy: -(6 + Math.random() * 12),
+        size: 38 + Math.random() * 72, alpha: 0.08 + Math.random() * 0.14,
+        phase: Math.random() * Math.PI * 2,
+        spIdx: Math.floor(Math.random() * Math.min(3, glowSprites.length))
+      }));
+
+      spawnFireworkBurst();
+      spawnFireworkBurst();
+    }
+
+    function resizeFestiveCanvas() {
+      cw = window.innerWidth; ch = window.innerHeight;
+      festiveCanvas.width = cw; festiveCanvas.height = ch;
+      initFestiveParticles();
+      drawFestiveFrame(performance.now(), 0);
+    }
+
+    function drawFestiveFrame(ts, dt) {
+      cctx.clearRect(0, 0, cw, ch);
+      if (!state.festiveFx) return;
+      const timeSec = ts * 0.001;
+      cctx.save();
+      cctx.globalCompositeOperation = 'lighter';
+
+      for (let i = 0; i < bokehOrbs.length; i++) {
+        const b = bokehOrbs[i];
+        if (dt > 0) {
+          b.x += b.vx * dt; b.y += b.vy * dt;
+          if (b.y < -b.size) { b.y = ch + b.size * 0.5; b.x = Math.random() * cw; }
+          if (b.x < -b.size) b.x = cw + b.size * 0.5;
+          if (b.x > cw + b.size) b.x = -b.size * 0.5;
+        }
+        cctx.globalAlpha = b.alpha * (0.72 + 0.28 * Math.sin(timeSec * 1.4 + b.phase));
+        cctx.drawImage(glowSprites[b.spIdx], b.x - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size);
+      }
+
+      for (let i = 0; i < sparkles.length; i++) {
+        const s = sparkles[i];
+        if (dt > 0) {
+          s.x += s.vx * dt; s.y += s.vy * dt;
+          if (s.y < -20 || s.x > cw + 20 || s.x < -20) { s.x = Math.random() * cw; s.y = ch + 10 + Math.random() * 35; }
+        }
+        cctx.globalAlpha = Math.min(1, s.alpha * (0.45 + 0.55 * Math.sin(timeSec * s.twinkle + s.phase)));
+        cctx.drawImage(glowSprites[s.spIdx], s.x - s.size * 0.5, s.y - s.size * 0.5, s.size, s.size);
+      }
+
+      if (dt > 0) {
+        nextFireworkTimer -= dt;
+        if (nextFireworkTimer <= 0 && fireworks.length < 4) {
+          spawnFireworkBurst();
+          nextFireworkTimer = 1.0 + Math.random() * 1.25;
+        }
+      }
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        if (dt > 0) fw.age += dt;
+        if (fw.age >= fw.life) { fireworks.splice(i, 1); continue; }
+        const prog = fw.age / fw.life;
+        const fade = prog < 0.15 ? (prog / 0.15) : Math.pow(1 - ((prog - 0.15) / 0.85), 1.45);
+        if (prog < 0.25) {
+          const coreSize = 85 * (1 - prog * 3);
+          if (coreSize > 4) {
+            cctx.globalAlpha = 0.65 * (1 - prog * 4);
+            cctx.drawImage(glowSprites[fw.spIdx], fw.cx - coreSize * 0.5, fw.cy - coreSize * 0.5, coreSize, coreSize);
+          }
+        }
+        for (let j = 0; j < fw.sparks.length; j++) {
+          const p = fw.sparks[j];
+          if (dt > 0) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.955; p.vy = p.vy * 0.955 + 32 * dt; }
+          cctx.globalAlpha = Math.max(0, fade * 0.95);
+          const sz = p.size * (0.55 + 0.55 * fade);
+          cctx.drawImage(glowSprites[p.spIdx], p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+        }
+      }
+      cctx.restore();
+    }
+
+    let lastFestiveDrawTs = 0;
+    function festiveAnimLoop(ts) {
+      if (state.festiveFx) {
+        const elapsed = ts - lastFestiveDrawTs;
+        if (elapsed >= 33) {
+          lastFestiveDrawTs = ts;
+          drawFestiveFrame(ts, Math.min(elapsed / 1000, 0.1));
+        }
+      }
+      requestAnimationFrame(festiveAnimLoop);
+    }
+
+    /* ============================================================
+       4. ĐỘNG CƠ CUỘN THUẦN GPU (WEB ANIMATIONS API — SIÊU CHẬM & KHÔNG GIẬT!)
+       ============================================================ */
+    const viewport = document.getElementById('scrollViewport');
+    const scrollTrack = document.getElementById('scrollTrack');
+    const docBody = document.getElementById('docBody');
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    const scrubBar = document.getElementById('scrubBar');
+    const scrubFill = document.getElementById('scrubFill');
+    const elapsedLabel = document.getElementById('elapsedLabel');
+    const totalLabel = document.getElementById('totalLabel');
+
+    let isPlaying = false;
+    let virtualScrollY = 0;
+    let maxScrollY = 600;
+    let scrollAnim = null;
+    let animStartY = 0;
+    let animDurationMs = 20000;
+    let animBaseSpeedPx = 18;
+    let hudTimer = null;
+    let wheelResumeTimer = null;
+
+    function escapeHtml(s) {
+      return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function formatInline(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      if (!safe.includes('<strong>')) {
+        safe = safe.replace(/^([^:]{2,42}:)(\s+)/, '<strong>$1</strong>$2');
+      }
+      return safe;
+    }
+
+    function getCurrentScrollY() {
+      if (scrollAnim && animDurationMs > 0) {
+        const ct = typeof scrollAnim.currentTime === 'number' ? scrollAnim.currentTime : 0;
+        const prog = Math.max(0, Math.min(1, ct / animDurationMs));
+        return animStartY + prog * (maxScrollY - animStartY);
+      }
+      return virtualScrollY;
+    }
+
+    function getTotalDurationSec() {
+      return Math.max(5, maxScrollY / Math.max(4, state.speedPx));
+    }
+
+    let lastElapsedStr = '', lastTotalStr = '';
+    function updateProgressHud() {
+      const curY = getCurrentScrollY();
+      const prog = maxScrollY > 0 ? Math.max(0, Math.min(1, curY / maxScrollY)) : 0;
+      const totSec = getTotalDurationSec();
+      const elStr = formatMMSS(prog * totSec);
+      const totStr = formatMMSS(totSec);
+
+      scrubFill.style.width = `${(prog * 100).toFixed(1)}%`;
+      if (elStr !== lastElapsedStr) { elapsedLabel.textContent = elStr; lastElapsedStr = elStr; }
+      if (totStr !== lastTotalStr) { totalLabel.textContent = totStr; lastTotalStr = totStr; }
+    }
+
+    function stopGpuAnimAndSync() {
+      if (scrollAnim) {
+        virtualScrollY = getCurrentScrollY();
+        scrollAnim.onfinish = null;
+        scrollAnim.cancel();
+        scrollAnim = null;
+      }
+      virtualScrollY = Math.max(0, Math.min(virtualScrollY, maxScrollY));
+      scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+    }
+
+    function launchGpuScroll() {
+      stopGpuAnimAndSync();
+      if (virtualScrollY >= maxScrollY - 2) virtualScrollY = 0;
+
+      const remainPx = Math.max(1, maxScrollY - virtualScrollY);
+      animStartY = virtualScrollY;
+      animBaseSpeedPx = Math.max(4, state.speedPx);
+      animDurationMs = Math.max(400, (remainPx / animBaseSpeedPx) * 1000);
+
+      scrollAnim = scrollTrack.animate(
+        [
+          { transform: `translate3d(0, ${-animStartY}px, 0)` },
+          { transform: `translate3d(0, ${-maxScrollY}px, 0)` }
+        ],
+        { duration: animDurationMs, easing: 'linear', fill: 'forwards' }
+      );
+
+      scrollAnim.onfinish = () => {
+        if (!isPlaying) return;
+        virtualScrollY = maxScrollY;
+        scrollAnim = null;
+        if (state.autoLoop) {
+          virtualScrollY = 0;
+          launchGpuScroll();
+        } else {
+          pausePlayback(false);
+          scrollTrack.style.transform = `translate3d(0, ${-maxScrollY}px, 0)`;
+          updateProgressHud();
+          showToast('✅ Đã chạy hết nội dung bài!');
+        }
+      };
+    }
+
+    function startPlayback() {
+      isPlaying = true;
+      btnPlayPause.textContent = '⏸ Tạm dừng';
+      btnPlayPause.className = 'col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-black text-sm shadow-lg transition';
+      launchGpuScroll();
+      clearInterval(hudTimer);
+      hudTimer = setInterval(updateProgressHud, 250);
+      updateProgressHud();
+
+      if (musicList.length && bgAudio.paused) {
+        bgAudio.play().then(updateMusicUI).catch(() => {});
+      }
+    }
+
+    function pausePlayback(keepMusic = false) {
+      isPlaying = false;
+      clearTimeout(wheelResumeTimer);
+      clearInterval(hudTimer);
+      stopGpuAnimAndSync();
+      updateProgressHud();
+
+      btnPlayPause.textContent = '▶ PLAY';
+      btnPlayPause.className = 'col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-green-600 hover:from-emerald-500 hover:to-green-500 text-white font-black text-sm shadow-lg transition';
+
+      if (!keepMusic && !bgAudio.paused) {
+        bgAudio.pause();
+        updateMusicUI();
+      }
+    }
+
+    function renderDocument() {
+      const wasPlaying = isPlaying;
+      stopGpuAnimAndSync();
+
+      let html = '';
+      if (state.title && state.title.trim()) {
+        html += `<h1 class="doc-main-title">${escapeHtml(state.title.trim())}</h1>`;
+      }
+
+      const lines = (state.body || '').replace(/\r\n/g, '\n').split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+
+        const isBullet = /^(?:[-•▪▸–—*✦]\s+|\d{1,2}\)\s+)/u.test(line);
+        const isHighlight = /^(?:lưu ý|chú ý|ghi nhớ|kết luận|quan trọng|lời khuyên|tóm lại|kính chúc)\s*[:\-–—]/iu.test(line);
+        const letters = line.replace(/[^A-Za-zÀ-ỹĐđ]/gu, '');
+        const isHeading = !isBullet && (
+          /^#{1,4}\s+/.test(line) ||
+          (/^(?:PHẦN|CHƯƠNG|MỤC|BÀI|\d{1,2}\.)\s+/iu.test(line) && line.length <= 110 && !/[.!?]$/.test(line)) ||
+          (letters.length >= 4 && line === line.toUpperCase() && line.length <= 115)
+        );
+
+        if (isHeading) {
+          html += `<h2 class="doc-section-title">${escapeHtml(line.replace(/^#+\s*/, ''))}</h2>`;
+        } else if (isHighlight) {
+          html += `<div class="doc-highlight">${formatInline(line)}</div>`;
+        } else if (isBullet) {
+          const cleaned = line.replace(/^(?:[-•▪▸–—*✦]\s+)/u, '').trim();
+          html += `<div class="doc-bullet">${formatInline(cleaned)}</div>`;
+        } else {
+          html += `<p class="doc-p">${formatInline(line)}</p>`;
+        }
+      }
+
+      docBody.innerHTML = html;
+      docBody.classList.toggle('align-center', state.align === 'center');
+      recalcBounds(wasPlaying);
+      syncSavedPayload();
+    }
+
+    function recalcBounds(resumeIfPlaying = false) {
+      const prevRatio = maxScrollY > 0 ? Math.max(0, Math.min(1, getCurrentScrollY() / maxScrollY)) : 0;
+      const wasPlaying = isPlaying || resumeIfPlaying;
+      stopGpuAnimAndSync();
+
+      const vpH = viewport.clientHeight || 500;
+      document.getElementById('topSpacer').style.height = Math.round(vpH * 0.32) + 'px';
+      document.getElementById('bottomSpacer').style.height = Math.round(vpH * 0.65) + 'px';
+
+      maxScrollY = Math.max(60, scrollTrack.scrollHeight - vpH);
+      virtualScrollY = Math.max(0, Math.min(prevRatio * maxScrollY, maxScrollY));
+      scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+      updateProgressHud();
+
+      if (wasPlaying && isPlaying) launchGpuScroll();
+    }
+
+    btnPlayPause.addEventListener('click', () => { if (isPlaying) pausePlayback(false); else startPlayback(); });
+    document.getElementById('btnRestart').addEventListener('click', () => {
+      const wasPlaying = isPlaying;
+      stopGpuAnimAndSync();
+      virtualScrollY = 0;
+      scrollTrack.style.transform = 'translate3d(0, 0px, 0)';
+      updateProgressHud();
+      if (wasPlaying) launchGpuScroll();
+      showToast('↺ Đã đưa chữ về vị trí bắt đầu!');
+    });
+
+    scrubBar.addEventListener('click', (e) => {
+      const r = scrubBar.getBoundingClientRect();
+      const wasPlaying = isPlaying;
+      stopGpuAnimAndSync();
+      virtualScrollY = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * maxScrollY;
+      scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+      updateProgressHud();
+      if (wasPlaying) launchGpuScroll();
+    });
+
+    viewport.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      stopGpuAnimAndSync();
+      virtualScrollY = Math.max(0, Math.min(maxScrollY, virtualScrollY + e.deltaY * 0.65));
+      scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+      updateProgressHud();
+      if (isPlaying) {
+        clearTimeout(wheelResumeTimer);
+        wheelResumeTimer = setTimeout(() => { if (isPlaying) launchGpuScroll(); }, 140);
+      }
+    }, { passive: false });
+
+    let dragY = null, dragStartY = 0, dragWasPlaying = false;
+    viewport.addEventListener('pointerdown', (e) => {
+      if (activeTool !== 'cursor') return;
+      dragWasPlaying = isPlaying;
+      stopGpuAnimAndSync();
+      dragY = e.clientY;
+      dragStartY = virtualScrollY;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (dragY === null) return;
+      const dy = dragY - e.clientY;
+      if (Math.abs(dy) > 3) {
+        virtualScrollY = Math.max(0, Math.min(maxScrollY, dragStartY + dy));
+        scrollTrack.style.transform = `translate3d(0, ${-virtualScrollY.toFixed(2)}px, 0)`;
+        updateProgressHud();
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (dragY === null) return;
+      dragY = null;
+      if (dragWasPlaying && isPlaying) launchGpuScroll();
+    });
+
+    /* ============================================================
+       5. BỘ BÚT VẼ TRÌNH CHIẾU VECTOR BÁM CHẶT CHỮ (GẮN SVG VÀO #scrollTrack!)
+       0% rung giật, 100% di chuyển dính liền với dòng chữ trên luồng GPU!
+       ============================================================ */
+    const drawSvgLayer = document.getElementById('drawSvgLayer');
+    const drawHitShield = document.getElementById('drawHitShield');
+    const laserCanvas = document.getElementById('laserCanvas');
+    const lctx = laserCanvas.getContext('2d');
+    const strokeCountLabel = document.getElementById('strokeCountLabel');
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    let activeTool = 'cursor';
+    let activeColor = '#facc15';
+    let activeWidth = 5;
+    let strokes = []; // mỗi phần tử chứa { el, ... }
+    let currentDraw = null;
+    let isDrawingNow = false;
+    let laserTrail = [];
+    let laserRunning = false;
+
+    function resizeLaserCanvas() {
+      const r = viewport.getBoundingClientRect();
+      laserCanvas.width = Math.max(1, Math.floor(r.width));
+      laserCanvas.height = Math.max(1, Math.floor(r.height));
+    }
+
+    function updateStrokeCountUI() {
+      strokeCountLabel.textContent = `${strokes.length} nét`;
+    }
+
+    function setDrawPauseMode(shouldPause, silent = false) {
+      state.pauseOnDraw = Boolean(shouldPause);
+      document.getElementById('btnDrawModeFlow').classList.toggle('pill-active', !state.pauseOnDraw);
+      document.getElementById('btnDrawModeFlow').classList.toggle('bg-white/5', state.pauseOnDraw);
+      document.getElementById('btnDrawModeStop').classList.toggle('pill-active', state.pauseOnDraw);
+      document.getElementById('btnDrawModeStop').classList.toggle('bg-white/5', !state.pauseOnDraw);
+      syncSavedPayload();
+      if (!silent) {
+        showToast(state.pauseOnDraw ? '⏸️ Đặt bút vẽ là chữ tự dừng để giảng!' : '✍️ Vừa chạy chữ vừa vẽ thoải mái!');
+      }
+    }
+    document.getElementById('btnDrawModeFlow').addEventListener('click', () => setDrawPauseMode(false));
+    document.getElementById('btnDrawModeStop').addEventListener('click', () => setDrawPauseMode(true));
+
+    function setDrawTool(tool) {
+      activeTool = tool;
+      document.querySelectorAll('.draw-tool-btn').forEach(btn => {
+        const act = btn.dataset.tool === tool;
+        btn.classList.toggle('pill-active', act);
+        btn.classList.toggle('bg-white/5', !act);
+      });
+
+      drawHitShield.classList.remove('drawing-active', 'laser-active');
+      if (['pen', 'circle', 'arrow', 'rect', 'highlighter'].includes(tool)) {
+        drawHitShield.classList.add('drawing-active');
+      } else if (tool === 'laser') {
+        drawHitShield.classList.add('laser-active');
+      }
+    }
+
+    document.querySelectorAll('.draw-tool-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setDrawTool(btn.dataset.tool);
+        const names = {
+          cursor: '👆 Đã về chế độ Cuộn / Bấm bình thường',
+          laser: '🔴 Đã bật Đèn Laser chỉ chữ',
+          circle: '⭕ Đã bật Khoanh tròn quanh chữ',
+          pen: '🖊️ Đã bật Bút vẽ tự do bám chữ',
+          arrow: '➡️ Đã bật Mũi tên chỉ điểm',
+          rect: '⬜ Đã bật Đóng khung chữ nhật',
+          highlighter: '🖍️ Đã bật Bút dạ quang tô sáng'
+        };
+        showToast(names[btn.dataset.tool] || 'Đã đổi công cụ');
+      });
+    });
+
+    document.querySelectorAll('.color-swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.color-swatch').forEach(x => x.classList.remove('active'));
+        sw.classList.add('active');
+        activeColor = sw.dataset.color;
+        if (activeTool === 'cursor') setDrawTool('circle');
+      });
+    });
+    document.getElementById('strokeWidthSelect').addEventListener('change', (e) => {
+      activeWidth = Number(e.target.value) || 5;
+    });
+
+    function getTrackCoords(e) {
+      const r = viewport.getBoundingClientRect();
+      return {
+        x: e.clientX - r.left,
+        y: (e.clientY - r.top) + getCurrentScrollY()
+      };
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS(SVG_NS, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function updateArrowShape(group, x1, y1, x2, y2, width, color) {
+      const line = group.querySelector('line');
+      const head = group.querySelector('polygon');
+      line.setAttribute('x1', x1.toFixed(1));
+      line.setAttribute('y1', y1.toFixed(1));
+      line.setAttribute('x2', x2.toFixed(1));
+      line.setAttribute('y2', y2.toFixed(1));
+      const dx = x2 - x1, dy = y2 - y1;
+      if (Math.hypot(dx, dy) > 8) {
+        const ang = Math.atan2(dy, dx);
+        const hl = Math.max(18, width * 3.4);
+        const p1x = x2 - hl * Math.cos(ang - Math.PI / 6);
+        const p1y = y2 - hl * Math.sin(ang - Math.PI / 6);
+        const p2x = x2 - hl * Math.cos(ang + Math.PI / 6);
+        const p2y = y2 - hl * Math.sin(ang + Math.PI / 6);
+        head.setAttribute('points', `${x2.toFixed(1)},${y2.toFixed(1)} ${p1x.toFixed(1)},${p1y.toFixed(1)} ${p2x.toFixed(1)},${p2y.toFixed(1)}`);
+        head.setAttribute('fill', color);
+      } else {
+        head.setAttribute('points', '');
+      }
+    }
+
+    drawHitShield.addEventListener('pointerdown', (e) => {
+      if (activeTool === 'laser' || activeTool === 'cursor') return;
+      e.preventDefault();
+      drawHitShield.setPointerCapture(e.pointerId);
+
+      if (isPlaying && state.pauseOnDraw) {
+        pausePlayback(true);
+      }
+
+      isDrawingNow = true;
+      const pt = getTrackCoords(e);
+      const isHi = activeTool === 'highlighter';
+      const sw = isHi ? Math.max(20, activeWidth * 3.8) : activeWidth;
+      const op = isHi ? '0.38' : '1';
+      const shadowStyle = isHi ? '' : 'filter: drop-shadow(0 2px 4px rgba(0,0,0,0.65));';
+
+      let el = null;
+      if (activeTool === 'pen' || isHi) {
+        el = createSvgEl('path', {
+          d: `M ${pt.x.toFixed(1)} ${pt.y.toFixed(1)}`,
+          fill: 'none',
+          stroke: activeColor,
+          'stroke-width': sw,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'stroke-opacity': op,
+          style: shadowStyle
+        });
+        currentDraw = { tool: activeTool, el, pts: [pt] };
+      } else if (activeTool === 'circle') {
+        el = createSvgEl('ellipse', {
+          cx: pt.x.toFixed(1), cy: pt.y.toFixed(1), rx: 1, ry: 1,
+          fill: 'none', stroke: activeColor, 'stroke-width': sw, style: shadowStyle
+        });
+        currentDraw = { tool: 'circle', el, x1: pt.x, y1: pt.y };
+      } else if (activeTool === 'rect') {
+        el = createSvgEl('rect', {
+          x: pt.x.toFixed(1), y: pt.y.toFixed(1), width: 1, height: 1, rx: 10, ry: 10,
+          fill: 'none', stroke: activeColor, 'stroke-width': sw, style: shadowStyle
+        });
+        currentDraw = { tool: 'rect', el, x1: pt.x, y1: pt.y };
+      } else if (activeTool === 'arrow') {
+        el = createSvgEl('g', { style: shadowStyle });
+        el.appendChild(createSvgEl('line', {
+          x1: pt.x.toFixed(1), y1: pt.y.toFixed(1), x2: pt.x.toFixed(1), y2: pt.y.toFixed(1),
+          stroke: activeColor, 'stroke-width': sw, 'stroke-linecap': 'round'
+        }));
+        el.appendChild(createSvgEl('polygon', { points: '', fill: activeColor }));
+        currentDraw = { tool: 'arrow', el, x1: pt.x, y1: pt.y, width: sw, color: activeColor };
+      }
+
+      if (el) drawSvgLayer.appendChild(el);
+    });
+
+    drawHitShield.addEventListener('pointermove', (e) => {
+      if (activeTool === 'laser') {
+        const r = viewport.getBoundingClientRect();
+        laserTrail.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+        if (!laserRunning) { laserRunning = true; requestAnimationFrame(renderLaserLoop); }
+        return;
+      }
+      if (!isDrawingNow || !currentDraw) return;
+      e.preventDefault();
+      const pt = getTrackCoords(e);
+
+      if (currentDraw.tool === 'pen' || currentDraw.tool === 'highlighter') {
+        currentDraw.pts.push(pt);
+        const dStr = currentDraw.pts.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        currentDraw.el.setAttribute('d', dStr);
+      } else if (currentDraw.tool === 'circle') {
+        const cx = (currentDraw.x1 + pt.x) / 2, cy = (currentDraw.y1 + pt.y) / 2;
+        const rx = Math.max(2, Math.abs(pt.x - currentDraw.x1) / 2);
+        const ry = Math.max(2, Math.abs(pt.y - currentDraw.y1) / 2);
+        currentDraw.el.setAttribute('cx', cx.toFixed(1));
+        currentDraw.el.setAttribute('cy', cy.toFixed(1));
+        currentDraw.el.setAttribute('rx', rx.toFixed(1));
+        currentDraw.el.setAttribute('ry', ry.toFixed(1));
+      } else if (currentDraw.tool === 'rect') {
+        currentDraw.el.setAttribute('x', Math.min(currentDraw.x1, pt.x).toFixed(1));
+        currentDraw.el.setAttribute('y', Math.min(currentDraw.y1, pt.y).toFixed(1));
+        currentDraw.el.setAttribute('width', Math.max(2, Math.abs(pt.x - currentDraw.x1)).toFixed(1));
+        currentDraw.el.setAttribute('height', Math.max(2, Math.abs(pt.y - currentDraw.y1)).toFixed(1));
+      } else if (currentDraw.tool === 'arrow') {
+        updateArrowShape(currentDraw.el, currentDraw.x1, currentDraw.y1, pt.x, pt.y, currentDraw.width, currentDraw.color);
+      }
+    });
+
+    function finishDrawing() {
+      if (!isDrawingNow || !currentDraw) return;
+      isDrawingNow = false;
+      strokes.push(currentDraw);
+      currentDraw = null;
+      updateStrokeCountUI();
+    }
+    drawHitShield.addEventListener('pointerup', finishDrawing);
+    drawHitShield.addEventListener('pointercancel', finishDrawing);
+
+    function renderLaserLoop() {
+      lctx.clearRect(0, 0, laserCanvas.width, laserCanvas.height);
+      const now = performance.now();
+      laserTrail = laserTrail.filter(pt => now - pt.t < 420);
+      if (!laserTrail.length) { laserRunning = false; return; }
+
+      lctx.save();
+      for (let i = 1; i < laserTrail.length; i++) {
+        const age = (now - laserTrail[i].t) / 420;
+        const alpha = Math.max(0, 1 - age);
+        lctx.beginPath();
+        lctx.strokeStyle = activeColor;
+        lctx.globalAlpha = alpha * 0.9;
+        lctx.lineWidth = Math.max(2, alpha * 11);
+        lctx.lineCap = 'round';
+        lctx.moveTo(laserTrail[i - 1].x, laserTrail[i - 1].y);
+        lctx.lineTo(laserTrail[i].x, laserTrail[i].y);
+        lctx.stroke();
+      }
+      const h = laserTrail[laserTrail.length - 1];
+      lctx.globalAlpha = 1;
+      lctx.shadowColor = activeColor;
+      lctx.shadowBlur = 18;
+      lctx.fillStyle = activeColor;
+      lctx.beginPath(); lctx.arc(h.x, h.y, 9, 0, Math.PI * 2); lctx.fill();
+      lctx.fillStyle = '#ffffff';
+      lctx.beginPath(); lctx.arc(h.x, h.y, 3.8, 0, Math.PI * 2); lctx.fill();
+      lctx.restore();
+      requestAnimationFrame(renderLaserLoop);
+    }
+
+    function undoStroke() {
+      if (!strokes.length) { showToast('Chưa có nét vẽ nào để hoàn tác!'); return; }
+      const popped = strokes.pop();
+      if (popped && popped.el && popped.el.parentNode) popped.el.parentNode.removeChild(popped.el);
+      updateStrokeCountUI();
+      showToast('↩️ Đã hoàn tác 1 nét vẽ!');
+    }
+
+    function clearAllStrokes() {
+      if (!strokes.length) { showToast('Khung chữ đã sạch nét vẽ rồi!'); return; }
+      strokes.forEach(s => { if (s.el && s.el.parentNode) s.el.parentNode.removeChild(s.el); });
+      strokes = [];
+      updateStrokeCountUI();
+      showToast('🗑️ Đã xóa sạch toàn bộ nét vẽ!');
+    }
+    document.getElementById('btnUndo').addEventListener('click', undoStroke);
+    document.getElementById('btnClearDraw').addEventListener('click', clearAllStrokes);
+
+    /* ============================================================
+       6. BANNER CHẠY TRỰC TIẾP TRÊN-DƯỚI & TEM TRỰC TIẾP NỔI BẬT
+       ============================================================ */
+    const topBannerBar = document.getElementById('topBannerBar');
+    const bottomBannerBar = document.getElementById('bottomBannerBar');
+    const topBannerTrack = document.getElementById('topBannerTrack');
+    const bottomBannerTrack = document.getElementById('bottomBannerTrack');
+    const btnToggleBannerRun = document.getElementById('btnToggleBannerRun');
+
+    function fillBannerTrack(el, rawText) {
+      const items = (rawText || '').split('|').map(x => x.trim()).filter(Boolean);
+      el.innerHTML = items.map(t => `<span>${escapeHtml(t)}</span>`).join('<span class="opacity-60">✦</span>');
+    }
+
+    function applyBannersUI() {
+      fillBannerTrack(topBannerTrack, state.topBannerText);
+      fillBannerTrack(bottomBannerTrack, state.bottomBannerText);
+
+      topBannerBar.classList.toggle('hidden', !state.showTopBanner);
+      bottomBannerBar.classList.toggle('hidden', !state.showBottomBanner);
+      topBannerBar.classList.toggle('paused', !state.bannerRunning);
+      bottomBannerBar.classList.toggle('paused', !state.bannerRunning);
+
+      document.documentElement.style.setProperty('--ticker-speed', state.tickerSec + 's');
+      document.getElementById('tickerSecVal').textContent = state.tickerSec;
+      document.getElementById('tickerSecSlider').value = state.tickerSec;
+      document.getElementById('chkShowTopBanner').checked = state.showTopBanner;
+      document.getElementById('chkShowBottomBanner').checked = state.showBottomBanner;
+      document.getElementById('inTopBanner').value = state.topBannerText;
+      document.getElementById('inBottomBanner').value = state.bottomBannerText;
+      btnToggleBannerRun.textContent = state.bannerRunning ? '⏸ Dừng chạy' : '▶ Chạy ngang';
+
+      syncSavedPayload();
+      setTimeout(() => { recalcBounds(isPlaying); resizeLaserCanvas(); }, 40);
+    }
+
+    document.getElementById('chkShowTopBanner').addEventListener('change', (e) => { state.showTopBanner = e.target.checked; applyBannersUI(); });
+    document.getElementById('chkShowBottomBanner').addEventListener('change', (e) => { state.showBottomBanner = e.target.checked; applyBannersUI(); });
+    document.getElementById('tickerSecSlider').addEventListener('input', (e) => {
+      state.tickerSec = parseInt(e.target.value, 10) || 38;
+      document.documentElement.style.setProperty('--ticker-speed', state.tickerSec + 's');
+      document.getElementById('tickerSecVal').textContent = state.tickerSec;
+      syncSavedPayload();
+    });
+    btnToggleBannerRun.addEventListener('click', () => {
+      state.bannerRunning = !state.bannerRunning;
+      applyBannersUI();
+    });
+    document.getElementById('btnApplyBanners').addEventListener('click', () => {
+      state.topBannerText = document.getElementById('inTopBanner').value.trim() || state.topBannerText;
+      state.bottomBannerText = document.getElementById('inBottomBanner').value.trim() || state.bottomBannerText;
+      applyBannersUI();
+      showToast('📺 Đã cập nhật nội dung 2 dải Banner chạy ngang!');
+    });
+
+    // TEM "● TRỰC TIẾP • 00:00" RÕ RÀNG NGAY TRONG KHUNG KÍNH (KÉO THẢ ĐƯỢC!)
+    const stageLiveBadge = document.getElementById('stageLiveBadge');
+    const liveStageClock = document.getElementById('liveStageClock');
+    const btnToggleLive = document.getElementById('btnToggleLive');
+    let liveOn = false, liveSec = 0, liveTimer = null;
+
+    function toggleLive() {
+      liveOn = !liveOn;
+      stageLiveBadge.classList.toggle('hidden', !liveOn);
+      if (liveOn) {
+        liveSec = 0;
+        liveStageClock.textContent = '00:00';
+        btnToggleLive.textContent = '🔴 ĐANG TRỰC TIẾP (Bấm để tắt)';
+        btnToggleLive.classList.add('ring-2', 'ring-yellow-300');
+        clearInterval(liveTimer);
+        liveTimer = setInterval(() => {
+          liveSec++;
+          liveStageClock.textContent = formatMMSS(liveSec);
+        }, 1000);
+        showToast('🔴 Đã BẬT tem TRỰC TIẾP rực rỡ ở góc trên khung kính!');
+      } else {
+        clearInterval(liveTimer);
+        btnToggleLive.textContent = '🔴 BẬT TEM TRỰC TIẾP NGAY (L)';
+        btnToggleLive.classList.remove('ring-2', 'ring-yellow-300');
+        showToast('Đã tắt tem TRỰC TIẾP!');
+      }
+    }
+    btnToggleLive.addEventListener('click', toggleLive);
+
+    // Kéo thả tem TRỰC TIẾP tự do trong khung kính
+    let liveDragX = 0, liveDragY = 0, isDraggingLive = false;
+    stageLiveBadge.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      isDraggingLive = true;
+      const br = stageLiveBadge.getBoundingClientRect();
+      const pr = document.getElementById('glassPanel').getBoundingClientRect();
+      liveDragX = e.clientX - br.left;
+      liveDragY = e.clientY - br.top;
+      stageLiveBadge.style.right = 'auto';
+      stageLiveBadge.style.left = (br.left - pr.left) + 'px';
+      stageLiveBadge.style.top = (br.top - pr.top) + 'px';
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDraggingLive) return;
+      const pr = document.getElementById('glassPanel').getBoundingClientRect();
+      const nx = Math.max(8, Math.min(pr.width - stageLiveBadge.offsetWidth - 8, e.clientX - pr.left - liveDragX));
+      const ny = Math.max(8, Math.min(pr.height - stageLiveBadge.offsetHeight - 8, e.clientY - pr.top - liveDragY));
+      stageLiveBadge.style.left = nx + 'px';
+      stageLiveBadge.style.top = ny + 'px';
+    });
+    window.addEventListener('pointerup', () => { isDraggingLive = false; });
+
+    /* ============================================================
+       7. CHỤP ẢNH MÀN HÌNH 16:9 KÈM NÉT VẼ (PNG SẮC NÉT)
+       ============================================================ */
+    const captureModal = document.getElementById('captureModal');
+    const capturedPreviewImg = document.getElementById('capturedPreviewImg');
+    const btnDownloadImg = document.getElementById('btnDownloadImg');
+
+    async function captureStagePng() {
+      if (typeof html2canvas === 'undefined') { showToast('Không tải được thư viện chụp ảnh!'); return; }
+      const wasPlaying = isPlaying;
+      if (wasPlaying) pausePlayback(true);
+      showToast('📸 Đang chụp màn hình 16:9 kèm toàn bộ nét vẽ...');
+
+      const prevHidden = controlsHidden;
+      floatingControls.style.visibility = 'hidden';
+      btnShowControls.style.visibility = 'hidden';
+
+      try {
+        const shot = await html2canvas(document.body, { scale: 2, useCORS: true, logging: false });
+        const dataUrl = shot.toDataURL('image/png');
+        capturedPreviewImg.src = dataUrl;
+        btnDownloadImg.href = dataUrl;
+        btnDownloadImg.download = `mat-ma-cuoc-doi-nam-moi-2027-v4-${Date.now()}.png`;
+        captureModal.classList.remove('hidden');
+        captureModal.classList.add('flex');
+        showToast('✅ Đã chụp xong! Anh bấm "Tải Ảnh PNG Về Máy" để lưu.');
+      } catch (err) {
+        console.error(err);
+        showToast('Không thể chụp ảnh lúc này, anh thử lại nhé!');
+      } finally {
+        floatingControls.style.visibility = '';
+        btnShowControls.style.visibility = '';
+      }
+    }
+    document.getElementById('btnCaptureStage').addEventListener('click', captureStagePng);
+    function closeCaptureModal() { captureModal.classList.add('hidden'); captureModal.classList.remove('flex'); }
+    document.getElementById('btnCloseCapture').addEventListener('click', closeCaptureModal);
+    document.getElementById('btnCloseCapture2').addEventListener('click', closeCaptureModal);
+
+    /* ============================================================
+       8. TỐC ĐỘ • CỠ CHỮ • ĐỔI LOGO • ĐỔI HÌNH NỀN • NẠP FILE • NHẠC • LƯU HTML
+       ============================================================ */
+    const floatingControls = document.getElementById('floatingControls');
+    const btnShowControls = document.getElementById('btnShowControls');
+    let controlsHidden = false;
+
+    function setControlsHidden(hide) {
+      controlsHidden = hide;
+      floatingControls.classList.toggle('drawer-hidden', hide);
+      btnShowControls.classList.toggle('hidden', !hide);
+      document.body.classList.toggle('controls-clean-mode', hide);
+      showToast(hide ? '🙈 Đã giấu sạch bảng điều khiển — bấm Space để PLAY, phím H để mở lại!' : '🎛️ Đã mở bảng điều khiển!');
+    }
+    document.getElementById('btnHideControls').addEventListener('click', () => setControlsHidden(true));
+    btnShowControls.addEventListener('click', () => setControlsHidden(false));
+
+    document.getElementById('btnFullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => showToast('Anh nhấn phím F11 để bật Toàn màn hình nhé!'));
+      } else document.exitFullscreen().catch(() => {});
+    });
+
+    // Tốc độ chậm sâu từ 4 đến 90 px/s, cập nhật mượt tức thì
+    function applySpeedPx(px) {
+      state.speedPx = Math.max(4, Math.min(90, parseInt(px, 10) || 18));
+      document.getElementById('speedPxVal').textContent = state.speedPx;
+      document.getElementById('speedSlider').value = state.speedPx;
+      document.querySelectorAll('.spd-btn').forEach(b => {
+        const act = parseInt(b.dataset.px, 10) === state.speedPx;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/10', !act);
+      });
+      if (scrollAnim && isPlaying && animBaseSpeedPx > 0) {
+        scrollAnim.playbackRate = state.speedPx / animBaseSpeedPx;
+      }
+      updateProgressHud();
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.spd-btn').forEach(b => b.addEventListener('click', () => applySpeedPx(b.dataset.px)));
+    document.getElementById('speedSlider').addEventListener('input', (e) => applySpeedPx(e.target.value));
+    document.getElementById('btnSpdSlow').addEventListener('click', () => applySpeedPx(state.speedPx - 2));
+    document.getElementById('btnSpdFast').addEventListener('click', () => applySpeedPx(state.speedPx + 2));
+    document.getElementById('chkAutoLoop').addEventListener('change', (e) => { state.autoLoop = e.target.checked; syncSavedPayload(); });
+
+    // Cỡ chữ & Căn lề
+    function applyFontSize(px) {
+      state.fontSize = Math.max(20, Math.min(88, parseInt(px, 10) || 32));
+      document.documentElement.style.setProperty('--reader-font-size', state.fontSize + 'px');
+      document.getElementById('fontSizeVal').textContent = state.fontSize + 'px';
+      document.getElementById('fontSizeVal2').textContent = state.fontSize + 'px';
+      document.getElementById('fontSizeSlider').value = state.fontSize;
+      recalcBounds(isPlaying);
+      syncSavedPayload();
+    }
+    document.getElementById('btnFontInc').addEventListener('click', () => applyFontSize(state.fontSize + 2));
+    document.getElementById('btnFontDec').addEventListener('click', () => applyFontSize(state.fontSize - 2));
+    document.getElementById('fontSizeSlider').addEventListener('input', (e) => applyFontSize(e.target.value));
+
+    function applyAlign(al) {
+      state.align = al;
+      docBody.classList.toggle('align-center', al === 'center');
+      document.getElementById('btnAlignLeft').classList.toggle('pill-active', al === 'left');
+      document.getElementById('btnAlignLeft').classList.toggle('bg-white/5', al !== 'left');
+      document.getElementById('btnAlignCenter').classList.toggle('pill-active', al === 'center');
+      document.getElementById('btnAlignCenter').classList.toggle('bg-white/5', al !== 'center');
+      syncSavedPayload();
+    }
+    document.getElementById('btnAlignLeft').addEventListener('click', () => applyAlign('left'));
+    document.getElementById('btnAlignCenter').addEventListener('click', () => applyAlign('center'));
+
+    // Logo
+    const emblemDefaultSvg = document.getElementById('emblemDefaultSvg');
+    const emblemCustomImg = document.getElementById('emblemCustomImg');
+    const inputCustomLogo = document.getElementById('inputCustomLogo');
+
+    document.getElementById('emblemWrapper').addEventListener('click', () => {
+      if (!controlsHidden) inputCustomLogo.click();
+    });
+
+    function applyLogoShape(shape) {
+      state.logoShape = shape || 'circle';
+      emblemCustomImg.classList.remove('shape-rounded', 'shape-free');
+      if (state.logoShape === 'rounded') emblemCustomImg.classList.add('shape-rounded');
+      else if (state.logoShape === 'free') emblemCustomImg.classList.add('shape-free');
+      document.querySelectorAll('.logo-shape-btn').forEach(b => {
+        const act = b.dataset.shape === state.logoShape;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/5', !act);
+      });
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.logo-shape-btn').forEach(b => b.addEventListener('click', () => applyLogoShape(b.dataset.shape)));
+
+    function applyLogoSize(px) {
+      state.logoSize = Math.max(110, Math.min(250, parseInt(px, 10) || 192));
+      document.documentElement.style.setProperty('--logo-size', state.logoSize + 'px');
+      document.getElementById('logoSizeVal').textContent = state.logoSize;
+      document.getElementById('logoSizeSlider').value = state.logoSize;
+      syncSavedPayload();
+    }
+    document.getElementById('logoSizeSlider').addEventListener('input', (e) => applyLogoSize(e.target.value));
+
+    function applyCustomLogo(dataUrl) {
+      state.customLogoDataUrl = dataUrl || '';
+      if (dataUrl) {
+        emblemCustomImg.src = dataUrl;
+        emblemCustomImg.classList.remove('hidden');
+        emblemDefaultSvg.classList.add('hidden');
+      } else {
+        emblemCustomImg.src = '';
+        emblemCustomImg.classList.add('hidden');
+        emblemDefaultSvg.classList.remove('hidden');
+      }
+      syncSavedPayload();
+    }
+    inputCustomLogo.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => { applyCustomLogo(ev.target.result); showToast('🏅 Đã đổi sang Logo mới của anh!'); };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    });
+    document.getElementById('btnResetLogo').addEventListener('click', () => { applyCustomLogo(''); showToast('☯️ Đã dùng lại Huy hiệu mặc định!'); });
+
+    document.getElementById('inCaption1').addEventListener('input', (e) => { state.caption1 = e.target.value; document.getElementById('captionLine1').textContent = state.caption1; syncSavedPayload(); });
+    document.getElementById('inCaption2').addEventListener('input', (e) => { state.caption2 = e.target.value; document.getElementById('captionLine2').textContent = state.caption2; syncSavedPayload(); });
+    document.getElementById('chkShowCaption').addEventListener('change', (e) => { state.showCaption = e.target.checked; document.getElementById('emblemCaption').classList.toggle('hidden', !state.showCaption); syncSavedPayload(); });
+    document.getElementById('chkShowNewYearBadge').addEventListener('change', (e) => { state.showNewYearBadge = e.target.checked; document.getElementById('newYearBadge').classList.toggle('hidden', !state.showNewYearBadge); syncSavedPayload(); });
+
+    // Hình nền / Video nền
+    const customBgVideo = document.getElementById('customBgVideo');
+    const customBgImage = document.getElementById('customBgImage');
+    let customBgObjUrl = '';
+
+    function applyBgPreset(preset) {
+      state.bgPreset = preset;
+      document.body.classList.remove('bg-tet-gold', 'bg-lux-gold', 'bg-nebula');
+      if (preset !== 'fireworks') document.body.classList.add('bg-' + preset);
+      document.querySelectorAll('.bg-preset').forEach(b => {
+        const act = b.dataset.bg === preset;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/5', !act);
+      });
+      initFestiveParticles();
+      drawFestiveFrame(performance.now(), 0);
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.bg-preset').forEach(b => b.addEventListener('click', () => {
+      clearCustomBackground(true);
+      applyBgPreset(b.dataset.bg);
+      showToast('✨ Đã đổi phông nền: ' + b.textContent.trim());
+    }));
+
+    function applyCustomBgImageData(dataUrl) {
+      state.customBgImageDataUrl = dataUrl || '';
+      if (dataUrl) {
+        customBgVideo.pause(); customBgVideo.src = ''; customBgVideo.classList.add('hidden');
+        customBgImage.src = dataUrl;
+        customBgImage.classList.remove('hidden');
+      } else {
+        customBgImage.src = '';
+        customBgImage.classList.add('hidden');
+      }
+      syncSavedPayload();
+    }
+
+    function clearCustomBackground(silent = false) {
+      customBgVideo.pause(); customBgVideo.src = ''; customBgVideo.classList.add('hidden');
+      applyCustomBgImageData('');
+      if (!silent) showToast('🎆 Đã quay về nền Năm Mới phát sáng!');
+    }
+
+    document.getElementById('inputCustomBg').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (f.type.startsWith('video/')) {
+        if (customBgObjUrl) { try { URL.revokeObjectURL(customBgObjUrl); } catch (err) {} }
+        customBgObjUrl = URL.createObjectURL(f);
+        state.customBgImageDataUrl = '';
+        customBgImage.classList.add('hidden');
+        customBgVideo.src = customBgObjUrl;
+        customBgVideo.classList.remove('hidden');
+        customBgVideo.play().catch(() => {});
+        syncSavedPayload();
+        showToast('🎬 Đã đổi sang Video nền riêng của anh!');
+      } else {
+        const r = new FileReader();
+        r.onload = (ev) => { applyCustomBgImageData(ev.target.result); showToast('🖼️ Đã đổi sang Hình nền riêng của anh!'); };
+        r.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+    document.getElementById('btnResetBg').addEventListener('click', () => clearCustomBackground(false));
+
+    function applyBgBrightness(pct) {
+      state.bgBrightness = Math.max(40, Math.min(150, parseInt(pct, 10) || 100));
+      document.documentElement.style.setProperty('--bg-brightness', (state.bgBrightness / 100).toFixed(2));
+      document.getElementById('bgBrightVal').textContent = state.bgBrightness;
+      document.getElementById('bgBrightSlider').value = state.bgBrightness;
+      syncSavedPayload();
+    }
+    document.getElementById('bgBrightSlider').addEventListener('input', (e) => applyBgBrightness(e.target.value));
+
+    function applyGlassAlpha(pct) {
+      state.glassAlpha = Math.max(15, Math.min(88, parseInt(pct, 10) || 56));
+      document.documentElement.style.setProperty('--glass-alpha', (state.glassAlpha / 100).toFixed(2));
+      document.getElementById('glassAlphaVal').textContent = state.glassAlpha;
+      document.getElementById('glassAlphaSlider').value = state.glassAlpha;
+      syncSavedPayload();
+    }
+    document.getElementById('glassAlphaSlider').addEventListener('input', (e) => applyGlassAlpha(e.target.value));
+
+    document.getElementById('chkFestiveFx').addEventListener('change', (e) => {
+      state.festiveFx = e.target.checked;
+      drawFestiveFrame(performance.now(), 0);
+      syncSavedPayload();
+    });
+
+    // Dán / Sửa bài
+    const editorModal = document.getElementById('editorModal');
+    function openEditor() {
+      if (isPlaying) pausePlayback(true);
+      document.getElementById('inTitle').value = state.title || '';
+      document.getElementById('inBody').value = state.body || '';
+      editorModal.classList.remove('hidden'); editorModal.classList.add('flex');
+      setTimeout(() => document.getElementById('inBody').focus(), 60);
+    }
+    function closeEditor() { editorModal.classList.add('hidden'); editorModal.classList.remove('flex'); }
+    document.getElementById('btnOpenEditor').addEventListener('click', openEditor);
+    document.getElementById('btnCloseEditor').addEventListener('click', closeEditor);
+    document.getElementById('btnCancelEditor').addEventListener('click', closeEditor);
+    document.getElementById('btnClearBody').addEventListener('click', () => {
+      document.getElementById('inTitle').value = '';
+      document.getElementById('inBody').value = '';
+    });
+    document.getElementById('btnSaveEditor').addEventListener('click', () => {
+      const b = document.getElementById('inBody').value.trim();
+      if (!b) { showToast('Anh dán nội dung bài vào ô trống trước nhé!'); return; }
+      state.title = document.getElementById('inTitle').value.trim();
+      state.body = b;
+      clearAllStrokes();
+      virtualScrollY = 0;
+      renderDocument();
+      closeEditor();
+      showToast('✅ Đã cập nhật bài viết lên sân khấu V4!');
+    });
+
+    // Nạp PDF / Word / TXT
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const loadingText = document.getElementById('loadingText');
+
+    async function loadUploadedFile(file) {
+      if (!file) return;
+      if (isPlaying) pausePlayback(true);
+      const lname = file.name.toLowerCase();
+      loadingOverlay.classList.remove('hidden');
+      loadingText.textContent = `Đang đọc file: ${file.name}...`;
+      try {
+        let extracted = '';
+        if (lname.endsWith('.pdf') && typeof pdfjsLib !== 'undefined') {
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({
+            data: new Uint8Array(buf),
+            cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+            cMapPacked: true
+          }).promise;
+          const lines = [];
+          for (let p = 1; p <= pdf.numPages; p++) {
+            loadingText.textContent = `Đang bóc chữ trang ${p} / ${pdf.numPages}...`;
+            const page = await pdf.getPage(p);
+            const tc = await page.getTextContent();
+            const pageStr = tc.items.map(it => it.str || '').join(' ').replace(/\s{2,}/g, ' ').trim();
+            if (pageStr) lines.push(pageStr);
+          }
+          extracted = lines.join('\n\n');
+        } else if (lname.endsWith('.docx') && typeof mammoth !== 'undefined') {
+          const buf = await file.arrayBuffer();
+          const res = await mammoth.extractRawText({ arrayBuffer: buf });
+          extracted = (res.value || '').trim();
+        } else {
+          const raw = await file.text();
+          if (/\.html?$/i.test(lname)) {
+            const pdoc = new DOMParser().parseFromString(raw, 'text/html');
+            pdoc.querySelectorAll('script, style, noscript, nav, footer, button, select').forEach(el => el.remove());
+            extracted = (pdoc.body ? pdoc.body.innerText : raw).trim();
+          } else extracted = raw.trim();
+        }
+
+        if (!extracted || extracted.length < 5) {
+          showToast('File này không có chữ hoặc là PDF dạng ảnh scan!');
+          return;
+        }
+        const splitLines = extracted.replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+        if (splitLines.length > 1 && splitLines[0].length <= 120) {
+          state.title = splitLines[0];
+          state.body = splitLines.slice(1).join('\n\n');
+        } else {
+          state.title = file.name.replace(/\.[^/.]+$/, '').toUpperCase();
+          state.body = extracted;
+        }
+        clearAllStrokes();
+        virtualScrollY = 0;
+        renderDocument();
+        showToast(`✅ Đã nạp xong "${file.name}" — bấm ▶ PLAY để chữ trôi siêu chậm!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Không đọc được tệp này, anh kiểm tra lại định dạng nhé!');
+      } finally {
+        loadingOverlay.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('inputFile').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files[0]) loadUploadedFile(e.target.files[0]);
+      e.target.value = '';
+    });
+
+    const dropOverlay = document.getElementById('dropOverlay');
+    let dragCnt = 0;
+    window.addEventListener('dragenter', (e) => { e.preventDefault(); dragCnt++; dropOverlay.classList.remove('hidden'); dropOverlay.classList.add('flex'); });
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('dragleave', (e) => { e.preventDefault(); dragCnt = Math.max(0, dragCnt - 1); if (!dragCnt) { dropOverlay.classList.add('hidden'); dropOverlay.classList.remove('flex'); } });
+    window.addEventListener('drop', (e) => {
+      e.preventDefault(); dragCnt = 0;
+      dropOverlay.classList.add('hidden'); dropOverlay.classList.remove('flex');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadUploadedFile(e.dataTransfer.files[0]);
+    });
+
+    // Nhạc nền
+    const bgAudio = document.getElementById('bgMusicPlayer');
+    let musicList = [], musicIdx = 0, musicVol = 0.35, musicDucked = false;
+
+    function applyMusicVol() {
+      bgAudio.volume = musicDucked ? Math.min(0.15, musicVol * 0.35) : musicVol;
+      document.getElementById('musicVolVal').textContent = Math.round(bgAudio.volume * 100) + '%';
+    }
+    function updateMusicUI() {
+      const has = musicList.length > 0;
+      const playing = has && !bgAudio.paused;
+      document.getElementById('musicStatus').textContent = has ? `${musicList.length} bài` : 'Chưa chọn';
+      document.getElementById('btnMusicPlay').textContent = playing ? '⏸ Dừng' : '▶ Nhạc';
+      document.getElementById('btnMusicDuck').classList.toggle('pill-active', musicDucked);
+    }
+
+    document.getElementById('inputMusic').addEventListener('change', (e) => {
+      if (!e.target.files || !e.target.files.length) return;
+      musicList.forEach(x => { try { URL.revokeObjectURL(x.url); } catch (err) {} });
+      musicList = Array.from(e.target.files).map(f => ({ name: f.name, url: URL.createObjectURL(f) }));
+      musicIdx = 0;
+      bgAudio.src = musicList[0].url;
+      applyMusicVol();
+      bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      showToast(`🎸 Đã nạp ${musicList.length} bản nhạc nền!`);
+    });
+    document.getElementById('btnMusicPlay').addEventListener('click', () => {
+      if (!musicList.length) { showToast('Anh chọn file nhạc từ máy trước nhé!'); return; }
+      if (bgAudio.paused) bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+      else { bgAudio.pause(); updateMusicUI(); }
+    });
+    document.getElementById('btnMusicDuck').addEventListener('click', () => {
+      musicDucked = !musicDucked;
+      applyMusicVol(); updateMusicUI();
+      showToast(musicDucked ? '🎙️ Đã hạ nhạc êm 15% khi nói!' : '🔊 Đã khôi phục âm lượng nhạc!');
+    });
+    document.getElementById('musicVolSlider').addEventListener('input', (e) => {
+      musicVol = Number(e.target.value) / 100;
+      musicDucked = false; applyMusicVol(); updateMusicUI();
+    });
+    bgAudio.addEventListener('ended', () => {
+      if (!musicList.length) return;
+      musicIdx = (musicIdx + 1) % musicList.length;
+      bgAudio.src = musicList[musicIdx].url;
+      bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
+    });
+
+    function syncSavedPayload() {
+      document.getElementById('savedStatePayload').textContent = JSON.stringify(state);
+    }
+
+    document.getElementById('btnExportHtml').addEventListener('click', () => {
+      pausePlayback(true);
+      closeEditor();
+      closeCaptureModal();
+      syncSavedPayload();
+      const clone = document.documentElement.cloneNode(true);
+      const track = clone.querySelector('#scrollTrack');
+      if (track) track.style.transform = 'translate3d(0, 0px, 0)';
+      const svg = clone.querySelector('#drawSvgLayer');
+      if (svg) svg.innerHTML = '';
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'san-khau-chuc-mung-nam-moi-2027-v4-but-ve-chay-cham.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 Đã lưu file HTML V4 (giữ sẵn Logo, Hình nền, Banner & Bài)!');
+    });
+
+    // Phím tắt đầy đủ
+    window.addEventListener('keydown', (e) => {
+      const tg = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tg === 'input' || tg === 'textarea' || tg === 'select') return;
+      if (!editorModal.classList.contains('hidden')) return;
+
+      if (e.code === 'Space') { e.preventDefault(); if (isPlaying) pausePlayback(false); else startPlayback(); }
+      else if (e.key.toLowerCase() === 'h') { e.preventDefault(); setControlsHidden(!controlsHidden); }
+      else if (e.key.toLowerCase() === 'r') { e.preventDefault(); document.getElementById('btnRestart').click(); }
+      else if (e.key.toLowerCase() === 'l') { e.preventDefault(); toggleLive(); }
+      else if (e.key.toLowerCase() === 'p') { e.preventDefault(); captureStagePng(); }
+      else if (e.key.toLowerCase() === 'm') { e.preventDefault(); document.getElementById('btnMusicPlay').click(); }
+      else if (e.key.toLowerCase() === 'd') { e.preventDefault(); document.getElementById('btnMusicDuck').click(); }
+      else if (e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('btnFullscreen').click(); }
+      else if (e.key === '+' || e.key === '=') { e.preventDefault(); applyFontSize(state.fontSize + 2); }
+      else if (e.key === '-' || e.key === '_') { e.preventDefault(); applyFontSize(state.fontSize - 2); }
+      else if (e.key === '[') { e.preventDefault(); applySpeedPx(state.speedPx - 2); }
+      else if (e.key === ']') { e.preventDefault(); applySpeedPx(state.speedPx + 2); }
+      else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undoStroke(); }
+      else if (e.key === 'Escape' && activeTool !== 'cursor') { setDrawTool('cursor'); showToast('👆 Đã về chế độ Cuộn / Bấm'); }
+    });
+
+    window.addEventListener('resize', () => {
+      resizeFestiveCanvas();
+      resizeLaserCanvas();
+      recalcBounds(isPlaying);
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    window.addEventListener('load', () => {
+      try {
+        const raw = document.getElementById('savedStatePayload').textContent.trim();
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+
+      applyBgPreset(state.bgPreset);
+      applyBgBrightness(state.bgBrightness);
+      applyGlassAlpha(state.glassAlpha);
+      document.getElementById('chkFestiveFx').checked = state.festiveFx;
+      applyFontSize(state.fontSize);
+      applyAlign(state.align);
+      applySpeedPx(state.speedPx);
+      document.getElementById('chkAutoLoop').checked = state.autoLoop;
+      setDrawPauseMode(Boolean(state.pauseOnDraw), true);
+
+      applyLogoSize(state.logoSize);
+      applyLogoShape(state.logoShape);
+      if (state.customLogoDataUrl) applyCustomLogo(state.customLogoDataUrl);
+      if (state.customBgImageDataUrl) applyCustomBgImageData(state.customBgImageDataUrl);
+
+      document.getElementById('inCaption1').value = state.caption1 || '';
+      document.getElementById('inCaption2').value = state.caption2 || '';
+      document.getElementById('captionLine1').textContent = state.caption1 || '';
+      document.getElementById('captionLine2').textContent = state.caption2 || '';
+      document.getElementById('chkShowCaption').checked = state.showCaption;
+      document.getElementById('emblemCaption').classList.toggle('hidden', !state.showCaption);
+      document.getElementById('chkShowNewYearBadge').checked = state.showNewYearBadge;
+      document.getElementById('newYearBadge').classList.toggle('hidden', !state.showNewYearBadge);
+
+      applyBannersUI();
+      applyMusicVol();
+      updateMusicUI();
+      resizeFestiveCanvas();
+      resizeLaserCanvas();
+      renderDocument();
+      requestAnimationFrame(festiveAnimLoop);
+    });
+  </script>
+</body>
+</html>
