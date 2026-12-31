@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mật Mã Cuộc Đời — Sân Khấu Chữ Chạy Thiên Hà Siêu Mượt V2 (GPU 16:9)</title>
+  <title>Mật Mã Cuộc Đời — Sân Khấu Chúc Mừng Năm Mới 2027 Phát Sáng (Đổi Logo &amp; Hình Nền Tự Do)</title>
 
   <!-- Tải Tailwind CSS, PDF.js, Mammoth.js và Font tiếng Việt sắc nét -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,12 +29,13 @@
   <style>
     :root {
       --reader-font-size: 32px;
-      --reader-line-height: 1.65;
+      --reader-line-height: 1.66;
       --reader-gap: 22px;
-      --glass-alpha: 0.62;
+      --glass-alpha: 0.56;
+      --bg-brightness: 1;
       --text-color: #ffffff;
-      --title-color: #ffffff;
-      --logo-size: 196px;
+      --title-color: #fef08a;
+      --logo-size: 204px;
     }
 
     * { box-sizing: border-box; }
@@ -46,48 +47,57 @@
       padding: 0;
       overflow: hidden;
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: #050c24;
+      background-color: #12040a;
       color: #ffffff;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     /* ============================================================
-       1. PHÔNG NỀN THIÊN HÀ ĐẸP SÂU (KHÔNG DÙNG BLUR ĐỘNG GÂY GIẬT)
+       1. 4 PHÔNG NỀN CHÚC MỪNG NĂM MỚI PHÁT SÁNG RỰC RỠ (HOẶC HÌNH NỀN RIÊNG CỦA ANH)
        ============================================================ */
     #bgBackdrop {
       position: fixed;
       inset: 0;
       z-index: 0;
+      /* Mặc định: Đêm Giao Thừa Pháo Hoa Phát Sáng Rực Rỡ (Vàng Kim • Đỏ Hồng • Xanh Đêm Sâu) */
+      background:
+        radial-gradient(ellipse 75% 55% at 18% 18%, rgba(250, 204, 21, 0.34) 0%, rgba(217, 119, 6, 0.14) 40%, transparent 72%),
+        radial-gradient(ellipse 80% 58% at 84% 20%, rgba(244, 63, 94, 0.34) 0%, rgba(190, 24, 93, 0.14) 42%, transparent 72%),
+        radial-gradient(ellipse 90% 56% at 50% 98%, rgba(234, 88, 12, 0.58) 0%, rgba(185, 28, 28, 0.42) 38%, transparent 74%),
+        radial-gradient(ellipse 70% 50% at 16% 88%, rgba(245, 158, 11, 0.48) 0%, transparent 70%),
+        linear-gradient(180deg, #0b112c 0%, #1c1036 38%, #470d25 74%, #741016 100%);
+      transition: background 0.5s ease;
+    }
+
+    /* Nền 2: Đỏ Son Hoàng Kim Chúc Tết (Rất sáng, ấm áp, sang trọng) */
+    body.bg-tet-gold #bgBackdrop {
+      background:
+        radial-gradient(ellipse 75% 55% at 50% 12%, rgba(254, 240, 138, 0.42) 0%, rgba(245, 158, 11, 0.22) 40%, transparent 72%),
+        radial-gradient(ellipse 80% 58% at 18% 92%, rgba(250, 204, 21, 0.52) 0%, transparent 70%),
+        radial-gradient(ellipse 78% 55% at 85% 90%, rgba(239, 68, 68, 0.55) 0%, transparent 72%),
+        linear-gradient(180deg, #5c060c 0%, #8e0c14 45%, #a81515 78%, #63080b 100%);
+    }
+
+    /* Nền 3: Hào Quang Vàng Tài Lộc (Phát sáng lộng lẫy nền đen vàng) */
+    body.bg-lux-gold #bgBackdrop {
+      background:
+        radial-gradient(ellipse 72% 52% at 20% 24%, rgba(254, 240, 138, 0.36) 0%, transparent 68%),
+        radial-gradient(ellipse 85% 60% at 75% 95%, rgba(245, 158, 11, 0.58) 0%, rgba(180, 83, 9, 0.26) 44%, transparent 74%),
+        radial-gradient(ellipse 75% 50% at 25% 95%, rgba(217, 119, 6, 0.45) 0%, transparent 72%),
+        linear-gradient(180deg, #090b14 0%, #17131e 42%, #2c1b0e 78%, #472508 100%);
+    }
+
+    /* Nền 4: Tinh Vân Xanh Đỏ (Cổ điển) */
+    body.bg-nebula #bgBackdrop {
       background:
         radial-gradient(ellipse 85% 58% at 22% 96%, rgba(190, 24, 93, 0.72) 0%, rgba(127, 15, 58, 0.38) 38%, transparent 72%),
         radial-gradient(ellipse 75% 48% at 72% 100%, rgba(153, 27, 27, 0.62) 0%, rgba(92, 14, 42, 0.3) 42%, transparent 74%),
         radial-gradient(ellipse 65% 55% at 18% 22%, rgba(22, 62, 138, 0.48) 0%, transparent 70%),
         linear-gradient(180deg, #040d26 0%, #071940 38%, #161842 66%, #3f0e2a 88%, #5f0b1d 100%);
-      transition: background 0.5s ease;
     }
 
-    body.bg-royal-gold #bgBackdrop {
-      background:
-        radial-gradient(ellipse 85% 55% at 30% 100%, rgba(217, 119, 6, 0.52) 0%, rgba(120, 53, 15, 0.32) 45%, transparent 76%),
-        radial-gradient(ellipse 70% 50% at 80% 90%, rgba(180, 83, 9, 0.44) 0%, transparent 72%),
-        linear-gradient(180deg, #070b18 0%, #0f172a 42%, #1e1b2e 74%, #3d2110 100%);
-    }
-
-    body.bg-lotus-red #bgBackdrop {
-      background:
-        radial-gradient(ellipse 85% 60% at 20% 95%, rgba(220, 38, 38, 0.55) 0%, transparent 72%),
-        radial-gradient(ellipse 75% 50% at 82% 88%, rgba(217, 119, 6, 0.42) 0%, transparent 70%),
-        linear-gradient(180deg, #1d060a 0%, #3b0a14 45%, #5c0f1b 78%, #34080e 100%);
-    }
-
-    body.bg-jade-calm #bgBackdrop {
-      background:
-        radial-gradient(ellipse 80% 55% at 24% 96%, rgba(16, 185, 129, 0.45) 0%, transparent 72%),
-        radial-gradient(ellipse 75% 50% at 78% 92%, rgba(245, 158, 11, 0.32) 0%, transparent 70%),
-        linear-gradient(180deg, #041317 0%, #072226 46%, #0c3130 78%, #071f1d 100%);
-    }
-
+    /* Hình nền hoặc Video nền riêng của anh */
     #customBgVideo, #customBgImage {
       position: fixed;
       inset: 0;
@@ -96,9 +106,11 @@
       object-fit: cover;
       z-index: 1;
       pointer-events: none;
+      filter: brightness(var(--bg-brightness));
     }
 
-    #cosmicCanvas {
+    /* Lớp Canvas pháo hoa & hạt ánh sáng phát sáng lấp lánh (vẽ bằng sprite siêu nhẹ 0% giật) */
+    #festiveCanvas {
       position: fixed;
       inset: 0;
       width: 100%;
@@ -108,7 +120,7 @@
     }
 
     /* ============================================================
-       2. BỐ CỤC CHÍNH 16:9 SIÊU THOÁNG (TRÁI: HUY HIỆU • PHẢI: KHUNG KÍNH VIỀN VÀNG)
+       2. BỐ CỤC CHÍNH 16:9 (TRÁI: LOGO + CHÚC MỪNG NĂM MỚI • PHẢI: KHUNG KÍNH VIỀN VÀNG)
        ============================================================ */
     #broadcastStage {
       position: relative;
@@ -117,19 +129,37 @@
       height: 100%;
       display: flex;
       align-items: stretch;
-      padding: clamp(18px, 3vh, 34px) clamp(18px, 2.8vw, 44px);
-      gap: clamp(18px, 2.6vw, 38px);
+      padding: clamp(16px, 2.8vh, 32px) clamp(16px, 2.8vw, 42px);
+      gap: clamp(16px, 2.5vw, 36px);
     }
 
     #leftBrandRail {
-      width: clamp(170px, 20vw, 275px);
+      width: clamp(185px, 21vw, 290px);
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      padding-top: clamp(24px, 6.5vh, 72px);
+      padding-top: clamp(16px, 4.5vh, 52px);
       position: relative;
+    }
+
+    /* Vòng hào quang phát sáng ấm sau Logo */
+    #emblemWrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    #emblemWrapper::before {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.48) 0%, rgba(245, 158, 11, 0.18) 48%, transparent 72%);
+      pointer-events: none;
     }
 
     #emblemBox {
@@ -139,24 +169,84 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 10px 26px rgba(250, 204, 21, 0.35)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+      transition: transform 0.2s ease, width 0.2s ease, height 0.2s ease;
+    }
+
+    #emblemWrapper:hover #emblemBox {
+      transform: scale(1.03);
     }
 
     #emblemCustomImg {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       border-radius: 9999px;
+      border: 3px solid #fde047;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.45);
+    }
+    #emblemCustomImg.shape-rounded {
+      border-radius: 24px;
+      object-fit: contain;
+      background: rgba(0, 0, 0, 0.25);
+    }
+    #emblemCustomImg.shape-free {
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      object-fit: contain;
+    }
+
+    /* Nhãn gợi ý đổi logo khi rê chuột (chỉ hiện lúc bảng điều khiển đang mở) */
+    #logoHoverBadge {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(155, 28, 28, 0.94);
+      border: 1.5px solid #fde047;
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    body:not(.controls-clean-mode) #emblemWrapper:hover #logoHoverBadge {
+      opacity: 1;
     }
 
     #emblemCaption {
-      margin-top: 14px;
+      margin-top: 16px;
       text-align: center;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Huy hiệu Chúc Mừng Năm Mới 2027 phát sáng dưới Logo */
+    #newYearBadge {
+      margin-top: 18px;
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.78) 0%, rgba(180, 83, 9, 0.72) 100%);
+      border: 1.5px solid rgba(254, 240, 138, 0.9);
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      text-align: center;
+      width: 100%;
+      max-width: 245px;
+    }
+
+    .gold-shimmer-text {
+      background: linear-gradient(90deg, #fef9c3 0%, #facc15 45%, #ffffff 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(234, 179, 8, 0.45));
     }
 
     /* ============================================================
-       3. KHUNG KÍNH TRONG SUỐT VIỀN VÀNG KÉP Á ĐÔNG (TỐI ƯU GPU 0% RUNG GIẬT)
+       3. KHUNG KÍNH VIỀN VÀNG KÉP Á ĐÔNG PHÁT SÁNG (TỐI ƯU GPU 0% GIẬT)
        ============================================================ */
     #glassFrameOuter {
       flex: 1;
@@ -165,13 +255,14 @@
       position: relative;
       padding: 12px;
       display: flex;
+      filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.22));
     }
 
     #glassFrameOuter::before {
       content: "";
       position: absolute;
       inset: 0;
-      border: 1.5px solid rgba(232, 200, 122, 0.9);
+      border: 2px solid rgba(253, 224, 71, 0.95);
       pointer-events: none;
     }
 
@@ -179,14 +270,14 @@
       content: "";
       position: absolute;
       inset: 6px;
-      border: 1px solid rgba(232, 200, 122, 0.52);
+      border: 1px solid rgba(254, 240, 138, 0.58);
       pointer-events: none;
     }
 
     .corner-ornament {
       position: absolute;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       pointer-events: none;
       z-index: 20;
     }
@@ -195,7 +286,6 @@
     .corner-bl { bottom: -4px; left: -4px; transform: scaleY(-1); }
     .corner-br { bottom: -4px; right: -4px; transform: scale(-1, -1); }
 
-    /* Tấm kính tint trong suốt nhẹ tênh GPU (KHÔNG dùng backdrop-filter đè lên canvas động!) */
     #glassPanel {
       flex: 1;
       min-width: 0;
@@ -204,19 +294,18 @@
       overflow: hidden;
       background: linear-gradient(
         180deg,
-        rgba(38, 44, 62, var(--glass-alpha)) 0%,
-        rgba(56, 60, 76, var(--glass-alpha)) 50%,
-        rgba(46, 36, 54, var(--glass-alpha)) 100%
+        rgba(34, 18, 28, var(--glass-alpha)) 0%,
+        rgba(48, 22, 34, var(--glass-alpha)) 50%,
+        rgba(36, 14, 20, var(--glass-alpha)) 100%
       );
       box-shadow:
-        inset 0 0 48px rgba(6, 10, 24, 0.34),
-        0 18px 48px rgba(0, 0, 0, 0.44);
+        inset 0 0 48px rgba(250, 204, 21, 0.14),
+        0 18px 48px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
       contain: strict;
     }
 
-    /* Vùng cuộn chữ tách lớp GPU độc lập hoàn toàn (KHÔNG dùng mask-image gây giật lại texture!) */
     #scrollViewport {
       flex: 1;
       min-height: 0;
@@ -228,7 +317,6 @@
     }
     #scrollViewport:active { cursor: grabbing; }
 
-    /* Thanh mờ viền trên/dưới cực nhẹ tĩnh trên GPU giúp chữ vào/ra êm ái mà không ép vẽ lại chữ */
     .edge-soft-top, .edge-soft-bottom {
       position: absolute;
       left: 0;
@@ -239,14 +327,14 @@
     }
     .edge-soft-top {
       top: 0;
-      background: linear-gradient(to bottom, rgba(16, 22, 38, 0.58) 0%, rgba(16, 22, 38, 0) 100%);
+      background: linear-gradient(to bottom, rgba(24, 10, 18, 0.62) 0%, rgba(24, 10, 18, 0) 100%);
     }
     .edge-soft-bottom {
       bottom: 0;
-      background: linear-gradient(to top, rgba(28, 16, 30, 0.58) 0%, rgba(28, 16, 30, 0) 100%);
+      background: linear-gradient(to top, rgba(32, 10, 16, 0.62) 0%, rgba(32, 10, 16, 0) 100%);
     }
 
-    /* Đường chạy chữ chạy hoàn toàn bằng Web Animations API trên luồng GPU Compositor */
+    /* Đường chạy chữ chạy thuần GPU Compositor Thread (Web Animations API) */
     #scrollTrack {
       will-change: transform;
       backface-visibility: hidden;
@@ -256,18 +344,17 @@
       contain: layout style;
     }
 
-    /* Định dạng văn bản sạch nét, bóng nhẹ cố định (tối ưu raster 1 lần trên GPU) */
-    .cosmos-doc {
+    .festive-doc {
       color: var(--text-color);
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
     }
 
-    .cosmos-doc.align-center {
+    .festive-doc.align-center {
       text-align: center;
     }
 
-    .cosmos-doc .doc-main-title {
-      font-size: calc(var(--reader-font-size) * 1.12);
+    .festive-doc .doc-main-title {
+      font-size: calc(var(--reader-font-size) * 1.14);
       line-height: 1.44;
       font-weight: 900;
       color: var(--title-color);
@@ -277,19 +364,19 @@
       overflow-wrap: break-word;
     }
 
-    .cosmos-doc .doc-section-title {
+    .festive-doc .doc-section-title {
       font-size: calc(var(--reader-font-size) * 1.08);
       line-height: 1.44;
       font-weight: 900;
-      color: #fde68a;
+      color: #fde047;
       margin-top: calc(var(--reader-gap) * 1.75);
       margin-bottom: calc(var(--reader-gap) * 0.9);
       letter-spacing: 0.012em;
       overflow-wrap: break-word;
     }
-    .cosmos-doc .doc-section-title:first-child { margin-top: 0; }
+    .festive-doc .doc-section-title:first-child { margin-top: 0; }
 
-    .cosmos-doc .doc-p {
+    .festive-doc .doc-p {
       font-size: var(--reader-font-size);
       line-height: var(--reader-line-height);
       margin-bottom: var(--reader-gap);
@@ -298,14 +385,14 @@
       overflow-wrap: break-word;
     }
 
-    .cosmos-doc .doc-p strong,
-    .cosmos-doc .doc-bullet strong,
-    .cosmos-doc .doc-highlight strong {
-      color: #fef08a;
+    .festive-doc .doc-p strong,
+    .festive-doc .doc-bullet strong,
+    .festive-doc .doc-highlight strong {
+      color: #fde047;
       font-weight: 900;
     }
 
-    .cosmos-doc .doc-bullet {
+    .festive-doc .doc-bullet {
       font-size: var(--reader-font-size);
       line-height: var(--reader-line-height);
       margin-bottom: calc(var(--reader-gap) * 0.85);
@@ -314,43 +401,31 @@
       font-weight: 700;
       overflow-wrap: break-word;
     }
-    .cosmos-doc .doc-bullet::before {
-      content: "•";
+    .festive-doc .doc-bullet::before {
+      content: "✦";
       position: absolute;
-      left: 0.15em;
+      left: 0.05em;
       color: #fde047;
       font-weight: 900;
     }
 
-    .cosmos-doc .doc-highlight {
+    .festive-doc .doc-highlight {
       font-size: var(--reader-font-size);
       line-height: var(--reader-line-height);
-      margin: calc(var(--reader-gap) * 1.1) 0;
+      margin: calc(var(--reader-gap) * 1.15) 0;
       padding: 16px 22px;
       border-radius: 14px;
-      background: rgba(12, 18, 36, 0.45);
-      border-left: 4px solid #facc15;
+      background: rgba(124, 17, 17, 0.45);
+      border-left: 4px solid #fde047;
       color: #fef9c3;
       font-weight: 800;
       overflow-wrap: break-word;
     }
 
-    .cosmos-doc .doc-verse {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: calc(var(--reader-font-size) * 1.06);
-      line-height: 1.8;
-      font-style: italic;
-      font-weight: 700;
-      text-align: center;
-      margin: calc(var(--reader-gap) * 1.2) auto;
-      padding: 14px 20px;
-      color: #fef9c3;
-    }
-
     .live-pill-glow {
       background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-      border: 1.5px solid rgba(254, 240, 138, 0.9);
-      box-shadow: 0 4px 14px rgba(220, 38, 38, 0.55);
+      border: 1.5px solid rgba(254, 240, 138, 0.95);
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.65);
     }
 
     /* ============================================================
@@ -360,13 +435,13 @@
       position: fixed;
       left: 16px;
       bottom: 16px;
-      width: 312px;
+      width: 324px;
       max-height: calc(100vh - 32px);
       z-index: 60;
-      background: rgba(14, 18, 30, 0.95);
-      border: 1.5px solid rgba(226, 192, 116, 0.72);
+      background: rgba(20, 12, 18, 0.95);
+      border: 1.5px solid rgba(253, 224, 71, 0.78);
       border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.72);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -400,7 +475,7 @@
 
     .slim-scroll::-webkit-scrollbar { width: 5px; }
     .slim-scroll::-webkit-scrollbar-thumb {
-      background: rgba(232, 200, 122, 0.45);
+      background: rgba(253, 224, 71, 0.48);
       border-radius: 999px;
     }
 
@@ -414,14 +489,16 @@
         width: 100%;
         padding-top: 4px;
         flex-direction: row;
+        flex-wrap: wrap;
         justify-content: center;
-        gap: 14px;
+        gap: 12px;
       }
       #emblemBox {
         width: 78px !important;
         height: 78px !important;
       }
       #emblemCaption { margin-top: 0; text-align: left; }
+      #newYearBadge { margin-top: 0; max-width: 210px; padding: 6px 12px; }
       #floatingControls {
         left: 10px;
         right: 10px;
@@ -437,120 +514,132 @@
   <!-- Nhạc nền Guitar riêng từ máy tính -->
   <audio id="bgMusicPlayer" preload="auto"></audio>
 
-  <!-- Phông nền Thiên Hà + Video/Ảnh tùy chọn + Canvas hạt sao vẽ sẵn siêu nhẹ -->
+  <!-- Phông nền Năm Mới Phát Sáng + Video/Ảnh nền riêng của anh + Canvas Pháo Hoa & Bụi Vàng -->
   <div id="bgBackdrop"></div>
   <video id="customBgVideo" class="hidden" autoplay loop muted playsinline></video>
-  <img id="customBgImage" class="hidden" alt="Nền tùy chọn" />
-  <canvas id="cosmicCanvas"></canvas>
+  <img id="customBgImage" class="hidden" alt="Hình nền riêng" />
+  <canvas id="festiveCanvas"></canvas>
 
   <!-- Lớp kéo thả file PDF / Word / TXT -->
   <div id="dropOverlay" class="hidden fixed inset-0 z-[120] bg-black/80 items-center justify-center p-6 pointer-events-none">
-    <div class="max-w-lg w-full rounded-3xl border-4 border-dashed border-amber-300 bg-[#0d1326]/95 p-9 text-center space-y-3 shadow-2xl">
-      <div class="text-5xl">✨</div>
-      <h2 class="font-serif text-2xl font-black text-amber-300">Thả File PDF, Word Hoặc TXT Vào Đây</h2>
-      <p class="text-sm text-amber-100 font-semibold">Tự bóc sạch chữ và chạy mượt GPU 0% rung giật!</p>
+    <div class="max-w-lg w-full rounded-3xl border-4 border-dashed border-yellow-300 bg-[#1c0b12]/95 p-9 text-center space-y-3 shadow-2xl">
+      <div class="text-5xl">🎆</div>
+      <h2 class="font-serif text-2xl font-black text-yellow-300">Thả File PDF, Word Hoặc TXT Vào Đây</h2>
+      <p class="text-sm text-amber-100 font-semibold">Tự bóc sạch chữ và chạy mượt GPU đón Năm Mới 2027!</p>
     </div>
   </div>
 
   <!-- ============================================================
-       SÂN KHẤU CHÍNH 16:9 SIÊU MƯỢT
+       SÂN KHẤU CHÚC MỪNG NĂM MỚI 2027 PHÁT SÁNG (CHUẨN 16:9)
        ============================================================ -->
   <div id="broadcastStage">
 
-    <!-- BÊN TRÁI: HUY HIỆU TRÒN SANG TRỌNG -->
+    <!-- BÊN TRÁI: LOGO RIÊNG / MẶC ĐỊNH + HUY HIỆU CHÚC MỪNG NĂM MỚI 2027 -->
     <aside id="leftBrandRail">
-      <div id="liveBadge" class="hidden mb-4 live-pill-glow px-3.5 py-1 rounded-full items-center gap-2 text-xs font-black tracking-wider uppercase">
+      <div id="liveBadge" class="hidden mb-3 live-pill-glow px-3.5 py-1 rounded-full items-center gap-2 text-xs font-black tracking-wider uppercase">
         <span class="w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
         <span>TRỰC TIẾP</span>
         <span id="liveClock" class="font-mono text-yellow-200">00:00</span>
       </div>
 
-      <div id="emblemBox">
-        <svg id="emblemDefaultSvg" viewBox="0 0 260 260" class="w-full h-full select-none" aria-label="Huy hiệu Mật Mã Cuộc Đời">
-          <defs>
-            <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fef08a" />
-              <stop offset="35%" stop-color="#d97706" />
-              <stop offset="70%" stop-color="#fde047" />
-              <stop offset="100%" stop-color="#92400e" />
-            </linearGradient>
-            <radialGradient id="crimsonMedallion" cx="45%" cy="38%" r="65%">
-              <stop offset="0%" stop-color="#a8181c" />
-              <stop offset="65%" stop-color="#7c0e13" />
-              <stop offset="100%" stop-color="#45070a" />
-            </radialGradient>
-            <linearGradient id="lotusPink" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#fde2e4" />
-              <stop offset="55%" stop-color="#f472b6" />
-              <stop offset="100%" stop-color="#be185d" />
-            </linearGradient>
-          </defs>
+      <!-- Bấm trực tiếp vào Logo cũng mở ngay cửa sổ chọn Logo mới của anh -->
+      <div id="emblemWrapper" title="Bấm vào đây để đổi Logo của anh">
+        <div id="emblemBox">
+          <svg id="emblemDefaultSvg" viewBox="0 0 260 260" class="w-full h-full select-none" aria-label="Huy hiệu Mật Mã Cuộc Đời">
+            <defs>
+              <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="35%" stop-color="#f59e0b" />
+                <stop offset="70%" stop-color="#fde047" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+              <radialGradient id="crimsonMedallion" cx="45%" cy="35%" r="68%">
+                <stop offset="0%" stop-color="#dc2626" />
+                <stop offset="58%" stop-color="#991b1b" />
+                <stop offset="100%" stop-color="#450a0a" />
+              </radialGradient>
+              <linearGradient id="lotusPink" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef9c3" />
+                <stop offset="50%" stop-color="#facc15" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+            </defs>
 
-          <circle cx="130" cy="122" r="106" fill="url(#goldRing)" />
-          <circle cx="130" cy="122" r="99" fill="#0d2b22" stroke="#fef08a" stroke-width="1.5" />
-          <circle cx="130" cy="122" r="91" fill="url(#crimsonMedallion)" stroke="url(#goldRing)" stroke-width="3" />
-          <circle cx="130" cy="122" r="85" fill="none" stroke="rgba(254,240,138,0.45)" stroke-width="1" stroke-dasharray="3 4" />
+            <circle cx="130" cy="122" r="106" fill="url(#goldRing)" />
+            <circle cx="130" cy="122" r="99" fill="#3a070b" stroke="#fef08a" stroke-width="1.8" />
+            <circle cx="130" cy="122" r="91" fill="url(#crimsonMedallion)" stroke="url(#goldRing)" stroke-width="3" />
+            <circle cx="130" cy="122" r="84" fill="none" stroke="rgba(254,240,138,0.55)" stroke-width="1.2" stroke-dasharray="3 4" />
 
-          <text x="130" y="88" text-anchor="middle" fill="#fef08a" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700" letter-spacing="1">Mật Mã</text>
-          <text x="130" y="130" text-anchor="middle" fill="#fde047" font-family="Playfair Display, Georgia, serif" font-size="31" font-weight="900">Cuộc Đời</text>
-          <text x="130" y="156" text-anchor="middle" fill="#fde68a" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6">NGŨ HÀNH • SỐ HỌC</text>
+            <text x="130" y="88" text-anchor="middle" fill="#fef9c3" font-family="Playfair Display, Georgia, serif" font-size="18" font-weight="700" letter-spacing="1">Mật Mã</text>
+            <text x="130" y="130" text-anchor="middle" fill="#fde047" font-family="Playfair Display, Georgia, serif" font-size="31" font-weight="900">Cuộc Đời</text>
+            <text x="130" y="156" text-anchor="middle" fill="#fef08a" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="800" letter-spacing="1.6">XUÂN ĐINH MÙI 2027</text>
 
-          <g transform="translate(106, 206)">
-            <circle r="31" fill="url(#goldRing)" />
-            <circle r="27" fill="#5e0b10" stroke="#fef08a" stroke-width="1.2" />
-            <circle r="21" fill="#ffffff" />
-            <path d="M 0 -21 A 21 21 0 0 1 0 21 A 10.5 10.5 0 0 1 0 0 A 10.5 10.5 0 0 0 0 -21 Z" fill="#8b0e14" />
-            <circle cx="0" cy="-10.5" r="3.4" fill="#8b0e14" />
-            <circle cx="0" cy="10.5" r="3.4" fill="#ffffff" />
-          </g>
+            <g transform="translate(106, 206)">
+              <circle r="31" fill="url(#goldRing)" />
+              <circle r="27" fill="#5e0b10" stroke="#fef08a" stroke-width="1.2" />
+              <circle r="21" fill="#ffffff" />
+              <path d="M 0 -21 A 21 21 0 0 1 0 21 A 10.5 10.5 0 0 1 0 0 A 10.5 10.5 0 0 0 0 -21 Z" fill="#991b1b" />
+              <circle cx="0" cy="-10.5" r="3.4" fill="#991b1b" />
+              <circle cx="0" cy="10.5" r="3.4" fill="#ffffff" />
+            </g>
 
-          <g transform="translate(54, 184) scale(0.88)">
-            <ellipse cx="0" cy="-16" rx="8" ry="18" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
-            <ellipse cx="-14" cy="-8" rx="8" ry="16" transform="rotate(-42 -14 -8)" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
-            <ellipse cx="14" cy="-8" rx="8" ry="16" transform="rotate(42 14 -8)" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
-            <ellipse cx="-16" cy="8" rx="7" ry="14" transform="rotate(-78 -16 8)" fill="#f9a8d4" stroke="#fef08a" stroke-width="0.7" />
-            <ellipse cx="16" cy="8" rx="7" ry="14" transform="rotate(78 16 8)" fill="#f9a8d4" stroke="#fef08a" stroke-width="0.7" />
-            <circle cx="0" cy="0" r="6" fill="#fde047" />
-          </g>
+            <!-- Hoa mai vàng phát sáng trái & phải -->
+            <g transform="translate(54, 184) scale(0.92)">
+              <ellipse cx="0" cy="-14" rx="7" ry="15" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <ellipse cx="-13" cy="-5" rx="7" ry="14" transform="rotate(-68 -13 -5)" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <ellipse cx="13" cy="-5" rx="7" ry="14" transform="rotate(68 13 -5)" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <ellipse cx="-9" cy="11" rx="7" ry="14" transform="rotate(-140 -9 11)" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <ellipse cx="9" cy="11" rx="7" ry="14" transform="rotate(140 9 11)" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <circle cx="0" cy="0" r="5.5" fill="#dc2626" stroke="#fef9c3" stroke-width="1" />
+            </g>
 
-          <g transform="translate(158, 214) scale(0.76)">
-            <ellipse cx="0" cy="-16" rx="8" ry="18" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
-            <ellipse cx="-14" cy="-8" rx="8" ry="16" transform="rotate(-42 -14 -8)" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
-            <ellipse cx="14" cy="-8" rx="8" ry="16" transform="rotate(42 14 -8)" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="0.8" />
-            <ellipse cx="-16" cy="8" rx="7" ry="14" transform="rotate(-78 -16 8)" fill="#f9a8d4" stroke="#fef08a" stroke-width="0.7" />
-            <ellipse cx="16" cy="8" rx="7" ry="14" transform="rotate(78 16 8)" fill="#f9a8d4" stroke="#fef08a" stroke-width="0.7" />
-            <circle cx="0" cy="0" r="6" fill="#fde047" />
-          </g>
-        </svg>
+            <g transform="translate(158, 214) scale(0.76)">
+              <ellipse cx="0" cy="-14" rx="7" ry="15" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <ellipse cx="-13" cy="-5" rx="7" ry="14" transform="rotate(-68 -13 -5)" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <ellipse cx="13" cy="-5" rx="7" ry="14" transform="rotate(68 13 -5)" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <ellipse cx="-9" cy="11" rx="7" ry="14" transform="rotate(-140 -9 11)" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <ellipse cx="9" cy="11" rx="7" ry="14" transform="rotate(140 9 11)" fill="url(#lotusPink)" stroke="#fef9c3" stroke-width="0.8" />
+              <circle cx="0" cy="0" r="5.5" fill="#dc2626" stroke="#fef9c3" stroke-width="1" />
+            </g>
+          </svg>
 
-        <img id="emblemCustomImg" src="" alt="Logo riêng" class="hidden" />
+          <img id="emblemCustomImg" src="" alt="Logo riêng của anh" class="hidden" />
+        </div>
+        <div id="logoHoverBadge">🏅 Bấm để đổi Logo mới</div>
       </div>
 
       <div id="emblemCaption" class="space-y-0.5">
-        <div class="text-sm font-extrabold text-amber-200 tracking-wide">Nguyễn Tuấn Anh</div>
-        <div class="text-xs font-semibold text-amber-100/80">matmacuocdoi.vn</div>
+        <div id="captionLine1" class="text-base font-black text-yellow-200 tracking-wide">Nguyễn Tuấn Anh</div>
+        <div id="captionLine2" class="text-xs font-bold text-amber-100/90">matmacuocdoi.vn</div>
+      </div>
+
+      <!-- Khung phát sáng Chúc Mừng Năm Mới 2027 -->
+      <div id="newYearBadge">
+        <div class="text-[11px] font-black tracking-[0.18em] text-yellow-100 uppercase">✨ CHÚC MỪNG NĂM MỚI ✨</div>
+        <div id="newYearMainText" class="font-serif text-2xl font-black gold-shimmer-text leading-tight mt-0.5">2027</div>
+        <div id="newYearSubText" class="text-[11px] font-extrabold text-amber-100 tracking-wide mt-0.5">AN KHANG • THỊNH VƯỢNG</div>
       </div>
     </aside>
 
-    <!-- BÊN PHẢI: KHUNG KÍNH VIỀN VÀNG Á ĐÔNG — CHỮ TRÔI THUẦN GPU SIÊU MƯỢT -->
+    <!-- BÊN PHẢI: KHUNG KÍNH VIỀN VÀNG Á ĐÔNG PHÁT SÁNG — CHỮ TRÔI THUẦN GPU SIÊU MƯỢT -->
     <section id="glassFrameOuter">
       <svg class="corner-ornament corner-tl" viewBox="0 0 32 32" fill="none">
-        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#f0cf7b" stroke-width="1.8" />
+        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#fde047" stroke-width="2" />
       </svg>
       <svg class="corner-ornament corner-tr" viewBox="0 0 32 32" fill="none">
-        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#f0cf7b" stroke-width="1.8" />
+        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#fde047" stroke-width="2" />
       </svg>
       <svg class="corner-ornament corner-bl" viewBox="0 0 32 32" fill="none">
-        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#f0cf7b" stroke-width="1.8" />
+        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#fde047" stroke-width="2" />
       </svg>
       <svg class="corner-ornament corner-br" viewBox="0 0 32 32" fill="none">
-        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#f0cf7b" stroke-width="1.8" />
+        <path d="M2 30V10H14V2H30M10 30V16H2V22H18V10H30" stroke="#fde047" stroke-width="2" />
       </svg>
 
       <div id="glassPanel">
         <div id="loadingOverlay" class="hidden absolute inset-0 z-30 bg-black/75 flex flex-col items-center justify-center gap-3 text-center p-6">
-          <div class="w-11 h-11 rounded-full border-4 border-amber-300 border-t-transparent animate-spin"></div>
-          <div id="loadingText" class="text-base font-extrabold text-amber-200">Đang bóc chữ tài liệu...</div>
+          <div class="w-11 h-11 rounded-full border-4 border-yellow-300 border-t-transparent animate-spin"></div>
+          <div id="loadingText" class="text-base font-extrabold text-yellow-200">Đang bóc chữ tài liệu...</div>
         </div>
 
         <div id="scrollViewport">
@@ -559,7 +648,7 @@
 
           <div id="scrollTrack">
             <div id="topSpacer" style="height: 220px;"></div>
-            <article id="docBody" class="cosmos-doc"></article>
+            <article id="docBody" class="festive-doc"></article>
             <div id="bottomSpacer" style="height: 360px;"></div>
           </div>
         </div>
@@ -568,28 +657,28 @@
   </div>
 
   <!-- Nút gọi lại bảng điều khiển siêu kín đáo -->
-  <button id="btnShowControls" type="button" class="hidden px-3.5 py-2 rounded-full bg-black/80 hover:bg-[#9b1c1c] text-amber-200 hover:text-white border border-amber-400/60 text-xs font-extrabold shadow-xl">
+  <button id="btnShowControls" type="button" class="hidden px-3.5 py-2 rounded-full bg-black/80 hover:bg-[#9b1c1c] text-yellow-200 hover:text-white border border-yellow-400/70 text-xs font-extrabold shadow-xl">
     🎛️ Điều khiển (H)
   </button>
 
   <!-- ============================================================
-       BẢNG ĐIỀU KHIỂN NỔI GỌN GÀNG (BẤM "🙈 Ẩn (H)" SẠCH 100%)
+       BẢNG ĐIỀU KHIỂN NỔI (NỔI BẬT ĐỔI LOGO & ĐỔI HÌNH NỀN CỦA ANH!)
        ============================================================ -->
   <aside id="floatingControls">
-    <div class="shrink-0 px-3.5 py-2.5 bg-gradient-to-r from-[#7c1111] to-[#9a3412] border-b border-amber-400/45 flex items-center justify-between gap-2">
-      <div class="text-xs font-black text-yellow-300 tracking-wide truncate">✨ THIÊN HÀ SIÊU MƯỢT V2 (GPU)</div>
+    <div class="shrink-0 px-3.5 py-2.5 bg-gradient-to-r from-[#8b0e14] to-[#b45309] border-b border-yellow-300/60 flex items-center justify-between gap-2">
+      <div class="text-xs font-black text-yellow-200 tracking-wide truncate">🎆 CHÚC MỪNG NĂM MỚI 2027 (V3)</div>
       <div class="flex items-center gap-1">
         <button id="btnFullscreen" type="button" class="px-2 py-1 rounded-lg bg-black/35 hover:bg-black/65 text-white text-[11px] font-bold" title="Toàn màn hình (F)">⛶</button>
-        <button id="btnHideControls" type="button" class="px-2.5 py-1 rounded-lg bg-black/45 hover:bg-black/80 border border-yellow-300/70 text-yellow-200 text-[11px] font-black" title="Ẩn sạch bảng để quay 16:9 (Phím H)">🙈 Ẩn (H)</button>
+        <button id="btnHideControls" type="button" class="px-2.5 py-1 rounded-lg bg-black/45 hover:bg-black/80 border border-yellow-300/80 text-yellow-200 text-[11px] font-black" title="Ẩn sạch bảng để quay 16:9 (Phím H)">🙈 Ẩn (H)</button>
       </div>
     </div>
 
     <div class="flex-1 overflow-y-auto slim-scroll p-3 space-y-3 text-xs">
 
-      <!-- 1. PHÁT / DỪNG / TỐC ĐỘ GPU -->
+      <!-- 1. CHẠY CHỮ GPU SIÊU MƯỢT -->
       <div class="rounded-xl bg-white/5 border border-emerald-400/55 p-2.5 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="font-black text-emerald-300 uppercase">1. Chạy Chữ GPU (Space)</span>
+          <span class="font-black text-emerald-300 uppercase">1. Chạy Chữ Siêu Mượt (Space)</span>
           <span class="font-mono font-bold text-yellow-300"><span id="elapsedLabel">00:00</span> / <span id="totalLabel">04:30</span></span>
         </div>
 
@@ -613,18 +702,105 @@
             <button type="button" class="spd-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-[11px]" data-px="60">Nhanh</button>
             <button type="button" class="spd-btn py-1 rounded-lg bg-white/10 hover:bg-white/20 font-bold text-[11px]" data-px="85">Rất nhanh</button>
           </div>
-          <input id="speedSlider" type="range" min="18" max="120" step="2" value="42" class="w-full accent-amber-400 cursor-pointer" />
+          <input id="speedSlider" type="range" min="18" max="120" step="2" value="42" class="w-full accent-yellow-400 cursor-pointer" />
         </div>
 
         <label class="flex items-center gap-2 font-bold text-gray-200 cursor-pointer pt-0.5">
-          <input id="chkAutoLoop" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
+          <input id="chkAutoLoop" type="checkbox" checked class="w-4 h-4 accent-yellow-400" />
           <span>🔁 Chạy hết tự lặp lại từ đầu</span>
         </label>
       </div>
 
-      <!-- 2. NẠP BÀI MỚI -->
-      <div class="rounded-xl bg-amber-500/15 border border-amber-400/60 p-2.5 space-y-2">
-        <div class="font-black text-yellow-300 uppercase">2. Nội Dung Chạy</div>
+      <!-- 2. ĐỔI LOGO MỚI CỦA ANH (NỔI BẬT RÕ RÀNG!) -->
+      <div class="rounded-xl bg-amber-500/15 border-2 border-yellow-400/75 p-2.5 space-y-2 shadow">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-yellow-300 uppercase">2. Đổi Logo Mới Của Anh</span>
+          <button id="btnResetLogo" type="button" class="px-2 py-0.5 rounded bg-black/40 hover:bg-red-700 text-[10px] font-bold text-amber-200">↺ Mặc định</button>
+        </div>
+
+        <label class="w-full cursor-pointer py-2.5 px-3 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-400 hover:from-yellow-300 hover:to-amber-300 text-[#450a0a] font-black text-xs shadow-lg flex items-center justify-center gap-1.5 transition">
+          <span>🏅</span><span>ĐỔI LOGO MỚI TỪ MÁY TÍNH</span>
+          <input id="inputCustomLogo" type="file" accept="image/*" class="hidden" />
+        </label>
+
+        <!-- Chọn dáng khung Logo & cỡ Logo -->
+        <div class="grid grid-cols-3 gap-1">
+          <button type="button" class="logo-shape-btn pill-active py-1 rounded-lg border border-white/20 text-[11px] font-bold" data-shape="circle">⭕ Tròn</button>
+          <button type="button" class="logo-shape-btn py-1 rounded-lg border border-white/20 bg-white/5 text-[11px] font-bold" data-shape="rounded">🔲 Bo góc</button>
+          <button type="button" class="logo-shape-btn py-1 rounded-lg border border-white/20 bg-white/5 text-[11px] font-bold" data-shape="free">✨ Nguyên ảnh</button>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="text-amber-100 font-semibold">Cỡ Logo:</span>
+            <span class="font-mono font-bold text-yellow-300"><span id="logoSizeVal">204</span>px</span>
+          </div>
+          <input id="logoSizeSlider" type="range" min="110" max="260" step="4" value="204" class="w-full accent-yellow-400 cursor-pointer" />
+        </div>
+
+        <!-- Đổi chữ tên kênh dưới Logo & ẩn/hiện tem Năm Mới -->
+        <div class="grid grid-cols-2 gap-1.5">
+          <input id="inCaption1" type="text" value="Nguyễn Tuấn Anh" placeholder="Tên kênh..." class="px-2 py-1 rounded-lg bg-black/50 border border-white/20 text-[11px] font-bold text-yellow-200 focus:outline-none focus:border-yellow-400" />
+          <input id="inCaption2" type="text" value="matmacuocdoi.vn" placeholder="Website / SĐT..." class="px-2 py-1 rounded-lg bg-black/50 border border-white/20 text-[11px] font-semibold text-white focus:outline-none focus:border-yellow-400" />
+        </div>
+
+        <div class="flex items-center justify-between pt-0.5 text-[11px]">
+          <label class="inline-flex items-center gap-1.5 font-semibold text-gray-200 cursor-pointer">
+            <input id="chkShowCaption" type="checkbox" checked class="w-3.5 h-3.5 accent-yellow-400" />
+            <span>Hiện tên kênh</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 font-semibold text-yellow-200 cursor-pointer">
+            <input id="chkShowNewYearBadge" type="checkbox" checked class="w-3.5 h-3.5 accent-yellow-400" />
+            <span>🎆 Tem 2027</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 3. ĐỔI HÌNH NỀN / VIDEO NỀN CỦA ANH & NỀN NĂM MỚI PHÁT SÁNG -->
+      <div class="rounded-xl bg-red-950/45 border-2 border-amber-400/65 p-2.5 space-y-2 shadow">
+        <div class="flex items-center justify-between">
+          <span class="font-black text-amber-300 uppercase">3. Đổi Hình Nền &amp; Pháo Hoa</span>
+          <button id="btnResetBg" type="button" class="px-2 py-0.5 rounded bg-black/40 hover:bg-red-700 text-[10px] font-bold text-amber-200">↺ Nền Năm Mới</button>
+        </div>
+
+        <label class="w-full cursor-pointer py-2.5 px-3 rounded-xl bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 text-white font-black text-xs shadow-lg flex items-center justify-center gap-1.5 transition">
+          <span>🖼️</span><span>ĐỔI HÌNH NỀN / VIDEO NỀN CỦA TÔI</span>
+          <input id="inputCustomBg" type="file" accept="image/*,video/*" class="hidden" />
+        </label>
+
+        <!-- 4 Mẫu nền Năm Mới phát sáng dựng sẵn -->
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" data-bg="fireworks" class="bg-preset pill-active py-1.5 rounded-lg border border-white/20 font-extrabold text-[11px]">🎆 Giao Thừa Sáng</button>
+          <button type="button" data-bg="tet-gold" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">🏮 Đỏ Hoàng Kim</button>
+          <button type="button" data-bg="lux-gold" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">✨ Vàng Tài Lộc</button>
+          <button type="button" data-bg="nebula" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">🌌 Tinh Vân Đêm</button>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="text-gray-200 font-semibold">Độ sáng hình nền riêng:</span>
+            <span class="font-mono font-bold text-yellow-300"><span id="bgBrightVal">100</span>%</span>
+          </div>
+          <input id="bgBrightSlider" type="range" min="40" max="150" step="5" value="100" class="w-full accent-yellow-400 cursor-pointer" />
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between">
+            <span class="text-gray-200 font-semibold">Độ đậm khung kính chữ:</span>
+            <span class="font-mono font-bold text-yellow-300"><span id="glassAlphaVal">56</span>%</span>
+          </div>
+          <input id="glassAlphaSlider" type="range" min="15" max="88" step="2" value="56" class="w-full accent-yellow-400 cursor-pointer" />
+        </div>
+
+        <label class="flex items-center gap-2 font-semibold text-yellow-200 cursor-pointer">
+          <input id="chkFestiveFx" type="checkbox" checked class="w-4 h-4 accent-yellow-400" />
+          <span>🎆 Pháo hoa &amp; bụi vàng phát sáng lấp lánh</span>
+        </label>
+      </div>
+
+      <!-- 4. NỘI DUNG BÀI & CỠ CHỮ -->
+      <div class="rounded-xl bg-white/5 border border-white/15 p-2.5 space-y-2">
+        <div class="font-black text-amber-300 uppercase">4. Nội Dung Bài &amp; Cỡ Chữ</div>
         <div class="grid grid-cols-2 gap-1.5">
           <button id="btnOpenEditor" type="button" class="py-2 px-2 rounded-xl bg-amber-400 hover:bg-yellow-300 text-[#450a0a] font-black shadow transition">📝 Dán / Sửa Bài</button>
           <label class="cursor-pointer py-2 px-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-extrabold text-center transition">
@@ -632,82 +808,32 @@
             <input id="inputFile" type="file" accept=".pdf,.docx,.txt,.html,.htm" class="hidden" />
           </label>
         </div>
-      </div>
 
-      <!-- 3. PHÔNG NỀN THIÊN HÀ & KHUNG KÍNH -->
-      <div class="rounded-xl bg-white/5 border border-white/15 p-2.5 space-y-2">
-        <div class="font-black text-amber-300 uppercase">3. Nền Đằng Sau &amp; Khung Kính</div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button type="button" data-bg="nebula" class="bg-preset pill-active py-1.5 rounded-lg border border-white/20 font-extrabold text-[11px]">🌌 Tinh Vân Mẫu</button>
-          <button type="button" data-bg="royal-gold" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">✨ Ngân Hà Vàng</button>
-          <button type="button" data-bg="lotus-red" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">🪷 Đỏ Đô Ánh Kim</button>
-          <button type="button" data-bg="jade-calm" class="bg-preset py-1.5 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">🌿 Ngọc Bích</button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-1.5">
-          <label class="cursor-pointer py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-[11px] text-center">
-            🎬 Nạp Video/Ảnh Nền
-            <input id="inputCustomBg" type="file" accept="video/*,image/*" class="hidden" />
-          </label>
-          <button id="btnResetBg" type="button" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-red-600/70 text-gray-200 font-bold text-[11px]">↺ Nền Thiên Hà</button>
-        </div>
-
-        <div class="space-y-1">
-          <div class="flex justify-between">
-            <span class="text-gray-200 font-semibold">Độ đậm tấm kính:</span>
-            <span class="font-mono font-bold text-amber-200"><span id="glassAlphaVal">62</span>%</span>
-          </div>
-          <input id="glassAlphaSlider" type="range" min="20" max="88" step="2" value="62" class="w-full accent-amber-400 cursor-pointer" />
-        </div>
-
-        <label class="flex items-center gap-2 font-semibold text-emerald-200 cursor-pointer">
-          <input id="chkStarMotion" type="checkbox" checked class="w-4 h-4 accent-emerald-400" />
-          <span>✨ Sao bay lấp lánh (bỏ tích nếu muốn sao tĩnh)</span>
-        </label>
-      </div>
-
-      <!-- 4. CỠ CHỮ & HUY HIỆU -->
-      <div class="rounded-xl bg-white/5 border border-white/15 p-2.5 space-y-2">
-        <div class="font-black text-amber-300 uppercase">4. Cỡ Chữ (+ / −) &amp; Huy Hiệu</div>
-
-        <div class="flex items-center justify-between">
-          <span class="font-bold text-gray-200">Cỡ chữ:</span>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-bold text-gray-200">Cỡ chữ (+ / −):</span>
           <div class="inline-flex items-center gap-1.5">
             <button id="btnFontDec" type="button" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-black">A−</button>
             <span id="fontSizeVal" class="font-black text-yellow-300 min-w-[44px] text-center">32px</span>
             <button id="btnFontInc" type="button" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#450a0a] font-black">A+</button>
           </div>
         </div>
-        <input id="fontSizeSlider" type="range" min="20" max="84" step="2" value="32" class="w-full accent-yellow-400 cursor-pointer" />
+        <input id="fontSizeSlider" type="range" min="20" max="88" step="2" value="32" class="w-full accent-yellow-400 cursor-pointer" />
 
         <div class="grid grid-cols-2 gap-1.5">
-          <button id="btnAlignLeft" type="button" class="pill-active py-1 rounded-lg border border-white/20 font-bold text-[11px]">☰ Căn trái (Mẫu)</button>
+          <button id="btnAlignLeft" type="button" class="pill-active py-1 rounded-lg border border-white/20 font-bold text-[11px]">☰ Căn trái</button>
           <button id="btnAlignCenter" type="button" class="py-1 rounded-lg border border-white/20 bg-white/5 font-bold text-[11px]">☷ Căn giữa</button>
         </div>
-
-        <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-white/10">
-          <label class="cursor-pointer py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 font-bold text-[11px] text-center">
-            🏅 Đổi Logo Riêng
-            <input id="inputCustomLogo" type="file" accept="image/*" class="hidden" />
-          </label>
-          <button id="btnResetLogo" type="button" class="py-1.5 px-2 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 font-bold text-[11px]">☯️ Logo Mặc Định</button>
-        </div>
-
-        <label class="flex items-center gap-2 font-semibold text-gray-200 cursor-pointer">
-          <input id="chkShowCaption" type="checkbox" checked class="w-4 h-4 accent-amber-400" />
-          <span>Hiện tên kênh dưới huy hiệu</span>
-        </label>
       </div>
 
       <!-- 5. NHẠC NỀN GUITAR & LƯU FILE HTML -->
       <div class="rounded-xl bg-emerald-950/50 border border-emerald-400/50 p-2.5 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="font-black text-emerald-300 uppercase">5. Nhạc Guitar Riêng</span>
+          <span class="font-black text-emerald-300 uppercase">5. Nhạc Guitar / Nhạc Xuân</span>
           <span id="musicStatus" class="text-[10px] text-amber-200 font-bold">Chưa chọn</span>
         </div>
         <div class="grid grid-cols-3 gap-1">
           <label class="col-span-2 cursor-pointer py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-center text-[11px]">
-            📂 Chọn Nhạc
+            📂 Chọn Nhạc Từ Máy
             <input id="inputMusic" type="file" accept="audio/*" multiple class="hidden" />
           </label>
           <button id="btnMusicDuck" type="button" class="py-1.5 rounded-lg bg-white/15 hover:bg-amber-600 text-amber-200 font-bold text-[11px]" title="Hạ nhạc êm 15% khi nói (D)">🎙️ Êm</button>
@@ -728,19 +854,19 @@
 
   <!-- HỘP THOẠI DÁN / SỬA BÀI VIẾT -->
   <div id="editorModal" class="hidden fixed inset-0 z-[100] bg-black/80 items-center justify-center p-4">
-    <div class="bg-[#141826] border-2 border-amber-400/75 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-gradient-to-r from-[#7c1111] to-[#9a3412]">
-        <h3 class="font-black text-base text-yellow-300">📝 Dán Hoặc Chỉnh Sửa Nội Dung Chạy Chữ</h3>
+    <div class="bg-[#180d14] border-2 border-yellow-400/75 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-gradient-to-r from-[#8b0e14] to-[#b45309]">
+        <h3 class="font-black text-base text-yellow-200">📝 Dán Hoặc Chỉnh Sửa Nội Dung Chạy Chữ</h3>
         <button id="btnCloseEditor" type="button" class="w-8 h-8 rounded-full bg-black/35 hover:bg-red-600 font-bold">✕</button>
       </div>
       <div class="p-5 space-y-3 overflow-y-auto slim-scroll flex-1">
         <div>
-          <label for="inTitle" class="block text-xs font-bold text-amber-200 mb-1">Tiêu đề mở đầu (IN HOA nổi bật trên đầu trang):</label>
-          <input id="inTitle" type="text" class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-white/25 text-sm sm:text-base font-bold text-white focus:outline-none focus:border-amber-400" />
+          <label for="inTitle" class="block text-xs font-bold text-yellow-200 mb-1">Tiêu đề mở đầu (IN HOA nổi bật trên đầu trang):</label>
+          <input id="inTitle" type="text" class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-white/25 text-sm sm:text-base font-bold text-white focus:outline-none focus:border-yellow-400" />
         </div>
         <div>
-          <label for="inBody" class="block text-xs font-bold text-amber-200 mb-1">Nội dung bài (mỗi đoạn xuống dòng bình thường — máy tự căn thoáng đẹp):</label>
-          <textarea id="inBody" rows="12" class="w-full p-4 rounded-2xl bg-black/45 border border-white/25 text-sm sm:text-base leading-relaxed text-white focus:outline-none focus:border-amber-400 slim-scroll"></textarea>
+          <label for="inBody" class="block text-xs font-bold text-yellow-200 mb-1">Nội dung bài (mỗi đoạn xuống dòng bình thường — máy tự căn thoáng đẹp):</label>
+          <textarea id="inBody" rows="12" class="w-full p-4 rounded-2xl bg-black/45 border border-white/25 text-sm sm:text-base leading-relaxed text-white focus:outline-none focus:border-yellow-400 slim-scroll"></textarea>
         </div>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-t border-white/10 bg-black/30">
@@ -754,7 +880,7 @@
   </div>
 
   <!-- Thông báo nổi -->
-  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-4 bg-black/90 border border-amber-400/75 text-amber-100 px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold opacity-0 pointer-events-none transition-all duration-200 z-[130] shadow-2xl">
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-4 bg-black/90 border border-yellow-400/80 text-yellow-100 px-5 py-2 rounded-full text-xs sm:text-sm font-extrabold opacity-0 pointer-events-none transition-all duration-200 z-[130] shadow-2xl">
     Thông báo
   </div>
 
@@ -766,55 +892,60 @@
     }
 
     /* ============================================================
-       1. DỮ LIỆU MẪU & CẤU HÌNH SÂN KHẤU SIÊU MƯỢT V2
+       1. DỮ LIỆU MẪU CHÚC MỪNG NĂM MỚI 2027 & CẤU HÌNH SÂN KHẤU V3
        ============================================================ */
     let state = {
-      title: 'BƯỚC SANG VẬN 9 (2024 – 2043) & NĂNG LƯỢNG CON SỐ TRONG ĐỜI SỐNG NĂM 2027',
-      body: `Bước sang năm Đinh Mùi 2027, chúng ta đang sống trọn vẹn trong dòng chảy mạnh mẽ của Vận 9 — vận cuối cùng trong chu kỳ 180 năm của Tam Nguyên Cửu Vận, thuộc quẻ Ly và mang hành Hỏa.
+      title: 'CHÚC MỪNG NĂM MỚI 2027 — ĐINH MÙI AN KHANG • THỊNH VƯỢNG & NĂNG LƯỢNG VẬN 9 RỰC RỠ',
+      body: `Kính chào toàn thể quý vị, cô chú và các anh chị đang theo dõi kênh Mật Mã Cuộc Đời trong thời khắc thiêng liêng đón chào Năm Mới 2027!
 
-Hiểu đúng về Vận 9 và năng lượng các con số không phải để lo sợ hay làm những nghi thức mê tín tốn kém, mà để nắm bắt nhịp chuyển mình của thời đại và sắp xếp lại công việc, gia đạo cho vững vàng hơn.
+Khép lại một năm cũ với biết bao nỗ lực và trải nghiệm quý giá, bước sang năm mới Đinh Mùi 2027, chúng ta tiếp tục đi sâu vào dòng năng lượng rực rỡ của Vận 9 — thời đại của ánh sáng, trí tuệ, sự minh bạch và những bước chuyển mình mạnh mẽ.
 
-Trong đời sống hiện đại ngày nay, mỗi con người đều gắn liền với những con số quen thuộc từ ngày tháng năm sinh, số điện thoại đang dùng hàng ngày cho đến số Căn Cước Công Dân.
+Đầu xuân năm mới, hiểu đúng về Ngũ Hành Kim – Mộc – Thủy – Hỏa – Thổ và năng lượng các con số trong đời sống không phải để lo âu hay chạy theo mê tín tốn kém, mà để mỗi gia đình chủ động sắp xếp công việc, sức khỏe và gia đạo thật vững vàng:
 
-- Hành Mộc (Xuân): Nuôi dưỡng sự sinh trưởng, lòng nhân hậu và nền tảng sức khỏe gan mật.
-- Hành Hỏa (Hạ): Đại diện cho trí tuệ sáng rõ, truyền thông, công nghệ và tinh thần quyết đoán của Vận 9.
-- Hành Thổ (Trung tâm): Giữ chữ tín, sự bền bỉ và nền móng bình an cho gia đạo.
-- Hành Kim (Thu): Rèn tính kỷ luật, nguyên tắc rõ ràng và quản trị tài chính chắc chắn.
-- Hành Thủy (Đông): Mang lại sự linh hoạt, chiều sâu tư duy và khả năng thích ứng trước mọi biến động.
+- Giữ Tâm An Tĩnh: Tâm vững thì trí sáng, mọi quyết định làm ăn và đối nhân xử thế trong năm 2027 đều thêm phần thấu đáo.
+- Giữ Hòa Khí Gia Đạo: Gia đình thuận hòa chính là phong thủy tốt đẹp và bền vững nhất của mỗi ngôi nhà.
+- Hiểu Đúng Năng Lượng Bản Thân: Biết rõ điểm mạnh, điểm cần tiết chế từ ngày tháng năm sinh, số điện thoại đến Căn Cước Công Dân để tiến lui nhịp nhàng.
+- Lan Tỏa Điều Tử Tế: Chia sẻ tri thức thực tế, sống giữ chữ tín và giúp đỡ nhau bằng tấm lòng chân thành.
 
-Lưu ý: Khi hiểu thấu quy luật Ngũ Hành Kim – Mộc – Thủy – Hỏa – Thổ và năng lượng của chính bản thân mình, mỗi người sẽ tự biết lúc nào nên tiến bước, lúc nào cần giữ tâm tĩnh lặng để công việc hanh thông và gia đình luôn an vui.
-
-Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời một năm mới sức khỏe dồi dào, trí tuệ sáng suốt và vạn sự bình an.`,
+Lưu ý: Kính chúc quý vị cùng gia đình ở Việt Nam và bà con đang sinh sống khắp năm châu bước sang Năm Mới 2027 thật nhiều sức khỏe dồi dào, tâm trí minh mẫn, công việc hanh thông, tài lộc vững bền và vạn sự bình an!`,
       speedPx: 42,
       fontSize: 32,
-      glassAlpha: 62,
-      bgPreset: 'nebula',
+      glassAlpha: 56,
+      bgBrightness: 100,
+      bgPreset: 'fireworks',
       align: 'left',
       autoLoop: true,
-      starMotion: true,
+      festiveFx: true,
       showCaption: true,
-      customLogoDataUrl: ''
+      showNewYearBadge: true,
+      caption1: 'Nguyễn Tuấn Anh',
+      caption2: 'matmacuocdoi.vn',
+      logoSize: 204,
+      logoShape: 'circle', // circle | rounded | free
+      customLogoDataUrl: '',
+      customBgImageDataUrl: ''
     };
 
     /* ============================================================
-       2. HỆ THỐNG SAO THIÊN HÀ SIÊU NHẸ (PRE-RENDERED SPRITE — 0% NGHẼN GPU!)
-       Vẽ sẵn 4 hạt sao phát sáng lên Offscreen Canvas lúc khởi động rồi dán bằng drawImage
+       2. ĐỘNG CƠ PHÁO HOA & BỤI ÁNH SÁNG NĂM MỚI PHÁT SÁNG RỰC RỠ (PRE-RENDERED SPRITE — 0% GIẬT CHỮ!)
        ============================================================ */
-    const cosmicCanvas = document.getElementById('cosmicCanvas');
-    const cctx = cosmicCanvas.getContext('2d', { alpha: true });
+    const festiveCanvas = document.getElementById('festiveCanvas');
+    const cctx = festiveCanvas.getContext('2d', { alpha: true });
     let cw = 1280, ch = 720;
-    let starSprites = [];
-    let staticStars = [];
-    let driftStars = [];
+    let glowSprites = [];
+    let sparkles = [];
+    let bokehOrbs = [];
+    let fireworks = [];
+    let nextFireworkTimer = 0.6;
 
-    const PALETTES = {
-      'nebula':     ['#ffffff', '#fde68a', '#f472b6', '#93c5fd'],
-      'royal-gold': ['#ffffff', '#fef08a', '#facc15', '#fed7aa'],
-      'lotus-red':  ['#ffffff', '#fde047', '#fda4af', '#fbbf24'],
-      'jade-calm':  ['#ffffff', '#a7f3d0', '#34d399', '#fde047']
+    const FESTIVE_PALETTES = {
+      'fireworks': ['#fef08a', '#facc15', '#fb7185', '#f97316', '#ffffff', '#60a5fa'],
+      'tet-gold':  ['#fef9c3', '#fde047', '#f59e0b', '#fb923c', '#fda4af', '#ffffff'],
+      'lux-gold':  ['#ffffff', '#fef9c3', '#fde047', '#f59e0b', '#fcd34d'],
+      'nebula':    ['#ffffff', '#fde68a', '#f472b6', '#93c5fd', '#fb7185']
     };
 
-    function createGlowSprite(colorHex, size) {
+    function createBrightGlowSprite(colorHex, size) {
       const oc = document.createElement('canvas');
       oc.width = size;
       oc.height = size;
@@ -822,8 +953,8 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       const half = size / 2;
       const grad = octx.createRadialGradient(half, half, 0, half, half, half);
       grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.28, colorHex);
-      grad.addColorStop(0.65, colorHex + '44');
+      grad.addColorStop(0.22, colorHex);
+      grad.addColorStop(0.55, colorHex + '66');
       grad.addColorStop(1, 'rgba(0,0,0,0)');
       octx.fillStyle = grad;
       octx.beginPath();
@@ -832,90 +963,193 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       return oc;
     }
 
-    function rebuildStarSprites() {
-      const pal = PALETTES[state.bgPreset] || PALETTES.nebula;
-      starSprites = pal.map(hex => createGlowSprite(hex, 24));
+    function rebuildFestiveSprites() {
+      const pal = FESTIVE_PALETTES[state.bgPreset] || FESTIVE_PALETTES.fireworks;
+      glowSprites = pal.map(hex => createBrightGlowSprite(hex, 32));
     }
 
-    function initStars() {
-      rebuildStarSprites();
-      staticStars = Array.from({ length: 95 }, () => ({
+    function spawnFireworkBurst() {
+      if (!glowSprites.length) return;
+      // Ưu tiên nổ pháo hoa ở vùng thoáng phía trên trái/phải và hậu cảnh trên cao cho rực rỡ
+      const cx = Math.random() < 0.48
+        ? (cw * (0.06 + Math.random() * 0.24))
+        : (cw * (0.35 + Math.random() * 0.6));
+      const cy = ch * (0.1 + Math.random() * 0.42);
+      const spIdx = Math.floor(Math.random() * glowSprites.length);
+      const spIdx2 = (spIdx + 1) % glowSprites.length;
+      const count = 26 + Math.floor(Math.random() * 14);
+      const sparks = [];
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+        const speed = 55 + Math.random() * 115;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 8 + Math.random() * 10,
+          spIdx: i % 3 === 0 ? spIdx2 : spIdx
+        });
+      }
+      fireworks.push({
+        age: 0,
+        life: 1.55 + Math.random() * 0.55,
+        cx,
+        cy,
+        spIdx,
+        sparks
+      });
+    }
+
+    function initFestiveParticles() {
+      rebuildFestiveSprites();
+      fireworks = [];
+      nextFireworkTimer = 0.25;
+
+      // Bụi vàng kim bay lên lung linh khắp màn hình
+      sparkles = Array.from({ length: 110 }, () => ({
         x: Math.random() * cw,
         y: Math.random() * ch,
-        size: 4 + Math.random() * 7,
-        alpha: 0.35 + Math.random() * 0.6,
+        vx: (Math.random() - 0.25) * 18,
+        vy: -(14 + Math.random() * 28),
+        size: 6 + Math.random() * 13,
+        alpha: 0.4 + Math.random() * 0.6,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.7 + Math.random() * 1.1,
-        spIdx: Math.floor(Math.random() * starSprites.length)
+        twinkle: 1.6 + Math.random() * 2.8,
+        spIdx: Math.floor(Math.random() * glowSprites.length)
       }));
 
-      driftStars = Array.from({ length: 85 }, () => ({
+      // Quầng sáng bokeh vàng ấm phát sáng lung linh
+      bokehOrbs = Array.from({ length: 22 }, () => ({
         x: Math.random() * cw,
         y: Math.random() * ch,
-        vx: 8 + Math.random() * 16,
-        vy: -(12 + Math.random() * 24),
-        size: 5 + Math.random() * 11,
-        alpha: 0.3 + Math.random() * 0.65,
-        spIdx: Math.floor(Math.random() * starSprites.length)
+        vx: (Math.random() - 0.5) * 10,
+        vy: -(6 + Math.random() * 12),
+        size: 38 + Math.random() * 76,
+        alpha: 0.08 + Math.random() * 0.14,
+        phase: Math.random() * Math.PI * 2,
+        spIdx: Math.floor(Math.random() * Math.min(3, glowSprites.length))
       }));
+
+      // Nổ sẵn 2 bông pháo hoa ngay khi mở trang để rực sáng tức thì!
+      spawnFireworkBurst();
+      spawnFireworkBurst();
     }
 
-    function resizeCosmicCanvas() {
-      // Giới hạn DPR = 1 cho nền sao mờ ảo để giải phóng 100% băng thông GPU cho chữ siêu nét
+    function resizeFestiveCanvas() {
       cw = window.innerWidth;
       ch = window.innerHeight;
-      cosmicCanvas.width = cw;
-      cosmicCanvas.height = ch;
-      initStars();
-      drawCosmicFrame(performance.now(), 0);
+      festiveCanvas.width = cw;
+      festiveCanvas.height = ch;
+      initFestiveParticles();
+      drawFestiveFrame(performance.now(), 0);
     }
 
-    function drawCosmicFrame(ts, dt) {
-      const timeSec = ts * 0.001;
+    function drawFestiveFrame(ts, dt) {
       cctx.clearRect(0, 0, cw, ch);
+      if (!state.festiveFx) return;
 
-      for (let i = 0; i < staticStars.length; i++) {
-        const s = staticStars[i];
-        const tw = state.starMotion ? (0.45 + 0.55 * Math.sin(timeSec * s.speed + s.phase)) : 0.85;
-        cctx.globalAlpha = s.alpha * tw;
-        const sp = starSprites[s.spIdx];
+      const timeSec = ts * 0.001;
+      cctx.save();
+      cctx.globalCompositeOperation = 'lighter';
+
+      // 1. Quầng sáng bokeh phát sáng ấm áp
+      for (let i = 0; i < bokehOrbs.length; i++) {
+        const b = bokehOrbs[i];
+        if (dt > 0) {
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          if (b.y < -b.size) { b.y = ch + b.size * 0.5; b.x = Math.random() * cw; }
+          if (b.x < -b.size) b.x = cw + b.size * 0.5;
+          if (b.x > cw + b.size) b.x = -b.size * 0.5;
+        }
+        const pulse = 0.72 + 0.28 * Math.sin(timeSec * 1.4 + b.phase);
+        cctx.globalAlpha = b.alpha * pulse;
+        const sp = glowSprites[b.spIdx];
+        cctx.drawImage(sp, b.x - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size);
+      }
+
+      // 2. Bụi vàng kim lấp lánh bay lên
+      for (let i = 0; i < sparkles.length; i++) {
+        const s = sparkles[i];
+        if (dt > 0) {
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          if (s.y < -20 || s.x > cw + 20 || s.x < -20) {
+            s.x = Math.random() * cw;
+            s.y = ch + 10 + Math.random() * 35;
+          }
+        }
+        const tw = 0.45 + 0.55 * Math.sin(timeSec * s.twinkle + s.phase);
+        cctx.globalAlpha = Math.min(1, s.alpha * tw);
+        const sp = glowSprites[s.spIdx];
         cctx.drawImage(sp, s.x - s.size * 0.5, s.y - s.size * 0.5, s.size, s.size);
       }
 
-      for (let i = 0; i < driftStars.length; i++) {
-        const d = driftStars[i];
-        if (state.starMotion && dt > 0) {
-          d.x += d.vx * dt;
-          d.y += d.vy * dt;
-          if (d.y < -20 || d.x > cw + 20) {
-            d.x = Math.random() * cw * 1.05 - cw * 0.05;
-            d.y = ch + 10 + Math.random() * 35;
+      // 3. Pháo hoa Năm Mới bung sáng rực rỡ
+      if (dt > 0) {
+        nextFireworkTimer -= dt;
+        if (nextFireworkTimer <= 0 && fireworks.length < 4) {
+          spawnFireworkBurst();
+          nextFireworkTimer = 0.95 + Math.random() * 1.2;
+        }
+      }
+
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        if (dt > 0) fw.age += dt;
+        if (fw.age >= fw.life) {
+          fireworks.splice(i, 1);
+          continue;
+        }
+        const prog = fw.age / fw.life;
+        const fade = prog < 0.15 ? (prog / 0.15) : Math.pow(1 - ((prog - 0.15) / 0.85), 1.45);
+
+        // Chớp sáng ở tâm pháo hoa lúc vừa bung
+        if (prog < 0.25) {
+          const coreSize = 85 * (1 - prog * 3);
+          if (coreSize > 4) {
+            cctx.globalAlpha = 0.65 * (1 - prog * 4);
+            const csp = glowSprites[fw.spIdx];
+            cctx.drawImage(csp, fw.cx - coreSize * 0.5, fw.cy - coreSize * 0.5, coreSize, coreSize);
           }
         }
-        cctx.globalAlpha = d.alpha * Math.min(1, 0.4 + (d.y / ch) * 0.75);
-        const sp = starSprites[d.spIdx];
-        cctx.drawImage(sp, d.x - d.size * 0.5, d.y - d.size * 0.5, d.size, d.size);
-      }
-      cctx.globalAlpha = 1;
-    }
 
-    // Chạy nền sao nhẹ 30fps (đủ lấp lánh dịu mắt, không bao giờ tranh chấp GPU với chữ!)
-    let lastStarDrawTs = 0;
-    function starAnimLoop(ts) {
-      if (state.starMotion) {
-        const elapsed = ts - lastStarDrawTs;
-        if (elapsed >= 33) {
-          const dt = Math.min(elapsed / 1000, 0.1);
-          lastStarDrawTs = ts;
-          drawCosmicFrame(ts, dt);
+        for (let j = 0; j < fw.sparks.length; j++) {
+          const p = fw.sparks[j];
+          if (dt > 0) {
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vx *= 0.955;
+            p.vy = p.vy * 0.955 + 32 * dt; // rơi nhẹ mềm mại như pháo hoa thật
+          }
+          cctx.globalAlpha = Math.max(0, fade * 0.95);
+          const sz = p.size * (0.55 + 0.55 * fade);
+          const sp = glowSprites[p.spIdx];
+          cctx.drawImage(sp, p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
         }
       }
-      requestAnimationFrame(starAnimLoop);
+
+      cctx.restore();
+    }
+
+    // Chạy pháo hoa & ánh sáng 30fps nhẹ tênh GPU, không hề cạnh tranh với chữ chạy GPU!
+    let lastFestiveDrawTs = 0;
+    function festiveAnimLoop(ts) {
+      if (state.festiveFx) {
+        const elapsed = ts - lastFestiveDrawTs;
+        if (elapsed >= 33) {
+          const dt = Math.min(elapsed / 1000, 0.1);
+          lastFestiveDrawTs = ts;
+          drawFestiveFrame(ts, dt);
+        }
+      }
+      requestAnimationFrame(festiveAnimLoop);
     }
 
     /* ============================================================
        3. ĐỘNG CƠ CUỘN ĐIỆN ẢNH THUẦN GPU (WEB ANIMATIONS API — 0% RUNG GIẬT!)
-       Không bao giờ ghi đè style.transform bằng JS từng khung hình khi đang phát!
        ============================================================ */
     const viewport = document.getElementById('scrollViewport');
     const scrollTrack = document.getElementById('scrollTrack');
@@ -967,7 +1201,6 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       return Math.max(5, maxScrollY / Math.max(10, state.speedPx));
     }
 
-    // Cập nhật đồng hồ & thanh tiến độ nhẹ nhàng 4 lần/giây (không động vào DOM 60fps!)
     let lastElapsedStr = '';
     let lastTotalStr = '';
     function updateProgressHud() {
@@ -1002,7 +1235,6 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       animBaseSpeedPx = Math.max(10, state.speedPx);
       animDurationMs = Math.max(400, (remainPx / animBaseSpeedPx) * 1000);
 
-      // Chạy thuần trên GPU Compositor Thread — loại bỏ 100% rung giật!
       scrollAnim = scrollTrack.animate(
         [
           { transform: `translate3d(0, ${-animStartY}px, 0)` },
@@ -1075,8 +1307,8 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
         const line = lines[i].trim();
         if (!line) continue;
 
-        const isBullet = /^(?:[-•▪▸–—*]\s+|\d{1,2}\)\s+)/u.test(line);
-        const isHighlight = /^(?:lưu ý|chú ý|ghi nhớ|kết luận|quan trọng|lời khuyên|tóm lại)\s*[:\-–—]/iu.test(line);
+        const isBullet = /^(?:[-•▪▸–—*✦]\s+|\d{1,2}\)\s+)/u.test(line);
+        const isHighlight = /^(?:lưu ý|chú ý|ghi nhớ|kết luận|quan trọng|lời khuyên|tóm lại|kính chúc)\s*[:\-–—]/iu.test(line);
         const letters = line.replace(/[^A-Za-zÀ-ỹĐđ]/gu, '');
         const isHeading = !isBullet && (
           /^#{1,4}\s+/.test(line) ||
@@ -1089,7 +1321,7 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
         } else if (isHighlight) {
           html += `<div class="doc-highlight">${formatInline(line)}</div>`;
         } else if (isBullet) {
-          const cleaned = line.replace(/^(?:[-•▪▸–—*]\s+)/u, '').trim();
+          const cleaned = line.replace(/^(?:[-•▪▸–—*✦]\s+)/u, '').trim();
           html += `<div class="doc-bullet">${formatInline(cleaned)}</div>`;
         } else {
           html += `<p class="doc-p">${formatInline(line)}</p>`;
@@ -1177,7 +1409,7 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
     });
 
     /* ============================================================
-       4. ĐIỀU KHIỂN GIAO DIỆN • TỐC ĐỘ • NẠP FILE PDF/WORD/TXT
+       4. ĐỔI LOGO MỚI • ĐỔI HÌNH NỀN / VIDEO CỦA ANH • ĐIỀU KHIỂN GIAO DIỆN
        ============================================================ */
     const floatingControls = document.getElementById('floatingControls');
     const btnShowControls = document.getElementById('btnShowControls');
@@ -1187,6 +1419,7 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       controlsHidden = hide;
       floatingControls.classList.toggle('drawer-hidden', hide);
       btnShowControls.classList.toggle('hidden', !hide);
+      document.body.classList.toggle('controls-clean-mode', hide);
       showToast(hide ? '🙈 Đã ẩn sạch điều khiển — nhấn Space để PLAY, phím H để mở lại!' : '🎛️ Đã mở bảng điều khiển!');
     }
     document.getElementById('btnHideControls').addEventListener('click', () => setControlsHidden(true));
@@ -1200,7 +1433,7 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       }
     });
 
-    // Đổi tốc độ mượt tức thì bằng playbackRate (không hề khựng chữ!)
+    // Tốc độ mượt tức thì bằng playbackRate
     function applySpeedPx(px) {
       state.speedPx = Math.max(18, Math.min(120, parseInt(px, 10) || 42));
       document.getElementById('speedPxVal').textContent = state.speedPx;
@@ -1220,8 +1453,187 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
     document.getElementById('speedSlider').addEventListener('input', (e) => applySpeedPx(e.target.value));
     document.getElementById('chkAutoLoop').addEventListener('change', (e) => { state.autoLoop = e.target.checked; syncSavedPayload(); });
 
+    // --- ĐỔI LOGO MỚI CỦA ANH (Bấm nút vàng hoặc bấm thẳng vào Logo đều mở!) ---
+    const emblemDefaultSvg = document.getElementById('emblemDefaultSvg');
+    const emblemCustomImg = document.getElementById('emblemCustomImg');
+    const inputCustomLogo = document.getElementById('inputCustomLogo');
+
+    document.getElementById('emblemWrapper').addEventListener('click', () => {
+      if (!controlsHidden) inputCustomLogo.click();
+    });
+
+    function applyLogoShape(shape) {
+      state.logoShape = shape || 'circle';
+      emblemCustomImg.classList.remove('shape-rounded', 'shape-free');
+      if (state.logoShape === 'rounded') emblemCustomImg.classList.add('shape-rounded');
+      else if (state.logoShape === 'free') emblemCustomImg.classList.add('shape-free');
+
+      document.querySelectorAll('.logo-shape-btn').forEach(b => {
+        const act = b.dataset.shape === state.logoShape;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/5', !act);
+      });
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.logo-shape-btn').forEach(b => b.addEventListener('click', () => applyLogoShape(b.dataset.shape)));
+
+    function applyLogoSize(px) {
+      state.logoSize = Math.max(110, Math.min(260, parseInt(px, 10) || 204));
+      document.documentElement.style.setProperty('--logo-size', state.logoSize + 'px');
+      document.getElementById('logoSizeVal').textContent = state.logoSize;
+      document.getElementById('logoSizeSlider').value = state.logoSize;
+      syncSavedPayload();
+    }
+    document.getElementById('logoSizeSlider').addEventListener('input', (e) => applyLogoSize(e.target.value));
+
+    function applyCustomLogo(dataUrl) {
+      state.customLogoDataUrl = dataUrl || '';
+      if (dataUrl) {
+        emblemCustomImg.src = dataUrl;
+        emblemCustomImg.classList.remove('hidden');
+        emblemDefaultSvg.classList.add('hidden');
+      } else {
+        emblemCustomImg.src = '';
+        emblemCustomImg.classList.add('hidden');
+        emblemDefaultSvg.classList.remove('hidden');
+      }
+      syncSavedPayload();
+    }
+    inputCustomLogo.addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
+        applyCustomLogo(ev.target.result);
+        showToast('🏅 Đã đổi sang Logo mới của anh thành công!');
+      };
+      r.readAsDataURL(f);
+      e.target.value = '';
+    });
+    document.getElementById('btnResetLogo').addEventListener('click', () => {
+      applyCustomLogo('');
+      showToast('☯️ Đã quay lại Huy hiệu mặc định Mật Mã Cuộc Đời!');
+    });
+
+    // Chỉnh chữ tên kênh dưới Logo & ẩn/hiện tem 2027
+    document.getElementById('inCaption1').addEventListener('input', (e) => {
+      state.caption1 = e.target.value;
+      document.getElementById('captionLine1').textContent = state.caption1;
+      syncSavedPayload();
+    });
+    document.getElementById('inCaption2').addEventListener('input', (e) => {
+      state.caption2 = e.target.value;
+      document.getElementById('captionLine2').textContent = state.caption2;
+      syncSavedPayload();
+    });
+    document.getElementById('chkShowCaption').addEventListener('change', (e) => {
+      state.showCaption = e.target.checked;
+      document.getElementById('emblemCaption').classList.toggle('hidden', !state.showCaption);
+      syncSavedPayload();
+    });
+    document.getElementById('chkShowNewYearBadge').addEventListener('change', (e) => {
+      state.showNewYearBadge = e.target.checked;
+      document.getElementById('newYearBadge').classList.toggle('hidden', !state.showNewYearBadge);
+      syncSavedPayload();
+    });
+
+    // --- ĐỔI HÌNH NỀN / VIDEO NỀN CỦA ANH & NỀN NĂM MỚI PHÁT SÁNG ---
+    const customBgVideo = document.getElementById('customBgVideo');
+    const customBgImage = document.getElementById('customBgImage');
+    let customBgObjUrl = '';
+
+    function applyBgPreset(preset) {
+      state.bgPreset = preset;
+      document.body.classList.remove('bg-tet-gold', 'bg-lux-gold', 'bg-nebula');
+      if (preset !== 'fireworks') document.body.classList.add('bg-' + preset);
+      document.querySelectorAll('.bg-preset').forEach(b => {
+        const act = b.dataset.bg === preset;
+        b.classList.toggle('pill-active', act);
+        b.classList.toggle('bg-white/5', !act);
+      });
+      initFestiveParticles();
+      drawFestiveFrame(performance.now(), 0);
+      syncSavedPayload();
+    }
+    document.querySelectorAll('.bg-preset').forEach(b => b.addEventListener('click', () => {
+      // Nếu anh đang bật ảnh nền riêng và bấm chọn mẫu dựng sẵn -> gỡ ảnh nền riêng để hiện mẫu
+      clearCustomBackground(true);
+      applyBgPreset(b.dataset.bg);
+      showToast('✨ Đã đổi sang phông nền: ' + b.textContent.trim());
+    }));
+
+    function applyCustomBgImageData(dataUrl) {
+      state.customBgImageDataUrl = dataUrl || '';
+      if (dataUrl) {
+        customBgVideo.pause(); customBgVideo.src = ''; customBgVideo.classList.add('hidden');
+        customBgImage.src = dataUrl;
+        customBgImage.classList.remove('hidden');
+      } else {
+        customBgImage.src = '';
+        customBgImage.classList.add('hidden');
+      }
+      syncSavedPayload();
+    }
+
+    function clearCustomBackground(silent = false) {
+      customBgVideo.pause(); customBgVideo.src = ''; customBgVideo.classList.add('hidden');
+      applyCustomBgImageData('');
+      if (!silent) showToast('🎆 Đã quay về phông nền Chúc Mừng Năm Mới phát sáng!');
+    }
+
+    document.getElementById('inputCustomBg').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      if (f.type.startsWith('video/')) {
+        if (customBgObjUrl) { try { URL.revokeObjectURL(customBgObjUrl); } catch (err) {} }
+        customBgObjUrl = URL.createObjectURL(f);
+        state.customBgImageDataUrl = '';
+        customBgImage.classList.add('hidden');
+        customBgVideo.src = customBgObjUrl;
+        customBgVideo.classList.remove('hidden');
+        customBgVideo.play().catch(() => {});
+        syncSavedPayload();
+        showToast('🎬 Đã đổi sang Video nền riêng của anh!');
+      } else {
+        const r = new FileReader();
+        r.onload = (ev) => {
+          applyCustomBgImageData(ev.target.result);
+          showToast('🖼️ Đã đổi sang Hình nền riêng của anh thành công!');
+        };
+        r.readAsDataURL(f);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('btnResetBg').addEventListener('click', () => clearCustomBackground(false));
+
+    function applyBgBrightness(pct) {
+      state.bgBrightness = Math.max(40, Math.min(150, parseInt(pct, 10) || 100));
+      document.documentElement.style.setProperty('--bg-brightness', (state.bgBrightness / 100).toFixed(2));
+      document.getElementById('bgBrightVal').textContent = state.bgBrightness;
+      document.getElementById('bgBrightSlider').value = state.bgBrightness;
+      syncSavedPayload();
+    }
+    document.getElementById('bgBrightSlider').addEventListener('input', (e) => applyBgBrightness(e.target.value));
+
+    function applyGlassAlpha(pct) {
+      state.glassAlpha = Math.max(15, Math.min(88, parseInt(pct, 10) || 56));
+      document.documentElement.style.setProperty('--glass-alpha', (state.glassAlpha / 100).toFixed(2));
+      document.getElementById('glassAlphaVal').textContent = state.glassAlpha;
+      document.getElementById('glassAlphaSlider').value = state.glassAlpha;
+      syncSavedPayload();
+    }
+    document.getElementById('glassAlphaSlider').addEventListener('input', (e) => applyGlassAlpha(e.target.value));
+
+    document.getElementById('chkFestiveFx').addEventListener('change', (e) => {
+      state.festiveFx = e.target.checked;
+      drawFestiveFrame(performance.now(), 0);
+      syncSavedPayload();
+    });
+
+    // Cỡ chữ & Căn lề
     function applyFontSize(px) {
-      state.fontSize = Math.max(20, Math.min(84, parseInt(px, 10) || 32));
+      state.fontSize = Math.max(20, Math.min(88, parseInt(px, 10) || 32));
       document.documentElement.style.setProperty('--reader-font-size', state.fontSize + 'px');
       document.getElementById('fontSizeVal').textContent = state.fontSize + 'px';
       document.getElementById('fontSizeSlider').value = state.fontSize;
@@ -1243,98 +1655,6 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
     }
     document.getElementById('btnAlignLeft').addEventListener('click', () => applyAlign('left'));
     document.getElementById('btnAlignCenter').addEventListener('click', () => applyAlign('center'));
-
-    function applyBgPreset(preset) {
-      state.bgPreset = preset;
-      document.body.classList.remove('bg-royal-gold', 'bg-lotus-red', 'bg-jade-calm');
-      if (preset !== 'nebula') document.body.classList.add('bg-' + preset);
-      document.querySelectorAll('.bg-preset').forEach(b => {
-        const act = b.dataset.bg === preset;
-        b.classList.toggle('pill-active', act);
-        b.classList.toggle('bg-white/5', !act);
-      });
-      initStars();
-      drawCosmicFrame(performance.now(), 0);
-      syncSavedPayload();
-    }
-    document.querySelectorAll('.bg-preset').forEach(b => b.addEventListener('click', () => applyBgPreset(b.dataset.bg)));
-
-    const customBgVideo = document.getElementById('customBgVideo');
-    const customBgImage = document.getElementById('customBgImage');
-    let customBgObjUrl = '';
-
-    document.getElementById('inputCustomBg').addEventListener('change', (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      if (customBgObjUrl) { try { URL.revokeObjectURL(customBgObjUrl); } catch (err) {} }
-      customBgObjUrl = URL.createObjectURL(f);
-      if (f.type.startsWith('video/')) {
-        customBgImage.classList.add('hidden');
-        customBgVideo.src = customBgObjUrl;
-        customBgVideo.classList.remove('hidden');
-        customBgVideo.play().catch(() => {});
-      } else {
-        customBgVideo.classList.add('hidden');
-        customBgImage.src = customBgObjUrl;
-        customBgImage.classList.remove('hidden');
-      }
-      showToast('🎬 Đã nạp nền động riêng của anh phía sau khung kính!');
-    });
-
-    document.getElementById('btnResetBg').addEventListener('click', () => {
-      customBgVideo.pause(); customBgVideo.src = ''; customBgVideo.classList.add('hidden');
-      customBgImage.src = ''; customBgImage.classList.add('hidden');
-      showToast('🌌 Đã quay về nền thiên hà lấp lánh mặc định!');
-    });
-
-    function applyGlassAlpha(pct) {
-      state.glassAlpha = Math.max(20, Math.min(88, parseInt(pct, 10) || 62));
-      document.documentElement.style.setProperty('--glass-alpha', (state.glassAlpha / 100).toFixed(2));
-      document.getElementById('glassAlphaVal').textContent = state.glassAlpha;
-      document.getElementById('glassAlphaSlider').value = state.glassAlpha;
-      syncSavedPayload();
-    }
-    document.getElementById('glassAlphaSlider').addEventListener('input', (e) => applyGlassAlpha(e.target.value));
-
-    document.getElementById('chkStarMotion').addEventListener('change', (e) => {
-      state.starMotion = e.target.checked;
-      drawCosmicFrame(performance.now(), 0);
-      syncSavedPayload();
-    });
-
-    // Logo riêng
-    const emblemDefaultSvg = document.getElementById('emblemDefaultSvg');
-    const emblemCustomImg = document.getElementById('emblemCustomImg');
-
-    function applyCustomLogo(dataUrl) {
-      state.customLogoDataUrl = dataUrl || '';
-      if (dataUrl) {
-        emblemCustomImg.src = dataUrl;
-        emblemCustomImg.classList.remove('hidden');
-        emblemDefaultSvg.classList.add('hidden');
-      } else {
-        emblemCustomImg.src = '';
-        emblemCustomImg.classList.add('hidden');
-        emblemDefaultSvg.classList.remove('hidden');
-      }
-      syncSavedPayload();
-    }
-    document.getElementById('inputCustomLogo').addEventListener('change', (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => { applyCustomLogo(ev.target.result); showToast('🏅 Đã thay Logo riêng của anh vào huy hiệu!'); };
-      r.readAsDataURL(f);
-    });
-    document.getElementById('btnResetLogo').addEventListener('click', () => {
-      applyCustomLogo('');
-      showToast('☯️ Đã dùng lại huy hiệu Mật Mã Cuộc Đời mặc định!');
-    });
-    document.getElementById('chkShowCaption').addEventListener('change', (e) => {
-      state.showCaption = e.target.checked;
-      document.getElementById('emblemCaption').classList.toggle('hidden', !state.showCaption);
-      syncSavedPayload();
-    });
 
     // Hộp thoại Dán / Sửa bài
     const editorModal = document.getElementById('editorModal');
@@ -1361,7 +1681,7 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       virtualScrollY = 0;
       renderDocument();
       closeEditor();
-      showToast('✅ Đã cập nhật bài viết lên sân khấu siêu mượt!');
+      showToast('✅ Đã cập nhật bài viết lên sân khấu Năm Mới 2027!');
     });
 
     // Nạp file PDF / Word / TXT / HTML
@@ -1447,7 +1767,7 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
     });
 
     /* ============================================================
-       5. NHẠC NỀN GUITAR, TEM TRỰC TIẾP & LƯU FILE HTML
+       5. NHẠC NỀN, TEM TRỰC TIẾP & LƯU FILE HTML (GIỮ LUÔN LOGO & HÌNH NỀN CỦA ANH!)
        ============================================================ */
     const bgAudio = document.getElementById('bgMusicPlayer');
     let musicList = [], musicIdx = 0, musicVol = 0.35, musicDucked = false;
@@ -1472,7 +1792,7 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       bgAudio.src = musicList[0].url;
       applyMusicVol();
       bgAudio.play().then(updateMusicUI).catch(updateMusicUI);
-      showToast(`🎸 Đã nạp ${musicList.length} bản nhạc Guitar!`);
+      showToast(`🎸 Đã nạp ${musicList.length} bản nhạc nền!`);
     });
     document.getElementById('btnMusicPlay').addEventListener('click', () => {
       if (!musicList.length) { showToast('Anh chọn file nhạc từ máy trước nhé!'); return; }
@@ -1531,10 +1851,10 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'san-khau-thien-ha-sieu-muot-v2-mat-ma-cuoc-doi.html';
+      a.download = 'san-khau-chuc-mung-nam-moi-2027-v3-mat-ma-cuoc-doi.html';
       a.click();
       URL.revokeObjectURL(url);
-      showToast('💾 Đã lưu file HTML Sân Khấu Siêu Mượt V2 về máy!');
+      showToast('💾 Đã lưu file HTML (giữ sẵn Logo & Hình nền anh vừa chọn)!');
     });
 
     window.addEventListener('keydown', (e) => {
@@ -1553,7 +1873,7 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       else if (e.key.toLowerCase() === 'f') { e.preventDefault(); document.getElementById('btnFullscreen').click(); }
     });
 
-    window.addEventListener('resize', () => { resizeCosmicCanvas(); recalcBounds(isPlaying); });
+    window.addEventListener('resize', () => { resizeFestiveCanvas(); recalcBounds(isPlaying); });
 
     let toastTimer;
     function showToast(msg) {
@@ -1575,21 +1895,34 @@ Chúc toàn thể quý vị và gia đình trên kênh Mật Mã Cuộc Đời m
       } catch (e) {}
 
       applyBgPreset(state.bgPreset);
+      applyBgBrightness(state.bgBrightness);
       applyGlassAlpha(state.glassAlpha);
-      document.getElementById('chkStarMotion').checked = state.starMotion;
+      document.getElementById('chkFestiveFx').checked = state.festiveFx;
       applyFontSize(state.fontSize);
       applyAlign(state.align);
       applySpeedPx(state.speedPx);
       document.getElementById('chkAutoLoop').checked = state.autoLoop;
+
+      // Logo & tên kênh & tem Năm Mới 2027
+      applyLogoSize(state.logoSize);
+      applyLogoShape(state.logoShape);
+      if (state.customLogoDataUrl) applyCustomLogo(state.customLogoDataUrl);
+      if (state.customBgImageDataUrl) applyCustomBgImageData(state.customBgImageDataUrl);
+
+      document.getElementById('inCaption1').value = state.caption1 || '';
+      document.getElementById('inCaption2').value = state.caption2 || '';
+      document.getElementById('captionLine1').textContent = state.caption1 || '';
+      document.getElementById('captionLine2').textContent = state.caption2 || '';
       document.getElementById('chkShowCaption').checked = state.showCaption;
       document.getElementById('emblemCaption').classList.toggle('hidden', !state.showCaption);
-      if (state.customLogoDataUrl) applyCustomLogo(state.customLogoDataUrl);
+      document.getElementById('chkShowNewYearBadge').checked = state.showNewYearBadge;
+      document.getElementById('newYearBadge').classList.toggle('hidden', !state.showNewYearBadge);
 
       applyMusicVol();
       updateMusicUI();
-      resizeCosmicCanvas();
+      resizeFestiveCanvas();
       renderDocument();
-      requestAnimationFrame(starAnimLoop);
+      requestAnimationFrame(festiveAnimLoop);
     });
   </script>
 </body>
