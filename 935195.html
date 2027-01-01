@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TỔNG HÀNH DINH - HỆ THỐNG 15 CỔNG & 20 PHÒNG GEMINI</title>
+
+  <!-- Tải Tailwind CSS để tối ưu bố cục đáp ứng trên mọi thiết bị -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tải font Inter sắc nét, hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style id="core-styles">
+    /* =====================================================================
+       THIẾT LẬP PHONG CÁCH CHUẨN MÀU GỐC (ĐỎ #c62828 - XANH #1565c0 - ZALO #0068ff)
+       ===================================================================== */
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1a1a1a;
+      margin: 0;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Khung bao ngoài Banner */
+    .banner-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .banner-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #c62828;
+      box-shadow: 0 8px 24px rgba(139, 30, 30, 0.18);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      background: #efe2d1;
+    }
+
+    .banner-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(198, 40, 40, 0.26);
+    }
+
+    /* Nút rút ra / thu gọn hệ thống đặt ngay dưới Banner */
+    .btn-master-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      color: #b71c1c;
+      border: 1.5px solid #c62828;
+      border-radius: 9999px;
+      padding: 11px 28px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(198, 40, 40, 0.14);
+      transition: all 0.22s ease;
+      user-select: none;
+    }
+
+    .btn-master-toggle:hover {
+      background: #fff5f5;
+      box-shadow: 0 6px 18px rgba(198, 40, 40, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .btn-master-toggle:active {
+      transform: translateY(0);
+    }
+
+    /* Hiệu ứng rút ra / thu gọn mượt mà cho toàn bộ kho */
+    .system-drawer {
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: max-height 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  opacity 0.35s ease,
+                  transform 0.35s ease,
+                  margin-top 0.35s ease;
+      pointer-events: none;
+    }
+
+    .system-drawer.is-open {
+      max-height: 20000px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 20px;
+      pointer-events: auto;
+    }
+
+    /* Khung tổng kho lưu trữ chuẩn màu trắng, viền đỏ trên cùng */
+    .main-container {
+      background: #ffffff;
+      padding: 26px 24px 30px 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      border-top: 6px solid #c62828;
+    }
+
+    .main-title {
+      text-align: center;
+      color: #b71c1c;
+      font-size: 25px;
+      font-weight: 900;
+      margin: 0 0 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .main-subtitle {
+      text-align: center;
+      color: #555555;
+      font-size: 14.5px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    /* Thanh tab chuyển nhanh khu vực */
+    .section-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-pill {
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-pill:hover {
+      border-color: #c62828;
+      color: #b71c1c;
+    }
+
+    .tab-pill.active-red {
+      background: #c62828;
+      color: #ffffff;
+      border-color: #c62828;
+      box-shadow: 0 4px 10px rgba(198, 40, 40, 0.22);
+    }
+
+    .tab-pill.active-blue {
+      background: #1565c0;
+      color: #ffffff;
+      border-color: #1565c0;
+      box-shadow: 0 4px 10px rgba(21, 101, 192, 0.22);
+    }
+
+    /* Lưới 15 ô đồng đều: 3 cột máy tính, 2 cột tablet, 1 cột điện thoại */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Lưới 4 nhóm phòng Gemini: 2 cột rộng rãi để hiển thị trọn tên phòng */
+    .gemini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .portal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .gemini-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-container {
+        padding: 18px 14px 22px 14px;
+      }
+      .main-title {
+        font-size: 20px;
+      }
+      .btn-master-toggle {
+        font-size: 13px;
+        padding: 10px 18px;
+      }
+    }
+
+    /* Thẻ cổng chuẩn xác phong cách ảnh gốc */
+    .portal-card {
+      background: #ffffff;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .portal-card:hover,
+    .portal-card.card-expanded {
+      border-color: #c62828;
+      box-shadow: 0 5px 14px rgba(198, 40, 40, 0.13);
+    }
+
+    .portal-card.gemini-card:hover,
+    .portal-card.gemini-card.card-expanded {
+      border-color: #1565c0;
+      box-shadow: 0 5px 14px rgba(21, 101, 192, 0.15);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      min-height: 36px;
+    }
+
+    .badge {
+      background: #c62828;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      min-width: 44px;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 7px;
+      margin-right: 11px;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-zalo {
+      background: #0068ff;
+    }
+
+    .badge-gemini {
+      background: #1565c0;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.25;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+
+    /* Nút bấm chính bên trong mỗi ô */
+    .btn-portal {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: none;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 12px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      text-align: left;
+    }
+
+    .btn-portal:active {
+      transform: scale(0.99);
+    }
+
+    .btn-portal-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .btn-arrow {
+      font-size: 11px;
+      opacity: 0.9;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .portal-card.card-expanded .btn-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Tông màu nút chuẩn gốc */
+    .btn-blue {
+      background: #1565c0;
+    }
+    .btn-blue:hover {
+      background: #0d47a1;
+    }
+
+    .btn-red {
+      background: #c62828;
+    }
+    .btn-red:hover {
+      background: #8e0000;
+    }
+
+    .btn-zalo {
+      background: #0068ff;
+    }
+    .btn-zalo:hover {
+      background: #0050c8;
+    }
+
+    /* Ngăn chứa các ô link xổ xuống bên trong từng thẻ */
+    .links-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.38s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    }
+
+    .portal-card.card-expanded .links-drawer {
+      max-height: 2000px;
+      opacity: 1;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #e2e8f0;
+    }
+
+    /* Từng dòng link con */
+    .sublink-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sublink-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .sublink-item:hover {
+      border-color: #c62828;
+      background: #fff9f9;
+    }
+
+    .gemini-card .sublink-item:hover {
+      border-color: #1565c0;
+      background: #f0f7ff;
+    }
+
+    .sublink-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .sublink-empty {
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    /* Nút MỞ TRANG nhỏ gọn, sắc nét */
+    .btn-open-sub {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #fdecec;
+      color: #c62828;
+      border: 1px solid #f8c6c6;
+      border-radius: 9999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-open-sub:hover {
+      background: #c62828;
+      color: #ffffff;
+      border-color: #c62828;
+    }
+
+    .btn-open-sub.is-zalo,
+    .btn-open-sub.is-gemini {
+      background: #e8f1ff;
+      color: #0d47a1;
+      border-color: #b9d4ff;
+    }
+
+    .btn-open-sub.is-zalo:hover,
+    .btn-open-sub.is-gemini:hover {
+      background: #1565c0;
+      color: #ffffff;
+      border-color: #1565c0;
+    }
+
+    .btn-open-sub.is-placeholder {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
+    }
+
+    .btn-open-sub.is-placeholder:hover {
+      background: #475569;
+      color: #ffffff;
+      border-color: #475569;
+    }
+
+    /* Ô nhập liệu khi bật Chế Độ Gắn Link Nhanh */
+    .edit-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 9px;
+      padding: 9px;
+      margin-bottom: 8px;
+    }
+
+    .edit-input {
+      width: 100%;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #111827;
+      outline: none;
+    }
+
+    .edit-input:focus {
+      border-color: #1565c0;
+      box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.16);
+    }
+
+    .edit-input-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #0f4c81;
+    }
+
+    .btn-edit-active {
+      background: #b45309 !important;
+      color: #ffffff !important;
+      border-color: #b45309 !important;
+    }
+
+    /* Thanh phân tách Khu vực 20 phòng Gemini */
+    .section-divider {
+      margin: 28px 0 18px 0;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #eff6ff 0%, #fef2f2 100%);
+      border: 1.5px solid #bfdbfe;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Thông báo nổi góc dưới */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border-left: 4px solid #ef4444;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 9999;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       DỮ LIỆU GỐC NHÚNG SẴN TRONG FILE HTML (TỰ CẬP NHẬT KHI XUẤT FILE LÊN GITHUB)
+       ===================================================================== -->
+  <script id="portal-data" type="application/json">
+{
+  "updatedAt": 1767281100000,
+  "linkAnhBanner": "",
+  "geminiEmail": "",
+  "congChinh": [
+    {
+      "so": "WEB",
+      "tieuDe": "WEBSITE CHÍNH",
+      "nutChinh": "🌎 WEBSITE MẬT MÃ",
+      "mauNut": "do",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. Trang chủ MatMaCuocDoi.vn", "url": "https://matmacuocdoi.vn/" },
+        { "ten": "2. Link Website dự phòng 2", "url": "DAN_LINK_WEB_2" },
+        { "ten": "3. Link Website dự phòng 3", "url": "DAN_LINK_WEB_3" },
+        { "ten": "4. Link Website dự phòng 4", "url": "DAN_LINK_WEB_4" },
+        { "ten": "5. Link Website dự phòng 5", "url": "DAN_LINK_WEB_5" }
+      ]
+    },
+    {
+      "so": "ZL1",
+      "tieuDe": "ZALO 0789.414.153",
+      "nutChinh": "💬 ZALO 0789.414.153",
+      "mauNut": "zalo",
+      "mauBadge": "zalo",
+      "links": [
+        { "ten": "1. Nhắn tin Zalo 0789.414.153", "url": "https://zalo.me/0789414153" },
+        { "ten": "2. Zalo Web máy tính", "url": "https://chat.zalo.me" },
+        { "ten": "3. Nhóm Zalo dự phòng 3", "url": "DAN_LINK_ZALO1_3" },
+        { "ten": "4. Nhóm Zalo dự phòng 4", "url": "DAN_LINK_ZALO1_4" },
+        { "ten": "5. Nhóm Zalo dự phòng 5", "url": "DAN_LINK_ZALO1_5" }
+      ]
+    },
+    {
+      "so": "ZL2",
+      "tieuDe": "ZALO SỐ KHÁC (ĐIỀN SAU)",
+      "nutChinh": "💬 ZALO DỰ PHÒNG",
+      "mauNut": "zalo",
+      "mauBadge": "zalo",
+      "links": [
+        { "ten": "1. Số Zalo thứ 2 (Điền sau)", "url": "DAN_LINK_ZALO2_1" },
+        { "ten": "2. Nhóm Zalo dự phòng 2", "url": "DAN_LINK_ZALO2_2" },
+        { "ten": "3. Nhóm Zalo dự phòng 3", "url": "DAN_LINK_ZALO2_3" },
+        { "ten": "4. Nhóm Zalo dự phòng 4", "url": "DAN_LINK_ZALO2_4" },
+        { "ten": "5. Nhóm Zalo dự phòng 5", "url": "DAN_LINK_ZALO2_5" }
+      ]
+    },
+    {
+      "so": "01",
+      "tieuDe": "CỔNG CHÍNH CHOM",
+      "nutChinh": "📂 FACEBOOK-TIKTOK",
+      "mauNut": "do",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. Cổng 1 - Facebook & TikTok", "url": "https://matmacuocdoi.vn/cong1.html.html" },
+        { "ten": "2. Video Facebook chia sẻ", "url": "https://www.facebook.com/share/v/1AEnSr39mM/" },
+        { "ten": "3. Link dự phòng 3", "url": "DAN_LINK_CONG1_3" },
+        { "ten": "4. Link dự phòng 4", "url": "DAN_LINK_CONG1_4" },
+        { "ten": "5. Link dự phòng 5", "url": "DAN_LINK_CONG1_5" }
+      ]
+    },
+    {
+      "so": "02",
+      "tieuDe": "BẢNG TÍNH (TUẤN ANH)",
+      "nutChinh": "📂 FACEBOOK-TIKTOK",
+      "mauNut": "xanh",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. Bảng tính Tuấn Anh (Cổng 02)", "url": "cong1.html.html" },
+        { "ten": "2. Link dự phòng 2", "url": "DAN_LINK_CONG2_2" },
+        { "ten": "3. Link dự phòng 3", "url": "DAN_LINK_CONG2_3" },
+        { "ten": "4. Link dự phòng 4", "url": "DAN_LINK_CONG2_4" },
+        { "ten": "5. Link dự phòng 5", "url": "DAN_LINK_CONG2_5" }
+      ]
+    },
+    {
+      "so": "03",
+      "tieuDe": "GEMINI",
+      "nutChinh": "📂 GEMINI-LÀM VIỆC 03",
+      "mauNut": "xanh",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. Gemini Làm Việc 03", "url": "https://gemini.google.com/app?utm_source=app_launcher&utm_medium=owned&utm_campaign=base_all" },
+        { "ten": "2. Gemini 0789414153 (MatMaCuocDoi)", "url": "https://matmacuocdoi.vn/0789414153gemini.html" },
+        { "ten": "3. Link dự phòng 3", "url": "DAN_LINK_CONG3_3" },
+        { "ten": "4. Link dự phòng 4", "url": "DAN_LINK_CONG3_4" },
+        { "ten": "5. Link dự phòng 5", "url": "DAN_LINK_CONG3_5" }
+      ]
+    },
+    {
+      "so": "04",
+      "tieuDe": "LÀM VIỆC THÔNG MINH",
+      "nutChinh": "📂 CÔNG CỤ & TIỆN ÍCH 04",
+      "mauNut": "xanh",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. Rất Sáng Tạo Pro 04", "url": "https://matmacuocdoi.vn/Lamviecthongminh" },
+        { "ten": "2. Phần Mềm Chạy Chữ", "url": "https://matmacuocdoi.vn/phanmemchaychu" },
+        { "ten": "3. Đồng Hồ Mật Mã", "url": "https://matmacuocdoi.vn/dongho.html" },
+        { "ten": "4. Kim Nguyên Bảo", "url": "https://matmacuocdoi.vn/kimnguyenbao" },
+        { "ten": "5. Link dự phòng 5", "url": "DAN_LINK_CONG4_5" }
+      ]
+    },
+    {
+      "so": "05",
+      "tieuDe": "GOOGLE-RỬA NHỤC",
+      "nutChinh": "📂 412020ruanhucgmail.com 05",
+      "mauNut": "xanh",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. 412020ruanhucgmail.com 05", "url": "https://share.google/aimode/igkXGAoOqz4Aamsnf" },
+        { "ten": "2. Link dự phòng 2", "url": "DAN_LINK_CONG5_2" },
+        { "ten": "3. Link dự phòng 3", "url": "DAN_LINK_CONG5_3" },
+        { "ten": "4. Link dự phòng 4", "url": "DAN_LINK_CONG5_4" },
+        { "ten": "5. Link dự phòng 5", "url": "DAN_LINK_CONG5_5" }
+      ]
+    },
+    {
+      "so": "06",
+      "tieuDe": "GOOLE-935195",
+      "nutChinh": "📂 thymozin935195gmail.com 06",
+      "mauNut": "xanh",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. thymozin935195gmail.com 06", "url": "https://share.google/aimode/S672rowwEYIDFK15e" },
+        { "ten": "2. Link dự phòng 2", "url": "DAN_LINK_CONG6_2" },
+        { "ten": "3. Link dự phòng 3", "url": "DAN_LINK_CONG6_3" },
+        { "ten": "4. Link dự phòng 4", "url": "DAN_LINK_CONG6_4" },
+        { "ten": "5. Link dự phòng 5", "url": "DAN_LINK_CONG6_5" }
+      ]
+    },
+    {
+      "so": "07",
+      "tieuDe": "KÊNH MẬT MÃ CUỘC ĐỜI",
+      "nutChinh": "📂 PHONG THỦY & LỘC 2027",
+      "mauNut": "do",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. Xông Đất 2027 (0789414153)", "url": "https://matmacuocdoi.vn/0789414153xongdat2027" },
+        { "ten": "2. Xông Đất 2027 (Bản HTML)", "url": "https://matmacuocdoi.vn/0789414153xongdat2027.html" },
+        { "ten": "3. Giờ Đẹp Xuất Hành 2027", "url": "https://matmacuocdoi.vn/0789414153giodepxuathanh2027" },
+        { "ten": "4. Con Giáp Lộc Lá 2027", "url": "https://matmacuocdoi.vn/194congiaplocla2027.html" },
+        { "ten": "5. 4 Con Giáp Được Lộc Nhất 2027", "url": "https://matmacuocdoi.vn/4congiapduoclocnhat2027.html" }
+      ]
+    },
+    {
+      "so": "08",
+      "tieuDe": "THIMOZIN 414153 • SIM DỊCH",
+      "nutChinh": "📂 SIM KINH DỊCH & PHONG THỦY",
+      "mauNut": "xanh",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. Sim24h - Tra Cứu Kinh Dịch", "url": "https://sim24h.vn/kinh-dich" },
+        { "ten": "2. Sim Phong Thủy - Kinh Dịch", "url": "https://www.simphongthuy.vn/kinh-dich" },
+        { "ten": "3. Sim Phong Thủy Uy Tín", "url": "https://simphongthuyuytin.com/sim-phong-thuy.html" },
+        { "ten": "4. Luận Số - Luận Sim Kinh Dịch", "url": "https://luanso.vn/luan-sim/kinh-dich" },
+        { "ten": "5. Xem Kinh Dịch - 64 Quẻ Sim", "url": "https://www.xemkinhdich.com/huong-dan-cach-tra-cuu-tinh-so-sim-dien-thoai-theo-64-que-kinh-dich" }
+      ]
+    },
+    {
+      "so": "09",
+      "tieuDe": "GOOGLE AI RỬA NHỤC",
+      "nutChinh": "📂 412020ruanhuc@gmail.com.09",
+      "mauNut": "xanh",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. 412020ruanhuc@gmail.com.09", "url": "https://share.google/aimode/igkXGAoOqz4Aamsnf" },
+        { "ten": "2. Link dự phòng 2", "url": "DAN_LINK_CONG9_2" },
+        { "ten": "3. Link dự phòng 3", "url": "DAN_LINK_CONG9_3" },
+        { "ten": "4. Link dự phòng 4", "url": "DAN_LINK_CONG9_4" },
+        { "ten": "5. Link dự phòng 5", "url": "DAN_LINK_CONG9_5" }
+      ]
+    },
+    {
+      "so": "10",
+      "tieuDe": "TRANG XEM (TỬ VI & QUẺ)",
+      "nutChinh": "📂 XEM TỬ VI 2027 & QUẺ",
+      "mauNut": "xanh",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. Mở Cổng Edge C", "url": "https://matmacuocdoi.vn/cong_edge.html" },
+        { "ten": "2. Xem Tử Vi 2027 Tổng Hợp", "url": "https://xem-tuvi.com/tu-vi-2027" },
+        { "ten": "3. Tử Vi 2027 Tuổi Quý Sửu 1973", "url": "https://xem-tuvi.com/tu-vi-2027/tuoi-quy-suu-1973" },
+        { "ten": "4. Mai Hoa Dịch Số - Xem Quẻ", "url": "https://maihoadichso.com/xem-que-mai-hoa" },
+        { "ten": "5. Xem Vận Mệnh - Bói Bài Hằng Ngày", "url": "https://xemvanmenh.net/boi-bai-hang-ngay.html" }
+      ]
+    },
+    {
+      "so": "11",
+      "tieuDe": "YOUTUBE MẬT MÃ CUỘC ĐỜI",
+      "nutChinh": "📂 YOUTUBE",
+      "mauNut": "do",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. YouTube Mật Mã Cuộc Đời", "url": "https://matmacuocdoi.vn/youyube931.html" },
+        { "ten": "2. Link dự phòng 2", "url": "DAN_LINK_CONG11_2" },
+        { "ten": "3. Link dự phòng 3", "url": "DAN_LINK_CONG11_3" },
+        { "ten": "4. Link dự phòng 4", "url": "DAN_LINK_CONG11_4" },
+        { "ten": "5. Link dự phòng 5", "url": "DAN_LINK_CONG11_5" }
+      ]
+    },
+    {
+      "so": "12",
+      "tieuDe": "SIM KINH DỊCH & TÀI LIỆU",
+      "nutChinh": "📂 TÀI LIỆU SIM KINH DỊCH",
+      "mauNut": "xanh",
+      "mauBadge": "do",
+      "links": [
+        { "ten": "1. Kim Tâm Cát - Sim Kinh Dịch", "url": "https://kimtamcat.com.vn/sim-kinh-dich-co-phai-la-lua-chon-dung/" },
+        { "ten": "2. Pinterest - Sim Kinh Dịch", "url": "https://www.pinterest.com/simkinhdichcom/" },
+        { "ten": "3. Link dự phòng 3", "url": "DAN_LINK_CONG12_3" },
+        { "ten": "4. Link dự phòng 4", "url": "DAN_LINK_CONG12_4" },
+        { "ten": "5. Link dự phòng 5", "url": "DAN_LINK_CONG12_5" }
+      ]
+    }
+  ],
+  "congGemini": [
+    {
+      "so": "GM1",
+      "tieuDe": "GEMINI • TỬ VI & 12 CON GIÁP",
+      "nutChinh": "✨ MỞ 5 PHÒNG TỬ VI - CON GIÁP",
+      "mauNut": "do",
+      "mauBadge": "gemini",
+      "links": [
+        { "ten": "🚦👉 Tử Vi 12 Con Giáp", "url": "DAN_LINK_GEMINI_1" },
+        { "ten": "🚦👉👉 Công Cụ 12 Con Giáp", "url": "DAN_LINK_GEMINI_2" },
+        { "ten": "🚦👉 Thiết Kế Tử Vi", "url": "DAN_LINK_GEMINI_3" },
+        { "ten": "1️⃣8️⃣ VIẾT LỜI 12 CON GIÁP MAY MẮN", "url": "DAN_LINK_GEMINI_4" },
+        { "ten": "🚦👉 NĂNG LƯỢNG SỐ", "url": "DAN_LINK_GEMINI_5" }
+      ]
+    },
+    {
+      "so": "GM2",
+      "tieuDe": "GEMINI • TẠO ẢNH & THUMBNAIL",
+      "nutChinh": "✨ MỞ 5 PHÒNG TẠO ẢNH - TỶ LỆ",
+      "mauNut": "xanh",
+      "mauBadge": "gemini",
+      "links": [
+        { "ten": "9️⃣ TẠO ẢNH 1:1 - matmacuocdoivn", "url": "DAN_LINK_GEMINI_6" },
+        { "ten": "🚦🚦🚦 ĐỔI tỷ lệ 1:1 - ẢNH", "url": "DAN_LINK_GEMINI_7" },
+        { "ten": "🖼️ Đổi Tỷ Lệ Ảnh 9:16", "url": "DAN_LINK_GEMINI_8" },
+        { "ten": "🚦👉 VIP TẠO ẢNH 1:1 TỬ VI NGÀY", "url": "DAN_LINK_GEMINI_9" },
+        { "ten": "🚦👉 TẠO thumbnail YouTube", "url": "DAN_LINK_GEMINI_10" }
+      ]
+    },
+    {
+      "so": "GM3",
+      "tieuDe": "GEMINI • VIẾT BÀI & KỊCH BẢN",
+      "nutChinh": "✨ MỞ 5 PHÒNG VIẾT BÀI - LỌC NỘI DUNG",
+      "mauNut": "do",
+      "mauBadge": "gemini",
+      "links": [
+        { "ten": "🚦👉 VIP VIẾT NGÀY Facebook", "url": "DAN_LINK_GEMINI_11" },
+        { "ten": "🚦👉 VIẾT BÀI Facebook", "url": "DAN_LINK_GEMINI_12" },
+        { "ten": "🚦🚦👉 CHUYÊN VIẾT KỊCH BẢN VIDEO", "url": "DAN_LINK_GEMINI_13" },
+        { "ten": "🚦🌎👉 LOẠI BỎ - VIẾT LẠI", "url": "DAN_LINK_GEMINI_14" },
+        { "ten": "🚦👉 LỌC NỘI DUNG - XÓA - VIẾT LẠI", "url": "DAN_LINK_GEMINI_15" }
+      ]
+    },
+    {
+      "so": "GM4",
+      "tieuDe": "GEMINI • QUY TẮC & TRỢ LÝ HỆ THỐNG",
+      "nutChinh": "✨ MỞ 5 PHÒNG QUY TẮC - BIÊN TẬP",
+      "mauNut": "xanh",
+      "mauBadge": "gemini",
+      "links": [
+        { "ten": "🌎🚦👉 Thiết Lập Quy Tắc", "url": "DAN_LINK_GEMINI_16" },
+        { "ten": "🌎🚦 Khởi tạo biên tập viên Mật Mã", "url": "DAN_LINK_GEMINI_17" },
+        { "ten": "📝 Thiết Lập Trợ Lý Biên Tập", "url": "DAN_LINK_GEMINI_18" },
+        { "ten": "🚦🚦👉 MỆNH LỆNH KHỞI ĐỘNG CỔNG", "url": "DAN_LINK_GEMINI_19" },
+        { "ten": "🚦🚦 \"MẬT MÃ CUỘC ĐỜI\"", "url": "DAN_LINK_GEMINI_20" }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- =====================================================================
+       PHẦN 1: BANNER CHÍNH & NÚT RÚT RA / THU VÀO HỆ THỐNG
+       ===================================================================== -->
+  <div class="banner-wrapper">
+    <div id="bannerFrame" class="banner-frame" onclick="toggleMasterSystem()" title="Bấm để mở hoặc thu gọn toàn bộ hệ thống làm việc">
+      <div id="bannerContent"></div>
+    </div>
+
+    <div class="flex justify-center mt-4">
+      <button id="masterToggleBtn" type="button" class="btn-master-toggle" onclick="toggleMasterSystem()">
+        <span>📂 MỞ HỆ THỐNG LÀM VIỆC (15 CỔNG + 20 PHÒNG GEMINI)</span>
+        <span id="masterArrow">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PHẦN 2: HỆ THỐNG KHO LƯU TRỮ 15 CỔNG & 20 PHÒNG GEMINI
+       ===================================================================== -->
+  <div id="systemDrawer" class="system-drawer">
+    <div class="main-container">
+      <h1 class="main-title">HỆ THỐNG KHO LƯU TRỮ 15 CỔNG & 20 PHÒNG GEMINI</h1>
+      <div class="main-subtitle">MẬT MÃ CUỘC ĐỜI • QUẢN LÝ TẬP TRUNG TRÊN GITHUB • ĐI ĐÂU CŨNG LÀM VIỆC ĐƯỢC</div>
+
+      <!-- Nút lọc nhanh khu vực hiển thị -->
+      <div class="section-tabs">
+        <button id="tabAll" type="button" class="tab-pill active-red" onclick="setActiveView('all')">
+          📋 HIỆN TẤT CẢ (15 CỔNG + 20 GEMINI)
+        </button>
+        <button id="tabMain" type="button" class="tab-pill" onclick="setActiveView('main')">
+          📂 15 CỔNG TỔNG HỢP
+        </button>
+        <button id="tabGemini" type="button" class="tab-pill" onclick="setActiveView('gemini')">
+          ✨ KHO 20 PHÒNG GEMINI
+        </button>
+      </div>
+
+      <!-- Thanh tìm kiếm & công cụ điều khiển nhanh -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+        <input
+          id="searchInput"
+          type="text"
+          oninput="handleSearch(this.value)"
+          placeholder="🔍 Tìm nhanh tên cổng hoặc phòng Gemini..."
+          class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-red-600 w-64 max-w-full"
+        />
+        <button type="button" onclick="toggleAllPortals(true)" class="px-3.5 py-1.5 text-xs font-bold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-700 hover:text-white transition cursor-pointer">
+          ➕ Mở hết link
+        </button>
+        <button type="button" onclick="toggleAllPortals(false)" class="px-3.5 py-1.5 text-xs font-bold rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-700 hover:text-white transition cursor-pointer">
+          ➖ Thu gọn tất cả
+        </button>
+        <button id="btnToggleEdit" type="button" onclick="toggleEditMode()" class="px-3.5 py-1.5 text-xs font-bold rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-600 hover:text-white transition cursor-pointer">
+          ⚙️ Gắn / Sửa link nhanh
+        </button>
+      </div>
+
+      <!-- Thanh hướng dẫn & nút xuất file HTML khi bật Chế Độ Gắn Link Nhanh -->
+      <div id="editToolbar" class="hidden mb-6 p-4 rounded-xl bg-amber-50 border-2 border-amber-300">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <div class="text-sm font-extrabold text-amber-900">
+              🛠️ CHẾ ĐỘ GẮN LINK NHANH (KHÔNG CẦN SỬA CODE)
+            </div>
+            <div class="text-xs font-semibold text-amber-800 mt-0.5">
+              Cách làm: Mở từng phòng trên Gemini → Copy link trên thanh địa chỉ trình duyệt (<code class="bg-white px-1 rounded">https://gemini.google.com/app/...</code>) → Dán vào ô tương ứng bên dưới → Bấm <b>Tải file HTML mới</b> để đẩy lên GitHub.
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportHtmlForGithub()" class="px-4 py-2 text-xs font-extrabold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition cursor-pointer">
+              💾 TẢI FILE HTML MỚI (ĐẨY LÊN GITHUB)
+            </button>
+            <button type="button" onclick="resetToEmbeddedData()" class="px-3 py-2 text-xs font-bold rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+              ↺ Khôi phục bản gốc
+            </button>
+          </div>
+        </div>
+
+        <!-- Ô dán link ảnh Banner thật nếu muốn thay thế SVG -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-amber-200">
+          <label for="bannerUrlInput" class="text-xs font-bold text-amber-900 whitespace-nowrap">
+            🖼️ Link ảnh Banner thật (để trống = dùng Banner vẽ sẵn):
+          </label>
+          <input
+            id="bannerUrlInput"
+            type="text"
+            oninput="updateBannerUrl(this.value)"
+            placeholder="Ví dụ: https://matmacuocdoi.vn/banner.jpg"
+            class="flex-1 min-w-[220px] edit-input edit-input-url"
+          />
+        </div>
+
+        <!-- Ô khóa đúng tài khoản Gmail khi mở các phòng Gemini -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 mt-2 border-t border-amber-200">
+          <label for="geminiEmailInput" class="text-xs font-bold text-blue-900 whitespace-nowrap">
+            📧 Gmail cố định cho Gemini (tự động gắn ?authuser= tránh nhảy nhầm tài khoản):
+          </label>
+          <input
+            id="geminiEmailInput"
+            type="email"
+            oninput="updateGeminiEmail(this.value)"
+            placeholder="Ví dụ: tenmailcuaban@gmail.com"
+            class="flex-1 min-w-[220px] edit-input edit-input-url"
+          />
+        </div>
+      </div>
+
+      <!-- KHU VỰC A: 15 CỔNG LÀM VIỆC CHÍNH -->
+      <div id="sectionMainWrap">
+        <div id="portalGrid" class="portal-grid"></div>
+      </div>
+
+      <!-- KHU VỰC B: KHO 20 PHÒNG LÀM VIỆC GEMINI -->
+      <div id="sectionGeminiWrap">
+        <div class="section-divider">
+          <div>
+            <div class="text-base font-black text-blue-900 uppercase">
+              ✨ KHO 20 PHÒNG LÀM VIỆC GEMINI (TÀI KHOẢN ANH NGUYEN TUAN)
+            </div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">
+              Gom toàn bộ các luồng ghim trên Gemini về 1 chỗ — chỉ cần dán link 1 lần, đi máy nào đăng nhập Google là mở thẳng từng phòng.
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="geminiEmailBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 hidden">
+              📧 Khóa Gmail
+            </span>
+            <span id="geminiProgressBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-blue-100 text-blue-800 border border-blue-200">
+              Đã gắn: 0/20 phòng
+            </span>
+          </div>
+        </div>
+
+        <div id="geminiGrid" class="gemini-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thông báo nổi -->
+  <div id="toastBox" class="toast-box"></div>
+
+  <script>
+    /* =========================================================================
+       QUẢN LÝ DỮ LIỆU, GIAO DIỆN, GẮN LINK NHANH & XUẤT FILE CHO GITHUB
+       ========================================================================= */
+
+    const STORAGE_KEY = "matmacuocdoi_hethong_15cong_20gemini_v1";
+
+    let APP_DATA = null;
+    let isSystemOpen = false;
+    let isEditMode = false;
+    let activeView = "all"; // "all" | "main" | "gemini"
+    let searchQuery = "";
+    let toastTimer = null;
+
+    /**
+     * Đọc dữ liệu nhúng sẵn trong file HTML và đồng bộ với bản lưu tạm (nếu mới chỉnh sửa)
+     */
+    function loadAppData() {
+      const embeddedScript = document.getElementById("portal-data");
+      const embeddedData = JSON.parse(embeddedScript.textContent.trim());
+
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (savedRaw) {
+          const savedData = JSON.parse(savedRaw);
+          if (savedData && Number(savedData.updatedAt || 0) > Number(embeddedData.updatedAt || 0)) {
+            APP_DATA = savedData;
+            if (typeof APP_DATA.geminiEmail !== "string") APP_DATA.geminiEmail = "";
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Không đọc được bộ nhớ tạm, dùng dữ liệu gốc trong file.", e);
+      }
+
+      APP_DATA = embeddedData;
+      if (typeof APP_DATA.geminiEmail !== "string") APP_DATA.geminiEmail = "";
+    }
+
+    /**
+     * Lưu tạm mọi thay đổi vào trình duyệt ngay khi gõ/dán link
+     */
+    function persistToLocal() {
+      APP_DATA.updatedAt = Date.now();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(APP_DATA));
+      } catch (e) {
+        console.warn("Không lưu được vào localStorage:", e);
+      }
+      updateGeminiProgress();
+      updateMasterButtonLabel();
+    }
+
+    /**
+     * Khôi phục về đúng dữ liệu gốc nhúng trong file HTML
+     */
+    function resetToEmbeddedData() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      loadAppData();
+      renderBanner();
+      renderAllGrids();
+      const bannerInput = document.getElementById("bannerUrlInput");
+      if (bannerInput) bannerInput.value = APP_DATA.linkAnhBanner || "";
+      const emailInput = document.getElementById("geminiEmailInput");
+      if (emailInput) emailInput.value = APP_DATA.geminiEmail || "";
+      showToast("Đã khôi phục dữ liệu gốc của file HTML!");
+    }
+
+    /**
+     * Tạo Banner đồ họa SVG phong cách "MẬT MÃ CUỘC ĐỜI"
+     */
+    function buildDefaultSvgBanner() {
+      return `
+        <svg viewBox="0 0 1100 310" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block" role="img" aria-label="Banner Mật Mã Cuộc Đời - Khai Sáng Vận Mệnh Đời Người">
+          <defs>
+            <linearGradient id="silkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f2e4d5" />
+              <stop offset="50%" stop-color="#e8d2bc" />
+              <stop offset="100%" stop-color="#f5e9db" />
+            </linearGradient>
+            <linearGradient id="centerParchment" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d8d6d2" />
+              <stop offset="22%" stop-color="#f4f2ee" />
+              <stop offset="50%" stop-color="#e6ddd0" />
+              <stop offset="78%" stop-color="#ecebe7" />
+              <stop offset="100%" stop-color="#c9bfb2" />
+            </linearGradient>
+            <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#b88428" />
+              <stop offset="25%" stop-color="#f7da82" />
+              <stop offset="50%" stop-color="#d19a38" />
+              <stop offset="75%" stop-color="#fae49e" />
+              <stop offset="100%" stop-color="#a8741f" />
+            </linearGradient>
+            <radialGradient id="lanternRed" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#ff5a36" />
+              <stop offset="55%" stop-color="#d3241c" />
+              <stop offset="100%" stop-color="#7f0f0c" />
+            </radialGradient>
+            <radialGradient id="sealGold" cx="45%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#f6df98" />
+              <stop offset="65%" stop-color="#d4a448" />
+              <stop offset="100%" stop-color="#9e6d24" />
+            </radialGradient>
+            <linearGradient id="sealRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3c57a" />
+              <stop offset="45%" stop-color="#b66b2d" />
+              <stop offset="75%" stop-color="#f5d18c" />
+              <stop offset="100%" stop-color="#8f4e1d" />
+            </linearGradient>
+            <linearGradient id="goldMountain" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#b8935d" />
+              <stop offset="100%" stop-color="#6b4e27" />
+            </linearGradient>
+            <linearGradient id="subRed" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c61c1c" />
+              <stop offset="100%" stop-color="#7a0d0d" />
+            </linearGradient>
+            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3b1d0a" flood-opacity="0.28" />
+            </filter>
+          </defs>
+
+          <rect width="1100" height="310" fill="url(#silkBg)" />
+
+          <g fill="#f9f3eb" stroke="#d5b895" stroke-width="1.5" opacity="0.9">
+            <path d="M205 62 C205 48, 224 46, 232 52 C240 40, 266 40, 275 50 C288 45, 308 50, 310 62 C318 64, 316 74, 304 74 L212 74 C200 74, 198 65, 205 62 Z" />
+            <path d="M775 40 C778 24, 804 20, 818 28 C832 10, 874 10, 892 26 C912 18, 945 26, 952 44 C968 48, 964 64, 946 64 L782 64 C766 64, 764 46, 775 40 Z" />
+            <path d="M842 276 C846 258, 874 254, 890 264 C908 246, 955 246, 976 264 C998 258, 1028 266, 1034 282 L836 282 Z" />
+          </g>
+
+          <g filter="url(#softShadow)">
+            <ellipse cx="118" cy="24" rx="48" ry="38" fill="url(#lanternRed)" />
+            <path d="M96 -12 C86 15, 86 35, 96 60 M118 -14 L118 62 M140 -12 C150 15, 150 35, 140 60" stroke="#991b1b" stroke-width="1.5" fill="none" opacity="0.55" />
+            <rect x="96" y="55" width="44" height="8" rx="3" fill="url(#goldMetal)" />
+            <line x1="118" y1="63" x2="118" y2="82" stroke="#d97706" stroke-width="4" />
+            <line x1="112" y1="63" x2="110" y2="79" stroke="#b45309" stroke-width="2" />
+            <line x1="124" y1="63" x2="126" y2="79" stroke="#b45309" stroke-width="2" />
+          </g>
+
+          <g filter="url(#softShadow)">
+            <ellipse cx="982" cy="24" rx="48" ry="38" fill="url(#lanternRed)" />
+            <path d="M960 -12 C950 15, 950 35, 960 60 M982 -14 L982 62 M1004 -12 C1014 15, 1014 35, 1004 60" stroke="#991b1b" stroke-width="1.5" fill="none" opacity="0.55" />
+            <rect x="960" y="55" width="44" height="8" rx="3" fill="url(#goldMetal)" />
+            <line x1="982" y1="63" x2="982" y2="82" stroke="#d97706" stroke-width="4" />
+            <line x1="976" y1="63" x2="974" y2="79" stroke="#b45309" stroke-width="2" />
+            <line x1="988" y1="63" x2="990" y2="79" stroke="#b45309" stroke-width="2" />
+          </g>
+
+          <rect x="18" y="78" width="1064" height="156" fill="url(#centerParchment)" />
+
+          <path d="M18 138 Q85 130 142 162 Q196 190 258 234 L18 234 Z" fill="url(#goldMountain)" opacity="0.88" />
+          <path d="M1082 128 Q1018 136 968 168 Q912 198 848 234 L1082 234 Z" fill="url(#goldMountain)" opacity="0.88" />
+
+          <g fill="#f7efe3" stroke="#cbb08b" stroke-width="1.2">
+            <path d="M108 234 Q120 194 148 184 Q158 212 152 234 Z" />
+            <path d="M76 234 Q82 204 110 198 Q122 216 124 234 Z" />
+            <path d="M148 234 Q166 202 192 202 Q188 222 178 234 Z" />
+            <path d="M926 234 Q938 192 966 184 Q978 210 972 234 Z" />
+            <path d="M896 234 Q906 202 932 200 Q940 218 942 234 Z" />
+            <path d="M968 234 Q988 202 1016 202 Q1010 222 998 234 Z" />
+          </g>
+
+          <rect x="192" y="80" width="7" height="34" rx="2" fill="#991b1b" />
+          <rect x="308" y="80" width="7" height="20" rx="2" fill="#991b1b" />
+          <rect x="942" y="80" width="7" height="36" rx="2" fill="#991b1b" />
+
+          <rect x="16" y="76" width="1068" height="6" fill="url(#goldMetal)" />
+          <rect x="16" y="230" width="1068" height="6" fill="url(#goldMetal)" />
+          <rect x="12" y="0" width="9" height="310" fill="url(#goldMetal)" />
+          <rect x="1079" y="0" width="9" height="310" fill="url(#goldMetal)" />
+
+          <g filter="url(#softShadow)">
+            <text x="336" y="142" text-anchor="middle" fill="#e53935" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="1">MẬT MÃ</text>
+            <text x="336" y="190" text-anchor="middle" fill="#e53935" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="1">CUỘC ĐỜI</text>
+          </g>
+
+          <g filter="url(#softShadow)">
+            <circle cx="550" cy="156" r="88" fill="url(#sealRim)" />
+            <circle cx="550" cy="156" r="76" fill="url(#sealGold)" stroke="#f7e09b" stroke-width="2" />
+            <circle cx="550" cy="156" r="68" fill="none" stroke="#8a5a19" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6" />
+
+            <g fill="#7c4a12" font-family="serif" font-weight="bold" font-size="13" opacity="0.72" text-anchor="middle">
+              <text x="550" y="103">福 祿 壽</text>
+              <text x="498" y="150">財</text>
+              <text x="498" y="170">源</text>
+              <text x="602" y="150">招</text>
+              <text x="602" y="170">財</text>
+              <text x="550" y="216">五 路 財 神</text>
+            </g>
+
+            <rect x="520" y="126" width="60" height="60" rx="6" fill="none" stroke="#b91c1c" stroke-width="3.5" />
+            <rect x="526" y="132" width="48" height="48" rx="3" fill="none" stroke="#b91c1c" stroke-width="1.6" />
+            <path d="M538 142 H562 M550 135 V176 M536 156 H564 M540 168 H560 M542 142 V168 M558 142 V168" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <g>
+            <text x="765" y="144" text-anchor="middle" fill="#e03a3a" font-family="Inter, Arial, sans-serif" font-style="italic" font-weight="800" font-size="25" letter-spacing="0.4">"KHAI SÁNG VẬN</text>
+            <text x="765" y="178" text-anchor="middle" fill="#e03a3a" font-family="Inter, Arial, sans-serif" font-style="italic" font-weight="900" font-size="26" letter-spacing="0.4">MỆNH ĐỜI NGƯỜI"</text>
+          </g>
+
+          <g filter="url(#softShadow)">
+            <rect x="688" y="198" width="112" height="24" rx="12" fill="url(#subRed)" />
+            <circle cx="702" cy="210" r="12" fill="#e53935" stroke="#ffffff" stroke-width="1.5" />
+            <path d="M702 204 C699 204, 697 206, 697 209 L697 212 L695.5 213.5 L708.5 213.5 L707 212 L707 209 C707 206, 705 204, 702 204 Z" fill="#ffffff" />
+            <circle cx="702" cy="215.2" r="1.4" fill="#ffffff" />
+            <text x="752" y="214" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="10.5" letter-spacing="0.5">SUBSCRIBE</text>
+          </g>
+
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M88 302 C120 294, 152 292, 166 278 C178 266, 150 258, 134 250 C118 242, 122 224, 146 218" stroke="#d97706" stroke-width="14" />
+            <path d="M88 302 C120 294, 152 292, 166 278 C178 266, 150 258, 134 250 C118 242, 122 224, 146 218" stroke="#fbbf24" stroke-width="8" />
+            <circle cx="152" cy="218" r="9" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
+            <circle cx="155" cy="216" r="2.2" fill="#7c2d12" />
+            <path d="M1012 302 C980 294, 948 292, 934 278 C922 266, 950 258, 966 250 C982 242, 978 224, 954 218" stroke="#d97706" stroke-width="14" />
+            <path d="M1012 302 C980 294, 948 292, 934 278 C922 266, 950 258, 966 250 C982 242, 978 224, 954 218" stroke="#fbbf24" stroke-width="8" />
+            <circle cx="948" cy="218" r="9" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
+            <circle cx="945" cy="216" r="2.2" fill="#7c2d12" />
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderBanner() {
+      const container = document.getElementById("bannerContent");
+      if (!container) return;
+
+      const url = (APP_DATA.linkAnhBanner || "").trim();
+      if (url !== "") {
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Banner Mật Mã Cuộc Đời";
+        img.className = "w-full h-auto block object-cover";
+        img.onerror = function () {
+          container.innerHTML = buildDefaultSvgBanner();
+        };
+        container.innerHTML = "";
+        container.appendChild(img);
+      } else {
+        container.innerHTML = buildDefaultSvgBanner();
+      }
+    }
+
+    function updateBannerUrl(val) {
+      APP_DATA.linkAnhBanner = val.trim();
+      persistToLocal();
+      renderBanner();
+    }
+
+    /**
+     * Cập nhật địa chỉ Gmail mặc định để tự động khóa đúng tài khoản khi bấm mở Gemini
+     */
+    function updateGeminiEmail(val) {
+      APP_DATA.geminiEmail = (val || "").trim();
+      persistToLocal();
+      updateGeminiEmailBadge();
+    }
+
+    /**
+     * Tự động gắn ?authuser=gmail vào các link Gemini để trình duyệt mở thẳng đúng tài khoản
+     * (Giữ nguyên 100% đường link gốc của 15 cổng cũ, không tác động vào cổng cũ)
+     */
+    function buildFinalUrl(rawUrl, isGemini) {
+      const cleaned = (rawUrl || "").trim();
+      const email = (APP_DATA && APP_DATA.geminiEmail ? APP_DATA.geminiEmail : "").trim();
+      if (!cleaned || !email || !isGemini) return cleaned;
+
+      try {
+        const parsed = new URL(cleaned);
+        parsed.searchParams.set("authuser", email);
+        return parsed.toString();
+      } catch (e) {
+        const sep = cleaned.includes("?") ? "&" : "?";
+        return cleaned + sep + "authuser=" + encodeURIComponent(email);
+      }
+    }
+
+    /**
+     * Hiển thị huy hiệu xác nhận trạng thái khóa Gmail ở khu vực 20 phòng Gemini
+     */
+    function updateGeminiEmailBadge() {
+      const emailBadge = document.getElementById("geminiEmailBadge");
+      if (!emailBadge) return;
+      const email = (APP_DATA && APP_DATA.geminiEmail ? APP_DATA.geminiEmail : "").trim();
+      if (email) {
+        emailBadge.textContent = "📧 Khóa Gmail: " + email;
+        emailBadge.classList.remove("hidden");
+      } else {
+        emailBadge.classList.add("hidden");
+      }
+    }
+
+    function isPlaceholderUrl(url) {
+      if (!url) return true;
+      const cleaned = url.trim();
+      return cleaned === "" || cleaned === "#" || cleaned.startsWith("DAN_LINK_");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toastBox");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3600);
+    }
+
+    function updateMasterButtonLabel() {
+      const btn = document.getElementById("masterToggleBtn");
+      if (!btn) return;
+      const totalGemini = APP_DATA.congGemini.reduce((sum, g) => sum + g.links.length, 0);
+      if (isSystemOpen) {
+        btn.innerHTML = `<span>🔼 THU GỌN HỆ THỐNG (CHỈ HIỆN BANNER)</span>`;
+      } else {
+        btn.innerHTML = `<span>📂 MỞ HỆ THỐNG LÀM VIỆC (15 CỔNG + ${totalGemini} PHÒNG GEMINI)</span><span id="masterArrow">▼</span>`;
+      }
+    }
+
+    function updateGeminiProgress() {
+      const badge = document.getElementById("geminiProgressBadge");
+      if (!badge) return;
+      let total = 0;
+      let filled = 0;
+      APP_DATA.congGemini.forEach((group) => {
+        group.links.forEach((item) => {
+          total++;
+          if (!isPlaceholderUrl(item.url)) filled++;
+        });
+      });
+      badge.textContent = `Đã gắn link: ${filled}/${total} phòng`;
+    }
+
+    function toggleMasterSystem() {
+      const drawer = document.getElementById("systemDrawer");
+      if (!drawer) return;
+      isSystemOpen = !isSystemOpen;
+      drawer.classList.toggle("is-open", isSystemOpen);
+      updateMasterButtonLabel();
+    }
+
+    function setActiveView(view) {
+      activeView = view;
+      const mainWrap = document.getElementById("sectionMainWrap");
+      const geminiWrap = document.getElementById("sectionGeminiWrap");
+      const tabAll = document.getElementById("tabAll");
+      const tabMain = document.getElementById("tabMain");
+      const tabGemini = document.getElementById("tabGemini");
+
+      tabAll.className = "tab-pill" + (view === "all" ? " active-red" : "");
+      tabMain.className = "tab-pill" + (view === "main" ? " active-red" : "");
+      tabGemini.className = "tab-pill" + (view === "gemini" ? " active-blue" : "");
+
+      mainWrap.style.display = view === "gemini" ? "none" : "block";
+      geminiWrap.style.display = view === "main" ? "none" : "block";
+
+      // Nếu chuyển sang riêng tab Gemini thì tự mở sẵn 4 ô Gemini để bấm ngay
+      if (view === "gemini") {
+        APP_DATA.congGemini.forEach((_, idx) => {
+          const card = document.getElementById(`card-gemini-${idx}`);
+          if (card) card.classList.add("card-expanded");
+        });
+      }
+    }
+
+    function togglePortalCard(groupType, index) {
+      const card = document.getElementById(`card-${groupType}-${index}`);
+      if (!card) return;
+      card.classList.toggle("card-expanded");
+    }
+
+    function toggleAllPortals(openState) {
+      document.querySelectorAll(".portal-card").forEach((card) => {
+        card.classList.toggle("card-expanded", openState);
+      });
+    }
+
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const toolbar = document.getElementById("editToolbar");
+      const btn = document.getElementById("btnToggleEdit");
+      const bannerInput = document.getElementById("bannerUrlInput");
+      const emailInput = document.getElementById("geminiEmailInput");
+
+      if (isEditMode) {
+        toolbar.classList.remove("hidden");
+        btn.classList.add("btn-edit-active");
+        btn.innerHTML = "✅ Xong chế độ gắn link";
+        if (bannerInput) bannerInput.value = APP_DATA.linkAnhBanner || "";
+        if (emailInput) emailInput.value = APP_DATA.geminiEmail || "";
+        renderAllGrids(true); // Mở sẵn các ô để dán link nhanh
+        showToast("Đã bật chế độ Gắn Link Nhanh! Dán link xong nhớ bấm Tải file HTML mới nhé.");
+      } else {
+        toolbar.classList.add("hidden");
+        btn.classList.remove("btn-edit-active");
+        btn.innerHTML = "⚙️ Gắn / Sửa link nhanh";
+        renderAllGrids(false);
+        showToast("Đã lưu tạm thay đổi! Khi muốn đẩy lên GitHub, bấm Gắn link nhanh → Tải file HTML mới.");
+      }
+    }
+
+    function handleSearch(val) {
+      searchQuery = (val || "").trim().toLowerCase();
+      renderAllGrids(searchQuery !== "");
+    }
+
+    function updateLinkField(groupType, cardIdx, linkIdx, field, value) {
+      const list = groupType === "gemini" ? APP_DATA.congGemini : APP_DATA.congChinh;
+      if (!list[cardIdx] || !list[cardIdx].links[linkIdx]) return;
+      list[cardIdx].links[linkIdx][field] = value;
+      persistToLocal();
+    }
+
+    function addLinkToCard(groupType, cardIdx) {
+      const list = groupType === "gemini" ? APP_DATA.congGemini : APP_DATA.congChinh;
+      if (!list[cardIdx]) return;
+      const nextNum = list[cardIdx].links.length + 1;
+      list[cardIdx].links.push({
+        ten: groupType === "gemini" ? `✨ Phòng Gemini mới ${nextNum}` : `${nextNum}. Link mới`,
+        url: ""
+      });
+      persistToLocal();
+      renderGroup(groupType, true);
+    }
+
+    function deleteLinkFromCard(groupType, cardIdx, linkIdx) {
+      const list = groupType === "gemini" ? APP_DATA.congGemini : APP_DATA.congChinh;
+      if (!list[cardIdx] || list[cardIdx].links.length <= 1) {
+        showToast("Mỗi cổng nên giữ lại ít nhất 1 mục link!");
+        return;
+      }
+      list[cardIdx].links.splice(linkIdx, 1);
+      persistToLocal();
+      renderGroup(groupType, true);
+    }
+
+    function matchesSearch(portal, query) {
+      if (!query) return true;
+      const norm = (str) => String(str || "").toLowerCase();
+      if (norm(portal.so).includes(query) || norm(portal.tieuDe).includes(query) || norm(portal.nutChinh).includes(query)) {
+        return true;
+      }
+      return portal.links.some((item) => norm(item.ten).includes(query) || norm(item.url).includes(query));
+    }
+
+    function renderGroup(groupType, forceExpand) {
+      const isGemini = groupType === "gemini";
+      const grid = document.getElementById(isGemini ? "geminiGrid" : "portalGrid");
+      const list = isGemini ? APP_DATA.congGemini : APP_DATA.congChinh;
+      if (!grid) return;
+
+      // Lưu lại trạng thái đang mở của từng thẻ
+      const expandedSet = new Set();
+      grid.querySelectorAll(".portal-card.card-expanded").forEach((el) => {
+        expandedSet.add(el.id);
+      });
+
+      grid.innerHTML = "";
+
+      list.forEach((portal, cardIdx) => {
+        if (!matchesSearch(portal, searchQuery)) return;
+
+        const cardId = `card-${groupType}-${cardIdx}`;
+        const card = document.createElement("div");
+        card.className = "portal-card" + (isGemini ? " gemini-card" : "");
+        card.id = cardId;
+
+        if (forceExpand || expandedSet.has(cardId) || (isGemini && activeView === "gemini")) {
+          card.classList.add("card-expanded");
+        }
+
+        let badgeClass = "badge";
+        if (portal.mauBadge === "zalo") badgeClass = "badge badge-zalo";
+        else if (portal.mauBadge === "gemini") badgeClass = "badge badge-gemini";
+
+        let btnColorClass = "btn-blue";
+        if (portal.mauNut === "do") btnColorClass = "btn-red";
+        else if (portal.mauNut === "zalo") btnColorClass = "btn-zalo";
+
+        let linksHtml = "";
+
+        if (isEditMode) {
+          linksHtml = portal.links
+            .map((item, linkIdx) => {
+              const displayUrl = isPlaceholderUrl(item.url) ? "" : item.url;
+              return `
+                <div class="edit-row">
+                  <div class="flex items-center gap-1.5">
+                    <input
+                      type="text"
+                      value="${escapeAttr(item.ten)}"
+                      oninput="updateLinkField('${groupType}', ${cardIdx}, ${linkIdx}, 'ten', this.value)"
+                      placeholder="Tên mục / tên phòng..."
+                      class="edit-input flex-1"
+                    />
+                    <button
+                      type="button"
+                      onclick="deleteLinkFromCard('${groupType}', ${cardIdx}, ${linkIdx})"
+                      title="Xóa dòng này"
+                      class="px-2 py-1 text-xs font-bold rounded bg-red-100 text-red-700 hover:bg-red-600 hover:text-white cursor-pointer"
+                    >✕</button>
+                  </div>
+                  <input
+                    type="text"
+                    value="${escapeAttr(displayUrl)}"
+                    oninput="updateLinkField('${groupType}', ${cardIdx}, ${linkIdx}, 'url', this.value)"
+                    placeholder="Dán đường link vào đây (ví dụ: https://gemini.google.com/app/...)"
+                    class="edit-input edit-input-url"
+                  />
+                </div>
+              `;
+            })
+            .join("");
+
+          linksHtml += `
+            <button
+              type="button"
+              onclick="addLinkToCard('${groupType}', ${cardIdx})"
+              class="w-full mt-2 py-1.5 text-xs font-extrabold rounded-lg border border-dashed border-amber-500 text-amber-800 bg-amber-50 hover:bg-amber-100 transition cursor-pointer"
+            >
+              ➕ Thêm 1 ô link vào nhóm này
+            </button>
+          `;
+        } else {
+          linksHtml = portal.links
+            .map((item) => {
+              const isPlaceholder = isPlaceholderUrl(item.url);
+              const subBtnExtra = isPlaceholder
+                ? "is-placeholder"
+                : isGemini
+                ? "is-gemini"
+                : portal.mauNut === "zalo"
+                ? "is-zalo"
+                : "";
+              const nameClass = isPlaceholder ? "sublink-name sublink-empty" : "sublink-name";
+
+              if (isPlaceholder) {
+                return `
+                  <div class="sublink-item">
+                    <span class="${nameClass}">${escapeHtml(item.ten)}</span>
+                    <button
+                      type="button"
+                      class="btn-open-sub ${subBtnExtra}"
+                      onclick="showToast('Ô này chưa gắn link! Bấm nút ⚙️ Gắn / Sửa link nhanh ở phía trên để dán link vào ngay.')"
+                    >
+                      CHỜ LINK
+                    </button>
+                  </div>
+                `;
+              }
+
+              const finalHref = isGemini ? buildFinalUrl(item.url, true) : item.url;
+              const openLabel = isGemini ? "MỞ PHÒNG ↗" : "MỞ TRANG ↗";
+
+              return `
+                <div class="sublink-item">
+                  <span class="${nameClass}">${escapeHtml(item.ten)}</span>
+                  <a href="${escapeAttr(finalHref)}" target="_blank" rel="noopener noreferrer" class="btn-open-sub ${subBtnExtra}">
+                    ${openLabel}
+                  </a>
+                </div>
+              `;
+            })
+            .join("");
+        }
+
+        const filledCount = portal.links.filter((l) => !isPlaceholderUrl(l.url)).length;
+        const countBadge = `<span style="font-size:11px;opacity:0.9;margin-left:4px;">(${filledCount}/${portal.links.length})</span>`;
+
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="${badgeClass}">${escapeHtml(portal.so)}</span>
+            <span class="card-title">${escapeHtml(portal.tieuDe)}</span>
+          </div>
+
+          <button type="button" class="btn-portal ${btnColorClass}" onclick="togglePortalCard('${groupType}', ${cardIdx})">
+            <span class="btn-portal-label">${escapeHtml(portal.nutChinh)} ${countBadge}</span>
+            <span class="btn-arrow">▼</span>
+          </button>
+
+          <div class="links-drawer">
+            ${linksHtml}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAllGrids(forceExpand = false) {
+      renderGroup("main", forceExpand);
+      renderGroup("gemini", forceExpand);
+      updateGeminiProgress();
+      updateGeminiEmailBadge();
+      updateMasterButtonLabel();
+    }
+
+    /**
+     * Xuất toàn bộ trang hiện tại thành 1 file HTML sạch, đã nhúng chặt toàn bộ link vừa dán,
+     * sẵn sàng tải thẳng lên GitHub (matmacuocdoi.vn) để sử dụng mọi lúc mọi nơi.
+     */
+    function exportHtmlForGithub() {
+      try {
+        APP_DATA.updatedAt = Date.now();
+        persistToLocal();
+
+        const clone = document.documentElement.cloneNode(true);
+
+        // Xóa các thẻ <style> do Tailwind CDN tự sinh lúc chạy để file xuất ra luôn nhẹ và sạch
+        clone.querySelectorAll("head style").forEach((styleEl) => {
+          if (styleEl.id !== "core-styles") {
+            styleEl.remove();
+          }
+        });
+
+        // Ghi đè dữ liệu mới nhất vào thẻ JSON nhúng trong file
+        const dataNode = clone.querySelector("#portal-data");
+        if (dataNode) {
+          const safeJson = JSON.stringify(APP_DATA, null, 2).replace(/<\/script/gi, "<\\/script");
+          dataNode.textContent = "\n" + safeJson + "\n";
+        }
+
+        // Đặt lại trạng thái ban đầu (thu gọn chỉ hiện Banner) cho file mới
+        const clearIds = ["portalGrid", "geminiGrid", "bannerContent"];
+        clearIds.forEach((id) => {
+          const el = clone.querySelector("#" + id);
+          if (el) el.innerHTML = "";
+        });
+
+        const drawer = clone.querySelector("#systemDrawer");
+        if (drawer) drawer.classList.remove("is-open");
+
+        const toolbar = clone.querySelector("#editToolbar");
+        if (toolbar) toolbar.classList.add("hidden");
+
+        const btnEdit = clone.querySelector("#btnToggleEdit");
+        if (btnEdit) {
+          btnEdit.classList.remove("btn-edit-active");
+          btnEdit.innerHTML = "⚙️ Gắn / Sửa link nhanh";
+        }
+
+        const searchEl = clone.querySelector("#searchInput");
+        if (searchEl) searchEl.setAttribute("value", "");
+
+        const toastEl = clone.querySelector("#toastBox");
+        if (toastEl) {
+          toastEl.classList.remove("show");
+          toastEl.textContent = "";
+        }
+
+        const totalGemini = APP_DATA.congGemini.reduce((s, g) => s + g.links.length, 0);
+        const masterBtn = clone.querySelector("#masterToggleBtn");
+        if (masterBtn) {
+          masterBtn.innerHTML = `<span>📂 MỞ HỆ THỐNG LÀM VIỆC (15 CỔNG + ${totalGemini} PHÒNG GEMINI)</span><span id="masterArrow">▼</span>`;
+        }
+
+        const finalHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+        const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+        const downloadUrl = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = downloadUrl;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        setTimeout(() => URL.revokeObjectURL(downloadUrl), 1500);
+        showToast("✅ Đã tải file index.html mới! Bạn chỉ cần đẩy file này lên GitHub là xong.");
+      } catch (err) {
+        console.error("Lỗi xuất file HTML:", err);
+        showToast("Có lỗi khi xuất file, bạn hãy thử lại nhé!");
+      }
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(val) {
+      return String(val || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    }
+
+    /* Khởi chạy hệ thống */
+    window.onload = function () {
+      try {
+        loadAppData();
+        renderBanner();
+        renderAllGrids(false);
+      } catch (err) {
+        console.error("Lỗi khởi tạo:", err);
+      }
+    };
+  </script>
+</body>
+</html>
