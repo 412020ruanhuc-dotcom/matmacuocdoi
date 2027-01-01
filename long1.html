@@ -329,40 +329,154 @@
 
       dsCung[triet1].triet = true;
       dsCung[(triet1 + 1) % 12].triet = true;
+            // 7. An Tứ Hóa theo Thiên Can năm sinh (Giáp=0 .. Quý=9)
+      const hoaLocId  = new Array(6, 2, 5, 8, 9, 4, 3, 10, 11, 14)[canChuan];
+      const hoaQuyenId= new Array(14, 12, 2, 5, 8, 9, 4, 3, 1, 10)[canChuan];
+      const hoaKhoaId = new Array(4, 1, 18, 2, 16, 12, 8, 18, 15, 8)[canChuan];
+      const hoaKyId   = new Array(3, 8, 6, 10, 2, 18, 5, 17, 4, 9)[canChuan];
+
+      dsCung.forEach(c => {
+        if (c.saoIds.includes(hoaLocId))   { c.phuTot.push({ ten: "Hóa Lộc", hanh: "h-moc" }); c.saoIds.push(29); }
+        if (c.saoIds.includes(hoaQuyenId)) { c.phuTot.push({ ten: "Hóa Quyền", hanh: "h-moc" }); c.saoIds.push(30); }
+        if (c.saoIds.includes(hoaKhoaId))  { c.phuTot.push({ ten: "Hóa Khoa", hanh: "h-thuy" }); c.saoIds.push(31); }
+        if (c.saoIds.includes(hoaKyId))    { c.phuXau.push({ ten: "Hóa Kỵ", hanh: "h-thuy" }); c.saoIds.push(32); }
+      });
+
+      // 8. Vòng Thái Tuế (12 sao theo Địa Chi năm sinh)
+      const thaiTueSao = new Array(
+        { ten: "Thái Tuế", hanh: "h-hoa", tot: false, id: 33 },
+        { ten: "Thiếu Dương", hanh: "h-hoa", tot: true, id: 34 },
+        { ten: "Tang Môn", hanh: "h-moc", tot: false, id: 35 },
+        { ten: "Thiếu Âm", hanh: "h-thuy", tot: true, id: 36 },
+        { ten: "Quan Phù", hanh: "h-hoa", tot: false, id: 37 },
+        { ten: "Tử Phù", hanh: "h-kim", tot: false, id: 38 },
+        { ten: "Tuế Phá", hanh: "h-hoa", tot: false, id: 39 },
+        { ten: "Long Đức", hanh: "h-thuy", tot: true, id: 40 },
+        { ten: "Bạch Hổ", hanh: "h-kim", tot: false, id: 41 },
+        { ten: "Phúc Đức", hanh: "h-tho", tot: true, id: 42 },
+        { ten: "Điếu Khách", hanh: "h-hoa", tot: false, id: 43 },
+        { ten: "Trực Phù", hanh: "h-kim", tot: false, id: 44 }
+      );
+      thaiTueSao.forEach((s, i) => addPhu(chiChuan + i, s.ten, s.hanh, s.tot, s.id));
+
+      // 9. Vòng Lộc Tồn (12 sao đi thuận Dương Nam Âm Nữ, nghịch Âm Nam Dương Nữ)
+      const locTonSao = new Array(
+        { ten: "Bác Sỹ", hanh: "h-thuy", tot: true, id: 45 },
+        { ten: "Lực Sỹ", hanh: "h-hoa", tot: true, id: 46 },
+        { ten: "Thanh Long", hanh: "h-thuy", tot: true, id: 47 },
+        { ten: "Tiểu Hao", hanh: "h-hoa", tot: false, id: 48 },
+        { ten: "Tướng Quân", hanh: "h-moc", tot: true, id: 49 },
+        { ten: "Tấu Thư", hanh: "h-kim", tot: true, id: 50 },
+        { ten: "Phi Liêm", hanh: "h-hoa", tot: false, id: 51 },
+        { ten: "Hỷ Thần", hanh: "h-hoa", tot: true, id: 52 },
+        { ten: "Bệnh Phù", hanh: "h-tho", tot: false, id: 53 },
+        { ten: "Đại Hao", hanh: "h-hoa", tot: false, id: 54 },
+        { ten: "Phục Binh", hanh: "h-hoa", tot: false, id: 55 },
+        { ten: "Quan Phủ", hanh: "h-hoa", tot: false, id: 56 }
+      );
+      locTonSao.forEach((s, i) => addPhu(locPos + i * chieu, s.ten, s.hanh, s.tot, s.id));
+
+      // 10. Các phụ tinh quan trọng khác (Hỏa Linh, Khốc Hư, Hình Riêu, Long Phượng, Quang Quý, Cô Quả, Thai Tọa, Tứ Đức)
+      const hoaKhoi = new Array(2, 3, 1, 9, 2, 3, 1, 9, 2, 3, 1, 9)[chiChuan];
+      const linhKhoi = new Array(10, 10, 3, 10, 10, 10, 3, 10, 10, 10, 3, 10)[chiChuan];
+      addPhu(hoaKhoi + (gioIdx - 1) * chieu, "Hỏa Tinh", "h-hoa", false, 57);
+      addPhu(linhKhoi - (gioIdx - 1) * chieu, "Linh Tinh", "h-hoa", false, 58);
+
+      addPhu(6 - chiChuan, "Thiên Khốc", "h-kim", false, 59);
+      addPhu(6 + chiChuan, "Thiên Hư", "h-thuy", false, 60);
+      addPhu(9 + (am.month - 1), "Thiên Hình", "h-hoa", false, 61);
+      addPhu(1 + (am.month - 1), "Thiên Riêu", "h-thuy", false, 62);
+      addPhu(4 + chiChuan, "Long Trì", "h-thuy", true, 63);
+      addPhu(10 - chiChuan, "Phượng Các", "h-tho", true, 64);
+      addPhu(10 - (gioIdx - 1) + (am.day - 1), "Ân Quang", "h-moc", true, 65);
+      addPhu(4 + (gioIdx - 1) - (am.day - 1), "Thiên Quý", "h-tho", true, 66);
+      addPhu(4 + (am.month - 1) + (am.day - 1), "Tam Thai", "h-thuy", true, 67);
+      addPhu(10 - (am.month - 1) - (am.day - 1), "Bát Tọa", "h-moc", true, 68);
+      const coThanPos = new Array(2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, 2)[chiChuan];
+      addPhu(coThanPos, "Cô Thần", "h-tho", false, 69);
+      addPhu(coThanPos - 4, "Quả Tú", "h-tho", false, 70);
+      addPhu(9 + chiChuan, "Nguyệt Đức", "h-hoa", true, 71);
+      addPhu(5 + chiChuan, "Thiên Đức", "h-hoa", true, 72);
+
 
       return { dsCung, cuc, canNam: CAN[canNamIdx], chiNam: CHI[chiNamIdx], napAm: NAP_AM[CAN[canNamIdx] + " " + CHI[chiNamIdx]] || "" };
     }
 
-          const KHO_BINH_GIAI = {
-      1: "Tử Vi là Đế tinh (Thổ), chủ về uy quyền, phúc lộc, khả năng lãnh đạo, tôn quý và hóa giải tai ách.",
-      2: "Thiên Cơ (Mộc) chủ về mưu trí, sự khéo léo, tính toán nhanh nhạy, nhân hậu và hay thay đổi.",
-      3: "Thái Dương (Hỏa) chủ về công danh, quyền quý, sự quang minh chính đại, nhiệt huyết và che chở.",
-      4: "Vũ Khúc (Kim) là Tài tinh, chủ về tiền bạc, sự quyết đoán, thực tế, cô độc và nghị lực mạnh mẽ.",
-      5: "Thiên Đồng (Thủy) là Phúc tinh, chủ về sự hiền lành, ôn hòa, thích hưởng thụ, giao du rộng.",
-      6: "Liêm Trinh (Hỏa) chủ về sự thanh liêm, nóng nảy, đào hoa thứ hai và có năng khiếu quản lý, nghệ thuật.",
-      7: "Thiên Phủ (Thổ) là kho lộc của trời, chủ về sự vững vàng, bao dung, giữ gìn tiền bạc và điền sản.",
-      8: "Thái Âm (Thủy) là Phú tinh, chủ về điền trạch, tài lộc tích lũy, sự nhẹ nhàng, tinh tế và giàu tình cảm.",
-      9: "Tham Lang (Thủy/Mộc) chủ về đào hoa, giao tiếp rộng, ham học hỏi, đa tài nhưng cũng nhiều dục vọng.",
-      10: "Cự Môn (Thủy) chủ về ngôn ngữ, lý luận, sự nghi kỵ, thị phi và tài ăn nói sắc bén.",
-      11: "Thiên Tướng (Thủy) là Ấn tinh, chủ về sự đoan chính, hay giúp đỡ người khác và trọng chữ tín.",
-      12: "Thiên Lương (Mộc) là Ấm tinh, chủ về phúc thọ, từ thiện, y dược, giáo dục và sự che chở.",
-      13: "Thất Sát (Kim/Hỏa) chủ về uy quyền, sát phạt, tính cách cương trực, độc lập, dám nghĩ dám làm.",
-      14: "Phá Quân (Thủy) chủ về sự tiên phong, phá cách, biến động mạnh, hao tán trước rồi mới thành tựu sau.",
-      15: "Tả Phù chủ về sự trợ lực, quý nhân giúp đỡ, có người phò tá trong công việc và cuộc sống.",
-      16: "Hữu Bật chủ về sự khéo léo, hỗ trợ âm thầm, tăng thêm nhân duyên và sự thuận lợi.",
-      17: "Văn Xương chủ về học vấn, khoa bảng, tư duy logic, văn chương và sự thanh tú.",
-      18: "Văn Khúc chủ về tài hoa, ăn nói lưu loát, nghệ thuật, nhanh trí và nhạy bén.",
-      19: "Thiên Khôi chủ về quý nhân dương trợ giúp, thông minh, dễ đỗ đạt và đứng đầu.",
-      20: "Thiên Việt chủ về quý nhân âm nâng đỡ lúc khó khăn, có cơ hội may mắn bất ngờ.",
-      21: "Lộc Tồn chủ về tài lộc trời ban, sự cẩn trọng, giữ của tốt và có khả năng giải ách.",
-      22: "Kình Dương chủ về sự cương cường, nóng nảy, quyết liệt, dễ gặp va chạm hoặc thương tích.",
-      23: "Đà La chủ về sự trì trệ, thâm trầm, hay suy nghĩ nhiều, dễ gặp cản trở ngầm.",
-      24: "Địa Không chủ về tư duy đột phá, khác người nhưng dễ làm hao tán tiền bạc, thăng trầm.",
-      25: "Địa Kiếp chủ về sự liều lĩnh, bạo phát bạo tàn, dễ gặp biến cố bất ngờ nếu thiếu cát tinh.",
-      26: "Thiên Mã chủ về sự dịch chuyển, năng động, đi xa lập nghiệp, thay đổi chỗ ở hoặc công việc.",
-      27: "Đào Hoa chủ về nhân duyên, sự thu hút, khéo tay, yêu cái đẹp và tình cảm phong phú.",
-      28: "Hồng Loan chủ về hỷ tín, cưới hỏi, duyên dáng, may mắn trong tình cảm và gia đạo."
+         const KHO_BINH_GIAI = {
+      1: "Tử Vi (Thổ - Đế tinh): Chủ về uy quyền, phúc lộc, khả năng lãnh đạo, tôn quý và hóa giải tai ách. Người có Tử Vi thủ Mệnh thường đôn hậu, chững chạc, có năng lực quản lý, thích làm chủ nhưng cũng dễ tự cao nếu thiếu cát tinh phò tá.",
+      2: "Thiên Cơ (Mộc - Thiện tinh): Chủ về mưu trí, sự khéo léo, tính toán nhanh nhạy, nhân hậu và hay thay đổi. Hợp với nghề tham mưu, kỹ thuật, giáo dục, nghiên cứu; tâm trí linh hoạt nhưng hay lo nghĩ.",
+      3: "Thái Dương (Hỏa - Quý tinh): Chủ về công danh, quyền quý, sự quang minh chính đại, nhiệt huyết và che chở. Miếu vượng thì rực rỡ, danh tiếng vang xa; hãm địa thì vất vả, hay lo toan cho người khác.",
+      4: "Vũ Khúc (Kim - Tài tinh): Chủ về tiền bạc, sự quyết đoán, thực tế, nghị lực mạnh mẽ nhưng tính tình cương trực, hơi cô độc. Rất hợp kinh doanh, tài chính, kỹ thuật; đường tình duyên thường muộn hoặc ít lãng mạn.",
+      5: "Thiên Đồng (Thủy - Phúc tinh): Chủ về sự hiền lành, ôn hòa, thích hưởng thụ, giao du rộng và hay thay đổi chỗ ở/công việc. Có khả năng hóa giải tai ương, mang lại sự an nhàn về hậu vận.",
+      6: "Liêm Trinh (Hỏa - Tù/Đào hoa tinh): Chủ về sự thanh liêm, nóng nảy, thẳng thắn, đào hoa thứ hai và có năng khiếu quản lý, nghệ thuật, pháp luật. Đắc địa thì uy quyền hiển hách; hãm địa dễ vướng thị phi, kiện tụng.",
+      7: "Thiên Phủ (Thổ - Lệnh tinh): Là kho lộc của trời, chủ về sự vững vàng, bao dung, giữ gìn tiền bạc và điền sản cực tốt. Tính tình cẩn trọng, đáng tin cậy, cuộc đời ít sóng gió lớn.",
+      8: "Thái Âm (Thủy - Phú tinh): Chủ về điền trạch, tài lộc tích lũy âm thầm, sự nhẹ nhàng, tinh tế, giàu tình cảm và có duyên với bất động sản, nghệ thuật. Miếu vượng ban đêm thì phú quý song toàn.",
+      9: "Tham Lang (Thủy/Mộc - Đào hoa tinh): Chủ về giao tiếp rộng, ham học hỏi, đa tài, khéo léo ứng xử nhưng nhiều dục vọng và thích hưởng thụ. Gặp Hỏa/Linh đồng cung thì bạo phát bất ngờ.",
+      10: "Cự Môn (Thủy - Ám tinh): Chủ về ngôn ngữ, lý luận, sự nghi kỵ, thị phi và tài ăn nói sắc bén. Hợp nghề luật sư, giảng dạy, tư vấn, ngoại giao; cần tu khẩu để tránh họa từ lời nói.",
+      11: "Thiên Tướng (Thủy - Ấn tinh): Chủ về sự đoan chính, trọng chữ tín, hay giúp đỡ người khác, hình thức ưa nhìn, thích ăn ngon mặc đẹp. Là sao phò tá đắc lực, chủ về quyền hành và bằng cấp.",
+      12: "Thiên Lương (Mộc - Ấm tinh): Chủ về phúc thọ, từ thiện, y dược, giáo dục, tôn giáo và sự che chở. Tính tình điềm đạm, quân tử, hay đứng ra gánh vác việc chung, gặp nạn thường có quý nhân cứu giải.",
+      13: "Thất Sát (Kim/Hỏa - Tướng tinh): Chủ về uy quyền, sát phạt, tính cách cương trực, độc lập, dám nghĩ dám làm, không chịu khuất phục. Cuộc đời nhiều thăng trầm lớn, thành công nhờ bản lĩnh tự thân.",
+      14: "Phá Quân (Thủy - Hao tinh): Chủ về sự tiên phong, phá cách, biến động mạnh, hao tán trước rồi mới thành tựu sau. Hợp khai phá lĩnh vực mới, cải cách; không hợp giữ gìn nếp cũ.",
+      15: "Tả Phù: Chủ về sự trợ lực trực tiếp, quý nhân giúp đỡ, có bạn bè và cộng sự phò tá đắc lực trong công việc.",
+      16: "Hữu Bật: Chủ về sự khéo léo, hỗ trợ âm thầm, tăng thêm nhân duyên, sự thuận lợi và khả năng xoay xở.",
+      17: "Văn Xương: Chủ về học vấn, khoa bảng, tư duy logic, văn chương, bằng cấp và sự thanh tú, nho nhã.",
+      18: "Văn Khúc: Chủ về tài hoa, ăn nói lưu loát, nghệ thuật, âm nhạc, nhanh trí và nhạy bén với thời cuộc.",
+      19: "Thiên Khôi: Chủ về quý nhân dương trợ giúp, thông minh, chính trực, dễ đỗ đạt và thường giữ vị trí đứng đầu.",
+      20: "Thiên Việt: Chủ về quý nhân âm nâng đỡ lúc khó khăn, có cơ hội may mắn bất ngờ trong sự nghiệp.",
+      21: "Lộc Tồn: Chủ về tài lộc trời ban, sự cẩn trọng, giữ của tốt, tính tình hơi cô độc nhưng có khả năng giải ách mạnh.",
+      22: "Kình Dương: Chủ về sự cương cường, nóng nảy, quyết liệt, dám xông pha nhưng dễ gặp va chạm, thương tích hoặc thị phi.",
+      23: "Đà La: Chủ về sự trì trệ, thâm trầm, hay suy nghĩ nhiều, làm việc bền bỉ nhưng dễ gặp cản trở ngầm hoặc bệnh mãn tính.",
+      24: "Địa Không: Chủ về tư duy đột phá, sắc sảo, khác người nhưng dễ làm hao tán tiền bạc, sự nghiệp thăng trầm bất định.",
+      25: "Địa Kiếp: Chủ về sự liều lĩnh, bạo phát bạo tàn, dễ gặp biến cố bất ngờ nếu thiếu cát tinh chế hóa.",
+      26: "Thiên Mã: Chủ về sự dịch chuyển, năng động, đi xa lập nghiệp, thay đổi chỗ ở hoặc công việc; gặp Lộc thì phát tài nơi xa.",
+      27: "Đào Hoa: Chủ về nhân duyên, sự thu hút, khéo tay, yêu cái đẹp, tình cảm phong phú và dễ được người khác giới quý mến.",
+      28: "Hồng Loan: Chủ về hỷ tín, cưới hỏi, duyên dáng, may mắn trong tình cảm, gia đạo và có khiếu thẩm mỹ.",
+      29: "Hóa Lộc: Chủ về tài lộc dồi dào, cơ hội kiếm tiền thuận lợi, tính tình cởi mở, vui vẻ và có duyên buôn bán.",
+      30: "Hóa Quyền: Chủ về quyền lực, uy tín, sự tự chủ, có tiếng nói trọng lượng và khả năng điều hành người khác.",
+      31: "Hóa Khoa: Chủ về danh tiếng, học thức, sự thông tuệ, thanh cao và là đệ nhất giải thần hóa giải tai họa.",
+      32: "Hóa Kỵ: Chủ về sự đố kỵ, thị phi, hiểu lầm, trắc trở tâm lý hoặc bệnh tật; nếu đi với sao tốt đúng cách lại thành sự chuyên tâm sâu sắc.",
+      33: "Thái Tuế: Chủ về lý luận, pháp luật, sự thẳng thắn, bảo thủ, hay xét nét đúng sai và dễ vướng chuyện tranh cãi.",
+      34: "Thiếu Dương: Chủ về sự thông minh, lanh lợi, quang minh, hay giúp đỡ người khác và có khả năng chế hóa hung tinh.",
+      35: "Tang Môn: Chủ về nỗi buồn phiền, hay lo âu, suy nghĩ sâu xa, dễ có chuyện tang chế hoặc biến động tâm lý.",
+      36: "Thiếu Âm: Chủ về sự nhu hòa, từ thiện, nhường nhịn, biết suy nghĩ cho người khác và mang lại phúc đức.",
+      37: "Quan Phù: Chủ về giấy tờ, thủ tục pháp lý, kiện tụng, sự soi xét hoặc tranh chấp công quyền.",
+      38: "Tử Phù: Chủ về sự hao hụt, bệnh tật lặt vặt, thiếu sinh khí hoặc cảm giác mệt mỏi, chán nản.",
+      39: "Tuế Phá: Chủ về sự chống đối, bất mãn, hay gặp chuyện trái ý, dễ hư hại răng miệng hoặc đồ đạc.",
+      40: "Long Đức: Chủ về đức độ, sự nhẫn nhịn, hay làm việc thiện và được bề trên che chở qua khỏi nạn tai.",
+      41: "Bạch Hổ: Chủ về sự cương nghị, quyết đoán, có uy nhưng dễ gặp chuyện buồn phiền, máu huyết, xương khớp hoặc tang sự.",
+      42: "Phúc Đức: Chủ về phúc lành, sự hiền hòa, thích làm việc thiện để tích đức cho bản thân và con cháu.",
+      43: "Điếu Khách: Chủ về giao tiếp, ăn nói khéo léo, thích vui chơi, tiêu tiền phóng khoáng nhưng dễ gặp chuyện buồn hoặc rủi ro đi lại.",
+      44: "Trực Phù: Chủ về sự thẳng thắn, bộc trực, hay chịu thiệt thòi lúc đầu nhưng về sau được công nhận.",
+      45: "Bác Sỹ: Chủ về sự thông minh, học rộng biết nhiều, có năng khiếu nghiên cứu, y dược và giải trừ bệnh tật.",
+      46: "Lực Sỹ: Chủ về sức khỏe, sự mạnh mẽ, quyền lực thực tế nhưng đôi khi làm việc vất vả mà ít được ghi nhận công lao.",
+      47: "Thanh Long: Chủ về tin vui, hỷ sự, sự hanh thông trong công danh, thi cử và gặp hung hóa cát.",
+      48: "Tiểu Hao: Chủ về chi tiêu lặt vặt, hay thay đổi sở thích, tiền bạc vào ra liên tục khó tích tụ món nhỏ.",
+      49: "Tướng Quân: Chủ về uy phong, tính cách nóng nảy, thẳng thắn, thích chỉ huy và có tinh thần trách nhiệm cao.",
+      50: "Tấu Thư: Chủ về văn thư, giấy tờ, tài ăn nói khéo léo, thính giác nhạy bén và có duyên với nghề truyền đạt.",
+      51: "Phi Liêm: Chủ về sự nhanh nhẹn, tin tức đến bất ngờ, dễ gặp chuyện thị phi bay tới hoặc tai nạn nhỏ.",
+      52: "Hỷ Thần: Chủ về niềm vui, sự may mắn, tin mừng trong gia đạo, cưới hỏi hoặc công việc.",
+      53: "Bệnh Phù: Chủ về sức khỏe suy giảm, hay ốm vặt, mệt mỏi tinh thần hoặc dễ lây bệnh thời tiết.",
+      54: "Đại Hao: Chủ về hao tán tiền tài lớn, thay đổi lớn trong cuộc sống; nếu đi cùng Cự Cơ lại chủ về phát đạt sau biến động.",
+      55: "Phục Binh: Chủ về sự rình rập, tiểu nhân hãm hại sau lưng, dễ bị lừa gạt hoặc mất trộm nếu thiếu cảnh giác.",
+      56: "Quan Phủ: Chủ về công việc hành chính, pháp luật, dễ dính dáng đến cửa quan, giấy tờ kiện cáo.",
+      57: "Hỏa Tinh: Chủ về sự nóng nảy, bộc phát nhanh, táo bạo; đắc địa thì bạo phát công danh, hãm địa dễ gặp hỏa hoạn, tai nạn.",
+      58: "Linh Tinh: Chủ về sự âm thầm quyết liệt, mưu tính sâu, nóng ngầm bên trong; đi với Tham Lang thì thành cách phú quý.",
+      59: "Thiên Khốc: Chủ về tiếng khóc, nỗi buồn, sự lo âu thời trẻ; đắc địa ở Tý/Ngọ thì ăn nói đanh thép, có uy.",
+      60: "Thiên Hư: Chủ về sự hư hao, thiếu thực tế, hay lo nghĩ viển vông; đắc địa thì có tài hùng biện, sáng tạo.",
+      61: "Thiên Hình: Chủ về kỷ luật, pháp luật, sự nghiêm khắc, dao kéo phẫu thuật hoặc thương tích cơ thể.",
+      62: "Thiên Riêu: Chủ về sự đa tình, lãng mạn, có duyên ngầm, thích huyền học tâm linh hoặc dễ vướng tình cảm phức tạp.",
+      63: "Long Trì: Chủ về sự thanh cao, mũi đẹp, nhà cửa khang trang, có duyên với đất đai, ao hồ và nghệ thuật.",
+      64: "Phượng Các: Chủ về sự quý phái, thính giác tốt, diện mạo thanh tú, có danh tiếng và may mắn về nhà cửa.",
+      65: "Ân Quang: Chủ về ân sủng, sự che chở của thần linh và quý nhân, tính tình nhân hậu, biết ơn nghĩa.",
+      66: "Thiên Quý: Chủ về sự tôn quý, được bề trên nâng đỡ, gặp dữ hóa lành và có tâm hướng thiện.",
+      67: "Tam Thai: Chủ về sự đàng hoàng, bệ vệ, danh vị vững vàng, nhà cửa rộng rãi và được người kính trọng.",
+      68: "Bát Tọa: Chủ về sự nhàn nhã, tư thế đường hoàng, có địa vị xã hội và cuộc sống ổn định.",
+      69: "Cô Thần: Chủ về sự cô độc, tự lập cao, thích ở một mình, đường tình duyên hoặc gia đạo dễ có khoảng cách.",
+      70: "Quả Tú: Chủ về sự lẻ loi, giữ gìn tiền bạc rất chặt chẽ nhưng tâm tư hay khép kín, khó chia sẻ.",
+      71: "Nguyệt Đức: Chủ về đức hạnh ôn hòa, giải trừ tai ách, hóa giải hung tinh và mang lại sự bình an.",
+      72: "Thiên Đức: Chủ về phúc đức trời ban, tính tình lương thiện, hay cứu giúp người khác nên gặp nạn đều qua khỏi."
     };
+
 
     const VI_TRI_CSS = [
       "cung-ty", "cung-suu", "cung-dan", "cung-mao", "cung-thin", "cung-ty-hoi",
