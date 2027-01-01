@@ -129,8 +129,336 @@
     © Bản quyền thuộc về Mật Mã Cuộc Đời — Website chính thức: matmacuocdoi.vn
   </div>
 
-  <script src="dulieu_1.js"></script>
-  <script src="dulieu_2.js"></script>
-  <script src="thuattoan.js"></script>
+    <script>
+    const CAN = ["Canh", "Tân", "Nhâm", "Quý", "Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ"];
+    const CHI = ["Thân", "Dậu", "Tuất", "Hợi", "Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi"];
+    const CUNG_CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+    const CUNG_CHUC_NANG = [
+      "MỆNH", "PHỤ MẪU", "PHÚC ĐỨC", "ĐIỀN TRẠCH", "QUAN LỘC", "NÔ BỘC",
+      "THIÊN DI", "TẬT ÁCH", "TÀI BẠCH", "TỬ TỨC", "PHU THÊ", "HUYNH ĐỆ"
+    ];
+    const NAP_AM = {
+      "Giáp Tý": "Hải Trung Kim", "Ất Sửu": "Hải Trung Kim", "Bính Dần": "Lư Trung Hỏa", "Đinh Mão": "Lư Trung Hỏa",
+      "Mậu Thìn": "Đại Lâm Mộc", "Kỷ Tỵ": "Đại Lâm Mộc", "Canh Ngọ": "Lộ Bàng Thổ", "Tân Mùi": "Lộ Bàng Thổ",
+      "Nhâm Thân": "Kiếm Phong Kim", "Quý Dậu": "Kiếm Phong Kim", "Giáp Tuất": "Sơn Đầu Hỏa", "Ất Hợi": "Sơn Đầu Hỏa",
+      "Bính Tý": "Giản Hạ Thủy", "Đinh Sửu": "Giản Hạ Thủy", "Mậu Dần": "Thành Đầu Thổ", "Kỷ Mão": "Thành Đầu Thổ",
+      "Canh Thìn": "Bạch Lạp Kim", "Tân Tỵ": "Bạch Lạp Kim", "Nhâm Ngọ": "Dương Liễu Mộc", "Quý Mùi": "Dương Liễu Mộc",
+      "Giáp Thân": "Tuyền Trung Thủy", "Ất Dậu": "Tuyền Trung Thủy", "Bính Tuất": "Ốc Thượng Thổ", "Đinh Hợi": "Ốc Thượng Thổ",
+      "Mậu Tý": "Tích Lịch Hỏa", "Kỷ Sửu": "Tích Lịch Hỏa", "Canh Dần": "Tùng Bách Mộc", "Tân Mão": "Tùng Bách Mộc",
+      "Nhâm Thìn": "Trường Lưu Thủy", "Quý Tỵ": "Trường Lưu Thủy", "Giáp Ngọ": "Sa Trung Kim", "Ất Mùi": "Sa Trung Kim",
+      "Bính Thân": "Sơn Hạ Hỏa", "Đinh Dậu": "Sơn Hạ Hỏa", "Mậu Tuất": "Bình Địa Mộc", "Kỷ Hợi": "Bình Địa Mộc",
+      "Canh Tý": "Bích Thượng Thổ", "Tân Sửu": "Bích Thượng Thổ", "Nhâm Dần": "Kim Bạch Kim", "Quý Mão": "Kim Bạch Kim",
+      "Giáp Thìn": "Phúc Đăng Hỏa", "Ất Tỵ": "Phúc Đăng Hỏa", "Bính Ngọ": "Thiên Hà Thủy", "Đinh Mùi": "Thiên Hà Thủy",
+      "Mậu Thân": "Đại Trạch Thổ", "Kỷ Dậu": "Đại Trạch Thổ", "Canh Tuất": "Thoa Xuyến Kim", "Tân Hợi": "Thoa Xuyến Kim",
+      "Nhâm Tý": "Tang Đố Mộc", "Quý Sửu": "Tang Đố Mộc", "Giáp Dần": "Đại Khê Thủy", "Ất Mão": "Đại Khê Thủy",
+      "Bính Thìn": "Sa Trung Thổ", "Đinh Tỵ": "Sa Trung Thổ", "Mậu Ngọ": "Thiên Thượng Hỏa", "Kỷ Mùi": "Thiên Thượng Hỏa",
+      "Canh Thân": "Thạch Lựu Mộc", "Tân Dậu": "Thạch Lựu Mộc", "Nhâm Tuất": "Đại Hải Thủy", "Quý Hợi": "Đại Hải Thủy"
+    };
+
+    function jdFromDate(dd, mm, yy) {
+      let a = Math.floor((14 - mm) / 12);
+      let y = yy + 4800 - a;
+      let m = mm + 12 * a - 3;
+      return dd + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+    }
+
+    function getNewMoonDay(k, timeZone) {
+      let T = k / 1236.85, T2 = T * T, T3 = T2 * T, dr = Math.PI / 180;
+      let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+      let M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+      let Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+      let F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+      let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M) - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr) - 0.0004 * Math.sin(dr * 3 * Mpr) + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr)) - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M)) - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr)) + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+      let deltat = (T < -11) ? (0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3) : (-0.000278 + 0.000265 * T + 0.000262 * T2);
+      return Math.floor(Jd1 + C1 - deltat + 0.5 + timeZone / 24);
+    }
+
+    function getSunLongitude(jdn, timeZone) {
+      let T = (jdn - 2451545.5 - timeZone / 24) / 36525, T2 = T * T, dr = Math.PI / 180;
+      let M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+      let L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+      let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M) + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+      let L = (L0 + DL) * dr;
+      return Math.floor((L - Math.PI * 2 * Math.floor(L / (Math.PI * 2))) / Math.PI * 6);
+    }
+
+    function getLunarMonth11(yy, timeZone) {
+      let nm = getNewMoonDay(Math.floor((jdFromDate(31, 12, yy) - 2415021) / 29.530588853), timeZone);
+      return (getSunLongitude(nm, timeZone) >= 9) ? getNewMoonDay(Math.floor((jdFromDate(31, 12, yy) - 2415021) / 29.530588853) - 1, timeZone) : nm;
+    }
+
+    function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+      let dayNumber = jdFromDate(dd, mm, yy);
+      let k = Math.floor((dayNumber - 2415021.076998695) / 29.530588853);
+      let monthStart = getNewMoonDay(k + 1, timeZone);
+      if (monthStart > dayNumber) monthStart = getNewMoonDay(k, timeZone);
+      let a11 = getLunarMonth11(yy, timeZone), b11 = a11, lunarYear = yy;
+      if (a11 >= monthStart) a11 = getLunarMonth11(yy - 1, timeZone);
+      else { lunarYear = yy + 1; b11 = getLunarMonth11(yy + 1, timeZone); }
+      let lunarDay = dayNumber - monthStart + 1, diff = Math.floor((monthStart - a11) / 29), lunarMonth = diff + 11;
+      if (b11 - a11 > 365 && diff >= Math.floor((getNewMoonDay(Math.floor((a11 - 2415021) / 29.530588853) + 1, timeZone) - a11) / 29)) lunarMonth = diff + 10;
+      if (lunarMonth > 12) lunarMonth -= 12;
+      if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+      return { day: lunarDay, month: lunarMonth, year: lunarYear };
+    }
+
+          function timCuc(canNamIdx, menhIdx) {
+      const canChuan = (canNamIdx + 6) % 10;
+      const khoiDan = [2, 4, 6, 8, 0][canChuan % 5];
+      const canCungMenh = (khoiDan + ((menhIdx - 2 + 12) % 12)) % 10;
+      const nhomCan = Math.floor(canCungMenh / 2);
+      const nhomChi = Math.floor((menhIdx % 6) / 2);
+      const hanhSo = (nhomCan + nhomChi) % 5;
+      return [
+        { so: 4, ten: "Kim Tứ Cục" },
+        { so: 2, ten: "Thủy Nhị Cục" },
+        { so: 6, ten: "Hỏa Lục Cục" },
+        { so: 5, ten: "Thổ Ngũ Cục" },
+        { so: 3, ten: "Mộc Tam Cục" }
+      ][hanhSo];
+    }
+
+    function timViTriTuVi(ngayAm, cucSo) {
+      let thuong = Math.floor(ngayAm / cucSo);
+      let du = ngayAm % cucSo;
+      let buoc = 0;
+      if (du === 0) {
+        buoc = thuong;
+      } else {
+        let thieu = cucSo - du;
+        thuong = Math.floor((ngayAm + thieu) / cucSo);
+        buoc = (thieu % 2 === 1) ? (thuong - thieu) : (thuong + thieu);
+      }
+      return (2 + buoc - 1 + 120) % 12;
+    }
+
+    function anSaoLaSo(am, gioIdx, gioiTinh) {
+      let dsCung = Array.from({ length: 12 }, (_, i) => ({
+        chiIdx: i, chiTen: CUNG_CHI[i], chucNang: "", isThan: false,
+        chinhTinh: [], phuTot: [], phuXau: [], tuan: false, triet: false, daiHan: 0, saoIds: []
+      }));
+
+      let menhIdx = (2 + (am.month - 1) - (gioIdx - 1) + 24) % 12;
+      let thanIdx = (2 + (am.month - 1) + (gioIdx - 1)) % 12;
+      dsCung[thanIdx].isThan = true;
+
+      for (let i = 0; i < 12; i++) {
+        dsCung[(menhIdx + i) % 12].chucNang = CUNG_CHUC_NANG[i];
+      }
+
+      let canNamIdx = am.year % 10, chiNamIdx = am.year % 12;
+      let canChuan = (canNamIdx + 6) % 10, chiChuan = (chiNamIdx + 8) % 12;
+      let cuc = timCuc(canNamIdx, menhIdx);
+
+      let isDuongNamAmNu = (canChuan % 2 === 0 && gioiTinh === 1) || (canChuan % 2 === 1 && gioiTinh === -1);
+      let chieu = isDuongNamAmNu ? 1 : -1;
+      for (let i = 0; i < 12; i++) {
+        dsCung[(menhIdx + i * chieu + 120) % 12].daiHan = cuc.so + i * 10;
+      }
+
+      let tuViIdx = timViTriTuVi(am.day, cuc.so);
+      let thienPhuIdx = (16 - tuViIdx) % 12;
+
+      [
+        { offset: 0, ten: "Tử Vi", hanh: "h-tho", id: 1 },
+        { offset: -1, ten: "Thiên Cơ", hanh: "h-moc", id: 2 },
+        { offset: -3, ten: "Thái Dương", hanh: "h-hoa", id: 3 },
+        { offset: -4, ten: "Vũ Khúc", hanh: "h-kim", id: 4 },
+        { offset: -5, ten: "Thiên Đồng", hanh: "h-thuy", id: 5 },
+        { offset: -8, ten: "Liêm Trinh", hanh: "h-hoa", id: 6 }
+      ].forEach(s => {
+        let pos = (tuViIdx + s.offset + 24) % 12;
+        dsCung[pos].chinhTinh.push(s);
+        dsCung[pos].saoIds.push(s.id);
+      });
+
+      [
+        { offset: 0, ten: "Thiên Phủ", hanh: "h-tho", id: 7 },
+        { offset: 1, ten: "Thái Âm", hanh: "h-thuy", id: 8 },
+        { offset: 2, ten: "Tham Lang", hanh: "h-thuy", id: 9 },
+        { offset: 3, ten: "Cự Môn", hanh: "h-thuy", id: 10 },
+        { offset: 4, ten: "Thiên Tướng", hanh: "h-thuy", id: 11 },
+        { offset: 5, ten: "Thiên Lương", hanh: "h-moc", id: 12 },
+        { offset: 6, ten: "Thất Sát", hanh: "h-kim", id: 13 },
+        { offset: 10, ten: "Phá Quân", hanh: "h-thuy", id: 14 }
+      ].forEach(s => {
+        let pos = (thienPhuIdx + s.offset) % 12;
+        dsCung[pos].chinhTinh.push(s);
+        dsCung[pos].saoIds.push(s.id);
+      });
+
+      const addPhu = (pos, ten, hanh, isTot, id) => {
+        let p = (pos + 120) % 12;
+        if (isTot) dsCung[p].phuTot.push({ ten, hanh });
+        else dsCung[p].phuXau.push({ ten, hanh });
+        if (id) dsCung[p].saoIds.push(id);
+      };
+
+      addPhu(4 + (am.month - 1), "Tả Phù", "h-tho", true, 15);
+      addPhu(10 - (am.month - 1), "Hữu Bật", "h-thuy", true, 16);
+      addPhu(10 - (gioIdx - 1), "Văn Xương", "h-kim", true, 17);
+      addPhu(4 + (gioIdx - 1), "Văn Khúc", "h-thuy", true, 18);
+
+      const khoiMap =;
+      const vietMap =;
+      addPhu(khoiMap[canChuan], "Thiên Khôi", "h-hoa", true, 19);
+      addPhu(vietMap[canChuan], "Thiên Việt", "h-hoa", true, 20);
+
+      const locMap =;
+      let locPos = locMap[canChuan];
+      addPhu(locPos, "Lộc Tồn", "h-tho", true, 21);
+      addPhu(locPos + 1, "Kình Dương", "h-kim", false, 22);
+      addPhu(locPos - 1, "Đà La", "h-kim", false, 23);
+
+      addPhu(11 - (gioIdx - 1), "Địa Không", "h-hoa", false, 24);
+      addPhu(11 + (gioIdx - 1), "Địa Kiếp", "h-hoa", false, 25);
+
+      const maMap =;
+      addPhu(maMap[chiChuan], "Thiên Mã", "h-hoa", true, 26);
+
+      const daoMap =;
+      addPhu(daoMap[chiChuan], "Đào Hoa", "h-moc", true, 27);
+      addPhu((3 - chiChuan + 12) % 12, "Hồng Loan", "h-thuy", true, 28);
+
+      let tuan1 = (chiChuan - canChuan + 10 + 12) % 12;
+      dsCung[tuan1].tuan = true;
+      dsCung[(tuan1 + 1) % 12].tuan = true;
+
+      const trietMap =;
+      let triet1 = trietMap[canChuan];
+      dsCung[triet1].triet = true;
+      dsCung[(triet1 + 1) % 12].triet = true;
+
+      return { dsCung, cuc, canNam: CAN[canNamIdx], chiNam: CHI[chiNamIdx], napAm: NAP_AM[CAN[canNamIdx] + " " + CHI[chiNamIdx]] || "" };
+    }
+
+          const KHO_BINH_GIAI = {
+      1: "Tử Vi là Đế tinh (Thổ), chủ về uy quyền, phúc lộc, khả năng lãnh đạo, tôn quý và hóa giải tai ách.",
+      2: "Thiên Cơ (Mộc) chủ về mưu trí, sự khéo léo, tính toán nhanh nhạy, nhân hậu và hay thay đổi.",
+      3: "Thái Dương (Hỏa) chủ về công danh, quyền quý, sự quang minh chính đại, nhiệt huyết và che chở.",
+      4: "Vũ Khúc (Kim) là Tài tinh, chủ về tiền bạc, sự quyết đoán, thực tế, cô độc và nghị lực mạnh mẽ.",
+      5: "Thiên Đồng (Thủy) là Phúc tinh, chủ về sự hiền lành, ôn hòa, thích hưởng thụ, giao du rộng.",
+      6: "Liêm Trinh (Hỏa) chủ về sự thanh liêm, nóng nảy, đào hoa thứ hai và có năng khiếu quản lý, nghệ thuật.",
+      7: "Thiên Phủ (Thổ) là kho lộc của trời, chủ về sự vững vàng, bao dung, giữ gìn tiền bạc và điền sản.",
+      8: "Thái Âm (Thủy) là Phú tinh, chủ về điền trạch, tài lộc tích lũy, sự nhẹ nhàng, tinh tế và giàu tình cảm.",
+      9: "Tham Lang (Thủy/Mộc) chủ về đào hoa, giao tiếp rộng, ham học hỏi, đa tài nhưng cũng nhiều dục vọng.",
+      10: "Cự Môn (Thủy) chủ về ngôn ngữ, lý luận, sự nghi kỵ, thị phi và tài ăn nói sắc bén.",
+      11: "Thiên Tướng (Thủy) là Ấn tinh, chủ về sự đoan chính, hay giúp đỡ người khác và trọng chữ tín.",
+      12: "Thiên Lương (Mộc) là Ấm tinh, chủ về phúc thọ, từ thiện, y dược, giáo dục và sự che chở.",
+      13: "Thất Sát (Kim/Hỏa) chủ về uy quyền, sát phạt, tính cách cương trực, độc lập, dám nghĩ dám làm.",
+      14: "Phá Quân (Thủy) chủ về sự tiên phong, phá cách, biến động mạnh, hao tán trước rồi mới thành tựu sau.",
+      15: "Tả Phù chủ về sự trợ lực, quý nhân giúp đỡ, có người phò tá trong công việc và cuộc sống.",
+      16: "Hữu Bật chủ về sự khéo léo, hỗ trợ âm thầm, tăng thêm nhân duyên và sự thuận lợi.",
+      17: "Văn Xương chủ về học vấn, khoa bảng, tư duy logic, văn chương và sự thanh tú.",
+      18: "Văn Khúc chủ về tài hoa, ăn nói lưu loát, nghệ thuật, nhanh trí và nhạy bén.",
+      19: "Thiên Khôi chủ về quý nhân dương trợ giúp, thông minh, dễ đỗ đạt và đứng đầu.",
+      20: "Thiên Việt chủ về quý nhân âm nâng đỡ lúc khó khăn, có cơ hội may mắn bất ngờ.",
+      21: "Lộc Tồn chủ về tài lộc trời ban, sự cẩn trọng, giữ của tốt và có khả năng giải ách.",
+      22: "Kình Dương chủ về sự cương cường, nóng nảy, quyết liệt, dễ gặp va chạm hoặc thương tích.",
+      23: "Đà La chủ về sự trì trệ, thâm trầm, hay suy nghĩ nhiều, dễ gặp cản trở ngầm.",
+      24: "Địa Không chủ về tư duy đột phá, khác người nhưng dễ làm hao tán tiền bạc, thăng trầm.",
+      25: "Địa Kiếp chủ về sự liều lĩnh, bạo phát bạo tàn, dễ gặp biến cố bất ngờ nếu thiếu cát tinh.",
+      26: "Thiên Mã chủ về sự dịch chuyển, năng động, đi xa lập nghiệp, thay đổi chỗ ở hoặc công việc.",
+      27: "Đào Hoa chủ về nhân duyên, sự thu hút, khéo tay, yêu cái đẹp và tình cảm phong phú.",
+      28: "Hồng Loan chủ về hỷ tín, cưới hỏi, duyên dáng, may mắn trong tình cảm và gia đạo."
+    };
+
+    const VI_TRI_CSS = [
+      "cung-ty", "cung-suu", "cung-dan", "cung-mao", "cung-thin", "cung-ty-hoi",
+      "cung-ngo", "cung-mui", "cung-than", "cung-dau", "cung-tuat", "cung-hoi"
+    ];
+
+    let DU_LIEU_HIEN_TAI = null;
+
+    function hienBinhGiai(chiIdx) {
+      if (!DU_LIEU_HIEN_TAI) return;
+      document.querySelectorAll('.cung').forEach(el => el.classList.remove('active-cung'));
+      const elCung = document.getElementById('cung-' + chiIdx);
+      if (elCung) elCung.classList.add('active-cung');
+
+      const c = DU_LIEU_HIEN_TAI.dsCung[chiIdx];
+      document.getElementById('tieuDeBinhGiai').innerText =
+        `Luận Giải Cung ${c.chucNang} (${c.chiTen}) ${c.isThan ? '• CƯ THÂN' : ''}`;
+
+      let html = '';
+      if (c.saoIds.length === 0) {
+        html += `<p><b>Cung Vô Chính Diệu:</b> Cung này không có chính tinh tọa thủ, cần mượn sao từ cung xung chiếu để luận đoán.</p>`;
+      } else {
+        c.saoIds.forEach(id => {
+          if (KHO_BINH_GIAI[id]) {
+            html += `<p>• ${KHO_BINH_GIAI[id]}</p>`;
+          }
+        });
+      }
+      if (c.tuan) html += `<p><b>Gặp Tuần Không:</b> Làm giảm bớt tính chất mạnh của sao đóng tại cung, tăng sự trắc trở buổi đầu nhưng về sau vững vàng hơn.</p>`;
+      if (c.triet) html += `<p><b>Gặp Triệt Lộ:</b> Ngăn trở, làm thay đổi cục diện ban đầu của cung này, hung tinh gặp Triệt thì giảm họa, cát tinh gặp Triệt thì chiết giảm phúc lực.</p>`;
+
+      document.getElementById('noiDungBinhGiai').innerHTML = html;
+    }
+
+    function khoiTaoLaSo() {
+      const hoTen = document.getElementById('hoTen').value || "Chưa nhập tên";
+      const gioiTinh = parseInt(document.getElementById('gioiTinh').value);
+      const loaiLich = document.getElementById('loaiLich').value;
+      const ngay = parseInt(document.getElementById('ngaySinh').value);
+      const thang = parseInt(document.getElementById('thangSinh').value);
+      const nam = parseInt(document.getElementById('namSinh').value);
+      const gio = parseInt(document.getElementById('gioSinh').value);
+      const namXem = parseInt(document.getElementById('namXem').value);
+
+      let am = (loaiLich === 'duong') ? convertSolar2Lunar(ngay, thang, nam) : { day: ngay, month: thang, year: nam };
+      const kq = anSaoLaSo(am, gio, gioiTinh);
+      DU_LIEU_HIEN_TAI = kq;
+
+      const tuoiXem = namXem - am.year + 1;
+      let html = `
+        <div class="thien-ban">
+          <div class="watermark">matmacuocdoi.vn</div>
+          <h2 style="color:var(--accent); font-size:20px; margin-bottom:6px;">LÁ SỐ TỬ VI — MẬT MÃ CUỘC ĐỜI</h2>
+          <p><b>Họ tên:</b> ${hoTen} (${gioiTinh === 1 ? 'Nam' : 'Nữ'})</p>
+          <p><b>Âm lịch:</b> Ngày ${am.day}/${am.month}/${am.year} (${kq.canNam} ${kq.chiNam})</p>
+          <p><b>Bản mệnh:</b> ${kq.napAm}</p>
+          <p><b>Cục:</b> ${kq.cuc.ten}</p>
+          <p><b>Năm xem hạn:</b> ${namXem} (${tuoiXem} tuổi âm)</p>
+          <p style="margin-top:8px; font-size:13px; color:var(--text-muted);">Hệ thống độc quyền tại <b>matmacuocdoi.vn</b></p>
+        </div>
+      `;
+
+      let menhIndex = 0;
+      kq.dsCung.forEach((c, idx) => {
+        if (c.chucNang === "MỆNH") menhIndex = idx;
+        let ctHtml = c.chinhTinh.map(s => `<div class="${s.hanh}">${s.ten}</div>`).join('') || '<div style="color:#999; font-weight:normal;">(Vô Chính Diệu)</div>';
+        let ptTotHtml = c.phuTot.map(s => `<div class="${s.hanh}">${s.ten}</div>`).join('');
+        let ptXauHtml = c.phuXau.map(s => `<div class="${s.hanh}">${s.ten}</div>`).join('');
+        let ttTag = (c.tuan && c.triet) ? 'TUẦN - TRIỆT' : (c.tuan ? 'TUẦN' : (c.triet ? 'TRIỆT' : ''));
+
+        html += `
+          <div class="cung ${VI_TRI_CSS[idx]}" id="cung-${idx}" onmouseenter="hienBinhGiai(${idx})" onclick="hienBinhGiai(${idx})">
+            <div class="cung-header">
+              <span class="cung-chi">${c.chiTen}</span>
+              <span class="cung-chucnang">${c.chucNang} ${c.isThan ? '<span style="font-size:11px;color:#000;">(THÂN)</span>' : ''}</span>
+              <span class="cung-daihan">${c.daiHan}</span>
+            </div>
+            <div class="chinh-tinh">${ctHtml}</div>
+            <div class="phu-tinh-box">
+              <div class="phu-tot">${ptTotHtml}</div>
+              <div class="phu-xau">${ptXauHtml}</div>
+            </div>
+            ${ttTag ? `<div class="tuan-triet-tag">${ttTag}</div>` : ''}
+            <div class="cung-footer">
+              <span>Tiểu hạn</span>
+              <span>matmacuocdoi.vn</span>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById('bangLaSo').innerHTML = html;
+      hienBinhGiai(menhIndex);
+    }
+
+    window.onload = khoiTaoLaSo;
+  </script>
 </body>
 </html>
+
