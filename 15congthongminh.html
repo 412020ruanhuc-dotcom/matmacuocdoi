@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TỔNG HÀNH DINH - HỆ THỐNG KHO LƯU TRỮ 15 CỔNG LÀM VIỆC</title>
+
+  <!-- Tải Tailwind CSS để tối ưu bố cục đáp ứng trên mọi thiết bị -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tải font Inter sắc nét, hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       THIẾT LẬP PHONG CÁCH CHUẨN MÀU GỐC (ĐỎ #c62828 - XANH #1565c0 - ZALO #0068ff)
+       ===================================================================== */
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1a1a1a;
+      margin: 0;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* Khung bao ngoài Banner giống tỷ lệ và bo góc ảnh mẫu */
+    .banner-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .banner-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #c62828;
+      box-shadow: 0 8px 24px rgba(139, 30, 30, 0.18);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      background: #efe2d1;
+    }
+
+    .banner-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(198, 40, 40, 0.26);
+    }
+
+    /* Nút rút ra / thu gọn hệ thống đặt ngay dưới Banner */
+    .btn-master-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffff;
+      color: #b71c1c;
+      border: 1.5px solid #c62828;
+      border-radius: 9999px;
+      padding: 11px 28px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(198, 40, 40, 0.14);
+      transition: all 0.22s ease;
+      user-select: none;
+    }
+
+    .btn-master-toggle:hover {
+      background: #fff5f5;
+      box-shadow: 0 6px 18px rgba(198, 40, 40, 0.24);
+      transform: translateY(-1px);
+    }
+
+    .btn-master-toggle:active {
+      transform: translateY(0);
+    }
+
+    /* Hiệu ứng rút ra / thu gọn mượt mà cho toàn bộ kho 15 cổng */
+    .system-drawer {
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: max-height 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+                  opacity 0.35s ease,
+                  transform 0.35s ease,
+                  margin-top 0.35s ease;
+      pointer-events: none;
+    }
+
+    .system-drawer.is-open {
+      max-height: 9000px;
+      opacity: 1;
+      transform: translateY(0);
+      margin-top: 20px;
+      pointer-events: auto;
+    }
+
+    /* Khung tổng kho lưu trữ đúng màu trắng, viền đỏ trên cùng như ảnh gốc */
+    .main-container {
+      background: #ffffff;
+      padding: 26px 24px 28px 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      border-top: 6px solid #c62828;
+    }
+
+    .main-title {
+      text-align: center;
+      color: #b71c1c;
+      font-size: 25px;
+      font-weight: 900;
+      margin: 0 0 6px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .main-subtitle {
+      text-align: center;
+      color: #555555;
+      font-size: 14.5px;
+      margin-bottom: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    /* Lưới 15 ô đồng đều: 3 cột trên máy tính, 2 cột máy tính bảng, 1 cột điện thoại */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start; /* Giúp khi 1 ô mở 5 link không làm kéo giãn ô bên cạnh */
+    }
+
+    @media (max-width: 960px) {
+      .portal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .portal-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-container {
+        padding: 18px 14px 22px 14px;
+      }
+      .main-title {
+        font-size: 20px;
+      }
+      .btn-master-toggle {
+        font-size: 13.5px;
+        padding: 10px 18px;
+      }
+    }
+
+    /* Thẻ cổng chuẩn xác phong cách ảnh gốc */
+    .portal-card {
+      background: #ffffff;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .portal-card:hover,
+    .portal-card.card-expanded {
+      border-color: #c62828;
+      box-shadow: 0 5px 14px rgba(198, 40, 40, 0.13);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      min-height: 36px;
+    }
+
+    /* Nhãn số thứ tự vuông bo góc đúng màu đỏ / xanh Zalo */
+    .badge {
+      background: #c62828;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      min-width: 42px;
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 7px;
+      margin-right: 11px;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-zalo {
+      background: #0068ff;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #111111;
+      line-height: 1.25;
+      text-transform: uppercase;
+      word-break: break-word;
+    }
+
+    /* Nút bấm chính bên trong mỗi ô - giữ trọn bảng màu gốc */
+    .btn-portal {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border: none;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      padding: 12px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+      text-align: left;
+    }
+
+    .btn-portal:active {
+      transform: scale(0.99);
+    }
+
+    .btn-portal-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .btn-arrow {
+      font-size: 11px;
+      opacity: 0.9;
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .portal-card.card-expanded .btn-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* 3 tông màu nút gốc: Xanh dương, Đỏ đô, Xanh Zalo */
+    .btn-blue {
+      background: #1565c0;
+    }
+    .btn-blue:hover {
+      background: #0d47a1;
+    }
+
+    .btn-red {
+      background: #c62828;
+    }
+    .btn-red:hover {
+      background: #8e0000;
+    }
+
+    .btn-zalo {
+      background: #0068ff;
+    }
+    .btn-zalo:hover {
+      background: #0050c8;
+    }
+
+    /* Ngăn chứa 5 ô link xổ xuống ngay bên trong từng thẻ cổng */
+    .links-drawer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease;
+    }
+
+    .portal-card.card-expanded .links-drawer {
+      max-height: 520px;
+      opacity: 1;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #e2e8f0;
+    }
+
+    /* Từng dòng link trong 5 ô con */
+    .sublink-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .sublink-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .sublink-item:hover {
+      border-color: #c62828;
+      background: #fff9f9;
+    }
+
+    .sublink-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.3;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .sublink-empty {
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    /* Nút MỞ TRANG nhỏ gọn, sắc nét như ảnh mẫu số 3 */
+    .btn-open-sub {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #fdecec;
+      color: #c62828;
+      border: 1px solid #f8c6c6;
+      border-radius: 9999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-open-sub:hover {
+      background: #c62828;
+      color: #ffffff;
+      border-color: #c62828;
+    }
+
+    .btn-open-sub.is-zalo {
+      background: #e8f1ff;
+      color: #0068ff;
+      border-color: #b9d4ff;
+    }
+
+    .btn-open-sub.is-zalo:hover {
+      background: #0068ff;
+      color: #ffffff;
+      border-color: #0068ff;
+    }
+
+    .btn-open-sub.is-placeholder {
+      background: #f1f5f9;
+      color: #64748b;
+      border-color: #cbd5e1;
+    }
+
+    .btn-open-sub.is-placeholder:hover {
+      background: #475569;
+      color: #ffffff;
+      border-color: #475569;
+    }
+
+    /* Thông báo nổi góc dưới (thay thế alert() để không gián đoạn) */
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border-left: 4px solid #ef4444;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 9999;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       PHẦN 1: BANNER CHÍNH & NÚT RÚT RA / THU VÀO HỆ THỐNG
+       ===================================================================== -->
+  <div class="banner-wrapper">
+    <!-- Khung Banner (bấm trực tiếp vào Banner hoặc nút phía dưới đều mở/thu gọn được) -->
+    <div id="bannerFrame" class="banner-frame" onclick="toggleMasterSystem()" title="Bấm để mở hoặc thu gọn hệ thống 15 cổng làm việc">
+      <!-- Nơi hiển thị ảnh banner thật (nếu bạn gắn link) hoặc Banner đồ họa SVG thiết kế sẵn -->
+      <div id="bannerContent"></div>
+    </div>
+
+    <!-- Nút điều khiển Rút ra / Thu gọn giống ảnh mẫu 1 & 2 -->
+    <div class="flex justify-center mt-4">
+      <button id="masterToggleBtn" type="button" class="btn-master-toggle" onclick="toggleMasterSystem()">
+        <span>📂 MỞ HỆ THỐNG LÀM VIỆC (15 CỔNG - 75 LINK)</span>
+        <span id="masterArrow">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PHẦN 2: HỆ THỐNG KHO LƯU TRỮ 15 CỔNG (ĐÚNG MÀU & KIỂU Ô ẢNH GỐC)
+       ===================================================================== -->
+  <div id="systemDrawer" class="system-drawer">
+    <div class="main-container">
+      <h1 class="main-title">HỆ THỐNG KHO LƯU TRỮ 15 CỔNG LÀM VIỆC</h1>
+      <div class="main-subtitle">MẬT MÃ CUỘC ĐỜI • QUẢN LÝ TẬP TRUNG TRÊN ĐÁM MÂY</div>
+
+      <!-- Thanh tiện ích nhỏ gọn để mở nhanh / thu gọn nhanh các ô con -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-5">
+        <button type="button" onclick="toggleAllPortals(true)" class="px-3.5 py-1.5 text-xs font-bold rounded-lg border border-red-200 bg-red-50 text-red-700 hover:bg-red-700 hover:text-white transition cursor-pointer">
+          ➕ Mở hết 75 link
+        </button>
+        <button type="button" onclick="toggleAllPortals(false)" class="px-3.5 py-1.5 text-xs font-bold rounded-lg border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-700 hover:text-white transition cursor-pointer">
+          ➖ Thu gọn tất cả ô
+        </button>
+      </div>
+
+      <!-- Lưới 15 cổng (3 ô trên + 12 ô dưới) được tạo tự động từ bảng dữ liệu bên dưới -->
+      <div id="portalGrid" class="portal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Hộp thông báo nhẹ khi bấm vào link dự phòng chưa gắn URL -->
+  <div id="toastBox" class="toast-box"></div>
+
+  <script>
+    /* =========================================================================
+       KHU VỰC CHỈNH SỬA DỄ DÀNG NHẤT CHO BẠN
+       ========================================================================= */
+
+    /**
+     * 1. ẢNH BANNER:
+     * - Nếu bạn đã tải ảnh banner gốc lên web (ví dụ: "banner.jpg" hoặc "https://matmacuocdoi.vn/banner.jpg"),
+     *   hãy dán đường link vào giữa hai dấu ngoặc kép bên dưới.
+     * - Nếu để trống "", trang sẽ tự động hiển thị Banner đồ họa "MẬT MÃ CUỘC ĐỜI" thiết kế sẵn cực sắc nét.
+     */
+    const LINK_ANH_BANNER = "";
+
+    /**
+     * 2. DANH SÁCH 15 CỔNG LÀM VIỆC (3 Ô TRÊN + 12 Ô DƯỚI = 15 Ô ĐỒNG ĐỀU)
+     * - Mỗi ô có sẵn đúng 5 vị trí gắn link (tổng cộng 75 link).
+     * - Muốn thêm hoặc sửa link nào, bạn chỉ cần sửa dòng "ten" và "url" tương ứng.
+     * - Tùy chọn màu nút (mauNut): "do" (đỏ gốc), "xanh" (xanh dương gốc), "zalo" (xanh Zalo).
+     */
+    const DANH_SACH_15_CONG = [
+      // ==================== HÀNG TRÊN CÙNG: 3 Ô WEBSITE & ZALO ====================
+      {
+        so: "WEB",
+        tieuDe: "WEBSITE CHÍNH",
+        nutChinh: "🌎 WEBSITE MẬT MÃ",
+        mauNut: "do",
+        mauBadge: "do",
+        links: [
+          { ten: "1. Trang chủ MatMaCuocDoi.vn", url: "https://matmacuocdoi.vn/" },
+          { ten: "2. Link Website dự phòng 2", url: "DAN_LINK_WEB_2" },
+          { ten: "3. Link Website dự phòng 3", url: "DAN_LINK_WEB_3" },
+          { ten: "4. Link Website dự phòng 4", url: "DAN_LINK_WEB_4" },
+          { ten: "5. Link Website dự phòng 5", url: "DAN_LINK_WEB_5" }
+        ]
+      },
+      {
+        so: "ZL1",
+        tieuDe: "ZALO 0789.414.153",
+        nutChinh: "💬 ZALO 0789.414.153",
+        mauNut: "zalo",
+        mauBadge: "zalo",
+        links: [
+          { ten: "1. Nhắn tin Zalo 0789.414.153", url: "https://zalo.me/0789414153" },
+          { ten: "2. Zalo Web máy tính", url: "https://chat.zalo.me" },
+          { ten: "3. Nhóm Zalo dự phòng 3", url: "DAN_LINK_ZALO1_3" },
+          { ten: "4. Nhóm Zalo dự phòng 4", url: "DAN_LINK_ZALO1_4" },
+          { ten: "5. Nhóm Zalo dự phòng 5", url: "DAN_LINK_ZALO1_5" }
+        ]
+      },
+      {
+        so: "ZL2",
+        tieuDe: "ZALO SỐ KHÁC (ĐIỀN SAU)",
+        nutChinh: "💬 ZALO DỰ PHÒNG",
+        mauNut: "zalo",
+        mauBadge: "zalo",
+        links: [
+          { ten: "1. Số Zalo thứ 2 (Điền sau)", url: "DAN_LINK_ZALO2_1" },
+          { ten: "2. Nhóm Zalo dự phòng 2", url: "DAN_LINK_ZALO2_2" },
+          { ten: "3. Nhóm Zalo dự phòng 3", url: "DAN_LINK_ZALO2_3" },
+          { ten: "4. Nhóm Zalo dự phòng 4", url: "DAN_LINK_ZALO2_4" },
+          { ten: "5. Nhóm Zalo dự phòng 5", url: "DAN_LINK_ZALO2_5" }
+        ]
+      },
+
+      // ==================== 12 Ô LÀM VIỆC CHÍNH PHÍA DƯỚI ====================
+      {
+        so: "01",
+        tieuDe: "CỔNG CHÍNH CHOM",
+        nutChinh: "📂 FACEBOOK-TIKTOK",
+        mauNut: "do",
+        mauBadge: "do",
+        links: [
+          { ten: "1. Cổng 1 - Facebook & TikTok", url: "https://matmacuocdoi.vn/cong1.html.html" },
+          { ten: "2. Video Facebook chia sẻ", url: "https://www.facebook.com/share/v/1AEnSr39mM/" },
+          { ten: "3. Link dự phòng 3", url: "DAN_LINK_CONG1_3" },
+          { ten: "4. Link dự phòng 4", url: "DAN_LINK_CONG1_4" },
+          { ten: "5. Link dự phòng 5", url: "DAN_LINK_CONG1_5" }
+        ]
+      },
+      {
+        so: "02",
+        tieuDe: "BẢNG TÍNH (TUẤN ANH)",
+        nutChinh: "📂 FACEBOOK-TIKTOK",
+        mauNut: "xanh",
+        mauBadge: "do",
+        links: [
+          { ten: "1. Bảng tính Tuấn Anh (Cổng 02)", url: "cong1.html.html" },
+          { ten: "2. Link dự phòng 2", url: "DAN_LINK_CONG2_2" },
+          { ten: "3. Link dự phòng 3", url: "DAN_LINK_CONG2_3" },
+          { ten: "4. Link dự phòng 4", url: "DAN_LINK_CONG2_4" },
+          { ten: "5. Link dự phòng 5", url: "DAN_LINK_CONG2_5" }
+        ]
+      },
+      {
+        so: "03",
+        tieuDe: "GEMINI",
+        nutChinh: "📂 GEMINI-LÀM VIỆC 03",
+        mauNut: "xanh",
+        mauBadge: "do",
+        links: [
+          { ten: "1. Gemini Làm Việc 03", url: "https://gemini.google.com/app?utm_source=app_launcher&utm_medium=owned&utm_campaign=base_all" },
+          { ten: "2. Gemini 0789414153 (MatMaCuocDoi)", url: "https://matmacuocdoi.vn/0789414153gemini.html" },
+          { ten: "3. Link dự phòng 3", url: "DAN_LINK_CONG3_3" },
+          { ten: "4. Link dự phòng 4", url: "DAN_LINK_CONG3_4" },
+          { ten: "5. Link dự phòng 5", url: "DAN_LINK_CONG3_5" }
+        ]
+      },
+      {
+        so: "04",
+        tieuDe: "LÀM VIỆC THÔNG MINH",
+        nutChinh: "📂 CÔNG CỤ & TIỆN ÍCH 04",
+        mauNut: "xanh",
+        mauBadge: "do",
+        links: [
+          { ten: "1. Rất Sáng Tạo Pro 04", url: "https://matmacuocdoi.vn/Lamviecthongminh" },
+          { ten: "2. Phần Mềm Chạy Chữ", url: "https://matmacuocdoi.vn/phanmemchaychu" },
+          { ten: "3. Đồng Hồ Mật Mã", url: "https://matmacuocdoi.vn/dongho.html" },
+          { ten: "4. Kim Nguyên Bảo", url: "https://matmacuocdoi.vn/kimnguyenbao" },
+          { ten: "5. Link dự phòng 5", url: "DAN_LINK_CONG4_5" }
+        ]
+      },
+      {
+        so: "05",
+        tieuDe: "GOOGLE-RỬA NHỤC",
+        nutChinh: "📂 412020ruanhucgmail.com 05",
+        mauNut: "xanh",
+        mauBadge: "do",
+        links: [
+          { ten: "1. 412020ruanhucgmail.com 05", url: "https://share.google/aimode/igkXGAoOqz4Aamsnf" },
+          { ten: "2. Link dự phòng 2", url: "DAN_LINK_CONG5_2" },
+          { ten: "3. Link dự phòng 3", url: "DAN_LINK_CONG5_3" },
+          { ten: "4. Link dự phòng 4", url: "DAN_LINK_CONG5_4" },
+          { ten: "5. Link dự phòng 5", url: "DAN_LINK_CONG5_5" }
+        ]
+      },
+      {
+        so: "06",
+        tieuDe: "GOOLE-935195",
+        nutChinh: "📂 thymozin935195gmail.com 06",
+        mauNut: "xanh",
+        mauBadge: "do",
+        links: [
+          { ten: "1. thymozin935195gmail.com 06", url: "https://share.google/aimode/S672rowwEYIDFK15e" },
+          { ten: "2. Link dự phòng 2", url: "DAN_LINK_CONG6_2" },
+          { ten: "3. Link dự phòng 3", url: "DAN_LINK_CONG6_3" },
+          { ten: "4. Link dự phòng 4", url: "DAN_LINK_CONG6_4" },
+          { ten: "5. Link dự phòng 5", url: "DAN_LINK_CONG6_5" }
+        ]
+      },
+      {
+        so: "07",
+        tieuDe: "KÊNH MẬT MÃ CUỘC ĐỜI",
+        nutChinh: "📂 PHONG THỦY & LỘC 2027",
+        mauNut: "do",
+        mauBadge: "do",
+        links: [
+          { ten: "1. Xông Đất 2027 (0789414153)", url: "https://matmacuocdoi.vn/0789414153xongdat2027" },
+          { ten: "2. Xông Đất 2027 (Bản HTML)", url: "https://matmacuocdoi.vn/0789414153xongdat2027.html" },
+          { ten: "3. Giờ Đẹp Xuất Hành 2027", url: "https://matmacuocdoi.vn/0789414153giodepxuathanh2027" },
+          { ten: "4. Con Giáp Lộc Lá 2027", url: "https://matmacuocdoi.vn/194congiaplocla2027.html" },
+          { ten: "5. 4 Con Giáp Được Lộc Nhất 2027", url: "https://matmacuocdoi.vn/4congiapduoclocnhat2027.html" }
+        ]
+      },
+      {
+        so: "08",
+        tieuDe: "THIMOZIN 414153 • SIM DỊCH",
+        nutChinh: "📂 SIM KINH DỊCH & PHONG THỦY",
+        mauNut: "xanh",
+        mauBadge: "do",
+        links: [
+          { ten: "1. Sim24h - Tra Cứu Kinh Dịch", url: "https://sim24h.vn/kinh-dich" },
+          { ten: "2. Sim Phong Thủy - Kinh Dịch", url: "https://www.simphongthuy.vn/kinh-dich" },
+          { ten: "3. Sim Phong Thủy Uy Tín", url: "https://simphongthuyuytin.com/sim-phong-thuy.html" },
+          { ten: "4. Luận Số - Luận Sim Kinh Dịch", url: "https://luanso.vn/luan-sim/kinh-dich" },
+          { ten: "5. Xem Kinh Dịch - 64 Quẻ Sim", url: "https://www.xemkinhdich.com/huong-dan-cach-tra-cuu-tinh-so-sim-dien-thoai-theo-64-que-kinh-dich" }
+        ]
+      },
+      {
+        so: "09",
+        tieuDe: "GOOGLE AI RỬA NHỤC",
+        nutChinh: "📂 412020ruanhuc@gmail.com.09",
+        mauNut: "xanh",
+        mauBadge: "do",
+        links: [
+          { ten: "1. 412020ruanhuc@gmail.com.09", url: "https://share.google/aimode/igkXGAoOqz4Aamsnf" },
+          { ten: "2. Link dự phòng 2", url: "DAN_LINK_CONG9_2" },
+          { ten: "3. Link dự phòng 3", url: "DAN_LINK_CONG9_3" },
+          { ten: "4. Link dự phòng 4", url: "DAN_LINK_CONG9_4" },
+          { ten: "5. Link dự phòng 5", url: "DAN_LINK_CONG9_5" }
+        ]
+      },
+      {
+        so: "10",
+        tieuDe: "TRANG XEM (TỬ VI & QUẺ)",
+        nutChinh: "📂 XEM TỬ VI 2027 & QUẺ",
+        mauNut: "xanh",
+        mauBadge: "do",
+        links: [
+          { ten: "1. Mở Cổng Edge C", url: "https://matmacuocdoi.vn/cong_edge.html" },
+          { ten: "2. Xem Tử Vi 2027 Tổng Hợp", url: "https://xem-tuvi.com/tu-vi-2027" },
+          { ten: "3. Tử Vi 2027 Tuổi Quý Sửu 1973", url: "https://xem-tuvi.com/tu-vi-2027/tuoi-quy-suu-1973" },
+          { ten: "4. Mai Hoa Dịch Số - Xem Quẻ", url: "https://maihoadichso.com/xem-que-mai-hoa" },
+          { ten: "5. Xem Vận Mệnh - Bói Bài Hằng Ngày", url: "https://xemvanmenh.net/boi-bai-hang-ngay.html" }
+        ]
+      },
+      {
+        so: "11",
+        tieuDe: "YOUTUBE MẬT MÃ CUỘC ĐỜI",
+        nutChinh: "📂 YOUTUBE",
+        mauNut: "do",
+        mauBadge: "do",
+        links: [
+          { ten: "1. YouTube Mật Mã Cuộc Đời", url: "https://matmacuocdoi.vn/youyube931.html" },
+          { ten: "2. Link dự phòng 2", url: "DAN_LINK_CONG11_2" },
+          { ten: "3. Link dự phòng 3", url: "DAN_LINK_CONG11_3" },
+          { ten: "4. Link dự phòng 4", url: "DAN_LINK_CONG11_4" },
+          { ten: "5. Link dự phòng 5", url: "DAN_LINK_CONG11_5" }
+        ]
+      },
+      {
+        so: "12",
+        tieuDe: "SIM KINH DỊCH & TÀI LIỆU",
+        nutChinh: "📂 TÀI LIỆU SIM KINH DỊCH",
+        mauNut: "xanh",
+        mauBadge: "do",
+        links: [
+          { ten: "1. Kim Tâm Cát - Sim Kinh Dịch", url: "https://kimtamcat.com.vn/sim-kinh-dich-co-phai-la-lua-chon-dung/" },
+          { ten: "2. Pinterest - Sim Kinh Dịch", url: "https://www.pinterest.com/simkinhdichcom/" },
+          { ten: "3. Link dự phòng 3", url: "DAN_LINK_CONG12_3" },
+          { ten: "4. Link dự phòng 4", url: "DAN_LINK_CONG12_4" },
+          { ten: "5. Link dự phòng 5", url: "DAN_LINK_CONG12_5" }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       PHẦN XỬ LÝ GIAO DIỆN BANNER & HIỆU ỨNG RÚT RA - THU VÀO
+       ========================================================================= */
+
+    let isSystemOpen = false;
+    let toastTimer = null;
+
+    /**
+     * Tạo Banner đồ họa SVG phong cách "MẬT MÃ CUỘC ĐỜI - KHAI SÁNG VẬN MỆNH ĐỜI NGƯỜI"
+     * gồm lồng đèn đỏ, khung viền vàng kim, mây ngũ sắc, ấn triện vàng trung tâm,
+     * núi vàng hoa sen và nút Subscribe đỏ.
+     */
+    function buildDefaultSvgBanner() {
+      return `
+        <svg viewBox="0 0 1100 310" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block" role="img" aria-label="Banner Mật Mã Cuộc Đời - Khai Sáng Vận Mệnh Đời Người">
+          <defs>
+            <!-- Nền lụa kem ấm trên dưới -->
+            <linearGradient id="silkBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f2e4d5" />
+              <stop offset="50%" stop-color="#e8d2bc" />
+              <stop offset="100%" stop-color="#f5e9db" />
+            </linearGradient>
+
+            <!-- Nền tranh thủy mặc trung tâm -->
+            <linearGradient id="centerParchment" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d8d6d2" />
+              <stop offset="22%" stop-color="#f4f2ee" />
+              <stop offset="50%" stop-color="#e6ddd0" />
+              <stop offset="78%" stop-color="#ecebe7" />
+              <stop offset="100%" stop-color="#c9bfb2" />
+            </linearGradient>
+
+            <!-- Viền vàng kim loại -->
+            <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#b88428" />
+              <stop offset="25%" stop-color="#f7da82" />
+              <stop offset="50%" stop-color="#d19a38" />
+              <stop offset="75%" stop-color="#fae49e" />
+              <stop offset="100%" stop-color="#a8741f" />
+            </linearGradient>
+
+            <!-- Lồng đèn đỏ -->
+            <radialGradient id="lanternRed" cx="38%" cy="32%" r="65%">
+              <stop offset="0%" stop-color="#ff5a36" />
+              <stop offset="55%" stop-color="#d3241c" />
+              <stop offset="100%" stop-color="#7f0f0c" />
+            </radialGradient>
+
+            <!-- Huy hiệu tròn vàng đồng trung tâm -->
+            <radialGradient id="sealGold" cx="45%" cy="38%" r="60%">
+              <stop offset="0%" stop-color="#f6df98" />
+              <stop offset="65%" stop-color="#d4a448" />
+              <stop offset="100%" stop-color="#9e6d24" />
+            </radialGradient>
+
+            <!-- Vành đồng nổi trung tâm -->
+            <linearGradient id="sealRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f3c57a" />
+              <stop offset="45%" stop-color="#b66b2d" />
+              <stop offset="75%" stop-color="#f5d18c" />
+              <stop offset="100%" stop-color="#8f4e1d" />
+            </linearGradient>
+
+            <!-- Núi cát vàng -->
+            <linearGradient id="goldMountain" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#b8935d" />
+              <stop offset="100%" stop-color="#6b4e27" />
+            </linearGradient>
+
+            <!-- Nút Subscribe đỏ -->
+            <linearGradient id="subRed" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#c61c1c" />
+              <stop offset="100%" stop-color="#7a0d0d" />
+            </linearGradient>
+
+            <!-- Đổ bóng mềm -->
+            <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#3b1d0a" flood-opacity="0.28" />
+            </filter>
+          </defs>
+
+          <!-- Nền chính -->
+          <rect width="1100" height="310" fill="url(#silkBg)" />
+
+          <!-- Mây phong thủy trang trí phía trên và dưới -->
+          <g fill="#f9f3eb" stroke="#d5b895" stroke-width="1.5" opacity="0.9">
+            <path d="M205 62 C205 48, 224 46, 232 52 C240 40, 266 40, 275 50 C288 45, 308 50, 310 62 C318 64, 316 74, 304 74 L212 74 C200 74, 198 65, 205 62 Z" />
+            <path d="M775 40 C778 24, 804 20, 818 28 C832 10, 874 10, 892 26 C912 18, 945 26, 952 44 C968 48, 964 64, 946 64 L782 64 C766 64, 764 46, 775 40 Z" />
+            <path d="M842 276 C846 258, 874 254, 890 264 C908 246, 955 246, 976 264 C998 258, 1028 266, 1034 282 L836 282 Z" />
+          </g>
+
+          <!-- Lồng đèn đỏ bên trái -->
+          <g filter="url(#softShadow)">
+            <ellipse cx="118" cy="24" rx="48" ry="38" fill="url(#lanternRed)" />
+            <path d="M96 -12 C86 15, 86 35, 96 60 M118 -14 L118 62 M140 -12 C150 15, 150 35, 140 60" stroke="#991b1b" stroke-width="1.5" fill="none" opacity="0.55" />
+            <rect x="96" y="55" width="44" height="8" rx="3" fill="url(#goldMetal)" />
+            <line x1="118" y1="63" x2="118" y2="82" stroke="#d97706" stroke-width="4" />
+            <line x1="112" y1="63" x2="110" y2="79" stroke="#b45309" stroke-width="2" />
+            <line x1="124" y1="63" x2="126" y2="79" stroke="#b45309" stroke-width="2" />
+          </g>
+
+          <!-- Lồng đèn đỏ bên phải -->
+          <g filter="url(#softShadow)">
+            <ellipse cx="982" cy="24" rx="48" ry="38" fill="url(#lanternRed)" />
+            <path d="M960 -12 C950 15, 950 35, 960 60 M982 -14 L982 62 M1004 -12 C1014 15, 1014 35, 1004 60" stroke="#991b1b" stroke-width="1.5" fill="none" opacity="0.55" />
+            <rect x="960" y="55" width="44" height="8" rx="3" fill="url(#goldMetal)" />
+            <line x1="982" y1="63" x2="982" y2="82" stroke="#d97706" stroke-width="4" />
+            <line x1="976" y1="63" x2="974" y2="79" stroke="#b45309" stroke-width="2" />
+            <line x1="988" y1="63" x2="990" y2="79" stroke="#b45309" stroke-width="2" />
+          </g>
+
+          <!-- Dải tranh trung tâm có khung vàng sang trọng -->
+          <rect x="18" y="78" width="1064" height="156" fill="url(#centerParchment)" />
+
+          <!-- Đồi núi vàng cát trái & phải -->
+          <path d="M18 138 Q85 130 142 162 Q196 190 258 234 L18 234 Z" fill="url(#goldMountain)" opacity="0.88" />
+          <path d="M1082 128 Q1018 136 968 168 Q912 198 848 234 L1082 234 Z" fill="url(#goldMountain)" opacity="0.88" />
+
+          <!-- Đóa sen trắng ánh vàng hai bên -->
+          <g fill="#f7efe3" stroke="#cbb08b" stroke-width="1.2">
+            <!-- Sen trái -->
+            <path d="M108 234 Q120 194 148 184 Q158 212 152 234 Z" />
+            <path d="M76 234 Q82 204 110 198 Q122 216 124 234 Z" />
+            <path d="M148 234 Q166 202 192 202 Q188 222 178 234 Z" />
+            <!-- Sen phải -->
+            <path d="M926 234 Q938 192 966 184 Q978 210 972 234 Z" />
+            <path d="M896 234 Q906 202 932 200 Q940 218 942 234 Z" />
+            <path d="M968 234 Q988 202 1016 202 Q1010 222 998 234 Z" />
+          </g>
+
+          <!-- Tua đỏ trang trí rủ từ khung trên -->
+          <rect x="192" y="80" width="7" height="34" rx="2" fill="#991b1b" />
+          <rect x="308" y="80" width="7" height="20" rx="2" fill="#991b1b" />
+          <rect x="942" y="80" width="7" height="36" rx="2" fill="#991b1b" />
+
+          <!-- Khung viền vàng bao quanh dải trung tâm và toàn khung -->
+          <rect x="16" y="76" width="1068" height="6" fill="url(#goldMetal)" />
+          <rect x="16" y="230" width="1068" height="6" fill="url(#goldMetal)" />
+          <rect x="12" y="0" width="9" height="310" fill="url(#goldMetal)" />
+          <rect x="1079" y="0" width="9" height="310" fill="url(#goldMetal)" />
+
+          <!-- CHỮ TRÁI: MẬT MÃ CUỘC ĐỜI -->
+          <g filter="url(#softShadow)">
+            <text x="336" y="142" text-anchor="middle" fill="#e53935" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="1">MẬT MÃ</text>
+            <text x="336" y="190" text-anchor="middle" fill="#e53935" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="1">CUỘC ĐỜI</text>
+          </g>
+
+          <!-- HUY HIỆU ẤN TRIỆN VÀNG TRUNG TÂM -->
+          <g filter="url(#softShadow)">
+            <circle cx="550" cy="156" r="88" fill="url(#sealRim)" />
+            <circle cx="550" cy="156" r="76" fill="url(#sealGold)" stroke="#f7e09b" stroke-width="2" />
+            <circle cx="550" cy="156" r="68" fill="none" stroke="#8a5a19" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.6" />
+
+            <!-- Hoa văn chữ triện cổ điển tượng trưng -->
+            <g fill="#7c4a12" font-family="serif" font-weight="bold" font-size="13" opacity="0.72" text-anchor="middle">
+              <text x="550" y="103">福 祿 壽</text>
+              <text x="498" y="150">財</text>
+              <text x="498" y="170">源</text>
+              <text x="602" y="150">招</text>
+              <text x="602" y="170">財</text>
+              <text x="550" y="216">五 路 財 神</text>
+            </g>
+
+            <!-- Ấn triện đỏ chính giữa -->
+            <rect x="520" y="126" width="60" height="60" rx="6" fill="none" stroke="#b91c1c" stroke-width="3.5" />
+            <rect x="526" y="132" width="48" height="48" rx="3" fill="none" stroke="#b91c1c" stroke-width="1.6" />
+            <path d="M538 142 H562 M550 135 V176 M536 156 H564 M540 168 H560 M542 142 V168 M558 142 V168" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" />
+          </g>
+
+          <!-- CHỮ PHẢI: "KHAI SÁNG VẬN MỆNH ĐỜI NGƯỜI" -->
+          <g>
+            <text x="765" y="144" text-anchor="middle" fill="#e03a3a" font-family="Inter, Arial, sans-serif" font-style="italic" font-weight="800" font-size="25" letter-spacing="0.4">"KHAI SÁNG VẬN</text>
+            <text x="765" y="178" text-anchor="middle" fill="#e03a3a" font-family="Inter, Arial, sans-serif" font-style="italic" font-weight="900" font-size="26" letter-spacing="0.4">MỆNH ĐỜI NGƯỜI"</text>
+          </g>
+
+          <!-- Nút SUBSCRIBE đỏ nhỏ đặc trưng trên Banner -->
+          <g filter="url(#softShadow)">
+            <rect x="688" y="198" width="112" height="24" rx="12" fill="url(#subRed)" />
+            <circle cx="702" cy="210" r="12" fill="#e53935" stroke="#ffffff" stroke-width="1.5" />
+            <!-- Biểu tượng chuông -->
+            <path d="M702 204 C699 204, 697 206, 697 209 L697 212 L695.5 213.5 L708.5 213.5 L707 212 L707 209 C707 206, 705 204, 702 204 Z" fill="#ffffff" />
+            <circle cx="702" cy="215.2" r="1.4" fill="#ffffff" />
+            <text x="752" y="214" text-anchor="middle" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="10.5" letter-spacing="0.5">SUBSCRIBE</text>
+          </g>
+
+          <!-- Rồng vàng cách điệu chầu hai góc dưới -->
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Rồng trái -->
+            <path d="M88 302 C120 294, 152 292, 166 278 C178 266, 150 258, 134 250 C118 242, 122 224, 146 218" stroke="#d97706" stroke-width="14" />
+            <path d="M88 302 C120 294, 152 292, 166 278 C178 266, 150 258, 134 250 C118 242, 122 224, 146 218" stroke="#fbbf24" stroke-width="8" />
+            <circle cx="152" cy="218" r="9" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
+            <circle cx="155" cy="216" r="2.2" fill="#7c2d12" />
+            <!-- Rồng phải -->
+            <path d="M1012 302 C980 294, 948 292, 934 278 C922 266, 950 258, 966 250 C982 242, 978 224, 954 218" stroke="#d97706" stroke-width="14" />
+            <path d="M1012 302 C980 294, 948 292, 934 278 C922 266, 950 258, 966 250 C982 242, 978 224, 954 218" stroke="#fbbf24" stroke-width="8" />
+            <circle cx="948" cy="218" r="9" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
+            <circle cx="945" cy="216" r="2.2" fill="#7c2d12" />
+          </g>
+        </svg>
+      `;
+    }
+
+    /**
+     * Hiển thị Banner (ưu tiên ảnh thật nếu người dùng gắn link, nếu lỗi tự quay về SVG đẹp)
+     */
+    function renderBanner() {
+      const container = document.getElementById("bannerContent");
+      if (!container) return;
+
+      if (LINK_ANH_BANNER && LINK_ANH_BANNER.trim() !== "") {
+        const img = document.createElement("img");
+        img.src = LINK_ANH_BANNER.trim();
+        img.alt = "Banner Mật Mã Cuộc Đời";
+        img.className = "w-full h-auto block object-cover";
+        img.onerror = function () {
+          container.innerHTML = buildDefaultSvgBanner();
+        };
+        container.innerHTML = "";
+        container.appendChild(img);
+      } else {
+        container.innerHTML = buildDefaultSvgBanner();
+      }
+    }
+
+    /**
+     * Kiểm tra đường link đã được gắn thực tế chưa hay vẫn là link mẫu chờ điền
+     */
+    function isPlaceholderUrl(url) {
+      if (!url) return true;
+      const cleaned = url.trim();
+      return (
+        cleaned === "" ||
+        cleaned === "#" ||
+        cleaned.startsWith("DAN_LINK_")
+      );
+    }
+
+    /**
+     * Hiển thị thông báo mượt mà thay cho alert()
+     */
+    function showToast(message) {
+      const toast = document.getElementById("toastBox");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3200);
+    }
+
+    /**
+     * Bật / tắt toàn bộ hệ thống kho lưu trữ từ Banner (Rút ra - Thu gọn)
+     */
+    function toggleMasterSystem() {
+      const drawer = document.getElementById("systemDrawer");
+      const btn = document.getElementById("masterToggleBtn");
+      if (!drawer || !btn) return;
+
+      isSystemOpen = !isSystemOpen;
+
+      if (isSystemOpen) {
+        drawer.classList.add("is-open");
+        btn.innerHTML = `<span>🔼 THU GỌN HỆ THỐNG (CHỈ HIỆN BANNER)</span>`;
+      } else {
+        drawer.classList.remove("is-open");
+        btn.innerHTML = `<span>📂 MỞ HỆ THỐNG LÀM VIỆC (15 CỔNG - 75 LINK)</span><span id="masterArrow">▼</span>`;
+      }
+    }
+
+    /**
+     * Đóng / mở danh sách 5 link bên trong 1 thẻ cổng cụ thể
+     */
+    function togglePortalCard(index) {
+      const card = document.getElementById(`portal-card-${index}`);
+      if (!card) return;
+      card.classList.toggle("card-expanded");
+    }
+
+    /**
+     * Mở toàn bộ hoặc thu gọn toàn bộ 15 thẻ cổng cùng lúc
+     */
+    function toggleAllPortals(openState) {
+      DANH_SACH_15_CONG.forEach((_, idx) => {
+        const card = document.getElementById(`portal-card-${idx}`);
+        if (!card) return;
+        if (openState) {
+          card.classList.add("card-expanded");
+        } else {
+          card.classList.remove("card-expanded");
+        }
+      });
+    }
+
+    /**
+     * Dựng toàn bộ 15 thẻ cổng vào lưới (mỗi thẻ chứa đúng 5 dòng mở link)
+     */
+    function renderPortals() {
+      const grid = document.getElementById("portalGrid");
+      if (!grid) return;
+
+      grid.innerHTML = "";
+
+      DANH_SACH_15_CONG.forEach((portal, index) => {
+        const card = document.createElement("div");
+        card.className = "portal-card";
+        card.id = `portal-card-${index}`;
+
+        // Xác định lớp màu cho nhãn số và nút chính
+        const badgeClass = portal.mauBadge === "zalo" ? "badge badge-zalo" : "badge";
+        let btnColorClass = "btn-blue";
+        if (portal.mauNut === "do") btnColorClass = "btn-red";
+        else if (portal.mauNut === "zalo") btnColorClass = "btn-zalo";
+
+        // Tạo 5 dòng link bên trong ngăn xổ xuống
+        const linksHtml = portal.links
+          .slice(0, 5)
+          .map((item) => {
+            const isPlaceholder = isPlaceholderUrl(item.url);
+            const subBtnExtra = isPlaceholder
+              ? "is-placeholder"
+              : portal.mauNut === "zalo"
+              ? "is-zalo"
+              : "";
+            const nameClass = isPlaceholder ? "sublink-name sublink-empty" : "sublink-name";
+
+            if (isPlaceholder) {
+              return `
+                <div class="sublink-item">
+                  <span class="${nameClass}">${escapeHtml(item.ten)}</span>
+                  <button type="button" class="btn-open-sub ${subBtnExtra}" onclick="showToast('Ô này chưa gắn link! Bạn mở file HTML và dán link vào mục ${escapeJs(portal.so)} nhé.')">
+                    CHỜ LINK
+                  </button>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="sublink-item">
+                <span class="${nameClass}">${escapeHtml(item.ten)}</span>
+                <a href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" class="btn-open-sub ${subBtnExtra}">
+                  MỞ TRANG ↗
+                </a>
+              </div>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="${badgeClass}">${escapeHtml(portal.so)}</span>
+            <span class="card-title">${escapeHtml(portal.tieuDe)}</span>
+          </div>
+
+          <button type="button" class="btn-portal ${btnColorClass}" onclick="togglePortalCard(${index})" aria-expanded="false">
+            <span class="btn-portal-label">${escapeHtml(portal.nutChinh)}</span>
+            <span class="btn-arrow">▼</span>
+          </button>
+
+          <div class="links-drawer">
+            ${linksHtml}
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * Hàm bảo vệ chuỗi HTML cơ bản tránh lỗi hiển thị ký tự đặc biệt
+     */
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(url) {
+      return String(url || "").replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(text) {
+      return String(text || "").replace(/'/g, "\\'");
+    }
+
+    /* Khởi chạy toàn bộ giao diện khi trang tải xong */
+    window.onload = function () {
+      try {
+        renderBanner();
+        renderPortals();
+      } catch (err) {
+        console.error("Lỗi khởi tạo hệ thống:", err);
+      }
+    };
+  </script>
+</body>
+</html>
