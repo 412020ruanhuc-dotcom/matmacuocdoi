@@ -485,31 +485,88 @@
 
     let DU_LIEU_HIEN_TAI = null;
 
-    function hienBinhGiai(chiIdx) {
+      function hienBinhGiai(chiIdx) {
       if (!DU_LIEU_HIEN_TAI) return;
       document.querySelectorAll('.cung').forEach(el => el.classList.remove('active-cung'));
       const elCung = document.getElementById('cung-' + chiIdx);
       if (elCung) elCung.classList.add('active-cung');
 
-      const c = DU_LIEU_HIEN_TAI.dsCung[chiIdx];
+      const ds = DU_LIEU_HIEN_TAI.dsCung;
+      const c = ds[chiIdx];
+      const xungIdx = (chiIdx + 6) % 12;
+      const tam1Idx = (chiIdx + 4) % 12;
+      const tam2Idx = (chiIdx + 8) % 12;
+
+      const saoTaiCung = c.saoIds;
+      const saoTamHopXung = new Array().concat(
+        saoTaiCung, ds[xungIdx].saoIds, ds[tam1Idx].saoIds, ds[tam2Idx].saoIds
+      );
+
+      const coTaiCung = (id) => saoTaiCung.includes(id);
+      const coHoiHop = (id) => saoTamHopXung.includes(id);
+
       document.getElementById('tieuDeBinhGiai').innerText =
         `Luận Giải Cung ${c.chucNang} (${c.chiTen}) ${c.isThan ? '• CƯ THÂN' : ''}`;
 
       let html = '';
-      if (c.saoIds.length === 0) {
-        html += `<p><b>Cung Vô Chính Diệu:</b> Cung này không có chính tinh tọa thủ, cần mượn sao từ cung xung chiếu để luận đoán.</p>`;
-      } else {
-        c.saoIds.forEach(id => {
-          if (KHO_BINH_GIAI[id]) {
-            html += `<p>• ${KHO_BINH_GIAI[id]}</p>`;
-          }
-        });
+
+      // 1. Luận tổng quan cách cục & vị trí cung
+      if (c.chinhTinh.length === 0) {
+        html += `<p><b>Cách cục Vô Chính Diệu:</b> Cung ${c.chucNang} không có chính tinh tọa thủ, phải mượn các sao từ cung <b>${ds[xungIdx].chucNang} (${ds[xungIdx].chiTen})</b> xung chiếu sang để định tính chất. Người có cung này thường linh hoạt, dễ thích nghi với hoàn cảnh nhưng buổi đầu hay do dự, thiếu điểm tựa cố định.</p>`;
+        if (c.tuan || c.triet || coTaiCung(24) || coTaiCung(25)) {
+          html += `<p><b>Đắc cách Vô Chính Diệu ngộ Không/Tuần/Triệt:</b> Đây là cách cục đặc biệt giúp biến hung thành cát, tư duy sắc bén, càng trải qua thử thách càng vững vàng.</p>`;
+        }
       }
-      if (c.tuan) html += `<p><b>Gặp Tuần Không:</b> Làm giảm bớt tính chất mạnh của sao đóng tại cung, tăng sự trắc trở buổi đầu nhưng về sau vững vàng hơn.</p>`;
-      if (c.triet) html += `<p><b>Gặp Triệt Lộ:</b> Ngăn trở, làm thay đổi cục diện ban đầu của cung này, hung tinh gặp Triệt thì giảm họa, cát tinh gặp Triệt thì chiết giảm phúc lực.</p>`;
+
+      // 2. Luận các bộ sao hội hợp kinh điển (Đồng cung & Tam hợp xung chiếu)
+      if (coTaiCung(3) && coTaiCung(10)) {
+        html += `<p><b>Cách cục Cự Nhật đồng cung:</b> Thái Dương và Cự Môn đi cùng nhau tạo nên năng lực ngôn ngữ, lý luận và uy tín xã hội. Nếu đóng tại Dần/Thân là cách phú quý, ăn nói có trọng lượng, hợp nghề tư vấn, giảng dạy, ngoại giao.</p>`;
+      }
+      if (coHoiHop(2) && coHoiHop(8) && coHoiHop(5) && coHoiHop(12)) {
+        html += `<p><b>Cách cục Cơ Nguyệt Đồng Lương hội hợp:</b> Chủ về mẫu người mưu trí, điềm đạm, giỏi hoạch định và làm việc có quy củ; rất hợp với công chức, giáo dục, y dược, nghiên cứu hoặc quản lý hành chính.</p>`;
+      }
+      if (coHoiHop(13) && coHoiHop(14) && coHoiHop(9)) {
+        html += `<p><b>Cách cục Sát Phá Tham hội hợp:</b> Chủ về mẫu người hành động mạnh mẽ, dám nghĩ dám làm, tiên phong khai phá; cuộc đời nhiều biến động lớn, hợp kinh doanh tự chủ hoặc lĩnh vực đòi hỏi bản lĩnh cao.</p>`;
+      }
+      if (coHoiHop(1) && coHoiHop(7) && coHoiHop(4) && coHoiHop(11)) {
+        html += `<p><b>Cách cục Tử Phủ Vũ Tướng hội hợp:</b> Chủ về cách cục quyền quý, đàng hoàng, có năng lực lãnh đạo và quản lý tài chính vững vàng; dễ đạt địa vị cao trong xã hội.</p>`;
+      }
+      if (coHoiHop(29) && coHoiHop(30) && coHoiHop(31)) {
+        html += `<p><b>Tam Hóa Liên Châu (Khoa - Quyền - Lộc hội hợp):</b> Phúc lực cực mạnh, hội tụ đủ danh tiếng (Khoa), quyền uy (Quyền) và tiền tài (Lộc), gặp hung hóa cát.</p>`;
+      }
+      if ((coTaiCung(27) || coTaiCung(28)) && (coHoiHop(24) || coHoiHop(25))) {
+        html += `<p><b>Đào Hồng ngộ Không Kiếp:</b> Nhân duyên đến nhanh nhưng cũng dễ gặp trắc trở bất ngờ, tình cảm nhiều thăng trầm, cần giữ tâm lý tỉnh táo trong các mối quan hệ.</p>`;
+      }
+      if (coHoiHop(19) && coHoiHop(20)) {
+        html += `<p><b>Tọa Quý Hướng Quý (Khôi Việt hội hợp):</b> Luôn có quý nhân nâng đỡ trong những thời điểm bước ngoặt của cuộc đời.</p>`;
+      }
+
+      // 3. Luận chuyên sâu theo Cung Chức Năng (Lục Thân)
+      if (c.chucNang === "MỆNH") {
+        html += `<p><b>Trọng tâm Cung Mệnh:</b> Phản ánh cốt cách, tư duy bẩm sinh và xu hướng hành động cốt lõi của đương số suốt cả cuộc đời.</p>`;
+      } else if (c.chucNang === "THIÊN DI") {
+        html += `<p><b>Trọng tâm Cung Thiên Di:</b> Cho thấy môi trường bên ngoài, khả năng giao tế xã hội, cơ hội khi đi xa lập nghiệp và sự trợ giúp của quý nhân ngoài xã hội.</p>`;
+      } else if (c.chucNang === "TÀI BẠCH") {
+        html += `<p><b>Trọng tâm Cung Tài Bạch:</b> Phản ánh phương thức kiếm tiền, khả năng quản lý và giữ gìn tài sản của đương số.</p>`;
+      } else if (c.chucNang === "QUAN LỘC") {
+        html += `<p><b>Trọng tâm Cung Quan Lộc:</b> Phản ánh định hướng nghề nghiệp, năng lực xử lý công việc và đường thăng tiến công danh.</p>`;
+      } else if (c.chucNang === "PHU THÊ") {
+        html += `<p><b>Trọng tâm Cung Phu Thê:</b> Phản ánh nhân duyên, tính cách người bạn đời và sự hòa hợp trong đời sống hôn nhân.</p>`;
+      }
+
+      // 4. Luận chi tiết từng sao đang tọa thủ tại cung
+      c.saoIds.forEach(id => {
+        if (KHO_BINH_GIAI[id]) {
+          html += `<p>• ${KHO_BINH_GIAI[id]}</p>`;
+        }
+      });
+
+      if (c.tuan) html += `<p><b>Tác động của Tuần Không:</b> Như lớp màn ngăn cách, làm chậm lại sự phát tác của các sao tại cung này ở giai đoạn đầu, giúp giảm bớt hung họa nhưng cũng khiến cát tinh phải trải qua rèn giũa mới phát huy.</p>`;
+      if (c.triet) html += `<p><b>Tác động của Triệt Lộ:</b> Như nhát cắt ngăn trở, làm biến đổi mạnh tính chất của cung này; nếu cung có nhiều sát tinh thì Triệt giúp chế ngự cái xấu, nếu cung toàn cát tinh thì buổi đầu gặp nhiều cản trở.</p>`;
 
       document.getElementById('noiDungBinhGiai').innerHTML = html;
     }
+
 
     function khoiTaoLaSo() {
       const hoTen = document.getElementById('hoTen').value || "Chưa nhập tên";
